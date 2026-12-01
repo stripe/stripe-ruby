@@ -372,6 +372,28 @@ module Stripe
         assert_scope(@requests, "acct_event_a", nil)
       end
 
+      {
+        "context" => { stripe_context: "acct_event_a" },
+        "account" => { stripe_account: "acct_event_a" },
+      }.each do |selector, scope|
+        should "detach a Source through its bound #{selector}-scoped requestor" do
+          bound_base = "https://bound.stripe.test"
+          stub_request(:delete, "#{bound_base}/v1/customers/cus_123/sources/src_123").to_return do |request|
+            @requests << request
+            { body: JSON.generate(id: "src_123", object: "source"), headers: { "Content-Type" => "application/json" } }
+          end
+          client = StripeClient.new("sk_test_123", api_base: bound_base, **scope)
+          source = client.deserialize({ id: "src_123", object: "source", customer: "cus_123" })
+          other = StripeClient.new("sk_other", api_base: Stripe.api_base, stripe_context: "acct_worker_b")
+          other.request { source.detach }
+
+          assert_scope(@requests, scope[:stripe_context], scope[:stripe_account])
+          @requests.each { |request| assert_equal "Bearer sk_test_123", request.headers["Authorization"] }
+          assert_bound_scope(source, scope[:stripe_context], scope[:stripe_account])
+          assert_equal bound_base, source.instance_variable_get(:@requestor).config.api_base
+        end
+      end
+
       should "record a bound resource's response in another client's block without changing its scope" do
         product = @client.with_stripe_context("acct_event_a").v1.products.retrieve("prod_shared")
         other = StripeClient.new("sk_other", api_base: Stripe.api_base, stripe_context: "acct_worker_b")

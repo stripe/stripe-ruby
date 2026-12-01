@@ -410,6 +410,33 @@ module Stripe
         assert_bound_scope(product, "acct_event_a", nil)
       end
 
+      {
+        BalanceSettings => "/v1/balance_settings",
+        Tax::Settings => "/v1/tax/settings",
+      }.each do |klass, path|
+        {
+          "context" => { stripe_context: "acct_event_a" },
+          "account" => { stripe_account: "acct_event_a" },
+        }.each do |selector, scope|
+          should "save a #{klass.object_name} singleton through its bound #{selector}-scoped requestor" do
+            bound_base = "https://bound.stripe.test"
+            stub_request(:post, "#{bound_base}#{path}").to_return do |request|
+              @requests << request
+              { body: JSON.generate(object: klass.object_name), headers: { "Content-Type" => "application/json" } }
+            end
+            client = StripeClient.new("sk_test_123", api_base: bound_base, **scope)
+            settings = client.deserialize({ object: klass.object_name })
+            other = StripeClient.new("sk_other", api_base: Stripe.api_base, stripe_context: "acct_worker_b")
+            other.request { settings.save }
+
+            assert_scope(@requests, scope[:stripe_context], scope[:stripe_account])
+            @requests.each { |request| assert_equal "Bearer sk_test_123", request.headers["Authorization"] }
+            assert_bound_scope(settings, scope[:stripe_context], scope[:stripe_account])
+            assert_equal bound_base, settings.instance_variable_get(:@requestor).config.api_base
+          end
+        end
+      end
+
       should "retain an explicit account when merging options with a configured context" do
         config = StripeConfiguration.new
         config.stripe_context = "acct_client_b"

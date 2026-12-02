@@ -8,6 +8,8 @@ module Stripe
   # recover both a resource a call returns as well as a response object that
   # contains information on the HTTP call.
   class APIRequestor
+    StripeRequestMetrics = Stripe::StripeRequestMetrics
+
     # A set of all known thread contexts across all threads and a mutex to
     # synchronize global access to them.
     @thread_contexts_with_connection_managers = Set.new
@@ -731,47 +733,21 @@ module Stripe
       [resp, defer_metric ? record_metric : nil]
     end
 
-    # Records telemetry for a request that failed terminally. Network errors
-    # that we don't map to a message are not recorded, as they are re-raised
-    # unchanged.
+    # Records telemetry for a request that failed terminally.
     private def record_failed_request_metrics(error, context, request_start_ms, num_retries,
                                               request_duration, usage)
-      outcome = { request_start_ms: request_start_ms, retry_count: num_retries }
-      case error
-      when Stripe::StripeError
-        outcome[:request_id] = context.request_id
-        outcome[:http_status] = error.http_status
-        outcome[:error] = error.json_body.nil? ? :invalid_response : :api_error
-      when *NETWORK_ERROR_MESSAGES_MAP.keys
-        outcome[:error] = timeout_error?(error) ? :timeout : :connection_error
-      else
-        return
-      end
-
-      record_request_metrics(outcome, request_duration, usage)
+      outcome = RequestMetrics.failure_outcome(
+        error,
+        request_id: context.request_id, request_start_ms: request_start_ms,
+        retry_count: num_retries, network_errors: NETWORK_ERROR_MESSAGES_MAP.keys
+      )
+      record_request_metrics(outcome, request_duration, usage) if outcome
     end
 
-    private def timeout_error?(error)
-      [Net::OpenTimeout, Net::ReadTimeout, Errno::ETIMEDOUT].any? { |klass| error.is_a?(klass) }
-    end
-
-    # Telemetry must never change the result of the API request, so any
-    # failure to record a metric is swallowed.
     private def record_request_metrics(outcome, request_duration, usage)
       return unless config.enable_telemetry?
 
-      request_duration_ms = ((request_duration || 0) * 1000).to_i
-      @last_request_metrics << StripeRequestMetrics.new(
-        outcome[:request_id], request_duration_ms,
-        usage: usage,
-        http_status: outcome[:http_status],
-        error: outcome[:error],
-        request_start_ms: outcome[:request_start_ms],
-        retry_count: outcome[:retry_count],
-        request_metric_id: SecureRandom.uuid
-      )
-    rescue StandardError
-      nil
+      RequestMetrics.record(@last_request_metrics, outcome, request_duration, usage)
     end
 
     private def notify_request_begin(context)
@@ -1273,62 +1249,6 @@ module Stripe
         ua[:ai_agent] = ai_agent unless ai_agent.empty?
 
         ua
-      end
-    end
-
-    # StripeRequestMetrics tracks metadata to be reported to stripe for metrics
-    # collection
-    class StripeRequestMetrics
-      # The Stripe request ID of the response, if there was one.
-      attr_accessor :request_id
-
-      # The HTTP status of the response, if one was received.
-      attr_accessor :http_status
-
-      # One of :timeout, :connection_error, :invalid_response or :api_error
-      # when the request did not complete successfully.
-      attr_accessor :error
-
-      # Request start time as epoch milliseconds.
-      attr_accessor :request_start_ms
-
-      # Number of times the request was retried.
-      attr_accessor :retry_count
-
-      # A unique identifier for this metric.
-      attr_accessor :request_metric_id
-
-      # Request duration in milliseconds
-      attr_accessor :request_duration_ms
-
-      # list of names of tracked behaviors associated with this request
-      attr_accessor :usage
-
-      def initialize(request_id, request_duration_ms, usage: [], http_status: nil,
-                     error: nil, request_start_ms: nil, retry_count: nil,
-                     request_metric_id: nil)
-        self.request_id = request_id
-        self.request_duration_ms = request_duration_ms
-        self.usage = usage
-        self.http_status = http_status
-        self.error = error
-        self.request_start_ms = request_start_ms
-        self.retry_count = retry_count
-        self.request_metric_id = request_metric_id
-      end
-
-      def payload
-        ret = {
-          request_id: request_id.to_s.empty? ? nil : request_id,
-          http_status: http_status,
-          error: error&.to_s,
-          request_start_ms: request_start_ms,
-          retry_count: retry_count,
-          request_duration_ms: request_duration_ms,
-          request_metric_id: request_metric_id,
-        }.compact
-        ret[:usage] = usage if !usage.nil? && !usage.empty?
-        ret
       end
     end
   end

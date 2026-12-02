@@ -82,6 +82,8 @@ module Stripe
     attr_reader :country
     # Time at which the object was created. Measured in seconds since the Unix epoch.
     attr_reader :created
+    # How was the exemption created
+    attr_reader :creation_source
     # ID of the customer this tax exemption belongs to.
     attr_reader :customer
     # Present and true when the exemption has been deleted.

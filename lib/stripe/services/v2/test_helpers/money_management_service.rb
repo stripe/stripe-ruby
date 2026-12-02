@@ -5,6 +5,14 @@ module Stripe
   module V2
     module TestHelpers
       class MoneyManagementService < StripeService
+        attr_reader :inbound_transfers
+
+        def initialize(requestor)
+          super
+          @inbound_transfers = Stripe::V2::TestHelpers::MoneyManagement::InboundTransferService
+                               .new(@requestor)
+        end
+
         # Creates a RecipientVerification with a specified match result for testing purposes in a Sandbox environment.
         def recipient_verifications(params = {}, opts = {})
           request(

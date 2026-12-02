@@ -92,6 +92,17 @@ module Stripe
             @field_remappings = {}
           end
         end
+        class PaymentMethodUpdate < ::Stripe::StripeObject
+          # The ID of the subscription whose payment method the customer will update.
+          sig { returns(T.nilable(String)) }
+          def subscription; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class SubscriptionCancel < ::Stripe::StripeObject
           class Retention < ::Stripe::StripeObject
             class CouponOffer < ::Stripe::StripeObject
@@ -207,6 +218,9 @@ module Stripe
         # Configuration when `flow.type=customer_update`.
         sig { returns(T.nilable(CustomerUpdate)) }
         def customer_update; end
+        # Configuration when `flow.type=payment_method_update`.
+        sig { returns(T.nilable(PaymentMethodUpdate)) }
+        def payment_method_update; end
         # Configuration when `flow.type=subscription_cancel`.
         sig { returns(T.nilable(SubscriptionCancel)) }
         def subscription_cancel; end
@@ -226,6 +240,7 @@ module Stripe
           @inner_class_types = {
             after_completion: AfterCompletion,
             customer_update: CustomerUpdate,
+            payment_method_update: PaymentMethodUpdate,
             subscription_cancel: SubscriptionCancel,
             subscription_pause: SubscriptionPause,
             subscription_update: SubscriptionUpdate,

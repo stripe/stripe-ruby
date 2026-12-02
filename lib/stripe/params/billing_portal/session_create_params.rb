@@ -57,6 +57,15 @@ module Stripe
           end
         end
 
+        class PaymentMethodUpdate < ::Stripe::RequestParams
+          # The ID of the subscription whose payment method the customer will update. The new payment method is set as the subscription's `default_payment_method` instead of the customer's `invoice_settings.default_payment_method`. Only supported in the redesigned customer portal.
+          attr_accessor :subscription
+
+          def initialize(subscription: nil)
+            @subscription = subscription
+          end
+        end
+
         class SubscriptionCancel < ::Stripe::RequestParams
           class Retention < ::Stripe::RequestParams
             class CouponOffer < ::Stripe::RequestParams
@@ -148,6 +157,8 @@ module Stripe
         end
         # Behavior after the flow is completed.
         attr_accessor :after_completion
+        # Configuration when `flow_data.type=payment_method_update`.
+        attr_accessor :payment_method_update
         # Configuration when `flow_data.type=subscription_cancel`.
         attr_accessor :subscription_cancel
         # Configuration when `flow_data.type=subscription_pause`.
@@ -161,6 +172,7 @@ module Stripe
 
         def initialize(
           after_completion: nil,
+          payment_method_update: nil,
           subscription_cancel: nil,
           subscription_pause: nil,
           subscription_update: nil,
@@ -168,6 +180,7 @@ module Stripe
           type: nil
         )
           @after_completion = after_completion
+          @payment_method_update = payment_method_update
           @subscription_cancel = subscription_cancel
           @subscription_pause = subscription_pause
           @subscription_update = subscription_update

@@ -32,6 +32,21 @@ module Stripe
         end
       end
 
+      class AtmData < ::Stripe::StripeObject
+        # The ATM location as provided by the card network, such as a street address or branch descriptor. Not a validated postal address.
+        attr_reader :location_descriptor
+        # The ATM institution or operator name, label, or identifier as provided by the card network. Not guaranteed to be human-readable.
+        attr_reader :name_descriptor
+
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class CryptoTransaction < ::Stripe::StripeObject
         class CryptoTransactionConfirmed < ::Stripe::StripeObject
           class Fee < ::Stripe::StripeObject
@@ -693,6 +708,8 @@ module Stripe
       attr_reader :amount
       # Detailed breakdown of amount components. These amounts are denominated in `currency` and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
       attr_reader :amount_details
+      # Details about ATM activity, such as the ATM name and location. Present only for ATM transactions (MCC 6011) on supported networks; null otherwise.
+      attr_reader :atm_data
       # The `Authorization` object that led to this transaction.
       attr_reader :authorization
       # ID of the [balance transaction](https://docs.stripe.com/api/balance_transactions) associated with this transaction.
@@ -818,6 +835,7 @@ module Stripe
       def self.inner_class_types
         @inner_class_types = {
           amount_details: AmountDetails,
+          atm_data: AtmData,
           crypto_transactions: CryptoTransaction,
           merchant_data: MerchantData,
           network_data: NetworkData,

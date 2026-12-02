@@ -94,11 +94,25 @@ module Stripe
 
       class Signals < ::Stripe::StripeObject
         class AccountSharing < ::Stripe::StripeObject
+          class AdditionalDetails < ::Stripe::StripeObject
+            # Whether the email address is disposable.
+            attr_reader :is_disposable_email
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field additional_details
+          attr_reader :additional_details
           # Score for this signal (float between 0.0-100.0).
           attr_reader :score
 
           def self.inner_class_types
-            @inner_class_types = {}
+            @inner_class_types = { additional_details: AdditionalDetails }
           end
 
           def self.field_remappings
@@ -107,11 +121,31 @@ module Stripe
         end
 
         class MultiAccounting < ::Stripe::StripeObject
+          class AdditionalDetails < ::Stripe::StripeObject
+            # Whether the device fingerprint is reused.
+            attr_reader :is_device_fingerprint_reuse
+            # Whether the email address is disposable.
+            attr_reader :is_disposable_email
+            # Whether the email address is reused.
+            attr_reader :is_email_reuse
+            # Whether the IP address is reused.
+            attr_reader :is_ip_reuse
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field additional_details
+          attr_reader :additional_details
           # Score for this signal (float between 0.0-100.0).
           attr_reader :score
 
           def self.inner_class_types
-            @inner_class_types = {}
+            @inner_class_types = { additional_details: AdditionalDetails }
           end
 
           def self.field_remappings

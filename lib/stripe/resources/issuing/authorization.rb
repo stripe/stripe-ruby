@@ -33,6 +33,21 @@ module Stripe
         end
       end
 
+      class AtmData < ::Stripe::StripeObject
+        # The ATM location as provided by the card network, such as a street address or branch descriptor. Not a validated postal address.
+        attr_reader :location_descriptor
+        # The ATM institution or operator name, label, or identifier as provided by the card network. Not guaranteed to be human-readable.
+        attr_reader :name_descriptor
+
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class BalanceResponse < ::Stripe::StripeObject
         # The cardholder account type affected by this authorization.
         attr_reader :account_type
@@ -1358,6 +1373,8 @@ module Stripe
       attr_reader :amount_details
       # Whether the authorization has been approved.
       attr_reader :approved
+      # Details about ATM activity, such as the ATM name and location. Present only for ATM transactions (MCC 6011) on supported networks; null otherwise.
+      attr_reader :atm_data
       # How the card details were provided.
       attr_reader :authorization_method
       # Attribute for field balance_response
@@ -1659,6 +1676,7 @@ module Stripe
       def self.inner_class_types
         @inner_class_types = {
           amount_details: AmountDetails,
+          atm_data: AtmData,
           balance_response: BalanceResponse,
           crypto_transactions: CryptoTransaction,
           enriched_merchant_data: EnrichedMerchantData,

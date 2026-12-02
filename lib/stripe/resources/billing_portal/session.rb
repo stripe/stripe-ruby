@@ -105,6 +105,19 @@ module Stripe
           end
         end
 
+        class PaymentMethodUpdate < ::Stripe::StripeObject
+          # The ID of the subscription whose payment method the customer will update.
+          attr_reader :subscription
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
         class SubscriptionCancel < ::Stripe::StripeObject
           class Retention < ::Stripe::StripeObject
             class CouponOffer < ::Stripe::StripeObject
@@ -223,6 +236,8 @@ module Stripe
         attr_reader :after_completion
         # Configuration when `flow.type=customer_update`.
         attr_reader :customer_update
+        # Configuration when `flow.type=payment_method_update`.
+        attr_reader :payment_method_update
         # Configuration when `flow.type=subscription_cancel`.
         attr_reader :subscription_cancel
         # Configuration when `flow.type=subscription_pause`.
@@ -238,6 +253,7 @@ module Stripe
           @inner_class_types = {
             after_completion: AfterCompletion,
             customer_update: CustomerUpdate,
+            payment_method_update: PaymentMethodUpdate,
             subscription_cancel: SubscriptionCancel,
             subscription_pause: SubscriptionPause,
             subscription_update: SubscriptionUpdate,

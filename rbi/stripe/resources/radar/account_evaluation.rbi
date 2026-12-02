@@ -83,22 +83,59 @@ module Stripe
       end
       class Signals < ::Stripe::StripeObject
         class AccountSharing < ::Stripe::StripeObject
+          class AdditionalDetails < ::Stripe::StripeObject
+            # Whether the email address is disposable.
+            sig { returns(T.nilable(T::Boolean)) }
+            def is_disposable_email; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field additional_details
+          sig { returns(T.nilable(AdditionalDetails)) }
+          def additional_details; end
           # Score for this signal (float between 0.0-100.0).
           sig { returns(Float) }
           def score; end
           def self.inner_class_types
-            @inner_class_types = {}
+            @inner_class_types = {additional_details: AdditionalDetails}
           end
           def self.field_remappings
             @field_remappings = {}
           end
         end
         class MultiAccounting < ::Stripe::StripeObject
+          class AdditionalDetails < ::Stripe::StripeObject
+            # Whether the device fingerprint is reused.
+            sig { returns(T.nilable(T::Boolean)) }
+            def is_device_fingerprint_reuse; end
+            # Whether the email address is disposable.
+            sig { returns(T.nilable(T::Boolean)) }
+            def is_disposable_email; end
+            # Whether the email address is reused.
+            sig { returns(T.nilable(T::Boolean)) }
+            def is_email_reuse; end
+            # Whether the IP address is reused.
+            sig { returns(T.nilable(T::Boolean)) }
+            def is_ip_reuse; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field additional_details
+          sig { returns(T.nilable(AdditionalDetails)) }
+          def additional_details; end
           # Score for this signal (float between 0.0-100.0).
           sig { returns(Float) }
           def score; end
           def self.inner_class_types
-            @inner_class_types = {}
+            @inner_class_types = {additional_details: AdditionalDetails}
           end
           def self.field_remappings
             @field_remappings = {}

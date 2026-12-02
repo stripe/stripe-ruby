@@ -213,8 +213,6 @@ module Stripe
   autoload :PaymentIntentSearchParams, "stripe/params/payment_intent_search_params"
   autoload :PaymentIntentSimulateCryptoDepositParams, "stripe/params/payment_intent_simulate_crypto_deposit_params"
   autoload :PaymentIntentTriggerActionParams, "stripe/params/payment_intent_trigger_action_params"
-  autoload :PaymentIntentUpdateCryptoRefundAddressParams,
-           "stripe/params/payment_intent_update_crypto_refund_address_params"
   autoload :PaymentIntentUpdateParams, "stripe/params/payment_intent_update_params"
   autoload :PaymentIntentVerifyMicrodepositsParams, "stripe/params/payment_intent_verify_microdeposits_params"
   autoload :PaymentLinkCreateParams, "stripe/params/payment_link_create_params"
@@ -343,7 +341,6 @@ module Stripe
   autoload :SourceTransactionListParams, "stripe/params/source_transaction_list_params"
   autoload :SourceUpdateParams, "stripe/params/source_update_params"
   autoload :SourceVerifyParams, "stripe/params/source_verify_params"
-  autoload :SubscriptionAttachCadenceParams, "stripe/params/subscription_attach_cadence_params"
   autoload :SubscriptionCancelParams, "stripe/params/subscription_cancel_params"
   autoload :SubscriptionCreateParams, "stripe/params/subscription_create_params"
   autoload :SubscriptionDeleteDiscountParams, "stripe/params/subscription_delete_discount_params"
@@ -1243,6 +1240,11 @@ module Stripe
       autoload :DebitDisputeCreateParams, "stripe/params/v2/money_management/debit_dispute_create_params"
       autoload :DebitDisputeListParams, "stripe/params/v2/money_management/debit_dispute_list_params"
       autoload :DebitDisputeRetrieveParams, "stripe/params/v2/money_management/debit_dispute_retrieve_params"
+      autoload :DisputeAdjustmentListParams, "stripe/params/v2/money_management/dispute_adjustment_list_params"
+      autoload :DisputeAdjustmentRetrieveParams, "stripe/params/v2/money_management/dispute_adjustment_retrieve_params"
+      autoload :DisputeCreateParams, "stripe/params/v2/money_management/dispute_create_params"
+      autoload :DisputeListParams, "stripe/params/v2/money_management/dispute_list_params"
+      autoload :DisputeRetrieveParams, "stripe/params/v2/money_management/dispute_retrieve_params"
       autoload :EarnedCreditListParams, "stripe/params/v2/money_management/earned_credit_list_params"
       autoload :EarnedCreditRetrieveParams, "stripe/params/v2/money_management/earned_credit_retrieve_params"
       autoload :FinancialAccountCloseParams, "stripe/params/v2/money_management/financial_account_close_params"
@@ -1340,8 +1342,10 @@ module Stripe
       autoload :RewardProgramRetrieveParams, "stripe/params/v2/money_management/reward_program_retrieve_params"
       autoload :RewardProgramUpdateParams, "stripe/params/v2/money_management/reward_program_update_params"
       autoload :SpendingMandateCancelParams, "stripe/params/v2/money_management/spending_mandate_cancel_params"
+      autoload :SpendingMandateCreateParams, "stripe/params/v2/money_management/spending_mandate_create_params"
       autoload :SpendingMandateListParams, "stripe/params/v2/money_management/spending_mandate_list_params"
       autoload :SpendingMandateRetrieveParams, "stripe/params/v2/money_management/spending_mandate_retrieve_params"
+      autoload :SpendingMandateUpdateParams, "stripe/params/v2/money_management/spending_mandate_update_params"
       autoload :TestHelperEarnedCreditsParams, "stripe/params/v2/money_management/test_helper_earned_credits_params"
       autoload :TransactionEntryListParams, "stripe/params/v2/money_management/transaction_entry_list_params"
       autoload :TransactionEntryRetrieveParams, "stripe/params/v2/money_management/transaction_entry_retrieve_params"
@@ -1459,6 +1463,8 @@ module Stripe
     end
 
     module Risk
+      autoload :EvaluationOutcomeListParams, "stripe/params/v2/risk/evaluation_outcome_list_params"
+      autoload :EvaluationOutcomeRetrieveParams, "stripe/params/v2/risk/evaluation_outcome_retrieve_params"
       autoload :FormRetrieveParams, "stripe/params/v2/risk/form_retrieve_params"
       autoload :FormUpdateParams, "stripe/params/v2/risk/form_update_params"
     end
@@ -1493,6 +1499,13 @@ module Stripe
     module TestHelpers
       autoload :MoneyManagementRecipientVerificationsParams,
                "stripe/params/v2/test_helpers/money_management_recipient_verifications_params"
+
+      module MoneyManagement
+        autoload :InboundTransferFailParams,
+                 "stripe/params/v2/test_helpers/money_management/inbound_transfer_fail_params"
+        autoload :InboundTransferSucceedParams,
+                 "stripe/params/v2/test_helpers/money_management/inbound_transfer_succeed_params"
+      end
     end
   end
 end
@@ -1905,7 +1918,6 @@ module Stripe
     stripe/params/payment_intent_search_params
     stripe/params/payment_intent_simulate_crypto_deposit_params
     stripe/params/payment_intent_trigger_action_params
-    stripe/params/payment_intent_update_crypto_refund_address_params
     stripe/params/payment_intent_update_params
     stripe/params/payment_intent_verify_microdeposits_params
     stripe/params/payment_link_create_params
@@ -2083,7 +2095,6 @@ module Stripe
     stripe/params/source_transaction_list_params
     stripe/params/source_update_params
     stripe/params/source_verify_params
-    stripe/params/subscription_attach_cadence_params
     stripe/params/subscription_cancel_params
     stripe/params/subscription_create_params
     stripe/params/subscription_delete_discount_params
@@ -2510,6 +2521,11 @@ module Stripe
     stripe/params/v2/money_management/debit_dispute_create_params
     stripe/params/v2/money_management/debit_dispute_list_params
     stripe/params/v2/money_management/debit_dispute_retrieve_params
+    stripe/params/v2/money_management/dispute_adjustment_list_params
+    stripe/params/v2/money_management/dispute_adjustment_retrieve_params
+    stripe/params/v2/money_management/dispute_create_params
+    stripe/params/v2/money_management/dispute_list_params
+    stripe/params/v2/money_management/dispute_retrieve_params
     stripe/params/v2/money_management/earned_credit_list_params
     stripe/params/v2/money_management/earned_credit_retrieve_params
     stripe/params/v2/money_management/financial_account_close_params
@@ -2597,8 +2613,10 @@ module Stripe
     stripe/params/v2/money_management/reward_programs/rule_retrieve_params
     stripe/params/v2/money_management/reward_programs/rule_update_params
     stripe/params/v2/money_management/spending_mandate_cancel_params
+    stripe/params/v2/money_management/spending_mandate_create_params
     stripe/params/v2/money_management/spending_mandate_list_params
     stripe/params/v2/money_management/spending_mandate_retrieve_params
+    stripe/params/v2/money_management/spending_mandate_update_params
     stripe/params/v2/money_management/test_helper_earned_credits_params
     stripe/params/v2/money_management/test_helpers/financial_address_credit_params
     stripe/params/v2/money_management/test_helpers/financial_address_debit_params
@@ -2656,6 +2674,8 @@ module Stripe
     stripe/params/v2/reporting/report_retrieve_params
     stripe/params/v2/reporting/report_run_create_params
     stripe/params/v2/reporting/report_run_retrieve_params
+    stripe/params/v2/risk/evaluation_outcome_list_params
+    stripe/params/v2/risk/evaluation_outcome_retrieve_params
     stripe/params/v2/risk/form_retrieve_params
     stripe/params/v2/risk/form_update_params
     stripe/params/v2/signals/account_activity_create_params
@@ -2678,6 +2698,8 @@ module Stripe
     stripe/params/v2/tax/manual_rule_retrieve_params
     stripe/params/v2/tax/manual_rule_update_params
     stripe/params/v2/tax/operation_resolve_address_params
+    stripe/params/v2/test_helpers/money_management/inbound_transfer_fail_params
+    stripe/params/v2/test_helpers/money_management/inbound_transfer_succeed_params
     stripe/params/v2/test_helpers/money_management_recipient_verifications_params
     stripe/params/webhook_endpoint_create_params
     stripe/params/webhook_endpoint_delete_params

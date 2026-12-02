@@ -971,8 +971,8 @@ module Stripe
       url = "#{Customer.resource_url}/#{CGI.escape(customer)}/sources" \
             "/#{CGI.escape(id)}"
       opts = Util.normalize_opts(opts)
-      APIRequestor.active_requestor.execute_request_initialize_from(:delete, url, :api, self,
-                                                                    params: params, opts: RequestOptions.extract_opts_from_hash(opts))
+      @requestor.execute_request_initialize_from(:delete, url, :api, self,
+                                                 params: params, opts: RequestOptions.extract_opts_from_hash(opts))
     end
 
     def source_transactions(params = {}, opts = {})

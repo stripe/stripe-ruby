@@ -43,10 +43,11 @@ module Stripe
       # Stripe account ID to generate the link for.
       sig { returns(T.nilable(String)) }
       def on_behalf_of; end
-      # The link passed back to the user for their onboarding.
+      # The link passed back to the user for their onboarding. This URL expires 30 minutes after creation. If it expires, create a new onboarding link.
       sig { returns(String) }
       def redirect_url; end
       # Creates a new OnboardingLink object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone.
+      # The returned URL expires 30 minutes after creation.
       sig {
         params(params: T.any(::Stripe::Terminal::OnboardingLinkCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::OnboardingLink)
        }

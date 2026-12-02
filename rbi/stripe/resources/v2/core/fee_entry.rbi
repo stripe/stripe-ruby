@@ -5,7 +5,9 @@
 module Stripe
   module V2
     module Core
-      # A FeeEntry is the atomic, append-only record of an assessed fee.
+      # A FeeEntry is an atomic record of an assessed fee. Its assessment attributes are
+      # immutable, while its FeeBatch association and derived status can change as the fee
+      # progresses through billing.
       class FeeEntry < APIResource
         class Amount < ::Stripe::StripeObject
           # A lowercase alpha3 currency code like "usd".
@@ -44,6 +46,17 @@ module Stripe
               @field_remappings = {}
             end
           end
+          class SharedPaymentTokenIssuer < ::Stripe::StripeObject
+            # Human-readable product name, e.g. "Card payments - Stripe fee".
+            sig { returns(T.nilable(String)) }
+            def feature_name; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
           class Stripe < ::Stripe::StripeObject
             # Human-readable product name, e.g. "Card payments - Stripe fee".
             sig { returns(T.nilable(String)) }
@@ -61,6 +74,9 @@ module Stripe
           # Details for a fee charged by the payment network.
           sig { returns(T.nilable(Network)) }
           def network; end
+          # Details for a referral fee charged by a Shared Payment Token issuer.
+          sig { returns(T.nilable(SharedPaymentTokenIssuer)) }
+          def shared_payment_token_issuer; end
           # Details for a fee charged by Stripe.
           sig { returns(T.nilable(Stripe)) }
           def stripe; end
@@ -68,7 +84,12 @@ module Stripe
           sig { returns(String) }
           def type; end
           def self.inner_class_types
-            @inner_class_types = {application: Application, network: Network, stripe: Stripe}
+            @inner_class_types = {
+              application: Application,
+              network: Network,
+              shared_payment_token_issuer: SharedPaymentTokenIssuer,
+              stripe: Stripe,
+            }
           end
           def self.field_remappings
             @field_remappings = {}
@@ -128,7 +149,10 @@ module Stripe
         # Timestamp of when this fee entry was created.
         sig { returns(String) }
         def created; end
-        # The ID of the FeeBatch that collected this fee, if any.
+        # The ID of the FeeBatch currently assigned to collect this fee, if any. If Stripe
+        # cancels the assigned FeeBatch before billing, Stripe reassigns the FeeEntry to a
+        # replacement FeeBatch. During reassociation, this field can temporarily continue
+        # to reference the canceled FeeBatch.
         sig { returns(T.nilable(String)) }
         def fee_batch; end
         # Unique identifier for the FeeEntry.
@@ -146,6 +170,12 @@ module Stripe
         # The reason this fee entry was created.
         sig { returns(String) }
         def reason; end
+        # The current billing status of the fee. Every FeeEntry eventually transitions
+        # from `assessed` to `billed` when its associated FeeBatch is billed. While
+        # `assessed`, its FeeBatch association can change if the assigned batch is canceled.
+        # Once `billed`, the status and FeeBatch association are terminal.
+        sig { returns(String) }
+        def status; end
         # The tax portion of the fee, if applicable.
         sig { returns(T.nilable(Tax)) }
         def tax; end

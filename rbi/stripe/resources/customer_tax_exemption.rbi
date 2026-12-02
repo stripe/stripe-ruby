@@ -75,6 +75,9 @@ module Stripe
     # Time at which the object was created. Measured in seconds since the Unix epoch.
     sig { returns(Integer) }
     def created; end
+    # How was the exemption created
+    sig { returns(T.nilable(String)) }
+    def creation_source; end
     # ID of the customer this tax exemption belongs to.
     sig { returns(String) }
     def customer; end

@@ -24,6 +24,20 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class AtmData < ::Stripe::StripeObject
+        # The ATM location as provided by the card network, such as a street address or branch descriptor. Not a validated postal address.
+        sig { returns(T.nilable(String)) }
+        def location_descriptor; end
+        # The ATM institution or operator name, label, or identifier as provided by the card network. Not guaranteed to be human-readable.
+        sig { returns(T.nilable(String)) }
+        def name_descriptor; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class CryptoTransaction < ::Stripe::StripeObject
         class CryptoTransactionConfirmed < ::Stripe::StripeObject
           class Fee < ::Stripe::StripeObject
@@ -727,6 +741,9 @@ module Stripe
       # Detailed breakdown of amount components. These amounts are denominated in `currency` and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
       sig { returns(T.nilable(AmountDetails)) }
       def amount_details; end
+      # Details about ATM activity, such as the ATM name and location. Present only for ATM transactions (MCC 6011) on supported networks; null otherwise.
+      sig { returns(T.nilable(AtmData)) }
+      def atm_data; end
       # The `Authorization` object that led to this transaction.
       sig { returns(T.nilable(T.any(String, ::Stripe::Issuing::Authorization))) }
       def authorization; end

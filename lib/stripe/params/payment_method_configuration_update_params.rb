@@ -309,6 +309,23 @@ module Stripe
       end
     end
 
+    class Carecredit < ::Stripe::RequestParams
+      class DisplayPreference < ::Stripe::RequestParams
+        # The account's preference for whether or not to display this payment method.
+        attr_accessor :preference
+
+        def initialize(preference: nil)
+          @preference = preference
+        end
+      end
+      # Whether or not the payment method should be displayed.
+      attr_accessor :display_preference
+
+      def initialize(display_preference: nil)
+        @display_preference = display_preference
+      end
+    end
+
     class CartesBancaires < ::Stripe::RequestParams
       class DisplayPreference < ::Stripe::RequestParams
         # The account's preference for whether or not to display this payment method.
@@ -429,6 +446,23 @@ module Stripe
     end
 
     class FrMealVoucherConecs < ::Stripe::RequestParams
+      class DisplayPreference < ::Stripe::RequestParams
+        # The account's preference for whether or not to display this payment method.
+        attr_accessor :preference
+
+        def initialize(preference: nil)
+          @preference = preference
+        end
+      end
+      # Whether or not the payment method should be displayed.
+      attr_accessor :display_preference
+
+      def initialize(display_preference: nil)
+        @display_preference = display_preference
+      end
+    end
+
+    class Getflex < ::Stripe::RequestParams
       class DisplayPreference < ::Stripe::RequestParams
         # The account's preference for whether or not to display this payment method.
         attr_accessor :preference
@@ -1057,6 +1091,23 @@ module Stripe
       end
     end
 
+    class Sezzle < ::Stripe::RequestParams
+      class DisplayPreference < ::Stripe::RequestParams
+        # The account's preference for whether or not to display this payment method.
+        attr_accessor :preference
+
+        def initialize(preference: nil)
+          @preference = preference
+        end
+      end
+      # Whether or not the payment method should be displayed.
+      attr_accessor :display_preference
+
+      def initialize(display_preference: nil)
+        @display_preference = display_preference
+      end
+    end
+
     class Shopeepay < ::Stripe::RequestParams
       class DisplayPreference < ::Stripe::RequestParams
         # The account's preference for whether or not to display this payment method.
@@ -1281,6 +1332,8 @@ module Stripe
     attr_accessor :boleto
     # Cards are a popular way for consumers and businesses to pay online or in person. Stripe supports global and local card networks.
     attr_accessor :card
+    # CareCredit is a health and wellness credit card that customers can use to pay for eligible purchases, including with promotional financing. Customers are redirected from your website or app, authorize the payment with CareCredit, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+    attr_accessor :carecredit
     # Cartes Bancaires is France's local card network. More than 95% of these cards are co-branded with either Visa or Mastercard, meaning you can process these cards over either Cartes Bancaires or the Visa or Mastercard networks. Check this [page](https://docs.stripe.com/payments/cartes-bancaires) for more details.
     attr_accessor :cartes_bancaires
     # Cash App is a popular consumer app in the US that allows customers to bank, invest, send, and receive money using their digital wallet. Check this [page](https://docs.stripe.com/payments/cash-app-pay) for more details.
@@ -1299,6 +1352,8 @@ module Stripe
     attr_accessor :fpx
     # Meal vouchers in France, or “titres-restaurant”, is a local benefits program commonly offered by employers for their employees to purchase prepared food and beverages on working days. Check this [page](https://docs.stripe.com/payments/meal-vouchers/fr-meal-vouchers) for more details.
     attr_accessor :fr_meal_voucher_conecs
+    # Flex is a buy now, pay later payment method for recurring bills, such as rent, where customers split a bill into smaller payments. Customers are redirected from your website or app, authorize the payment with Flex, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+    attr_accessor :getflex
     # giropay is a German payment method based on online banking, introduced in 2006. It allows customers to complete transactions online using their online banking environment, with funds debited from their bank account. Depending on their bank, customers confirm payments on giropay using a second factor of authentication or a PIN. giropay accounts for 10% of online checkouts in Germany. Check this [page](https://docs.stripe.com/payments/giropay) for more details.
     attr_accessor :giropay
     # Google Pay allows customers to make payments in your app or website using any credit or debit card saved to their Google Account, including those from Google Play, YouTube, Chrome, or an Android device. Use the Google Pay API to request any credit or debit card stored in your customer's Google account. Check this [page](https://docs.stripe.com/google-pay) for more details.
@@ -1373,6 +1428,8 @@ module Stripe
     attr_accessor :sepa_debit
     # SeQura is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) payment method that offers customers payment terms ranging from 7-120 days. Customers are redirected from your website or app, authorize the payment with SeQura, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
     attr_accessor :sequra
+    # Sezzle is a buy now, pay later payment method where customers split their purchase into installments. Customers are redirected from your website or app, authorize the payment with Sezzle, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+    attr_accessor :sezzle
     # ShopeePay is a [single use](https://docs.stripe.com/payments/payment-methods#usage) digital wallet payment method popular in Indonesia. When paying with GoPay, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
     attr_accessor :shopeepay
     # Stripe users in Europe and the United States can use the [Payment Intents API](https://stripe.com/docs/payments/payment-intents)—a single integration path for creating payments using any supported method—to accept [Sofort](https://www.sofort.com/) payments from customers. Check this [page](https://docs.stripe.com/payments/sofort) for more details.
@@ -1416,6 +1473,7 @@ module Stripe
       blik: nil,
       boleto: nil,
       card: nil,
+      carecredit: nil,
       cartes_bancaires: nil,
       cashapp: nil,
       crypto: nil,
@@ -1425,6 +1483,7 @@ module Stripe
       expand: nil,
       fpx: nil,
       fr_meal_voucher_conecs: nil,
+      getflex: nil,
       giropay: nil,
       google_pay: nil,
       gopay: nil,
@@ -1462,6 +1521,7 @@ module Stripe
       scalapay: nil,
       sepa_debit: nil,
       sequra: nil,
+      sezzle: nil,
       shopeepay: nil,
       sofort: nil,
       sunbit: nil,
@@ -1493,6 +1553,7 @@ module Stripe
       @blik = blik
       @boleto = boleto
       @card = card
+      @carecredit = carecredit
       @cartes_bancaires = cartes_bancaires
       @cashapp = cashapp
       @crypto = crypto
@@ -1502,6 +1563,7 @@ module Stripe
       @expand = expand
       @fpx = fpx
       @fr_meal_voucher_conecs = fr_meal_voucher_conecs
+      @getflex = getflex
       @giropay = giropay
       @google_pay = google_pay
       @gopay = gopay
@@ -1539,6 +1601,7 @@ module Stripe
       @scalapay = scalapay
       @sepa_debit = sepa_debit
       @sequra = sequra
+      @sezzle = sezzle
       @shopeepay = shopeepay
       @sofort = sofort
       @sunbit = sunbit

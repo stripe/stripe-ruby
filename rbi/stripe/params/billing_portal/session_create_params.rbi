@@ -82,6 +82,15 @@ module Stripe
            }
           def initialize(hosted_confirmation: nil, redirect: nil, type: nil); end
         end
+        class PaymentMethodUpdate < ::Stripe::RequestParams
+          # The ID of the subscription whose payment method the customer will update. The new payment method is set as the subscription's `default_payment_method` instead of the customer's `invoice_settings.default_payment_method`. Only supported in the redesigned customer portal.
+          sig { returns(T.nilable(String)) }
+          def subscription; end
+          sig { params(_subscription: T.nilable(String)).returns(T.nilable(String)) }
+          def subscription=(_subscription); end
+          sig { params(subscription: T.nilable(String)).void }
+          def initialize(subscription: nil); end
+        end
         class SubscriptionCancel < ::Stripe::RequestParams
           class Retention < ::Stripe::RequestParams
             class CouponOffer < ::Stripe::RequestParams
@@ -220,6 +229,15 @@ module Stripe
           params(_after_completion: T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::AfterCompletion)).returns(T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::AfterCompletion))
          }
         def after_completion=(_after_completion); end
+        # Configuration when `flow_data.type=payment_method_update`.
+        sig {
+          returns(T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::PaymentMethodUpdate))
+         }
+        def payment_method_update; end
+        sig {
+          params(_payment_method_update: T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::PaymentMethodUpdate)).returns(T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::PaymentMethodUpdate))
+         }
+        def payment_method_update=(_payment_method_update); end
         # Configuration when `flow_data.type=subscription_cancel`.
         sig {
           returns(T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::SubscriptionCancel))
@@ -262,10 +280,11 @@ module Stripe
         sig { params(_type: String).returns(String) }
         def type=(_type); end
         sig {
-          params(after_completion: T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::AfterCompletion), subscription_cancel: T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::SubscriptionCancel), subscription_pause: T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::SubscriptionPause), subscription_update: T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::SubscriptionUpdate), subscription_update_confirm: T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::SubscriptionUpdateConfirm), type: String).void
+          params(after_completion: T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::AfterCompletion), payment_method_update: T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::PaymentMethodUpdate), subscription_cancel: T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::SubscriptionCancel), subscription_pause: T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::SubscriptionPause), subscription_update: T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::SubscriptionUpdate), subscription_update_confirm: T.nilable(::Stripe::BillingPortal::SessionCreateParams::FlowData::SubscriptionUpdateConfirm), type: String).void
          }
         def initialize(
           after_completion: nil,
+          payment_method_update: nil,
           subscription_cancel: nil,
           subscription_pause: nil,
           subscription_update: nil,

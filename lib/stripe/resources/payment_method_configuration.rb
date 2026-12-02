@@ -553,6 +553,37 @@ module Stripe
       end
     end
 
+    class Carecredit < ::Stripe::StripeObject
+      class DisplayPreference < ::Stripe::StripeObject
+        # For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+        attr_reader :overridable
+        # The account's display preference.
+        attr_reader :preference
+        # The effective display preference value.
+        attr_reader :value
+
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      # Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+      attr_reader :available
+      # Attribute for field display_preference
+      attr_reader :display_preference
+
+      def self.inner_class_types
+        @inner_class_types = { display_preference: DisplayPreference }
+      end
+
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
+
     class CartesBancaires < ::Stripe::StripeObject
       class DisplayPreference < ::Stripe::StripeObject
         # For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
@@ -740,6 +771,37 @@ module Stripe
     end
 
     class Fpx < ::Stripe::StripeObject
+      class DisplayPreference < ::Stripe::StripeObject
+        # For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+        attr_reader :overridable
+        # The account's display preference.
+        attr_reader :preference
+        # The effective display preference value.
+        attr_reader :value
+
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      # Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+      attr_reader :available
+      # Attribute for field display_preference
+      attr_reader :display_preference
+
+      def self.inner_class_types
+        @inner_class_types = { display_preference: DisplayPreference }
+      end
+
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
+
+    class Getflex < ::Stripe::StripeObject
       class DisplayPreference < ::Stripe::StripeObject
         # For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
         attr_reader :overridable
@@ -1886,6 +1948,37 @@ module Stripe
       end
     end
 
+    class Sezzle < ::Stripe::StripeObject
+      class DisplayPreference < ::Stripe::StripeObject
+        # For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+        attr_reader :overridable
+        # The account's display preference.
+        attr_reader :preference
+        # The effective display preference value.
+        attr_reader :value
+
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      # Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+      attr_reader :available
+      # Attribute for field display_preference
+      attr_reader :display_preference
+
+      def self.inner_class_types
+        @inner_class_types = { display_preference: DisplayPreference }
+      end
+
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
+
     class Shopeepay < ::Stripe::StripeObject
       class DisplayPreference < ::Stripe::StripeObject
         # For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
@@ -2264,6 +2357,8 @@ module Stripe
     attr_reader :boleto
     # Attribute for field card
     attr_reader :card
+    # Attribute for field carecredit
+    attr_reader :carecredit
     # Attribute for field cartes_bancaires
     attr_reader :cartes_bancaires
     # Attribute for field cashapp
@@ -2278,6 +2373,8 @@ module Stripe
     attr_reader :eps
     # Attribute for field fpx
     attr_reader :fpx
+    # Attribute for field getflex
+    attr_reader :getflex
     # Attribute for field giropay
     attr_reader :giropay
     # Attribute for field google_pay
@@ -2362,6 +2459,8 @@ module Stripe
     attr_reader :sepa_debit
     # Attribute for field sequra
     attr_reader :sequra
+    # Attribute for field sezzle
+    attr_reader :sezzle
     # Attribute for field shopeepay
     attr_reader :shopeepay
     # Attribute for field sofort
@@ -2434,6 +2533,7 @@ module Stripe
         blik: Blik,
         boleto: Boleto,
         card: Card,
+        carecredit: Carecredit,
         cartes_bancaires: CartesBancaires,
         cashapp: Cashapp,
         crypto: Crypto,
@@ -2441,6 +2541,7 @@ module Stripe
         dbarai: Dbarai,
         eps: Eps,
         fpx: Fpx,
+        getflex: Getflex,
         giropay: Giropay,
         google_pay: GooglePay,
         gopay: Gopay,
@@ -2477,6 +2578,7 @@ module Stripe
         scalapay: Scalapay,
         sepa_debit: SepaDebit,
         sequra: Sequra,
+        sezzle: Sezzle,
         shopeepay: Shopeepay,
         sofort: Sofort,
         sunbit: Sunbit,

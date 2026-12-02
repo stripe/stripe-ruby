@@ -69,6 +69,59 @@ module Stripe
          }
         def initialize(customer_acceptance: nil); end
       end
+      class PaymentMethodOptions < ::Stripe::RequestParams
+        class Card < ::Stripe::RequestParams
+          class NetworkToken < ::Stripe::RequestParams
+            # The cryptogram, also known as the "token authentication verification value" (TAVV).
+            # This value is base64-encoded and is retrieved from your Token Service
+            # Provider. Provide a fresh cryptogram for each new authorization attempt.
+            sig { returns(String) }
+            def cryptogram; end
+            sig { params(_cryptogram: String).returns(String) }
+            def cryptogram=(_cryptogram); end
+            # The Electronic Commerce Indicator (ECI) returned by your Token Service
+            # Provider along with the cryptogram for Visa network tokens. When used
+            # alongside 3-D Secure, provide the ECI returned by your Token Service
+            # Provider. Required for Visa network tokens. Omit for Mastercard network tokens.
+            sig { returns(T.nilable(String)) }
+            def electronic_commerce_indicator; end
+            sig {
+              params(_electronic_commerce_indicator: T.nilable(String)).returns(T.nilable(String))
+             }
+            def electronic_commerce_indicator=(_electronic_commerce_indicator); end
+            sig {
+              params(cryptogram: String, electronic_commerce_indicator: T.nilable(String)).void
+             }
+            def initialize(cryptogram: nil, electronic_commerce_indicator: nil); end
+          end
+          # Network token specific transaction options.
+          sig {
+            returns(T.nilable(::Stripe::Crypto::OnrampSessionCheckoutParams::PaymentMethodOptions::Card::NetworkToken))
+           }
+          def network_token; end
+          sig {
+            params(_network_token: T.nilable(::Stripe::Crypto::OnrampSessionCheckoutParams::PaymentMethodOptions::Card::NetworkToken)).returns(T.nilable(::Stripe::Crypto::OnrampSessionCheckoutParams::PaymentMethodOptions::Card::NetworkToken))
+           }
+          def network_token=(_network_token); end
+          sig {
+            params(network_token: T.nilable(::Stripe::Crypto::OnrampSessionCheckoutParams::PaymentMethodOptions::Card::NetworkToken)).void
+           }
+          def initialize(network_token: nil); end
+        end
+        # Configuration for any card payments attempted during checkout.
+        sig {
+          returns(T.nilable(::Stripe::Crypto::OnrampSessionCheckoutParams::PaymentMethodOptions::Card))
+         }
+        def card; end
+        sig {
+          params(_card: T.nilable(::Stripe::Crypto::OnrampSessionCheckoutParams::PaymentMethodOptions::Card)).returns(T.nilable(::Stripe::Crypto::OnrampSessionCheckoutParams::PaymentMethodOptions::Card))
+         }
+        def card=(_card); end
+        sig {
+          params(card: T.nilable(::Stripe::Crypto::OnrampSessionCheckoutParams::PaymentMethodOptions::Card)).void
+         }
+        def initialize(card: nil); end
+      end
       # Specifies which fields in the response should be expanded.
       sig { returns(T.nilable(T::Array[String])) }
       def expand; end
@@ -81,10 +134,19 @@ module Stripe
         params(_mandate_data: T.nilable(::Stripe::Crypto::OnrampSessionCheckoutParams::MandateData)).returns(T.nilable(::Stripe::Crypto::OnrampSessionCheckoutParams::MandateData))
        }
       def mandate_data=(_mandate_data); end
+      # Payment method-specific configuration for this checkout.
       sig {
-        params(expand: T.nilable(T::Array[String]), mandate_data: T.nilable(::Stripe::Crypto::OnrampSessionCheckoutParams::MandateData)).void
+        returns(T.nilable(::Stripe::Crypto::OnrampSessionCheckoutParams::PaymentMethodOptions))
        }
-      def initialize(expand: nil, mandate_data: nil); end
+      def payment_method_options; end
+      sig {
+        params(_payment_method_options: T.nilable(::Stripe::Crypto::OnrampSessionCheckoutParams::PaymentMethodOptions)).returns(T.nilable(::Stripe::Crypto::OnrampSessionCheckoutParams::PaymentMethodOptions))
+       }
+      def payment_method_options=(_payment_method_options); end
+      sig {
+        params(expand: T.nilable(T::Array[String]), mandate_data: T.nilable(::Stripe::Crypto::OnrampSessionCheckoutParams::MandateData), payment_method_options: T.nilable(::Stripe::Crypto::OnrampSessionCheckoutParams::PaymentMethodOptions)).void
+       }
+      def initialize(expand: nil, mandate_data: nil, payment_method_options: nil); end
     end
   end
 end

@@ -109,9 +109,9 @@ module Stripe
       req_opts = RequestOptions.extract_opts_from_hash(opts)
 
       params = params.to_h if params.is_a?(Stripe::RequestParams)
-      resp, = @requestor.send(:execute_request_internal, method, url, base_address, params, req_opts, usage: usage || ["raw_request"])
+      resp, _, record_metric = @requestor.send(:execute_request_internal, method, url, base_address, params, req_opts, usage: usage || ["raw_request"])
 
-      @requestor.interpret_response(resp)
+      @requestor.interpret_response(resp, record_metric)
     end
 
     def deserialize(data, api_mode: :v1)

@@ -825,11 +825,32 @@ module Stripe
     end
 
     context "#inspect" do
-      should "not expose the API key or webhook secret" do
-        handler = StripeClient.new("sk_test_secret").notification_handler("whsec_secret") { nil }
+      should "show only the masked signing secret identifier" do
+        secret = "whsec_0123456789012345678901234567abcd"
+        handler = StripeClient.new("sk_test_secret").notification_handler(secret) { nil }
 
+        assert_includes handler.inspect, "whsec_...abcd"
         refute_includes handler.inspect, "sk_test_secret"
-        refute_includes handler.inspect, "whsec_secret"
+        refute_includes handler.inspect, secret
+      end
+
+      should "fully redact a signing secret that does not match the expected format" do
+        handler = @client.notification_handler("whsec_short") { nil }
+
+        assert_includes handler.inspect, "[redacted]"
+        refute_includes handler.inspect, "whsec_short"
+      end
+    end
+
+    context "YAML loading" do
+      should "reject both handler variants with instructions to rebuild them" do
+        [
+          @client.notification_handler(Test::WebhookHelpers::SECRET) { nil },
+          @client.notification_handler_without_verification { nil },
+        ].each do |handler|
+          error = assert_raises(ArgumentError) { YAML.unsafe_load(YAML.dump(handler)) }
+          assert_includes error.message, "Build a new handler at startup."
+        end
       end
     end
   end

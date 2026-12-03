@@ -33,6 +33,10 @@ module Stripe
       coder["registered_event_types"] = registered_event_types
     end
 
+    def init_with(_coder)
+      raise ArgumentError, "Event notification handlers cannot be loaded from YAML. Build a new handler at startup."
+    end
+
     def registered_event_types
       @registered_handlers.keys.sort
     end
@@ -1430,6 +1434,16 @@ module Stripe
       raise ArgumentError, "webhook_secret must be a non-empty string" if Util.webhook_secret_blank?(webhook_secret)
 
       @webhook_secret = webhook_secret
+    end
+
+    def inspect
+      secret = @webhook_secret.b
+      masked_secret = if secret.match?(/\Awhsec_[a-zA-Z0-9]{32}\z/)
+                        "whsec_...#{secret[-4, 4]}"
+                      else
+                        "[redacted]"
+                      end
+      "#<#{self.class}:0x#{object_id.to_s(16)} webhook_secret=#{masked_secret}>"
     end
 
     def self.without_verification(client, &fallback_callback)

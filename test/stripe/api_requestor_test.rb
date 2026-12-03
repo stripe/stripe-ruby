@@ -1199,6 +1199,43 @@ module Stripe
           end
         end
 
+        context "idempotency keys across retries" do
+          setup do
+            @original_max_network_retries = Stripe.max_network_retries
+            Stripe.max_network_retries = 2
+            APIRequestor.stubs(:sleep_time).returns(0)
+          end
+
+          teardown do
+            Stripe.max_network_retries = @original_max_network_retries
+          end
+
+          {
+            "v1" => ["/v1/charges", { object: "charge" }],
+            "v2" => ["/v2/billing/meter_event_session", { object: "v2.billing.meter_event_session" }],
+          }.each do |api_version, (path, body)|
+            should "send the same generated idempotency key on every attempt of a #{api_version} POST" do
+              keys = stub_flaky_post(path, body)
+
+              APIRequestor.active_requestor.send(request_method, :post, path, :api, &@read_body_chunk_block)
+
+              assert_equal 3, keys.length
+              assert_not_empty keys.first.to_s
+              assert_equal [keys.first] * 3, keys
+            end
+
+            should "reuse a provided idempotency key on every attempt of a #{api_version} POST" do
+              keys = stub_flaky_post(path, body)
+
+              APIRequestor.active_requestor.send(request_method, :post, path, :api,
+                                                 opts: { idempotency_key: "provided_key" },
+                                                 &@read_body_chunk_block)
+
+              assert_equal ["provided_key"] * 3, keys
+            end
+          end
+        end
+
         context "retry logic" do
           setup do
             Stripe::StripeConfiguration.any_instance.stubs(:max_network_retries).returns(2)
@@ -2151,6 +2188,19 @@ module Stripe
         refute_includes yaml, "sk_test_secret"
         refute_includes yaml, "proxy_secret"
       end
+    end
+
+    # Fails the first two attempts with a retryable connection error and
+    # returns the Idempotency-Key header seen on each attempt.
+    private def stub_flaky_post(path, body)
+      keys = []
+      stub_request(:post, "#{Stripe.api_base}#{path}").to_return do |request|
+        keys << request.headers["Idempotency-Key"]
+        raise Errno::ECONNREFUSED if keys.length < 3
+
+        { body: JSON.generate(body) }
+      end
+      keys
     end
   end
 

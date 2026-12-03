@@ -28,6 +28,11 @@ module Stripe
       "#<#{self.class}:0x#{object_id.to_s(16)}>"
     end
 
+    # Keep credentials and callbacks out of YAML diagnostics.
+    def encode_with(coder)
+      coder["registered_event_types"] = registered_event_types
+    end
+
     def registered_event_types
       @registered_handlers.keys.sort
     end

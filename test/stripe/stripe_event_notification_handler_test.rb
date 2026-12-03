@@ -2,6 +2,7 @@
 
 require File.expand_path("../test_helper", __dir__)
 require "json"
+require "yaml"
 
 module Stripe
   class StripeEventNotificationHandlerTest < Test::Unit::TestCase
@@ -70,6 +71,19 @@ module Stripe
     end
 
     context "StripeEventNotificationHandler" do
+      should "dump only registered event types to YAML" do
+        handler = StripeEventNotificationHandler.new(@client, Test::WebhookHelpers::SECRET, &@on_unhandled_handler)
+        handler.on_v2_core_account_updated { flunk "YAML dump called a registered handler" }
+        handler.on_v2_core_account_created { flunk "YAML dump called a registered handler" }
+
+        yaml = YAML.dump(handler)
+        refute_includes yaml, Test::WebhookHelpers::SECRET
+        refute_includes yaml, "sk_test_123"
+        fields = YAML.parse(yaml).root.children
+        assert_equal(["registered_event_types"], fields.each_slice(2).map { |key, _| key.value })
+        assert_equal ["v2.core.account.created", "v2.core.account.updated"], fields[1].children.map(&:value)
+      end
+
       should "raise ArgumentError when initialized without block" do
         assert_raises(ArgumentError, "You must pass a block to respond to unhandled events") do
           StripeEventNotificationHandler.new(@client, Test::WebhookHelpers::SECRET)
@@ -619,6 +633,17 @@ module Stripe
     end
 
     context "StripeEventNotificationHandlerWithoutVerification" do
+      should "dump only registered event types to YAML" do
+        handler = StripeEventNotificationHandler.without_verification(@client, &@on_unhandled_handler)
+        handler.on_v2_core_account_created { flunk "YAML dump called a registered handler" }
+
+        yaml = YAML.dump(handler)
+        refute_includes yaml, "sk_test_123"
+        fields = YAML.parse(yaml).root.children
+        assert_equal(["registered_event_types"], fields.each_slice(2).map { |key, _| key.value })
+        assert_equal ["v2.core.account.created"], fields[1].children.map(&:value)
+      end
+
       should "raise ArgumentError when initialized without block" do
         e = assert_raises(ArgumentError) do
           StripeEventNotificationHandler.without_verification(@client)

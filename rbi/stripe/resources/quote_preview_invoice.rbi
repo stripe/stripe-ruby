@@ -1375,7 +1375,7 @@ module Stripe
     # The individual line items that make up the invoice. `lines` is sorted as follows: (1) pending invoice items (including prorations) in reverse chronological order, (2) subscription items in reverse chronological order, and (3) invoice items added after invoice creation in chronological order.
     sig { returns(::Stripe::ListObject) }
     def lines; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Attribute for field managed_payments

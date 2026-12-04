@@ -6,6 +6,28 @@ module Stripe
   module Radar
     # Payment Evaluations represent the risk lifecycle of an externally processed payment. It includes the Radar risk score from Stripe, payment outcome taken by the merchant or processor, and any post transaction events, such as refunds or disputes. See the [Radar API guide](https://docs.stripe.com/radar/multiprocessor) for integration steps.
     class PaymentEvaluation < APIResource
+      class AdditionalDetails < ::Stripe::StripeObject
+        class NameVerification < ::Stripe::StripeObject
+          # The name verification result.
+          sig { returns(String) }
+          def outcome; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Attribute for field name_verification
+        sig { returns(T.nilable(NameVerification)) }
+        def name_verification; end
+        def self.inner_class_types
+          @inner_class_types = {name_verification: NameVerification}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class ClientDeviceMetadataDetails < ::Stripe::StripeObject
         class Data < ::Stripe::StripeObject
           # The IP address of the client device.
@@ -637,6 +659,9 @@ module Stripe
           @field_remappings = {}
         end
       end
+      # Attribute for field additional_details
+      sig { returns(T.nilable(AdditionalDetails)) }
+      def additional_details; end
       # Client device metadata attached to this payment evaluation.
       sig { returns(T.nilable(ClientDeviceMetadataDetails)) }
       def client_device_metadata_details; end
@@ -652,7 +677,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.

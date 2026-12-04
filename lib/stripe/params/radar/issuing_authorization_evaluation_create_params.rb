@@ -21,7 +21,7 @@ module Stripe
         attr_accessor :point_of_sale_condition
         # Raw code indicating the point of sale condition from the network message.
         attr_accessor :point_of_sale_condition_raw_code
-        # User's specified unique ID for this authorization attempt (e.g., RRN or internal reference).
+        # Unique ID you provide for this authorization attempt (for example, an RRN or an internal reference).
         attr_accessor :reference
 
         def initialize(

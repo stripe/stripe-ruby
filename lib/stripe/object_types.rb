@@ -143,6 +143,8 @@ module Stripe
         Person.object_name => Person,
         Plan.object_name => Plan,
         Price.object_name => Price,
+        PricingExperiment.object_name => PricingExperiment,
+        PricingExperimentAssignment.object_name => PricingExperimentAssignment,
         Privacy::RedactionJob.object_name => Privacy::RedactionJob,
         Privacy::RedactionJobValidationError.object_name => Privacy::RedactionJobValidationError,
         Product.object_name => Product,
@@ -276,6 +278,8 @@ module Stripe
         V2::Core::AccountPerson.object_name => V2::Core::AccountPerson,
         V2::Core::AccountPersonToken.object_name => V2::Core::AccountPersonToken,
         V2::Core::AccountSession.object_name => V2::Core::AccountSession,
+        V2::Core::AccountTaxInformationRequirementsUpdateResult.object_name =>
+        V2::Core::AccountTaxInformationRequirementsUpdateResult,
         V2::Core::AccountToken.object_name => V2::Core::AccountToken,
         V2::Core::ApprovalRequest.object_name => V2::Core::ApprovalRequest,
         V2::Core::BatchJob.object_name => V2::Core::BatchJob,

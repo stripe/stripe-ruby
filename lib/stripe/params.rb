@@ -280,6 +280,8 @@ module Stripe
   autoload :PriceRetrieveParams, "stripe/params/price_retrieve_params"
   autoload :PriceSearchParams, "stripe/params/price_search_params"
   autoload :PriceUpdateParams, "stripe/params/price_update_params"
+  autoload :PricingExperimentResolveParams, "stripe/params/pricing_experiment_resolve_params"
+  autoload :PricingExperimentRetrieveParams, "stripe/params/pricing_experiment_retrieve_params"
   autoload :ProductCreateParams, "stripe/params/product_create_params"
   autoload :ProductDeleteParams, "stripe/params/product_delete_params"
   autoload :ProductFeatureCreateParams, "stripe/params/product_feature_create_params"
@@ -1111,6 +1113,8 @@ module Stripe
       autoload :AccountTokenRetrieveParams, "stripe/params/v2/core/account_token_retrieve_params"
       autoload :AccountUnrejectParams, "stripe/params/v2/core/account_unreject_params"
       autoload :AccountUpdateParams, "stripe/params/v2/core/account_update_params"
+      autoload :AccountUpdateTaxInformationRequirementsParams,
+               "stripe/params/v2/core/account_update_tax_information_requirements_params"
       autoload :ApprovalRequestCancelParams, "stripe/params/v2/core/approval_request_cancel_params"
       autoload :ApprovalRequestListParams, "stripe/params/v2/core/approval_request_list_params"
       autoload :ApprovalRequestRetrieveParams, "stripe/params/v2/core/approval_request_retrieve_params"
@@ -1981,6 +1985,8 @@ module Stripe
     stripe/params/price_retrieve_params
     stripe/params/price_search_params
     stripe/params/price_update_params
+    stripe/params/pricing_experiment_resolve_params
+    stripe/params/pricing_experiment_retrieve_params
     stripe/params/privacy/redaction_job_cancel_params
     stripe/params/privacy/redaction_job_create_params
     stripe/params/privacy/redaction_job_list_params
@@ -2431,6 +2437,7 @@ module Stripe
     stripe/params/v2/core/account_token_retrieve_params
     stripe/params/v2/core/account_unreject_params
     stripe/params/v2/core/account_update_params
+    stripe/params/v2/core/account_update_tax_information_requirements_params
     stripe/params/v2/core/accounts/person_create_params
     stripe/params/v2/core/accounts/person_delete_params
     stripe/params/v2/core/accounts/person_list_params

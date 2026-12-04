@@ -141,7 +141,7 @@ module Stripe
     # A list of up to 8 URLs of images for this product, meant to be displayable to the customer.
     sig { returns(T::Array[String]) }
     def images; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Attribute for field managed_payments

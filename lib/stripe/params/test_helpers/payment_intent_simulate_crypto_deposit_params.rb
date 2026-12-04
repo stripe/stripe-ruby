@@ -12,7 +12,7 @@ module Stripe
       attr_accessor :network
       # The token currency of the simulated crypto deposit.
       attr_accessor :token_currency
-      # A testmode transaction hash that determines the outcome of the simulated deposit.
+      # A sandbox transaction hash that determines the outcome of the simulated deposit.
       attr_accessor :transaction_hash
 
       def initialize(

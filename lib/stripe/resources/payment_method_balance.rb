@@ -52,7 +52,7 @@ module Stripe
     attr_reader :as_of
     # BalanceEntry contain information about every individual balance type of a card.
     attr_reader :balance
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # String representing the object's type. Objects of the same type share the same value.
     attr_reader :object

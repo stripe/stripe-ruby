@@ -5879,7 +5879,7 @@ module Stripe
     attr_reader :latest_charge
     # ID of the latest [Payment Attempt Record object](https://docs.stripe.com/api/payment-attempt-record) created by this PaymentIntent. This property is `null` until PaymentIntent confirmation is attempted.
     attr_reader :latest_payment_attempt_record
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Settings for Managed Payments.
     attr_reader :managed_payments
@@ -6351,7 +6351,7 @@ module Stripe
         "PaymentIntent"
       end
 
-      # Simulate an incoming crypto deposit for a testmode PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
+      # Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
       def self.simulate_crypto_deposit(intent, params = {}, opts = {})
         request_stripe_object(
           method: :post,
@@ -6361,7 +6361,7 @@ module Stripe
         )
       end
 
-      # Simulate an incoming crypto deposit for a testmode PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
+      # Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
       def simulate_crypto_deposit(params = {}, opts = {})
         @resource.request_stripe_object(
           method: :post,

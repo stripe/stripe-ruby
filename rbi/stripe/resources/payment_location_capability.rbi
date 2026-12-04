@@ -45,7 +45,7 @@ module Stripe
     # The identifier for the capability.
     sig { returns(String) }
     def capability; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # The payment location that the capability enables functionality for.

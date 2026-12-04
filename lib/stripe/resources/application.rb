@@ -2,6 +2,7 @@
 # frozen_string_literal: true
 
 module Stripe
+  # A Connect platform application.
   class Application < APIResource
     OBJECT_NAME = "application"
     def self.object_name

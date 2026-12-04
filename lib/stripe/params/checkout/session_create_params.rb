@@ -1167,19 +1167,23 @@ module Stripe
             attr_accessor :price_data
             # Quantity for this item.
             attr_accessor :quantity
+            # The [tax rates](https://docs.stripe.com/api/tax_rates) which apply to this line item.
+            attr_accessor :tax_rates
 
             def initialize(
               adjustable_quantity: nil,
               current_trial: nil,
               price: nil,
               price_data: nil,
-              quantity: nil
+              quantity: nil,
+              tax_rates: nil
             )
               @adjustable_quantity = adjustable_quantity
               @current_trial = current_trial
               @price = price
               @price_data = price_data
               @quantity = quantity
+              @tax_rates = tax_rates
             end
 
             def self.field_encodings
@@ -3941,7 +3945,7 @@ module Stripe
       attr_accessor :locale
       # Settings for Managed Payments for this Checkout Session and resulting [PaymentIntents](/api/payment_intents/object), [Invoices](/api/invoices/object), and [Subscriptions](/api/subscriptions/object).
       attr_accessor :managed_payments
-      # Advertising attribution information for this Checkout Session. Only one attribution is supported.
+      # Advertising attribution information for this Checkout Session. Up to 10 attributions are supported.
       attr_accessor :marketing_attributions
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
       attr_accessor :metadata

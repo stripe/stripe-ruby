@@ -7,16 +7,16 @@ module Stripe
     # A Financial Connections Session is the secure way to programmatically launch the client-side Stripe.js modal that lets your users link their accounts.
     class Session < APIResource
       class AccountHolder < ::Stripe::StripeObject
-        # The ID of the Stripe account that this account belongs to. Only available when `account_holder.type` is `account`.
+        # The ID of the Stripe account that is the account holder. Only available when `account_holder.type` is `account`.
         sig { returns(T.nilable(T.any(String, ::Stripe::Account))) }
         def account; end
-        # The ID for an Account representing a customer that this account belongs to. Only available when `account_holder.type` is `customer`.
+        # The ID for an Account representing a customer that is the account holder. Only available when `account_holder.type` is `customer`.
         sig { returns(T.nilable(T.any(String, ::Stripe::Customer))) }
         def customer; end
         # Attribute for field customer_account
         sig { returns(T.nilable(String)) }
         def customer_account; end
-        # Type of account holder that this account belongs to.
+        # Type of account holder.
         sig { returns(String) }
         def type; end
         def self.inner_class_types
@@ -189,7 +189,7 @@ module Stripe
       # Attribute for field limits
       sig { returns(T.nilable(Limits)) }
       def limits; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Attribute for field manual_entry

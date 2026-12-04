@@ -25,7 +25,7 @@ module Stripe
     attr_reader :last4
     # The last operation performed on this gift card.
     attr_reader :last_operation
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # String representing the object's type. Objects of the same type share the same value.
     attr_reader :object

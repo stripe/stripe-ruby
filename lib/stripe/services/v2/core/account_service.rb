@@ -111,6 +111,20 @@ module Stripe
             base_address: :api
           )
         end
+
+        # Updates W-8/W-9 collection enrollment for an Account with a recipient configuration.
+        # Requesting collection is not supported for Accounts with a merchant configuration.
+        #
+        # ** raises RateLimitError
+        def update_tax_information_requirements(id, params = {}, opts = {})
+          request(
+            method: :post,
+            path: format("/v2/core/accounts/%<id>s/update_tax_information_requirements", { id: CGI.escape(id) }),
+            params: params,
+            opts: opts,
+            base_address: :api
+          )
+        end
       end
     end
   end

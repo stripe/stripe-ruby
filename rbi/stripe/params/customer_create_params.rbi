@@ -371,7 +371,7 @@ module Stripe
       params(_invoice_settings: T.nilable(::Stripe::CustomerCreateParams::InvoiceSettings)).returns(T.nilable(::Stripe::CustomerCreateParams::InvoiceSettings))
      }
     def invoice_settings=(_invoice_settings); end
-    # Advertising attribution information for this customer. Only one attribution is supported.
+    # Advertising attribution information for this customer. Up to 10 attributions are supported.
     sig { returns(T.nilable(T::Array[::Stripe::CustomerCreateParams::MarketingAttribution])) }
     def marketing_attributions; end
     sig {

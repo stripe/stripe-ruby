@@ -208,6 +208,9 @@ module Stripe
         # The observed number of days the email address has existed.
         sig { returns(T.nilable(Float)) }
         def observed_email_tenure_days; end
+        # Whether ownership of the email address has been verified.
+        sig { returns(T.nilable(T::Boolean)) }
+        def ownership_verified; end
         # Confidence that the provided phone matches the email records.
         sig { returns(T.nilable(String)) }
         def phone_match_confidence; end
@@ -356,6 +359,9 @@ module Stripe
         # The observed number of days the person has owned the phone number.
         sig { returns(T.nilable(Float)) }
         def observed_phone_tenure_days; end
+        # Whether ownership of the phone number has been verified.
+        sig { returns(T.nilable(T::Boolean)) }
+        def ownership_verified; end
         # Phone to be verified.
         sig { returns(T.nilable(String)) }
         def phone; end
@@ -643,7 +649,7 @@ module Stripe
       # Result from an id_number check
       sig { returns(T.nilable(IdNumber)) }
       def id_number; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.

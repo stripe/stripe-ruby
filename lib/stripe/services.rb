@@ -82,6 +82,7 @@ module Stripe
   autoload :PayoutService, "stripe/services/payout_service"
   autoload :PlanService, "stripe/services/plan_service"
   autoload :PriceService, "stripe/services/price_service"
+  autoload :PricingExperimentService, "stripe/services/pricing_experiment_service"
   autoload :PrivacyService, "stripe/services/privacy_service"
   autoload :ProductCatalogService, "stripe/services/product_catalog_service"
   autoload :ProductFeatureService, "stripe/services/product_feature_service"
@@ -773,6 +774,7 @@ module Stripe
     stripe/services/payout_service
     stripe/services/plan_service
     stripe/services/price_service
+    stripe/services/pricing_experiment_service
     stripe/services/privacy/redaction_job_service
     stripe/services/privacy/redaction_job_validation_error_service
     stripe/services/privacy_service

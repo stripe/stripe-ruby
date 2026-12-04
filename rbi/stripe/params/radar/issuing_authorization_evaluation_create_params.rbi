@@ -48,7 +48,7 @@ module Stripe
           params(_point_of_sale_condition_raw_code: T.nilable(String)).returns(T.nilable(String))
          }
         def point_of_sale_condition_raw_code=(_point_of_sale_condition_raw_code); end
-        # User's specified unique ID for this authorization attempt (e.g., RRN or internal reference).
+        # Unique ID you provide for this authorization attempt (for example, an RRN or an internal reference).
         sig { returns(String) }
         def reference; end
         sig { params(_reference: String).returns(String) }

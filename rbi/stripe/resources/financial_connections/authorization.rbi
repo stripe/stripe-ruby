@@ -7,16 +7,16 @@ module Stripe
     # An Authorization represents the set of credentials used to connect a group of Financial Connections Accounts.
     class Authorization < APIResource
       class AccountHolder < ::Stripe::StripeObject
-        # The ID of the Stripe account that this account belongs to. Only available when `account_holder.type` is `account`.
+        # The ID of the Stripe account that is the account holder. Only available when `account_holder.type` is `account`.
         sig { returns(T.nilable(T.any(String, ::Stripe::Account))) }
         def account; end
-        # The ID for an Account representing a customer that this account belongs to. Only available when `account_holder.type` is `customer`.
+        # The ID for an Account representing a customer that is the account holder. Only available when `account_holder.type` is `customer`.
         sig { returns(T.nilable(T.any(String, ::Stripe::Customer))) }
         def customer; end
         # Attribute for field customer_account
         sig { returns(T.nilable(String)) }
         def customer_account; end
-        # Type of account holder that this account belongs to.
+        # Type of account holder.
         sig { returns(String) }
         def type; end
         def self.inner_class_types
@@ -77,7 +77,7 @@ module Stripe
       # The name of the institution that this authorization belongs to.
       sig { returns(String) }
       def institution_name; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.

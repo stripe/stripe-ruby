@@ -9128,6 +9128,19 @@ module Stripe
       account = client.v2.core.accounts.unreject("id_123")
       assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/core/accounts/id_123/unreject"
     end
+    should "Test v2 core account post 6 (service)" do
+      stub_request(
+        :post,
+        "#{Stripe::DEFAULT_API_BASE}/v2/core/accounts/id_123/update_tax_information_requirements"
+      ).to_return(
+        body: '{"object":"v2.core.account_tax_information_requirements_update_result","livemode":true,"success":true}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      account_tax_information_requirements_update_result = client.v2.core.accounts.update_tax_information_requirements("id_123")
+      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/core/accounts/id_123/update_tax_information_requirements"
+    end
     should "Test v2 core accounts person get (service)" do
       stub_request(
         :get,

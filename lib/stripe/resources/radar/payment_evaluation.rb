@@ -12,6 +12,31 @@ module Stripe
         "radar.payment_evaluation"
       end
 
+      class AdditionalDetails < ::Stripe::StripeObject
+        class NameVerification < ::Stripe::StripeObject
+          # The name verification result.
+          attr_reader :outcome
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Attribute for field name_verification
+        attr_reader :name_verification
+
+        def self.inner_class_types
+          @inner_class_types = { name_verification: NameVerification }
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class ClientDeviceMetadataDetails < ::Stripe::StripeObject
         class Data < ::Stripe::StripeObject
           # The IP address of the client device.
@@ -619,6 +644,8 @@ module Stripe
           @field_remappings = {}
         end
       end
+      # Attribute for field additional_details
+      attr_reader :additional_details
       # Client device metadata attached to this payment evaluation.
       attr_reader :client_device_metadata_details
       # Time at which the object was created. Measured in seconds since the Unix epoch.
@@ -629,7 +656,7 @@ module Stripe
       attr_reader :events
       # Unique identifier for the object.
       attr_reader :id
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
       attr_reader :metadata
@@ -660,6 +687,7 @@ module Stripe
 
       def self.inner_class_types
         @inner_class_types = {
+          additional_details: AdditionalDetails,
           client_device_metadata_details: ClientDeviceMetadataDetails,
           customer_details: CustomerDetails,
           events: Event,

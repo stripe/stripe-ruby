@@ -56,6 +56,28 @@ class StripeActiveSupportJsonSerializationTest < Test::Unit::TestCase
     assert_equal "evt_serialization", JSON.parse(notification.to_json)["id"]
   end
 
+  def test_json_exposes_only_allowlisted_configuration_diagnostics
+    version = "2024-06-20"
+    requestor = Stripe::APIRequestor.new(api_key: API_KEY, api_version: version)
+    client = Stripe::StripeClient.new(API_KEY, stripe_version: version)
+    config_json = {
+      "api_version" => version,
+      "enable_telemetry" => true,
+      "max_network_retries" => 2,
+      "open_timeout" => 30,
+      "read_timeout" => 80,
+      "verify_ssl_certs" => true,
+      "write_timeout" => 30,
+    }
+    requestor_json = { "config" => config_json }
+    client_json = { "requestor" => requestor_json }
+
+    assert_equal config_json, requestor.config.as_json
+    assert_equal requestor_json, requestor.as_json
+    assert_equal client_json, client.as_json
+    assert_equal({ "client" => client_json }, JSON.parse({ "client" => client }.to_json))
+  end
+
   def test_json_does_not_change_request_authentication_or_resource_json
     url = "https://api.stripe.com/v1/customers/cus_serialization"
     stub_request(:get, url)

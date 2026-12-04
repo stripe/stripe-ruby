@@ -92,9 +92,17 @@ module Stripe
       "#<#{self.class}:0x#{object_id.to_s(16)}>"
     end
 
-    # Configuration can include credentials in both the API key and proxy URL.
+    # Keep credential-bearing settings and custom objects out of JSON diagnostics.
     def as_json(*)
-      {}
+      {
+        "api_version" => api_version,
+        "enable_telemetry" => enable_telemetry,
+        "max_network_retries" => max_network_retries,
+        "open_timeout" => open_timeout,
+        "read_timeout" => read_timeout,
+        "verify_ssl_certs" => verify_ssl_certs,
+        "write_timeout" => write_timeout,
+      }
     end
 
     def log_level=(val)

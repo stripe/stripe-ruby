@@ -1,5 +1,5 @@
 ---
-title: "`Webhook::Signature#verify_header` now rejects old webhooks by default"
+title: "`Webhook::Signature.verify_header` now rejects old webhooks by default"
 pr_url: https://github.com/stripe/stripe-ruby/pull/2054
 semver_level: major
 jira_tickets_closed:
@@ -16,6 +16,6 @@ See: https://github.com/stripe/hark#writing-a-great-changelog
 Some examples:
 - resolves errors when calling "client.v1.flux_capacitor.create()" with a stripe_account param
 - adjusts imports, resulting in 23 percent faster build times -->
-- Before, `Webhook::Signature#verify_header` had a default `tolerance` of `nil`, meaning the recency check was skipped. This is different from all other webhook methods, which use a 5 minute window by default.
-- `Webhook::Signature#verify_header` now uses the same 5 minute default `tolerance`.
-- If you verify old webhooks with `Webhook::Signature#verify_header`, see the [migration guide](https://github.com/stripe/stripe-ruby/wiki/Migration-guide-for-v22).
+- Before, `Webhook::Signature.verify_header` had a default `tolerance` of `nil`, meaning the recency check was skipped. This is different from `Webhook.construct_event` and `StripeClient#parse_event_notification`, which use a 5 minute window by default.
+- `Webhook::Signature.verify_header` now uses the same 5 minute default `tolerance`.
+- If you verify old webhooks with `Webhook::Signature.verify_header`, see the [migration guide](https://github.com/stripe/stripe-ruby/wiki/Migration-guide-for-v22).

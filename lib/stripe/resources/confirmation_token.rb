@@ -1772,7 +1772,7 @@ module Stripe
     attr_reader :expires_at
     # Unique identifier for the object.
     attr_reader :id
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Data used for generating a Mandate.
     attr_reader :mandate_data
@@ -1809,7 +1809,7 @@ module Stripe
         "ConfirmationToken"
       end
 
-      # Creates a test mode Confirmation Token server side for your integration tests.
+      # Creates a test Confirmation Token server side for your integration tests.
       def self.create(params = {}, opts = {})
         request_stripe_object(
           method: :post,

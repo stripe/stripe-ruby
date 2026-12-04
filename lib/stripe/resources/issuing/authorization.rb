@@ -497,7 +497,7 @@ module Stripe
       attr_reader :fuel
       # Unique identifier for the object.
       attr_reader :id
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # The total amount that was authorized or rejected. This amount is in the `merchant_currency` and in the [smallest currency unit](https://stripe.com/docs/currencies#zero-decimal). `merchant_amount` should be the same as `amount`, unless `merchant_currency` and `currency` are different.
       attr_reader :merchant_amount
@@ -616,7 +616,7 @@ module Stripe
           "Authorization"
         end
 
-        # Capture a test-mode authorization.
+        # Capture an Authorization in a sandbox.
         def self.capture(authorization, params = {}, opts = {})
           request_stripe_object(
             method: :post,
@@ -626,7 +626,7 @@ module Stripe
           )
         end
 
-        # Capture a test-mode authorization.
+        # Capture an Authorization in a sandbox.
         def capture(params = {}, opts = {})
           @resource.request_stripe_object(
             method: :post,
@@ -636,7 +636,7 @@ module Stripe
           )
         end
 
-        # Create a test-mode authorization.
+        # Create an Authorization in a sandbox.
         def self.create(params = {}, opts = {})
           request_stripe_object(
             method: :post,
@@ -646,7 +646,7 @@ module Stripe
           )
         end
 
-        # Expire a test-mode Authorization.
+        # Expire an Authorization in a sandbox.
         def self.expire(authorization, params = {}, opts = {})
           request_stripe_object(
             method: :post,
@@ -656,7 +656,7 @@ module Stripe
           )
         end
 
-        # Expire a test-mode Authorization.
+        # Expire an Authorization in a sandbox.
         def expire(params = {}, opts = {})
           @resource.request_stripe_object(
             method: :post,
@@ -686,7 +686,7 @@ module Stripe
           )
         end
 
-        # Increment a test-mode Authorization.
+        # Increment an Authorization in a sandbox.
         def self.increment(authorization, params = {}, opts = {})
           request_stripe_object(
             method: :post,
@@ -696,7 +696,7 @@ module Stripe
           )
         end
 
-        # Increment a test-mode Authorization.
+        # Increment an Authorization in a sandbox.
         def increment(params = {}, opts = {})
           @resource.request_stripe_object(
             method: :post,
@@ -706,7 +706,7 @@ module Stripe
           )
         end
 
-        # Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+        # Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
         def self.respond(authorization, params = {}, opts = {})
           request_stripe_object(
             method: :post,
@@ -716,7 +716,7 @@ module Stripe
           )
         end
 
-        # Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+        # Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
         def respond(params = {}, opts = {})
           @resource.request_stripe_object(
             method: :post,
@@ -726,7 +726,7 @@ module Stripe
           )
         end
 
-        # Reverse a test-mode Authorization.
+        # Reverse an Authorization in a sandbox.
         def self.reverse(authorization, params = {}, opts = {})
           request_stripe_object(
             method: :post,
@@ -736,7 +736,7 @@ module Stripe
           )
         end
 
-        # Reverse a test-mode Authorization.
+        # Reverse an Authorization in a sandbox.
         def reverse(params = {}, opts = {})
           @resource.request_stripe_object(
             method: :post,

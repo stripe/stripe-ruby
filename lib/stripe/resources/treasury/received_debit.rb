@@ -168,7 +168,7 @@ module Stripe
       attr_reader :initiating_payment_method_details
       # Attribute for field linked_flows
       attr_reader :linked_flows
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # The network used for the ReceivedDebit.
       attr_reader :network

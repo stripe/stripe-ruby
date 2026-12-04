@@ -1802,6 +1802,35 @@ module Stripe
                 end
               end
 
+              class WeroPayments < ::Stripe::StripeObject
+                class StatusDetail < ::Stripe::StripeObject
+                  # Machine-readable code explaining the reason for the Capability to be in its current status.
+                  attr_reader :code
+                  # Machine-readable code explaining how to make the Capability active.
+                  attr_reader :resolution
+
+                  def self.inner_class_types
+                    @inner_class_types = {}
+                  end
+
+                  def self.field_remappings
+                    @field_remappings = {}
+                  end
+                end
+                # The status of the Capability.
+                attr_reader :status
+                # Additional details about the capability's status. This value is empty when `status` is `active`.
+                attr_reader :status_details
+
+                def self.inner_class_types
+                  @inner_class_types = { status_details: StatusDetail }
+                end
+
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
+
               class ZipPayments < ::Stripe::StripeObject
                 class StatusDetail < ::Stripe::StripeObject
                   # Machine-readable code explaining the reason for the Capability to be in its current status.
@@ -1936,6 +1965,8 @@ module Stripe
               attr_reader :twint_payments
               # Allow the merchant to process US bank transfer payments.
               attr_reader :us_bank_transfer_payments
+              # Allow the merchant to process Wero payments.
+              attr_reader :wero_payments
               # Allow the merchant to process Zip payments.
               attr_reader :zip_payments
 
@@ -1994,6 +2025,7 @@ module Stripe
                   swish_payments: SwishPayments,
                   twint_payments: TwintPayments,
                   us_bank_transfer_payments: UsBankTransferPayments,
+                  wero_payments: WeroPayments,
                   zip_payments: ZipPayments,
                 }
               end
@@ -2489,6 +2521,35 @@ module Stripe
                   end
                 end
 
+                class SepaInstant < ::Stripe::StripeObject
+                  class StatusDetail < ::Stripe::StripeObject
+                    # Machine-readable code explaining the reason for the Capability to be in its current status.
+                    attr_reader :code
+                    # Machine-readable code explaining how to make the Capability active.
+                    attr_reader :resolution
+
+                    def self.inner_class_types
+                      @inner_class_types = {}
+                    end
+
+                    def self.field_remappings
+                      @field_remappings = {}
+                    end
+                  end
+                  # The status of the Capability.
+                  attr_reader :status
+                  # Additional details about the capability's status. This value is empty when `status` is `active`.
+                  attr_reader :status_details
+
+                  def self.inner_class_types
+                    @inner_class_types = { status_details: StatusDetail }
+                  end
+
+                  def self.field_remappings
+                    @field_remappings = {}
+                  end
+                end
+
                 class Swift < ::Stripe::StripeObject
                   class StatusDetail < ::Stripe::StripeObject
                     # Machine-readable code explaining the reason for the Capability to be in its current status.
@@ -2529,6 +2590,8 @@ module Stripe
                 attr_reader :rtp
                 # Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails.
                 attr_reader :sepa
+                # Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+                attr_reader :sepa_instant
                 # Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
                 attr_reader :swift
 
@@ -2540,6 +2603,7 @@ module Stripe
                     local: Local,
                     rtp: Rtp,
                     sepa: Sepa,
+                    sepa_instant: SepaInstant,
                     swift: Swift,
                   }
                 end
@@ -2638,7 +2702,7 @@ module Stripe
                 end
                 # Enables this Account to complete payouts from their Stripe Balance (/v1/balance).
                 attr_reader :payouts
-                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
                 attr_reader :stripe_transfers
 
                 def self.inner_class_types
@@ -2685,7 +2749,7 @@ module Stripe
           attr_reader :customer
           # Enables the Account to act as a connected account and collect payments facilitated by a Connect platform. You must onboard your platform to Connect before you can add this configuration to your connected accounts. Utilize this configuration when the Account will be the Merchant of Record, like with Direct charges or Destination Charges with on_behalf_of set.
           attr_reader :merchant
-          # The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+          # The Recipient Configuration allows the Account to receive funds from you.
           attr_reader :recipient
 
           def self.inner_class_types
@@ -3072,11 +3136,11 @@ module Stripe
             end
 
             class PersonsProvided < ::Stripe::StripeObject
-              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               attr_reader :directors
-              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               attr_reader :executives
-              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               attr_reader :owners
               # Reason for why the company is exempt from providing ownership information.
               attr_reader :ownership_exemption_reason
@@ -3467,6 +3531,8 @@ module Stripe
               attr_reader :registrar
               # Open Enum. The ID number type of a business entity.
               attr_reader :type
+              # The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+              attr_reader :value
 
               def self.inner_class_types
                 @inner_class_types = {}
@@ -3906,6 +3972,8 @@ module Stripe
             class IdNumber < ::Stripe::StripeObject
               # The ID number type of an individual.
               attr_reader :type
+              # The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+              attr_reader :value
 
               def self.inner_class_types
                 @inner_class_types = {}
@@ -4158,6 +4226,31 @@ module Stripe
                 },
               },
             }
+          end
+        end
+
+        class Rejection < ::Stripe::StripeObject
+          class PlatformRejection < ::Stripe::StripeObject
+            # The reason the platform rejected the Account.
+            attr_reader :reason
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Details about the platform's rejection of the Account. Null if the platform hasn't rejected the Account.
+          attr_reader :platform_rejection
+
+          def self.inner_class_types
+            @inner_class_types = { platform_rejection: PlatformRejection }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
           end
         end
 
@@ -4472,6 +4565,8 @@ module Stripe
         attr_reader :metadata
         # String representing the object's type. Objects of the same type share the same value of the object field.
         attr_reader :object
+        # Information about the rejection of the Account. Null if the platform has not rejected the Account.
+        attr_reader :rejection
         # Information about the active requirements for the Account, including what information needs to be collected, and by when.
         attr_reader :requirements
 
@@ -4481,6 +4576,7 @@ module Stripe
             defaults: Defaults,
             future_requirements: FutureRequirements,
             identity: Identity,
+            rejection: Rejection,
             requirements: Requirements,
           }
         end

@@ -183,7 +183,7 @@ module Stripe
     attr_reader :invoice
     # Line items that make up the credit note
     attr_reader :lines
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Customer-facing text that appears on the credit note PDF.
     attr_reader :memo

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require File.expand_path("../test_helper", __dir__)
+require "yaml"
 
 module Stripe
   class AuthorizationScopeTest < Test::Unit::TestCase
@@ -137,6 +138,19 @@ module Stripe
         assert_scope(@requests, "acct_default_b", "acct_default_b")
       end
 
+      should "restore the scope from a four-entry Marshal dump" do
+        product = Product.allocate
+        product.marshal_load([
+          @product_body,
+          { api_key: RequestOptions::API_KEY_SERIALIZATION_CONSTANT },
+          { stripe_account: nil, stripe_context: "acct_event_a" },
+          :v1,
+        ])
+        product.reattach_api_key("sk_test_123").refresh
+
+        assert_scope(@requests, "acct_event_a", nil)
+      end
+
       should "preserve the v2 API mode and event context across restoration" do
         event = notification.fetch_event
         restored = marshal_round_trip(event)
@@ -146,6 +160,33 @@ module Stripe
         assert_equal :v2, restored.instance_variable_get(:@api_mode)
         assert_scope(@requests, "acct_event_a", nil)
         assert_bound_scope(restored, "acct_event_a", nil)
+      end
+    end
+
+    context "YAML restoration" do
+      should "preserve scope supplied by the client when deserializing a resource" do
+        product = fetch_product(:deserialize)
+        restored = yaml_round_trip(product)
+        restored.refresh
+
+        assert_scope(@requests, "acct_event_a", nil)
+      end
+
+      should "preserve an explicitly unscoped resource despite worker defaults" do
+        client = StripeClient.new("sk_test_123")
+        restored = yaml_round_trip(client.deserialize(@product_body))
+        restored.refresh
+
+        assert_scope(@requests, nil, nil)
+      end
+
+      should "preserve API mode and scope for full events and independently restored related resources" do
+        event = yaml_round_trip(notification.fetch_event)
+        product = yaml_round_trip(event.fetch_related_object)
+        product.refresh
+
+        assert_equal :v2, event.instance_variable_get(:@api_mode)
+        assert_scope(@requests, "acct_event_a", nil)
       end
     end
 
@@ -331,6 +372,28 @@ module Stripe
         assert_scope(@requests, "acct_event_a", nil)
       end
 
+      {
+        "context" => { stripe_context: "acct_event_a" },
+        "account" => { stripe_account: "acct_event_a" },
+      }.each do |selector, scope|
+        should "detach a Source through its bound #{selector}-scoped requestor" do
+          bound_base = "https://bound.stripe.test"
+          stub_request(:delete, "#{bound_base}/v1/customers/cus_123/sources/src_123").to_return do |request|
+            @requests << request
+            { body: JSON.generate(id: "src_123", object: "source"), headers: { "Content-Type" => "application/json" } }
+          end
+          client = StripeClient.new("sk_test_123", api_base: bound_base, **scope)
+          source = client.deserialize({ id: "src_123", object: "source", customer: "cus_123" })
+          other = StripeClient.new("sk_other", api_base: Stripe.api_base, stripe_context: "acct_worker_b")
+          other.request { source.detach }
+
+          assert_scope(@requests, scope[:stripe_context], scope[:stripe_account])
+          @requests.each { |request| assert_equal "Bearer sk_test_123", request.headers["Authorization"] }
+          assert_bound_scope(source, scope[:stripe_context], scope[:stripe_account])
+          assert_equal bound_base, source.instance_variable_get(:@requestor).config.api_base
+        end
+      end
+
       should "record a bound resource's response in another client's block without changing its scope" do
         product = @client.with_stripe_context("acct_event_a").v1.products.retrieve("prod_shared")
         other = StripeClient.new("sk_other", api_base: Stripe.api_base, stripe_context: "acct_worker_b")
@@ -345,6 +408,33 @@ module Stripe
         assert_scope(@requests, "acct_event_a", nil)
         @requests.each { |request| assert_equal "Bearer sk_test_123", request.headers["Authorization"] }
         assert_bound_scope(product, "acct_event_a", nil)
+      end
+
+      {
+        BalanceSettings => "/v1/balance_settings",
+        Tax::Settings => "/v1/tax/settings",
+      }.each do |klass, path|
+        {
+          "context" => { stripe_context: "acct_event_a" },
+          "account" => { stripe_account: "acct_event_a" },
+        }.each do |selector, scope|
+          should "save a #{klass.object_name} singleton through its bound #{selector}-scoped requestor" do
+            bound_base = "https://bound.stripe.test"
+            stub_request(:post, "#{bound_base}#{path}").to_return do |request|
+              @requests << request
+              { body: JSON.generate(object: klass.object_name), headers: { "Content-Type" => "application/json" } }
+            end
+            client = StripeClient.new("sk_test_123", api_base: bound_base, **scope)
+            settings = client.deserialize({ object: klass.object_name })
+            other = StripeClient.new("sk_other", api_base: Stripe.api_base, stripe_context: "acct_worker_b")
+            other.request { settings.save }
+
+            assert_scope(@requests, scope[:stripe_context], scope[:stripe_account])
+            @requests.each { |request| assert_equal "Bearer sk_test_123", request.headers["Authorization"] }
+            assert_bound_scope(settings, scope[:stripe_context], scope[:stripe_account])
+            assert_equal bound_base, settings.instance_variable_get(:@requestor).config.api_base
+          end
+        end
       end
 
       should "retain an explicit account when merging options with a configured context" do
@@ -391,6 +481,10 @@ module Stripe
 
     private def marshal_round_trip(resource, api_key: "sk_test_123")
       Marshal.load(Marshal.dump(resource)).reattach_api_key(api_key)
+    end
+
+    private def yaml_round_trip(resource)
+      YAML.unsafe_load(YAML.dump(resource)).reattach_api_key("sk_test_123")
     end
 
     private def notification

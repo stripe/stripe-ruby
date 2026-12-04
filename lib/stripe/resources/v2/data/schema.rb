@@ -89,8 +89,6 @@ module Stripe
         end
         # The columns of the table.
         attr_reader :columns
-        # The dataset the table belongs to.
-        attr_reader :dataset
         # A description of the table.
         attr_reader :description
         # An extended, LLM-friendly description of the table, useful for query generation.

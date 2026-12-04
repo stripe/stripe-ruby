@@ -1848,6 +1848,26 @@ module Stripe
         end
       end
 
+      class ProofOfRegistration < ::Stripe::RequestParams
+        class Signer < ::Stripe::RequestParams
+          # The token of the person signing the document, if applicable.
+          attr_accessor :person
+
+          def initialize(person: nil)
+            @person = person
+          end
+        end
+        # One or more document ids returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `account_requirement`.
+        attr_accessor :files
+        # Information regarding the person signing the document if applicable.
+        attr_accessor :signer
+
+        def initialize(files: nil, signer: nil)
+          @files = files
+          @signer = signer
+        end
+      end
+
       class ProofOfUltimateBeneficialOwnership < ::Stripe::RequestParams
         class Signer < ::Stripe::RequestParams
           # The token of the person signing the document, if applicable.
@@ -1883,6 +1903,8 @@ module Stripe
       attr_accessor :proof_of_address
       # One or more documents that demonstrate proof of business presence.
       attr_accessor :proof_of_business_presence
+      # One or more documents showing the company’s proof of registration with the national business registry.
+      attr_accessor :proof_of_registration
       # One or more documents that demonstrate proof of ultimate beneficial ownership.
       attr_accessor :proof_of_ultimate_beneficial_ownership
 
@@ -1895,6 +1917,7 @@ module Stripe
         company_tax_id_verification: nil,
         proof_of_address: nil,
         proof_of_business_presence: nil,
+        proof_of_registration: nil,
         proof_of_ultimate_beneficial_ownership: nil
       )
         @bank_account_ownership_verification = bank_account_ownership_verification
@@ -1905,6 +1928,7 @@ module Stripe
         @company_tax_id_verification = company_tax_id_verification
         @proof_of_address = proof_of_address
         @proof_of_business_presence = proof_of_business_presence
+        @proof_of_registration = proof_of_registration
         @proof_of_ultimate_beneficial_ownership = proof_of_ultimate_beneficial_ownership
       end
     end

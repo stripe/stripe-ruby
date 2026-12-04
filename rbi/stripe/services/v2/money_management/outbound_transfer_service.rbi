@@ -31,7 +31,7 @@ module Stripe
          }
         def list(params = {}, opts = {}); end
 
-        # Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundPayment create or list response.
+        # Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundTransfer create or list response.
         sig {
           params(id: String, params: T.any(::Stripe::V2::MoneyManagement::OutboundTransferRetrieveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::MoneyManagement::OutboundTransfer)
          }

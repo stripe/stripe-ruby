@@ -5,8 +5,8 @@
 module Stripe
   module V2
     module Data
-      # The `QueryRun` resource represents an execution of ad-hoc SQL against a dataset. Once
-      # created, Stripe processes the query. When the query has finished running, the object
+      # The `QueryRun` resource represents an execution of ad-hoc SQL. Once created, Stripe
+      # processes the query. When the query has finished running, the object
       # provides a reference to the results. A `QueryRun` and its results are retained for 90 days
       # after the run completes. After that, Stripe deletes them and retrieving the `QueryRun`
       # returns a `404` error.
@@ -192,12 +192,26 @@ module Stripe
             @field_remappings = {}
           end
         end
+        class StatusTransitions < ::Stripe::StripeObject
+          # Time at which the run was canceled.
+          sig { returns(T.nilable(String)) }
+          def canceled_at; end
+          # Time at which the run failed.
+          sig { returns(T.nilable(String)) }
+          def failed_at; end
+          # Time at which the run succeeded.
+          sig { returns(T.nilable(String)) }
+          def succeeded_at; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         # Time at which the `QueryRun` was created.
         sig { returns(String) }
         def created; end
-        # The dataset that was queried.
-        sig { returns(String) }
-        def dataset; end
         # The file format of the result. Only applicable when the result is a file.
         sig { returns(String) }
         def format; end
@@ -228,6 +242,9 @@ module Stripe
         # Additional details about the current state of the `QueryRun`.
         sig { returns(T.nilable(StatusDetails)) }
         def status_details; end
+        # Timestamps of when the `QueryRun` entered each terminal status.
+        sig { returns(StatusTransitions) }
+        def status_transitions; end
       end
     end
   end

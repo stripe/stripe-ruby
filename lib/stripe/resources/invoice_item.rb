@@ -198,7 +198,7 @@ module Stripe
     attr_reader :invoice
     # The rules that control when this invoice item is eligible for invoicing. All rules must be satisfied for the item to be invoiced.
     attr_reader :invoicing_rules
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # The margins which apply to the invoice item. When set, the `default_margins` on the invoice do not apply to this invoice item.
     attr_reader :margins

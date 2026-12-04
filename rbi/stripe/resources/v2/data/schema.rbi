@@ -91,9 +91,6 @@ module Stripe
         # The columns of the table.
         sig { returns(T::Array[Column]) }
         def columns; end
-        # The dataset the table belongs to.
-        sig { returns(String) }
-        def dataset; end
         # A description of the table.
         sig { returns(String) }
         def description; end

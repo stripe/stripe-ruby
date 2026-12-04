@@ -633,7 +633,7 @@ module Stripe
 
       class Wifi < ::Stripe::StripeObject
         class EnterpriseEapPeap < ::Stripe::StripeObject
-          # A File ID representing a PEM file containing the server certificate
+          # A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update.
           attr_reader :ca_certificate_file
           # Password for connecting to the WiFi network
           attr_reader :password
@@ -719,7 +719,7 @@ module Stripe
       attr_reader :id
       # Whether this Configuration is the default for your account
       attr_reader :is_account_default
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # String indicating the name of the Configuration object, set by the user
       attr_reader :name

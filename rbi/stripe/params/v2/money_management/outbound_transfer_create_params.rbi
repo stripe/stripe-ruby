@@ -82,11 +82,11 @@ module Stripe
             def initialize(bank_account: nil); end
           end
           # Describes the currency to send to the recipient.
-          # If included, this currency must match a currency supported by the destination.
+          # If included, this currency must match a currency supported by the payout method.
           # Can be omitted in the following cases:
-          # - destination only supports one currency
-          # - destination supports multiple currencies and one of the currencies matches the FA currency
-          # - destination supports multiple currencies and one of the currencies matches the presentment currency
+          # - payout method only supports one currency
+          # - payout method supports multiple currencies and one of the currencies matches the FA currency
+          # - payout method supports multiple currencies and one of the currencies matches the presentment currency
           # Note - when both FA currency and presentment currency are supported, we pick the FA currency to minimize FX.
           sig { returns(T.nilable(String)) }
           def currency; end
@@ -111,7 +111,7 @@ module Stripe
            }
           def initialize(currency: nil, payout_method: nil, payout_method_options: nil); end
         end
-        # The "presentment amount" for the OutboundPayment.
+        # The "presentment amount" for the OutboundTransfer.
         sig { returns(::Stripe::V2::Amount) }
         def amount; end
         sig { params(_amount: ::Stripe::V2::Amount).returns(::Stripe::V2::Amount) }
@@ -125,7 +125,7 @@ module Stripe
           params(_delivery_options: T.nilable(::Stripe::V2::MoneyManagement::OutboundTransferCreateParams::DeliveryOptions)).returns(T.nilable(::Stripe::V2::MoneyManagement::OutboundTransferCreateParams::DeliveryOptions))
          }
         def delivery_options=(_delivery_options); end
-        # An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users.
+        # An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users. The description can not be longer than 100 characters and can only contain basic Latin characters and spaces. The following special characters are not allowed: <>\'"* .
         sig { returns(T.nilable(String)) }
         def description; end
         sig { params(_description: T.nilable(String)).returns(T.nilable(String)) }
@@ -144,7 +144,7 @@ module Stripe
           params(_metadata: T.nilable(T::Hash[String, String])).returns(T.nilable(T::Hash[String, String]))
          }
         def metadata=(_metadata); end
-        # The description that appears on the receiving end for an OutboundTransfer (for example, on a bank statement). Must be between 3 and 22 characters long for most destinations (500 for FinancialAccount destinations), and not contain profanity.
+        # The description that appears on the receiving end for an OutboundTransfer (for example, on a bank statement). Must be between 3 and 22 characters long for most payout methods (500 for FinancialAccount payout methods), and not contain profanity.
         sig { returns(T.nilable(String)) }
         def statement_descriptor; end
         sig { params(_statement_descriptor: T.nilable(String)).returns(T.nilable(String)) }

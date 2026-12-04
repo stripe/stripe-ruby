@@ -4,14 +4,14 @@
 module Stripe
   module Billing
     module Analytics
-      # A billing meter usage event represents an aggregated view of a customer's billing meter events within a specified timeframe.
+      # A billing meter usage object represents an aggregated view of a customer's billing meter events within a specified timeframe.
       class MeterUsage < SingletonAPIResource
         OBJECT_NAME = "billing.analytics.meter_usage"
         def self.object_name
           "billing.analytics.meter_usage"
         end
 
-        # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+        # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
         attr_reader :livemode
         # String representing the object's type. Objects of the same type share the same value.
         attr_reader :object

@@ -32,6 +32,11 @@ module Stripe
       @registered_handlers.keys.sort
     end
 
+    # A handler's credentials and callbacks are not part of its JSON output.
+    def as_json(*)
+      { "registered_event_types" => registered_event_types }
+    end
+
     # Registers a function that will be run before any event-specific callbacks. A useful
     # place to store event-agnostic logic, such as logging or checking for
     # [duplicate event deliveries](https://docs.stripe.com/webhooks#handle-duplicate-events).

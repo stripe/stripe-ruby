@@ -1,0 +1,73 @@
+# frozen_string_literal: true
+
+require "stripe"
+require "active_support"
+require "active_support/json"
+require "test/unit"
+require "webmock/test_unit"
+
+WebMock.disable_net_connect!
+
+class StripeActiveSupportJsonSerializationTest < Test::Unit::TestCase
+  API_KEY = "sk_test_serialization_client"
+  GLOBAL_KEY = "sk_test_serialization_global"
+  WEBHOOK_SECRET = "whsec_serialization_handler"
+  PROXY_PASSWORD = "serialization_proxy_password"
+  EVENT_TYPE = "v1.billing.meter.error_report_triggered"
+
+  setup do
+    Stripe.api_key = GLOBAL_KEY
+    @client = Stripe::StripeClient.new(API_KEY)
+  end
+
+  def test_credentials_are_omitted_from_direct_and_nested_json
+    requestor = Stripe::APIRequestor.new(API_KEY)
+    requestor.config.proxy = "http://user:#{PROXY_PASSWORD}@proxy.example"
+    verifying_handler = @client.notification_handler(WEBHOOK_SECRET) { nil }
+    unverified_handler = @client.notification_handler_without_verification { nil }
+    verifying_handler.on_v1_billing_meter_error_report_triggered { nil }
+    unverified_handler.on_v1_billing_meter_error_report_triggered { nil }
+    notification = @client.parse_event_notification_without_verification(
+      JSON.generate(id: "evt_serialization", object: "v2.core.event", type: EVENT_TYPE, livemode: false)
+    )
+
+    holders = {
+      client: @client,
+      notification: notification,
+      verifying_handler: verifying_handler,
+      unverified_handler: unverified_handler,
+      service: @client.v1.customers,
+      requestor: requestor,
+      configuration: requestor.config,
+      global_configuration: Stripe.config,
+    }
+    holders.each do |name, holder|
+      [holder, { "holder" => holder }, [holder]].each do |input|
+        outputs = { "as_json" => JSON.generate(input.as_json), "to_json" => input.to_json }
+        outputs.each do |method, output|
+          [API_KEY, GLOBAL_KEY, WEBHOOK_SECRET, PROXY_PASSWORD].each do |credential|
+            refute output.include?(credential), "#{name}: #{input.class}##{method} included a credential"
+          end
+        end
+      end
+    end
+
+    assert_equal({ "registered_event_types" => [EVENT_TYPE] }, JSON.parse(verifying_handler.to_json))
+    assert_equal "evt_serialization", JSON.parse(notification.to_json)["id"]
+  end
+
+  def test_json_does_not_change_request_authentication_or_resource_json
+    url = "https://api.stripe.com/v1/customers/cus_serialization"
+    stub_request(:get, url)
+      .with(headers: { "Authorization" => "Bearer #{API_KEY}" })
+      .to_return(body: JSON.generate(id: "cus_serialization", object: "customer"))
+
+    @client.as_json
+    @client.to_json
+    customer = @client.v1.customers.retrieve("cus_serialization")
+
+    expected = { "id" => "cus_serialization", "object" => "customer" }
+    assert_equal expected, customer.as_json
+    assert_equal expected, JSON.parse(customer.to_json)
+  end
+end

@@ -50,6 +50,11 @@ module Stripe
       "#<#{self.class}:0x#{object_id.to_s(16)}>"
     end
 
+    # Keep transport state and credentials out of ActiveSupport JSON output.
+    def as_json(*)
+      {}
+    end
+
     # Implements custom encoding for YAML (Psych). Without it, Psych dumps
     # every instance variable, including the API key and any proxy
     # credentials in the configuration. Clients reach the configuration

@@ -92,6 +92,11 @@ module Stripe
       "#<#{self.class}:0x#{object_id.to_s(16)}>"
     end
 
+    # Configuration can include credentials in both the API key and proxy URL.
+    def as_json(*)
+      {}
+    end
+
     def log_level=(val)
       # Backwards compatibility for values that we briefly allowed
       if val == "debug"

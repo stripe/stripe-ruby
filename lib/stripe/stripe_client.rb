@@ -142,6 +142,11 @@ module Stripe
       "#<#{self.class}:0x#{object_id.to_s(16)}>"
     end
 
+    # Keep the service graph out of JSON diagnostics.
+    def as_json(*)
+      { "requestor" => @requestor.as_json }
+    end
+
     def notification_handler(webhook_secret, &fallback_callback)
       ::Stripe::StripeEventNotificationHandler.new(self, webhook_secret, &fallback_callback)
     end

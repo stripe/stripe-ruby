@@ -92,6 +92,33 @@ module Stripe
       "#<#{self.class}:0x#{object_id.to_s(16)}>"
     end
 
+    # Only include settings safe for JSON diagnostics.
+    def as_json(*)
+      {
+        "api_key" => redacted_api_key,
+        "api_version" => api_version,
+        "enable_telemetry" => enable_telemetry,
+        "max_network_retries" => max_network_retries,
+        "open_timeout" => open_timeout,
+        "read_timeout" => read_timeout,
+        "verify_ssl_certs" => verify_ssl_certs,
+        "write_timeout" => write_timeout,
+      }
+    end
+
+    # Reveal a prefix and suffix only for recognized Stripe key formats.
+    private def redacted_api_key
+      key = api_key
+      return nil if key.nil?
+      return "[redacted]" unless key.is_a?(String)
+
+      match = key.b.match(/\A((?:sk|rk|pk)_(?:(?:test|live)_)?)([a-zA-Z0-9]{5,})\z/)
+      return "[redacted]" unless match
+
+      prefix, token = match.captures
+      "#{prefix}#{'*' * (token.length - 4)}#{token[-4, 4]}"
+    end
+
     def log_level=(val)
       # Backwards compatibility for values that we briefly allowed
       if val == "debug"

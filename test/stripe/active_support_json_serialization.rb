@@ -58,9 +58,11 @@ class StripeActiveSupportJsonSerializationTest < Test::Unit::TestCase
 
   def test_json_exposes_only_allowlisted_configuration_diagnostics
     version = "2024-06-20"
-    requestor = Stripe::APIRequestor.new(api_key: API_KEY, api_version: version)
-    client = Stripe::StripeClient.new(API_KEY, stripe_version: version)
+    key = "sk_test_placeholderabcd"
+    requestor = Stripe::APIRequestor.new(api_key: key, api_version: version)
+    client = Stripe::StripeClient.new(key, stripe_version: version)
     config_json = {
+      "api_key" => "sk_test_***********abcd",
       "api_version" => version,
       "enable_telemetry" => true,
       "max_network_retries" => 2,
@@ -76,6 +78,16 @@ class StripeActiveSupportJsonSerializationTest < Test::Unit::TestCase
     assert_equal requestor_json, requestor.as_json
     assert_equal client_json, client.as_json
     assert_equal({ "client" => client_json }, JSON.parse({ "client" => client }.to_json))
+  end
+
+  def test_config_json_fully_redacts_short_or_unrecognized_keys
+    config = Stripe::StripeConfiguration.new
+    assert_nil config.as_json["api_key"]
+
+    %w[sk_live_abcd rk_test_unrecognized_formatabcd unrecognizedabcd].each do |key|
+      config.api_key = key
+      assert_equal "[redacted]", config.as_json["api_key"]
+    end
   end
 
   def test_json_does_not_change_request_authentication_or_resource_json

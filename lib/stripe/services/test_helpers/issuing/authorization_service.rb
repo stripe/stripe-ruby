@@ -5,7 +5,7 @@ module Stripe
   module TestHelpers
     module Issuing
       class AuthorizationService < StripeService
-        # Capture a test-mode authorization.
+        # Capture an Authorization in a sandbox.
         def capture(authorization, params = {}, opts = {})
           unless params.is_a?(Stripe::RequestParams)
             params = ::Stripe::TestHelpers::Issuing::AuthorizationCaptureParams.coerce_params(params)
@@ -20,7 +20,7 @@ module Stripe
           )
         end
 
-        # Create a test-mode authorization.
+        # Create an Authorization in a sandbox.
         def create(params = {}, opts = {})
           unless params.is_a?(Stripe::RequestParams)
             params = ::Stripe::TestHelpers::Issuing::AuthorizationCreateParams.coerce_params(params)
@@ -35,7 +35,7 @@ module Stripe
           )
         end
 
-        # Expire a test-mode Authorization.
+        # Expire an Authorization in a sandbox.
         def expire(authorization, params = {}, opts = {})
           request(
             method: :post,
@@ -61,7 +61,7 @@ module Stripe
           )
         end
 
-        # Increment a test-mode Authorization.
+        # Increment an Authorization in a sandbox.
         def increment(authorization, params = {}, opts = {})
           request(
             method: :post,
@@ -72,7 +72,7 @@ module Stripe
           )
         end
 
-        # Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+        # Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
         def respond(authorization, params = {}, opts = {})
           request(
             method: :post,
@@ -83,7 +83,7 @@ module Stripe
           )
         end
 
-        # Reverse a test-mode Authorization.
+        # Reverse an Authorization in a sandbox.
         def reverse(authorization, params = {}, opts = {})
           request(
             method: :post,

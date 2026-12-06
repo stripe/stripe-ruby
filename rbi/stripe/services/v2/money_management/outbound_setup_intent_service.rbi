@@ -24,6 +24,15 @@ module Stripe
          }
         def create(params = {}, opts = {}); end
 
+        # Create an OutboundSetupIntent object.
+        #
+        # ** raises BlockedByStripeError
+        # ** raises QuotaExceededError
+        sig {
+          params(params: T.any(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateFromFinancialConnectionsParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::MoneyManagement::OutboundSetupIntent)
+         }
+        def create_from_financial_connections(params = {}, opts = {}); end
+
         # List the OutboundSetupIntent objects.
         sig {
           params(params: T.any(::Stripe::V2::MoneyManagement::OutboundSetupIntentListParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::ListObject)

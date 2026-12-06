@@ -6,11 +6,6 @@ module Stripe
   module V2
     module Data
       class SchemaListParams < ::Stripe::RequestParams
-        # If supplied, only return schemas belonging to this dataset.
-        sig { returns(T.nilable(String)) }
-        def dataset; end
-        sig { params(_dataset: T.nilable(String)).returns(T.nilable(String)) }
-        def dataset=(_dataset); end
         # Any optional includes (see https://docs.stripe.com/api-includable-response-values).
         sig { returns(T.nilable(T::Array[String])) }
         def include; end
@@ -27,9 +22,9 @@ module Stripe
         sig { params(_name: T.nilable(String)).returns(T.nilable(String)) }
         def name=(_name); end
         sig {
-          params(dataset: T.nilable(String), include: T.nilable(T::Array[String]), limit: T.nilable(Integer), name: T.nilable(String)).void
+          params(include: T.nilable(T::Array[String]), limit: T.nilable(Integer), name: T.nilable(String)).void
          }
-        def initialize(dataset: nil, include: nil, limit: nil, name: nil); end
+        def initialize(include: nil, limit: nil, name: nil); end
       end
     end
   end

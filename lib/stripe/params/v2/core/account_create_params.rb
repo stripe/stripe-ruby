@@ -259,6 +259,15 @@ module Stripe
                 end
               end
 
+              class AutomaticIndirectTax < ::Stripe::RequestParams
+                # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                attr_accessor :requested
+
+                def initialize(requested: nil)
+                  @requested = requested
+                end
+              end
+
               class BacsDebitPayments < ::Stripe::RequestParams
                 # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                 attr_accessor :requested
@@ -664,6 +673,15 @@ module Stripe
                 end
               end
 
+              class WeroPayments < ::Stripe::RequestParams
+                # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                attr_accessor :requested
+
+                def initialize(requested: nil)
+                  @requested = requested
+                end
+              end
+
               class ZipPayments < ::Stripe::RequestParams
                 # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                 attr_accessor :requested
@@ -686,6 +704,8 @@ module Stripe
               attr_accessor :amazon_pay_payments
               # Allow the merchant to process Australian BECS Direct Debit payments.
               attr_accessor :au_becs_debit_payments
+              # Allow the merchant to be a "tax-only" merchant, enabling a reduced set of KYC requirements strictly focused on enabling Stripe Tax.
+              attr_accessor :automatic_indirect_tax
               # Allow the merchant to process BACS Direct Debit payments.
               attr_accessor :bacs_debit_payments
               # Allow the merchant to process Bancontact payments.
@@ -776,6 +796,8 @@ module Stripe
               attr_accessor :twint_payments
               # Allow the merchant to process US bank transfer payments.
               attr_accessor :us_bank_transfer_payments
+              # Allow the merchant to process Wero payments.
+              attr_accessor :wero_payments
               # Allow the merchant to process Zip payments.
               attr_accessor :zip_payments
 
@@ -787,6 +809,7 @@ module Stripe
                 alma_payments: nil,
                 amazon_pay_payments: nil,
                 au_becs_debit_payments: nil,
+                automatic_indirect_tax: nil,
                 bacs_debit_payments: nil,
                 bancontact_payments: nil,
                 billie_payments: nil,
@@ -832,6 +855,7 @@ module Stripe
                 swish_payments: nil,
                 twint_payments: nil,
                 us_bank_transfer_payments: nil,
+                wero_payments: nil,
                 zip_payments: nil
               )
                 @ach_debit_payments = ach_debit_payments
@@ -841,6 +865,7 @@ module Stripe
                 @alma_payments = alma_payments
                 @amazon_pay_payments = amazon_pay_payments
                 @au_becs_debit_payments = au_becs_debit_payments
+                @automatic_indirect_tax = automatic_indirect_tax
                 @bacs_debit_payments = bacs_debit_payments
                 @bancontact_payments = bancontact_payments
                 @billie_payments = billie_payments
@@ -886,6 +911,7 @@ module Stripe
                 @swish_payments = swish_payments
                 @twint_payments = twint_payments
                 @us_bank_transfer_payments = us_bank_transfer_payments
+                @wero_payments = wero_payments
                 @zip_payments = zip_payments
               end
             end
@@ -1209,6 +1235,15 @@ module Stripe
                     end
                   end
 
+                  class Dkk < ::Stripe::RequestParams
+                    # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                    attr_accessor :requested
+
+                    def initialize(requested: nil)
+                      @requested = requested
+                    end
+                  end
+
                   class Eur < ::Stripe::RequestParams
                     # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                     attr_accessor :requested
@@ -1239,6 +1274,8 @@ module Stripe
                   attr_accessor :aud
                   # Can receive business storage-type funds on Stripe in CAD.
                   attr_accessor :cad
+                  # Can receive business storage-type funds on Stripe in DKK.
+                  attr_accessor :dkk
                   # Can receive business storage-type funds on Stripe in EUR.
                   attr_accessor :eur
                   # Can receive business storage-type funds on Stripe in GBP.
@@ -1246,9 +1283,10 @@ module Stripe
                   # Can receive business storage-type funds on Stripe in USD.
                   attr_accessor :usd
 
-                  def initialize(aud: nil, cad: nil, eur: nil, gbp: nil, usd: nil)
+                  def initialize(aud: nil, cad: nil, dkk: nil, eur: nil, gbp: nil, usd: nil)
                     @aud = aud
                     @cad = cad
+                    @dkk = dkk
                     @eur = eur
                     @gbp = gbp
                     @usd = usd
@@ -1266,6 +1304,15 @@ module Stripe
                   end
 
                   class Cad < ::Stripe::RequestParams
+                    # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                    attr_accessor :requested
+
+                    def initialize(requested: nil)
+                      @requested = requested
+                    end
+                  end
+
+                  class Dkk < ::Stripe::RequestParams
                     # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                     attr_accessor :requested
 
@@ -1304,6 +1351,8 @@ module Stripe
                   attr_accessor :aud
                   # Can send business storage-type funds on Stripe in CAD.
                   attr_accessor :cad
+                  # Can send business storage-type funds on Stripe in DKK.
+                  attr_accessor :dkk
                   # Can send business storage-type funds on Stripe in EUR.
                   attr_accessor :eur
                   # Can send business storage-type funds on Stripe in GBP.
@@ -1311,9 +1360,10 @@ module Stripe
                   # Can send business storage-type funds on Stripe in USD.
                   attr_accessor :usd
 
-                  def initialize(aud: nil, cad: nil, eur: nil, gbp: nil, usd: nil)
+                  def initialize(aud: nil, cad: nil, dkk: nil, eur: nil, gbp: nil, usd: nil)
                     @aud = aud
                     @cad = cad
+                    @dkk = dkk
                     @eur = eur
                     @gbp = gbp
                     @usd = usd
@@ -1544,6 +1594,15 @@ module Stripe
                   end
                 end
 
+                class SepaInstant < ::Stripe::RequestParams
+                  # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                  attr_accessor :requested
+
+                  def initialize(requested: nil)
+                    @requested = requested
+                  end
+                end
+
                 class Swift < ::Stripe::RequestParams
                   # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                   attr_accessor :requested
@@ -1564,6 +1623,8 @@ module Stripe
                 attr_accessor :rtp
                 # Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails.
                 attr_accessor :sepa
+                # Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+                attr_accessor :sepa_instant
                 # Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
                 attr_accessor :swift
 
@@ -1574,6 +1635,7 @@ module Stripe
                   local: nil,
                   rtp: nil,
                   sepa: nil,
+                  sepa_instant: nil,
                   swift: nil
                 )
                   @ach = ach
@@ -1582,6 +1644,7 @@ module Stripe
                   @local = local
                   @rtp = rtp
                   @sepa = sepa
+                  @sepa_instant = sepa_instant
                   @swift = swift
                 end
               end
@@ -1613,7 +1676,7 @@ module Stripe
                     @requested = requested
                   end
                 end
-                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
                 attr_accessor :stripe_transfers
 
                 def initialize(stripe_transfers: nil)
@@ -1654,7 +1717,7 @@ module Stripe
           attr_accessor :merchant
           # The Money Manager Configuration allows the Account to store and move funds using FinancialAccounts.
           attr_accessor :money_manager
-          # The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+          # The Recipient Configuration allows the Account to receive funds from you.
           attr_accessor :recipient
 
           def initialize(customer: nil, merchant: nil, money_manager: nil, recipient: nil)
@@ -1751,11 +1814,11 @@ module Stripe
             end
 
             class PersonsProvided < ::Stripe::RequestParams
-              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               attr_accessor :directors
-              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               attr_accessor :executives
-              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               attr_accessor :owners
               # Reason for why the company is exempt from providing ownership information.
               attr_accessor :ownership_exemption_reason

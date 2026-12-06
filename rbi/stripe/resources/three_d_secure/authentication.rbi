@@ -301,7 +301,7 @@ module Stripe
         # The 3DS protocol version used for this 3DS Authentication.
         sig { returns(String) }
         def protocol_version; end
-        # The indicator provided to the issuer by Stripe in the AReq that indicates whether a challenge is requested for this Authentication. This indicator should match the flow_preference you specified but may be overridden (for compliance reasons for example).
+        # The indicator provided to the issuer by Stripe in the AReq that indicates whether a challenge is requested for this Authentication. This indicator should match the flow_preference you specified but may be overridden (for compliance reasons or protocol version supportability for example).
         sig { returns(T.nilable(String)) }
         def requestor_challenge_indicator; end
         # The Results Request Message (RReq) communicates the results of the authentication or verification.
@@ -379,7 +379,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Indicates whether this 3DS Authentication is being performed for a payment or non-payment use case.

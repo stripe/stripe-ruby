@@ -78,7 +78,7 @@ module Stripe
       attr_reader :institution
       # The name of the institution that this authorization belongs to.
       attr_reader :institution_name
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # String representing the object's type. Objects of the same type share the same value.
       attr_reader :object

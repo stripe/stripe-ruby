@@ -1955,7 +1955,7 @@ module Stripe
     attr_reader :kr_card
     # Attribute for field link
     attr_reader :link
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Attribute for field mb_way
     attr_reader :mb_way

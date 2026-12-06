@@ -100,11 +100,11 @@ module Stripe
             def initialize(bank_account: nil); end
           end
           # Describes the currency to send to the recipient.
-          # If included, this currency must match a currency supported by the destination.
+          # If included, this currency must match a currency supported by the payout method.
           # Can be omitted in the following cases:
-          # - destination only supports one currency
-          # - destination supports multiple currencies and one matches `from.currency`
-          # - destination supports multiple currencies and one matches `amount.currency`
+          # - payout method only supports one currency
+          # - payout method supports multiple currencies and one matches `from.currency`
+          # - payout method supports multiple currencies and one matches `amount.currency`
           # When both `from.currency` and `amount.currency` are supported, Stripe selects `from.currency` to minimize currency conversion.
           sig { returns(T.nilable(String)) }
           def currency; end
@@ -144,7 +144,7 @@ module Stripe
         def amount; end
         sig { params(_amount: ::Stripe::V2::Amount).returns(::Stripe::V2::Amount) }
         def amount=(_amount); end
-        # An arbitrary string attached to the OutboundPayment. Often useful for displaying to users.
+        # An arbitrary string attached to the OutboundPayment. Often useful for displaying to users. The description can not be longer than 100 characters and can only contain basic Latin characters and spaces. The following special characters are not allowed: <>\'"* .
         sig { returns(T.nilable(String)) }
         def description; end
         sig { params(_description: T.nilable(String)).returns(T.nilable(String)) }
@@ -177,7 +177,7 @@ module Stripe
         def recipient_verification; end
         sig { params(_recipient_verification: T.nilable(String)).returns(T.nilable(String)) }
         def recipient_verification=(_recipient_verification); end
-        # The description that appears on the receiving end for an OutboundPayment (for example, on a bank statement). Must be between 3 and 22 characters long for most destinations (500 for FinancialAccount destinations), and not contain profanity.
+        # The description that appears on the receiving end for an OutboundPayment (for example, on a bank statement). Must be between 3 and 22 characters long for most payout methods (500 for FinancialAccount payout methods), and not contain profanity.
         sig { returns(T.nilable(String)) }
         def statement_descriptor; end
         sig { params(_statement_descriptor: T.nilable(String)).returns(T.nilable(String)) }

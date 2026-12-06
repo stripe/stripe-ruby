@@ -63,6 +63,15 @@ module Stripe
           params(id: String, params: T.any(::Stripe::V2::Core::AccountUpdateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Core::Account)
          }
         def update(id, params = {}, opts = {}); end
+
+        # Updates W-8/W-9 collection enrollment for an Account with a recipient configuration.
+        # Requesting collection is not supported for Accounts with a merchant configuration.
+        #
+        # ** raises RateLimitError
+        sig {
+          params(id: String, params: T.any(::Stripe::V2::Core::AccountUpdateTaxInformationRequirementsParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Core::AccountTaxInformationRequirementsUpdateResult)
+         }
+        def update_tax_information_requirements(id, params = {}, opts = {}); end
       end
     end
   end

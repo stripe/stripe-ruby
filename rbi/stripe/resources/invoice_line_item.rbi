@@ -456,7 +456,7 @@ module Stripe
     # The ID of the invoice that contains this line item.
     sig { returns(T.nilable(String)) }
     def invoice; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # The amount of margin calculated per margin for this line item.

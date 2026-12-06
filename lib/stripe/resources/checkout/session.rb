@@ -1390,6 +1390,8 @@ module Stripe
             attr_reader :price
             # The quantity for this subscription item.
             attr_reader :quantity
+            # The [tax rates](https://docs.stripe.com/api/tax_rates) which apply to this line item.
+            attr_reader :tax_rates
 
             def self.inner_class_types
               @inner_class_types = {
@@ -3758,7 +3760,7 @@ module Stripe
       attr_reader :items
       # The line items purchased by the customer.
       attr_reader :line_items
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # The IETF language tag of the locale Checkout is displayed in. If blank or `auto`, the browser's locale is used.
       attr_reader :locale

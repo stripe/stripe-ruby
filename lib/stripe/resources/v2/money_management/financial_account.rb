@@ -87,10 +87,11 @@ module Stripe
         class FlowSettings < ::Stripe::StripeObject
           class ReceivedDebits < ::Stripe::StripeObject
             class Ach < ::Stripe::StripeObject
-              # Whether ACH received debits are enabled. Defaults to true. Other restrictions still apply.
+              # Whether ACH received debits are enabled. Defaults to true.
               attr_reader :enabled
-              # Controls whether ACH debits without a matching active SpendingMandate are allowed or rejected
-              # Defaults to `optional`. Other restrictions still apply.
+              # Whether ACH debits need a matching active SpendingMandate.
+              # If `required`, every non-micro deposit ACH debit without an active SpendingMandate is rejected.
+              # If `optional`, ACH debits are allowed with or without one. Defaults to `optional`.
               attr_reader :mandate_behavior
               # Account-level per-debit limit. Set to null to clear the limit.
               attr_reader :transaction_limit

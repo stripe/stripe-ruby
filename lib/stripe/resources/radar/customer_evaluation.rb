@@ -59,6 +59,20 @@ module Stripe
 
       class Signals < ::Stripe::StripeObject
         class AccountSharing < ::Stripe::StripeObject
+          class AdditionalDetails < ::Stripe::StripeObject
+            # Whether the email address is disposable.
+            attr_reader :is_disposable_email
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field additional_details
+          attr_reader :additional_details
           # Time at which the signal was evaluated. Measured in seconds since the Unix epoch.
           attr_reader :evaluated_at
           # The risk level for this signal.
@@ -67,7 +81,7 @@ module Stripe
           attr_reader :score
 
           def self.inner_class_types
-            @inner_class_types = {}
+            @inner_class_types = { additional_details: AdditionalDetails }
           end
 
           def self.field_remappings
@@ -76,6 +90,26 @@ module Stripe
         end
 
         class MultiAccounting < ::Stripe::StripeObject
+          class AdditionalDetails < ::Stripe::StripeObject
+            # Whether the device fingerprint is reused.
+            attr_reader :is_device_fingerprint_reuse
+            # Whether the email address is disposable.
+            attr_reader :is_disposable_email
+            # Whether the email address is reused.
+            attr_reader :is_email_reuse
+            # Whether the IP address is reused.
+            attr_reader :is_ip_reuse
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field additional_details
+          attr_reader :additional_details
           # Time at which the signal was evaluated. Measured in seconds since the Unix epoch.
           attr_reader :evaluated_at
           # The risk level for this signal.
@@ -84,7 +118,7 @@ module Stripe
           attr_reader :score
 
           def self.inner_class_types
-            @inner_class_types = {}
+            @inner_class_types = { additional_details: AdditionalDetails }
           end
 
           def self.field_remappings
@@ -114,7 +148,7 @@ module Stripe
       attr_reader :events
       # Unique identifier for the object.
       attr_reader :id
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # String representing the object's type. Objects of the same type share the same value.
       attr_reader :object

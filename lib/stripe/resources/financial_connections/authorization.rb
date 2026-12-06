@@ -11,13 +11,13 @@ module Stripe
       end
 
       class AccountHolder < ::Stripe::StripeObject
-        # The ID of the Stripe account that this account belongs to. Only available when `account_holder.type` is `account`.
+        # The ID of the Stripe account that is the account holder. Only available when `account_holder.type` is `account`.
         attr_reader :account
-        # The ID for an Account representing a customer that this account belongs to. Only available when `account_holder.type` is `customer`.
+        # The ID for an Account representing a customer that is the account holder. Only available when `account_holder.type` is `customer`.
         attr_reader :customer
         # Attribute for field customer_account
         attr_reader :customer_account
-        # Type of account holder that this account belongs to.
+        # Type of account holder.
         attr_reader :type
 
         def self.inner_class_types
@@ -78,7 +78,7 @@ module Stripe
       attr_reader :institution
       # The name of the institution that this authorization belongs to.
       attr_reader :institution_name
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # String representing the object's type. Objects of the same type share the same value.
       attr_reader :object

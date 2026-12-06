@@ -68,6 +68,8 @@ module Stripe
   autoload :Person, "stripe/resources/person"
   autoload :Plan, "stripe/resources/plan"
   autoload :Price, "stripe/resources/price"
+  autoload :PricingExperiment, "stripe/resources/pricing_experiment"
+  autoload :PricingExperimentAssignment, "stripe/resources/pricing_experiment_assignment"
   autoload :Product, "stripe/resources/product"
   autoload :ProductFeature, "stripe/resources/product_feature"
   autoload :Profile, "stripe/resources/profile"
@@ -2018,6 +2020,8 @@ module Stripe
       autoload :AccountPerson, "stripe/resources/v2/core/account_person"
       autoload :AccountPersonToken, "stripe/resources/v2/core/account_person_token"
       autoload :AccountSession, "stripe/resources/v2/core/account_session"
+      autoload :AccountTaxInformationRequirementsUpdateResult,
+               "stripe/resources/v2/core/account_tax_information_requirements_update_result"
       autoload :AccountToken, "stripe/resources/v2/core/account_token"
       autoload :ApprovalRequest, "stripe/resources/v2/core/approval_request"
       autoload :BatchJob, "stripe/resources/v2/core/batch_job"
@@ -2306,6 +2310,8 @@ module Stripe
     stripe/resources/person
     stripe/resources/plan
     stripe/resources/price
+    stripe/resources/pricing_experiment
+    stripe/resources/pricing_experiment_assignment
     stripe/resources/privacy/redaction_job
     stripe/resources/privacy/redaction_job_validation_error
     stripe/resources/product
@@ -2427,6 +2433,7 @@ module Stripe
     stripe/resources/v2/core/account_person
     stripe/resources/v2/core/account_person_token
     stripe/resources/v2/core/account_session
+    stripe/resources/v2/core/account_tax_information_requirements_update_result
     stripe/resources/v2/core/account_token
     stripe/resources/v2/core/approval_request
     stripe/resources/v2/core/batch_job

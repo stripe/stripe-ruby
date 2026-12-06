@@ -728,7 +728,7 @@ module Stripe
       attr_reader :dispute
       # Unique identifier for the object.
       attr_reader :id
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # The amount that the merchant will receive, denominated in `merchant_currency` and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). It will be different from `amount` if the merchant is taking payment in a different currency.
       attr_reader :merchant_amount
@@ -811,7 +811,7 @@ module Stripe
           )
         end
 
-        # Refund a test-mode Transaction.
+        # Refund a Transaction in a sandbox.
         def self.refund(transaction, params = {}, opts = {})
           request_stripe_object(
             method: :post,
@@ -821,7 +821,7 @@ module Stripe
           )
         end
 
-        # Refund a test-mode Transaction.
+        # Refund a Transaction in a sandbox.
         def refund(params = {}, opts = {})
           @resource.request_stripe_object(
             method: :post,

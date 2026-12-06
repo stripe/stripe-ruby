@@ -50,6 +50,20 @@ module Stripe
       end
       class Signals < ::Stripe::StripeObject
         class AccountSharing < ::Stripe::StripeObject
+          class AdditionalDetails < ::Stripe::StripeObject
+            # Whether the email address is disposable.
+            sig { returns(T.nilable(T::Boolean)) }
+            def is_disposable_email; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field additional_details
+          sig { returns(T.nilable(AdditionalDetails)) }
+          def additional_details; end
           # Time at which the signal was evaluated. Measured in seconds since the Unix epoch.
           sig { returns(Integer) }
           def evaluated_at; end
@@ -60,13 +74,36 @@ module Stripe
           sig { returns(Float) }
           def score; end
           def self.inner_class_types
-            @inner_class_types = {}
+            @inner_class_types = {additional_details: AdditionalDetails}
           end
           def self.field_remappings
             @field_remappings = {}
           end
         end
         class MultiAccounting < ::Stripe::StripeObject
+          class AdditionalDetails < ::Stripe::StripeObject
+            # Whether the device fingerprint is reused.
+            sig { returns(T.nilable(T::Boolean)) }
+            def is_device_fingerprint_reuse; end
+            # Whether the email address is disposable.
+            sig { returns(T.nilable(T::Boolean)) }
+            def is_disposable_email; end
+            # Whether the email address is reused.
+            sig { returns(T.nilable(T::Boolean)) }
+            def is_email_reuse; end
+            # Whether the IP address is reused.
+            sig { returns(T.nilable(T::Boolean)) }
+            def is_ip_reuse; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field additional_details
+          sig { returns(T.nilable(AdditionalDetails)) }
+          def additional_details; end
           # Time at which the signal was evaluated. Measured in seconds since the Unix epoch.
           sig { returns(Integer) }
           def evaluated_at; end
@@ -77,7 +114,7 @@ module Stripe
           sig { returns(Float) }
           def score; end
           def self.inner_class_types
-            @inner_class_types = {}
+            @inner_class_types = {additional_details: AdditionalDetails}
           end
           def self.field_remappings
             @field_remappings = {}
@@ -111,7 +148,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.

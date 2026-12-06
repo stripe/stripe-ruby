@@ -271,7 +271,7 @@ module Stripe
     attr_reader :invoice_prefix
     # Attribute for field invoice_settings
     attr_reader :invoice_settings
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Advertising attribution information for this customer.
     attr_reader :marketing_attributions

@@ -2,6 +2,7 @@
 
 require File.expand_path("../test_helper", __dir__)
 require "json"
+require "yaml"
 
 module Stripe
   class StripeEventNotificationHandlerTest < Test::Unit::TestCase
@@ -70,6 +71,19 @@ module Stripe
     end
 
     context "StripeEventNotificationHandler" do
+      should "dump only registered event types to YAML" do
+        handler = StripeEventNotificationHandler.new(@client, Test::WebhookHelpers::SECRET, &@on_unhandled_handler)
+        handler.on_v2_core_account_updated { flunk "YAML dump called a registered handler" }
+        handler.on_v2_core_account_created { flunk "YAML dump called a registered handler" }
+
+        yaml = YAML.dump(handler)
+        refute_includes yaml, Test::WebhookHelpers::SECRET
+        refute_includes yaml, "sk_test_123"
+        fields = YAML.parse(yaml).root.children
+        assert_equal(["registered_event_types"], fields.each_slice(2).map { |key, _| key.value })
+        assert_equal ["v2.core.account.created", "v2.core.account.updated"], fields[1].children.map(&:value)
+      end
+
       should "raise ArgumentError when initialized without block" do
         assert_raises(ArgumentError, "You must pass a block to respond to unhandled events") do
           StripeEventNotificationHandler.new(@client, Test::WebhookHelpers::SECRET)
@@ -619,6 +633,17 @@ module Stripe
     end
 
     context "StripeEventNotificationHandlerWithoutVerification" do
+      should "dump only registered event types to YAML" do
+        handler = StripeEventNotificationHandler.without_verification(@client, &@on_unhandled_handler)
+        handler.on_v2_core_account_created { flunk "YAML dump called a registered handler" }
+
+        yaml = YAML.dump(handler)
+        refute_includes yaml, "sk_test_123"
+        fields = YAML.parse(yaml).root.children
+        assert_equal(["registered_event_types"], fields.each_slice(2).map { |key, _| key.value })
+        assert_equal ["v2.core.account.created"], fields[1].children.map(&:value)
+      end
+
       should "raise ArgumentError when initialized without block" do
         e = assert_raises(ArgumentError) do
           StripeEventNotificationHandler.without_verification(@client)
@@ -800,11 +825,32 @@ module Stripe
     end
 
     context "#inspect" do
-      should "not expose the API key or webhook secret" do
-        handler = StripeClient.new("sk_test_secret").notification_handler("whsec_secret") { nil }
+      should "show only the masked signing secret identifier" do
+        secret = "whsec_0123456789012345678901234567abcd"
+        handler = StripeClient.new("sk_test_secret").notification_handler(secret) { nil }
 
+        assert_includes handler.inspect, "whsec_...abcd"
         refute_includes handler.inspect, "sk_test_secret"
-        refute_includes handler.inspect, "whsec_secret"
+        refute_includes handler.inspect, secret
+      end
+
+      should "fully redact a signing secret that does not match the expected format" do
+        handler = @client.notification_handler("whsec_short") { nil }
+
+        assert_includes handler.inspect, "[redacted]"
+        refute_includes handler.inspect, "whsec_short"
+      end
+    end
+
+    context "YAML loading" do
+      should "reject both handler variants with instructions to rebuild them" do
+        [
+          @client.notification_handler(Test::WebhookHelpers::SECRET) { nil },
+          @client.notification_handler_without_verification { nil },
+        ].each do |handler|
+          error = assert_raises(ArgumentError) { YAML.unsafe_load(YAML.dump(handler)) }
+          assert_includes error.message, "Build a new handler at startup."
+        end
       end
     end
   end

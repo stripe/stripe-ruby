@@ -1125,6 +1125,8 @@ module Stripe
           end
 
           should "not add an idempotency key to GET requests" do
+            # Telemetry also generates UUIDs, so turn it off to isolate idempotency keys.
+            Stripe::StripeConfiguration.any_instance.stubs(:enable_telemetry?).returns(false)
             SecureRandom.expects(:uuid).times(0)
             stub_request(:get, "#{Stripe::DEFAULT_API_BASE}/v1/charges/ch_123")
               .with do |req|
@@ -1805,6 +1807,36 @@ module Stripe
       end
     end
 
+    UUID_PATTERN = /\A\h{8}-\h{4}-4\h{3}-[89ab]\h{3}-\h{12}\z/i
+
+    # Stubs the given responses, in order, for GET /v1/charges, performs one
+    # request per response plus one more, and returns the
+    # `last_request_metrics` carried by the final request's telemetry header.
+    def telemetry_carried_after(*responses)
+      headers = []
+      stub_request(:get, %r{/v1/charges})
+        .with do |req|
+        headers << req.headers["X-Stripe-Client-Telemetry"]
+        true
+      end.to_return(*responses, { body: JSON.generate(object: "charge") })
+      responses.each do
+        Stripe::Charge.list
+      rescue Stripe::StripeError
+        nil
+      end
+      Stripe::Charge.list
+      assert_nil(headers[0])
+      JSON.parse(headers.last)["last_request_metrics"]
+    end
+
+    def assert_common_fields(sample, retry_count: 0)
+      assert_match(UUID_PATTERN, sample["request_metric_id"])
+      assert_kind_of(Integer, sample["request_duration_ms"])
+      assert(sample["request_duration_ms"] >= 0)
+      assert_kind_of(Integer, sample["request_start_ms"])
+      assert_equal(retry_count, sample["retry_count"])
+    end
+
     context "#telemetry" do
       teardown do
         # make sure to always set telemetry back to false
@@ -1860,6 +1892,115 @@ module Stripe
         assert(trace_payload["last_request_metrics"]["request_id"] == "req_123")
         assert(!trace_payload["last_request_metrics"]["request_duration_ms"].nil?)
         assert(trace_payload["last_request_metrics"]["usage"].nil?)
+      end
+
+      context "outcomes" do
+        setup do
+          Stripe.enable_telemetry = true
+          @original_max_network_retries = Stripe.max_network_retries
+          Stripe.max_network_retries = 0
+          Stripe::APIRequestor.active_requestor.instance_variable_set(:@last_request_metrics, Queue.new)
+        end
+
+        teardown do
+          Stripe.max_network_retries = @original_max_network_retries
+        end
+
+        should "report a successful response without a request ID" do
+          sample = telemetry_carried_after({ status: 200, body: "{}" })
+          assert_common_fields(sample)
+          assert_equal(200, sample["http_status"])
+          assert_equal(%w[http_status request_duration_ms request_metric_id request_start_ms retry_count],
+                       sample.keys.sort)
+        end
+
+        should "report an API error response" do
+          body = JSON.generate(error: { type: "invalid_request_error", message: "secret-message" })
+          sample = telemetry_carried_after({ status: 400, body: body,
+                                             headers: { "Request-Id" => "req_example" }, })
+          assert_common_fields(sample)
+          assert_equal(400, sample["http_status"])
+          assert_equal("api_error", sample["error"])
+          assert_equal("req_example", sample["request_id"])
+          assert(!sample.to_s.include?("secret-message"))
+        end
+
+        should "report a non-JSON error response as an invalid response" do
+          sample = telemetry_carried_after({ status: 502, body: "<html>bad gateway</html>" })
+          assert_common_fields(sample)
+          assert_equal(502, sample["http_status"])
+          assert_equal("invalid_response", sample["error"])
+        end
+
+        should "report a successful response with an invalid body as an invalid response" do
+          sample = telemetry_carried_after({ status: 200, body: "invalid" })
+          assert_common_fields(sample)
+          assert_equal(200, sample["http_status"])
+          assert_equal("invalid_response", sample["error"])
+        end
+
+        should "report timeouts" do
+          sample = telemetry_carried_after({ exception: Net::ReadTimeout.new })
+          assert_common_fields(sample)
+          assert_equal("timeout", sample["error"])
+          assert_nil(sample["http_status"])
+          assert_nil(sample["request_id"])
+        end
+
+        should "report connection errors" do
+          sample = telemetry_carried_after({ exception: Errno::ECONNRESET.new })
+          assert_common_fields(sample)
+          assert_equal("connection_error", sample["error"])
+          assert_nil(sample["http_status"])
+          assert_nil(sample["request_id"])
+        end
+
+        should "report only the final outcome and the retry count when retrying" do
+          Stripe.max_network_retries = 1
+          Stripe::APIRequestor.stubs(:sleep_time).returns(0)
+          stub_request(:get, %r{/v1/charges})
+            .to_return({ exception: Errno::ECONNRESET.new }, { status: 201, body: "{}" })
+          Stripe::Charge.list
+          headers = nil
+          stub_request(:get, %r{/v1/charges})
+            .with do |req|
+            headers = req.headers["X-Stripe-Client-Telemetry"]
+            true
+          end.to_return(body: "{}")
+          Stripe::Charge.list
+          sample = JSON.parse(headers)["last_request_metrics"]
+          assert_common_fields(sample, retry_count: 1)
+          assert_equal(201, sample["http_status"])
+          assert_nil(sample["error"])
+        end
+
+        should "not record a metric when UUID generation fails" do
+          SecureRandom.stubs(:uuid).raises(StandardError, "random unavailable")
+          stub_request(:get, %r{/v1/charges}).to_return(body: JSON.generate(object: "charge"))
+          Stripe::Charge.list
+          SecureRandom.unstub(:uuid)
+          headers = nil
+          stub_request(:get, %r{/v1/charges})
+            .with do |req|
+            headers = req.headers["X-Stripe-Client-Telemetry"]
+            true
+          end.to_return(body: JSON.generate(object: "charge"))
+          Stripe::Charge.list
+          assert_nil(headers)
+        end
+
+        should "not send metrics when telemetry is disabled" do
+          Stripe.enable_telemetry = false
+          headers = []
+          stub_request(:get, %r{/v1/charges})
+            .with do |req|
+            headers << req.headers["X-Stripe-Client-Telemetry"]
+            true
+          end.to_return(exception: Net::ReadTimeout.new).then.to_return(body: "{}")
+          assert_raises(Stripe::APIConnectionError) { Stripe::Charge.list }
+          Stripe::Charge.list
+          assert_equal([nil, nil], headers)
+        end
       end
 
       # TODO: (http://go/j/DEVSDK-2318): This test fails intermittently in jruby/truffle

@@ -1383,19 +1383,19 @@ module Stripe
       end
       class PixDisplayQrCode < ::Stripe::StripeObject
         # The raw data string used to generate QR code, it should be used together with QR code library.
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         def data; end
         # The date (unix timestamp) when the PIX expires.
-        sig { returns(T.nilable(Integer)) }
+        sig { returns(Integer) }
         def expires_at; end
         # The URL to the hosted pix instructions page, which allows customers to view the pix QR code.
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         def hosted_instructions_url; end
         # The image_url_png string used to render png QR code
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         def image_url_png; end
         # The image_url_svg string used to render svg QR code
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         def image_url_svg; end
         def self.inner_class_types
           @inner_class_types = {}
@@ -6186,7 +6186,7 @@ module Stripe
     # ID of the latest [Payment Attempt Record object](https://docs.stripe.com/api/payment-attempt-record) created by this PaymentIntent. This property is `null` until PaymentIntent confirmation is attempted.
     sig { returns(T.nilable(String)) }
     def latest_payment_attempt_record; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Settings for Managed Payments.

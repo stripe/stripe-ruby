@@ -44,6 +44,37 @@ module Stripe
     end
 
     class Parent < ::Stripe::StripeObject
+      class ContractDetails < ::Stripe::StripeObject
+        class Term < ::Stripe::StripeObject
+          # Whether the term supplies the source price or an applied override.
+          attr_reader :role
+          # The contract term applied to this item.
+          attr_reader :term
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # The contract that generated this line item
+        attr_reader :contract
+        # The invoice item that generated this line item
+        attr_reader :invoice_item
+        # The saved source term followed by applied override terms, or null when references were not recorded.
+        attr_reader :terms
+
+        def self.inner_class_types
+          @inner_class_types = { terms: Term }
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class InvoiceItemDetails < ::Stripe::StripeObject
         class ProrationDetails < ::Stripe::StripeObject
           class CreditedItems < ::Stripe::StripeObject
@@ -216,6 +247,8 @@ module Stripe
           @field_remappings = {}
         end
       end
+      # Details about the contract that generated this line item
+      attr_reader :contract_details
       # Details about the invoice item that generated this line item
       attr_reader :invoice_item_details
       # Details about the pricing plan subscription that generated this line item
@@ -231,6 +264,7 @@ module Stripe
 
       def self.inner_class_types
         @inner_class_types = {
+          contract_details: ContractDetails,
           invoice_item_details: InvoiceItemDetails,
           pricing_plan_subscription_details: PricingPlanSubscriptionDetails,
           rate_card_subscription_details: RateCardSubscriptionDetails,
@@ -444,7 +478,7 @@ module Stripe
     attr_reader :id
     # The ID of the invoice that contains this line item.
     attr_reader :invoice
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # The amount of margin calculated per margin for this line item.
     attr_reader :margin_amounts

@@ -786,7 +786,7 @@ module Stripe
     attr_reader :invoice_creation
     # The line items representing what is being sold.
     attr_reader :line_items
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Settings for Managed Payments for this Payment Link and resulting [CheckoutSessions](/api/checkout/sessions/object), [PaymentIntents](/api/payment_intents/object), [Invoices](/api/invoices/object), and [Subscriptions](/api/subscriptions/object).
     attr_reader :managed_payments

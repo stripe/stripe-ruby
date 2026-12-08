@@ -35,7 +35,7 @@ module Stripe
           )
         end
 
-        # Refund a test-mode Transaction.
+        # Refund a Transaction in a sandbox.
         def refund(transaction, params = {}, opts = {})
           request(
             method: :post,

@@ -264,7 +264,7 @@ module Stripe
       # ID of the most recent VerificationReport. [Learn more about accessing detailed verification results.](https://docs.stripe.com/identity/verification-sessions#results)
       sig { returns(T.nilable(T.any(String, ::Stripe::Identity::VerificationReport))) }
       def last_verification_report; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -326,7 +326,7 @@ module Stripe
       #
       # After the VerificationSession is created, display a verification modal using the session client_secret or send your users to the session's url.
       #
-      # If your API key is in test mode, verification checks won't actually process, though everything else will occur as if in live mode.
+      # If you use a sandbox API key, verification checks don't process, though everything else occurs as if in live mode.
       #
       # Related guide: [Verify your users' identity documents](https://docs.stripe.com/docs/identity/verify-identity-documents)
       sig {

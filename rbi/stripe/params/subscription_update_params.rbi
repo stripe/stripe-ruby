@@ -266,7 +266,7 @@ module Stripe
       def initialize(enabled: nil, liability: nil); end
     end
     class BillingCycleAnchor < ::Stripe::RequestParams
-      # A Unix timestamp within the inclusive bounds of the subscription's current billing period. For subscriptions with multiple items, it must fall within the intersection of their current billing periods. Only valid when `type` is `timestamp`.
+      # A Unix timestamp within one price interval of the current time. For subscriptions with multiple items, Stripe considers the smallest interval among recurring prices. Only valid when `type` is `timestamp`.
       sig { returns(T.nilable(Integer)) }
       def timestamp; end
       sig { params(_timestamp: T.nilable(Integer)).returns(T.nilable(Integer)) }

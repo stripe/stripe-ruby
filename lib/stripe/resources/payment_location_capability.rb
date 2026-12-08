@@ -48,7 +48,7 @@ module Stripe
     attr_reader :account
     # The identifier for the capability.
     attr_reader :capability
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # The payment location that the capability enables functionality for.
     attr_reader :location

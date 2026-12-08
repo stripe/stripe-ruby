@@ -20,6 +20,22 @@ module Stripe
           sig { params(atm_fee: T.nilable(Integer), cashback_amount: T.nilable(Integer)).void }
           def initialize(atm_fee: nil, cashback_amount: nil); end
         end
+        class AtmData < ::Stripe::RequestParams
+          # The ATM location to simulate, such as a street address or branch descriptor.
+          sig { returns(T.nilable(String)) }
+          def location_descriptor; end
+          sig { params(_location_descriptor: T.nilable(String)).returns(T.nilable(String)) }
+          def location_descriptor=(_location_descriptor); end
+          # The ATM institution or operator name, label, or identifier to simulate.
+          sig { returns(T.nilable(String)) }
+          def name_descriptor; end
+          sig { params(_name_descriptor: T.nilable(String)).returns(T.nilable(String)) }
+          def name_descriptor=(_name_descriptor); end
+          sig {
+            params(location_descriptor: T.nilable(String), name_descriptor: T.nilable(String)).void
+           }
+          def initialize(location_descriptor: nil, name_descriptor: nil); end
+        end
         class Fleet < ::Stripe::RequestParams
           class CardholderPromptData < ::Stripe::RequestParams
             # Driver ID.
@@ -576,6 +592,15 @@ module Stripe
           params(_amount_details: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::AmountDetails)).returns(T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::AmountDetails))
          }
         def amount_details=(_amount_details); end
+        # Details about ATM activity to simulate. Only allowed when `merchant_data.category` is `automated_cash_disburse`.
+        sig {
+          returns(T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::AtmData))
+         }
+        def atm_data; end
+        sig {
+          params(_atm_data: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::AtmData)).returns(T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::AtmData))
+         }
+        def atm_data=(_atm_data); end
         # How the card details were provided. Defaults to online.
         sig { returns(T.nilable(String)) }
         def authorization_method; end
@@ -700,11 +725,12 @@ module Stripe
         sig { params(_wallet: T.nilable(String)).returns(T.nilable(String)) }
         def wallet=(_wallet); end
         sig {
-          params(amount: T.nilable(Integer), amount_details: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::AmountDetails), authorization_method: T.nilable(String), card: String, currency: T.nilable(String), expand: T.nilable(T::Array[String]), fleet: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::Fleet), fraud_disputability_likelihood: T.nilable(String), fuel: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::Fuel), healthcare: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::Healthcare), is_amount_controllable: T.nilable(T::Boolean), merchant_amount: T.nilable(Integer), merchant_amount_exchange_rate: T.nilable(Float), merchant_currency: T.nilable(String), merchant_data: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::MerchantData), network_data: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::NetworkData), pos_condition: T.nilable(String), risk_assessment: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::RiskAssessment), type: T.nilable(String), verification_data: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::VerificationData), wallet: T.nilable(String)).void
+          params(amount: T.nilable(Integer), amount_details: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::AmountDetails), atm_data: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::AtmData), authorization_method: T.nilable(String), card: String, currency: T.nilable(String), expand: T.nilable(T::Array[String]), fleet: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::Fleet), fraud_disputability_likelihood: T.nilable(String), fuel: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::Fuel), healthcare: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::Healthcare), is_amount_controllable: T.nilable(T::Boolean), merchant_amount: T.nilable(Integer), merchant_amount_exchange_rate: T.nilable(Float), merchant_currency: T.nilable(String), merchant_data: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::MerchantData), network_data: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::NetworkData), pos_condition: T.nilable(String), risk_assessment: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::RiskAssessment), type: T.nilable(String), verification_data: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::VerificationData), wallet: T.nilable(String)).void
          }
         def initialize(
           amount: nil,
           amount_details: nil,
+          atm_data: nil,
           authorization_method: nil,
           card: nil,
           currency: nil,

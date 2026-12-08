@@ -10247,7 +10247,7 @@ module Stripe
         params(_sezzle: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Sezzle))).returns(T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Sezzle)))
        }
       def sezzle=(_sezzle); end
-      # If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+      # If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
       sig {
         returns(T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Shopeepay)))
        }

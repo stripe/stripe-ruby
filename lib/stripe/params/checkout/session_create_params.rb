@@ -1167,19 +1167,23 @@ module Stripe
             attr_accessor :price_data
             # Quantity for this item.
             attr_accessor :quantity
+            # The [tax rates](https://docs.stripe.com/api/tax_rates) which apply to this line item.
+            attr_accessor :tax_rates
 
             def initialize(
               adjustable_quantity: nil,
               current_trial: nil,
               price: nil,
               price_data: nil,
-              quantity: nil
+              quantity: nil,
+              tax_rates: nil
             )
               @adjustable_quantity = adjustable_quantity
               @current_trial = current_trial
               @price = price
               @price_data = price_data
               @quantity = quantity
+              @tax_rates = tax_rates
             end
 
             def self.field_encodings
@@ -3941,7 +3945,7 @@ module Stripe
       attr_accessor :locale
       # Settings for Managed Payments for this Checkout Session and resulting [PaymentIntents](/api/payment_intents/object), [Invoices](/api/invoices/object), and [Subscriptions](/api/subscriptions/object).
       attr_accessor :managed_payments
-      # Advertising attribution information for this Checkout Session. Only one attribution is supported.
+      # Advertising attribution information for this Checkout Session. Up to 10 attributions are supported.
       attr_accessor :marketing_attributions
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
       attr_accessor :metadata
@@ -3993,6 +3997,8 @@ module Stripe
       # We recommend that you review your privacy policy and check with your legal contacts
       # before using this feature. Learn more about [collecting phone numbers with Checkout](https://docs.stripe.com/payments/checkout/phone-numbers).
       attr_accessor :phone_number_collection
+      # The ID of a pricing experiment assignment from resolve. The line item for the experiment's Product must use its `resolved_price`.
+      attr_accessor :pricing_experiment_assignment
       # This parameter applies to `ui_mode: embedded_page`. Learn more about the [redirect behavior](https://docs.stripe.com/payments/checkout/custom-success-page?payment-ui=embedded-form) of embedded sessions. Defaults to `always`.
       attr_accessor :redirect_on_completion
       # The URL to redirect your customer back to after they authenticate or cancel their payment on the
@@ -4079,6 +4085,7 @@ module Stripe
         payment_settings: nil,
         permissions: nil,
         phone_number_collection: nil,
+        pricing_experiment_assignment: nil,
         redirect_on_completion: nil,
         return_url: nil,
         saved_payment_method_options: nil,
@@ -4141,6 +4148,7 @@ module Stripe
         @payment_settings = payment_settings
         @permissions = permissions
         @phone_number_collection = phone_number_collection
+        @pricing_experiment_assignment = pricing_experiment_assignment
         @redirect_on_completion = redirect_on_completion
         @return_url = return_url
         @saved_payment_method_options = saved_payment_method_options

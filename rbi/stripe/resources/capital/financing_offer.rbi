@@ -92,6 +92,9 @@ module Stripe
       # The time at which this financing offer was charged off, if applicable. Given in seconds since unix epoch.
       sig { returns(T.nilable(Integer)) }
       def charged_off_at; end
+      # Two-letter ISO 3166-1 alpha-2 country code of the connected account when the financing offer was created.
+      sig { returns(T.nilable(String)) }
+      def country; end
       # Time at which the offer was created. Given in seconds since unix epoch.
       sig { returns(Integer) }
       def created; end
@@ -110,7 +113,7 @@ module Stripe
       # A unique identifier for the financing object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.

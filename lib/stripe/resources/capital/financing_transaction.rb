@@ -67,7 +67,7 @@ module Stripe
       # corresponds with the balance transaction that was created as a result of this
       # financing transaction.
       attr_reader :legacy_balance_transaction_source
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # The object type: financing_transaction
       attr_reader :object

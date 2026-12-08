@@ -183,6 +183,9 @@ module Stripe
         # Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
         sig { returns(T::Boolean) }
         def livemode; end
+        # Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+        sig { returns(T.nilable(T::Hash[String, String])) }
+        def metadata; end
         # Network-specific details for the InboundTransfer. Present only when supplied at creation.
         sig { returns(T.nilable(NetworkDetails)) }
         def network_details; end

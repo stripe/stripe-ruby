@@ -2080,6 +2080,42 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2CoreAccountMergeCreatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_core_account_merge_created(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2CoreAccountMergeFailedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_core_account_merge_failed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2CoreAccountMergePendingEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_core_account_merge_pending(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2CoreAccountMergeRevertedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_core_account_merge_reverted(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2CoreAccountMergeSucceededEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_core_account_merge_succeeded(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2CoreAccountMergeUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_core_account_merge_updated(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V2CoreAccountPersonCreatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v2_core_account_person_created(&blk);
@@ -2449,6 +2485,24 @@ module Stripe
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V2CoreVaultNetworkTokenSuspendedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v2_core_vault_network_token_suspended(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2CoreVaultOutboundRouteCreatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_core_vault_outbound_route_created(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2CoreVaultOutboundRouteDeletedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_core_vault_outbound_route_deleted(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2CoreVaultOutboundRouteUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_core_vault_outbound_route_updated(&blk);
     end
     
     sig do

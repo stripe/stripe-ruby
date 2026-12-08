@@ -1905,6 +1905,34 @@ module Stripe
                 end
               end
 
+              class PaymentInstruction < ::Stripe::RequestParams
+                class Protections < ::Stripe::RequestParams
+                  class PspMigration < ::Stripe::RequestParams
+                    # To request a protection, pass true.
+                    attr_accessor :requested
+
+                    def initialize(requested: nil)
+                      @requested = requested
+                    end
+                  end
+                  # Parameter to request psp_migration protection.
+                  attr_accessor :psp_migration
+
+                  def initialize(psp_migration: nil)
+                    @psp_migration = psp_migration
+                  end
+                end
+                # Protection types to request for this capability (e.g. "psp_migration").
+                attr_accessor :protections
+                # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                attr_accessor :requested
+
+                def initialize(protections: nil, requested: nil)
+                  @protections = protections
+                  @requested = requested
+                end
+              end
+
               class PaynowPayments < ::Stripe::RequestParams
                 class Protections < ::Stripe::RequestParams
                   class PspMigration < ::Stripe::RequestParams
@@ -2626,6 +2654,8 @@ module Stripe
               attr_accessor :pay_by_bank_payments
               # Allow the merchant to process PAYCO payments.
               attr_accessor :payco_payments
+              # Allows an eligible account to perform Billing operations that facilitate money movement.
+              attr_accessor :payment_instruction
               # Allow the merchant to process PayNow payments.
               attr_accessor :paynow_payments
               # Allow the merchant to process PayPay payments.
@@ -2713,6 +2743,7 @@ module Stripe
                 p24_payments: nil,
                 pay_by_bank_payments: nil,
                 payco_payments: nil,
+                payment_instruction: nil,
                 paynow_payments: nil,
                 paypay_payments: nil,
                 pix_payments: nil,
@@ -2776,6 +2807,7 @@ module Stripe
                 @p24_payments = p24_payments
                 @pay_by_bank_payments = pay_by_bank_payments
                 @payco_payments = payco_payments
+                @payment_instruction = payment_instruction
                 @paynow_payments = paynow_payments
                 @paypay_payments = paypay_payments
                 @pix_payments = pix_payments
@@ -4459,6 +4491,62 @@ module Stripe
 
               class ConsumerStorage < ::Stripe::RequestParams
                 class Inbound < ::Stripe::RequestParams
+                  class Eur < ::Stripe::RequestParams
+                    class Protections < ::Stripe::RequestParams
+                      class PspMigration < ::Stripe::RequestParams
+                        # To request a protection, pass true.
+                        attr_accessor :requested
+
+                        def initialize(requested: nil)
+                          @requested = requested
+                        end
+                      end
+                      # Parameter to request psp_migration protection.
+                      attr_accessor :psp_migration
+
+                      def initialize(psp_migration: nil)
+                        @psp_migration = psp_migration
+                      end
+                    end
+                    # Protection types to request for this capability (e.g. "psp_migration").
+                    attr_accessor :protections
+                    # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                    attr_accessor :requested
+
+                    def initialize(protections: nil, requested: nil)
+                      @protections = protections
+                      @requested = requested
+                    end
+                  end
+
+                  class Gbp < ::Stripe::RequestParams
+                    class Protections < ::Stripe::RequestParams
+                      class PspMigration < ::Stripe::RequestParams
+                        # To request a protection, pass true.
+                        attr_accessor :requested
+
+                        def initialize(requested: nil)
+                          @requested = requested
+                        end
+                      end
+                      # Parameter to request psp_migration protection.
+                      attr_accessor :psp_migration
+
+                      def initialize(psp_migration: nil)
+                        @psp_migration = psp_migration
+                      end
+                    end
+                    # Protection types to request for this capability (e.g. "psp_migration").
+                    attr_accessor :protections
+                    # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                    attr_accessor :requested
+
+                    def initialize(protections: nil, requested: nil)
+                      @protections = protections
+                      @requested = requested
+                    end
+                  end
+
                   class Usd < ::Stripe::RequestParams
                     class Protections < ::Stripe::RequestParams
                       class PspMigration < ::Stripe::RequestParams
@@ -4514,18 +4602,80 @@ module Stripe
                       @requested = requested
                     end
                   end
+                  # Can receive consumer storage-type funds on Stripe in EUR.
+                  attr_accessor :eur
+                  # Can receive consumer storage-type funds on Stripe in GBP.
+                  attr_accessor :gbp
                   # Can receive consumer storage-type funds on Stripe in USD.
                   attr_accessor :usd
                   # Can receive consumer storage-type funds on Stripe in USDC.
                   attr_accessor :usdc
 
-                  def initialize(usd: nil, usdc: nil)
+                  def initialize(eur: nil, gbp: nil, usd: nil, usdc: nil)
+                    @eur = eur
+                    @gbp = gbp
                     @usd = usd
                     @usdc = usdc
                   end
                 end
 
                 class Outbound < ::Stripe::RequestParams
+                  class Eur < ::Stripe::RequestParams
+                    class Protections < ::Stripe::RequestParams
+                      class PspMigration < ::Stripe::RequestParams
+                        # To request a protection, pass true.
+                        attr_accessor :requested
+
+                        def initialize(requested: nil)
+                          @requested = requested
+                        end
+                      end
+                      # Parameter to request psp_migration protection.
+                      attr_accessor :psp_migration
+
+                      def initialize(psp_migration: nil)
+                        @psp_migration = psp_migration
+                      end
+                    end
+                    # Protection types to request for this capability (e.g. "psp_migration").
+                    attr_accessor :protections
+                    # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                    attr_accessor :requested
+
+                    def initialize(protections: nil, requested: nil)
+                      @protections = protections
+                      @requested = requested
+                    end
+                  end
+
+                  class Gbp < ::Stripe::RequestParams
+                    class Protections < ::Stripe::RequestParams
+                      class PspMigration < ::Stripe::RequestParams
+                        # To request a protection, pass true.
+                        attr_accessor :requested
+
+                        def initialize(requested: nil)
+                          @requested = requested
+                        end
+                      end
+                      # Parameter to request psp_migration protection.
+                      attr_accessor :psp_migration
+
+                      def initialize(psp_migration: nil)
+                        @psp_migration = psp_migration
+                      end
+                    end
+                    # Protection types to request for this capability (e.g. "psp_migration").
+                    attr_accessor :protections
+                    # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                    attr_accessor :requested
+
+                    def initialize(protections: nil, requested: nil)
+                      @protections = protections
+                      @requested = requested
+                    end
+                  end
+
                   class Usd < ::Stripe::RequestParams
                     class Protections < ::Stripe::RequestParams
                       class PspMigration < ::Stripe::RequestParams
@@ -4581,12 +4731,18 @@ module Stripe
                       @requested = requested
                     end
                   end
+                  # Can send consumer storage-type funds on Stripe in EUR.
+                  attr_accessor :eur
+                  # Can send consumer storage-type funds on Stripe in GBP.
+                  attr_accessor :gbp
                   # Can send consumer storage-type funds on Stripe in USD.
                   attr_accessor :usd
                   # Can send consumer storage-type funds on Stripe in USDC.
                   attr_accessor :usdc
 
-                  def initialize(usd: nil, usdc: nil)
+                  def initialize(eur: nil, gbp: nil, usd: nil, usdc: nil)
+                    @eur = eur
+                    @gbp = gbp
                     @usd = usd
                     @usdc = usdc
                   end
@@ -7114,11 +7270,11 @@ module Stripe
             end
 
             class PersonsProvided < ::Stripe::RequestParams
-              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
               attr_accessor :directors
-              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
               attr_accessor :executives
-              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
               attr_accessor :owners
               # Reason for why the company is exempt from providing ownership information.
               attr_accessor :ownership_exemption_reason

@@ -68,6 +68,8 @@ module Stripe
   autoload :Person, "stripe/resources/person"
   autoload :Plan, "stripe/resources/plan"
   autoload :Price, "stripe/resources/price"
+  autoload :PricingExperiment, "stripe/resources/pricing_experiment"
+  autoload :PricingExperimentAssignment, "stripe/resources/pricing_experiment_assignment"
   autoload :Product, "stripe/resources/product"
   autoload :ProductFeature, "stripe/resources/product_feature"
   autoload :Profile, "stripe/resources/profile"
@@ -1077,6 +1079,18 @@ module Stripe
              "stripe/events/v2_core_account_including_requirements_updated_event"
     autoload :V2CoreAccountLinkReturnedEvent, "stripe/events/v2_core_account_link_returned_event"
     autoload :V2CoreAccountLinkReturnedEventNotification, "stripe/events/v2_core_account_link_returned_event"
+    autoload :V2CoreAccountMergeCreatedEvent, "stripe/events/v2_core_account_merge_created_event"
+    autoload :V2CoreAccountMergeCreatedEventNotification, "stripe/events/v2_core_account_merge_created_event"
+    autoload :V2CoreAccountMergeFailedEvent, "stripe/events/v2_core_account_merge_failed_event"
+    autoload :V2CoreAccountMergeFailedEventNotification, "stripe/events/v2_core_account_merge_failed_event"
+    autoload :V2CoreAccountMergePendingEvent, "stripe/events/v2_core_account_merge_pending_event"
+    autoload :V2CoreAccountMergePendingEventNotification, "stripe/events/v2_core_account_merge_pending_event"
+    autoload :V2CoreAccountMergeRevertedEvent, "stripe/events/v2_core_account_merge_reverted_event"
+    autoload :V2CoreAccountMergeRevertedEventNotification, "stripe/events/v2_core_account_merge_reverted_event"
+    autoload :V2CoreAccountMergeSucceededEvent, "stripe/events/v2_core_account_merge_succeeded_event"
+    autoload :V2CoreAccountMergeSucceededEventNotification, "stripe/events/v2_core_account_merge_succeeded_event"
+    autoload :V2CoreAccountMergeUpdatedEvent, "stripe/events/v2_core_account_merge_updated_event"
+    autoload :V2CoreAccountMergeUpdatedEventNotification, "stripe/events/v2_core_account_merge_updated_event"
     autoload :V2CoreAccountPersonCreatedEvent, "stripe/events/v2_core_account_person_created_event"
     autoload :V2CoreAccountPersonCreatedEventNotification, "stripe/events/v2_core_account_person_created_event"
     autoload :V2CoreAccountPersonDeletedEvent, "stripe/events/v2_core_account_person_deleted_event"
@@ -1256,6 +1270,15 @@ module Stripe
     autoload :V2CoreVaultNetworkTokenSuspendedEvent, "stripe/events/v2_core_vault_network_token_suspended_event"
     autoload :V2CoreVaultNetworkTokenSuspendedEventNotification,
              "stripe/events/v2_core_vault_network_token_suspended_event"
+    autoload :V2CoreVaultOutboundRouteCreatedEvent, "stripe/events/v2_core_vault_outbound_route_created_event"
+    autoload :V2CoreVaultOutboundRouteCreatedEventNotification,
+             "stripe/events/v2_core_vault_outbound_route_created_event"
+    autoload :V2CoreVaultOutboundRouteDeletedEvent, "stripe/events/v2_core_vault_outbound_route_deleted_event"
+    autoload :V2CoreVaultOutboundRouteDeletedEventNotification,
+             "stripe/events/v2_core_vault_outbound_route_deleted_event"
+    autoload :V2CoreVaultOutboundRouteUpdatedEvent, "stripe/events/v2_core_vault_outbound_route_updated_event"
+    autoload :V2CoreVaultOutboundRouteUpdatedEventNotification,
+             "stripe/events/v2_core_vault_outbound_route_updated_event"
     autoload :V2DataQueryRunCreatedEvent, "stripe/events/v2_data_query_run_created_event"
     autoload :V2DataQueryRunCreatedEventNotification, "stripe/events/v2_data_query_run_created_event"
     autoload :V2DataQueryRunFailedEvent, "stripe/events/v2_data_query_run_failed_event"
@@ -2015,9 +2038,12 @@ module Stripe
       autoload :Account, "stripe/resources/v2/core/account"
       autoload :AccountEvaluation, "stripe/resources/v2/core/account_evaluation"
       autoload :AccountLink, "stripe/resources/v2/core/account_link"
+      autoload :AccountMerge, "stripe/resources/v2/core/account_merge"
       autoload :AccountPerson, "stripe/resources/v2/core/account_person"
       autoload :AccountPersonToken, "stripe/resources/v2/core/account_person_token"
       autoload :AccountSession, "stripe/resources/v2/core/account_session"
+      autoload :AccountTaxInformationRequirementsUpdateResult,
+               "stripe/resources/v2/core/account_tax_information_requirements_update_result"
       autoload :AccountToken, "stripe/resources/v2/core/account_token"
       autoload :ApprovalRequest, "stripe/resources/v2/core/approval_request"
       autoload :BatchJob, "stripe/resources/v2/core/batch_job"
@@ -2042,6 +2068,7 @@ module Stripe
       module Vault
         autoload :GbBankAccount, "stripe/resources/v2/core/vault/gb_bank_account"
         autoload :NetworkToken, "stripe/resources/v2/core/vault/network_token"
+        autoload :OutboundRoute, "stripe/resources/v2/core/vault/outbound_route"
         autoload :UsBankAccount, "stripe/resources/v2/core/vault/us_bank_account"
       end
     end
@@ -2306,6 +2333,8 @@ module Stripe
     stripe/resources/person
     stripe/resources/plan
     stripe/resources/price
+    stripe/resources/pricing_experiment
+    stripe/resources/pricing_experiment_assignment
     stripe/resources/privacy/redaction_job
     stripe/resources/privacy/redaction_job_validation_error
     stripe/resources/product
@@ -2424,9 +2453,11 @@ module Stripe
     stripe/resources/v2/core/account
     stripe/resources/v2/core/account_evaluation
     stripe/resources/v2/core/account_link
+    stripe/resources/v2/core/account_merge
     stripe/resources/v2/core/account_person
     stripe/resources/v2/core/account_person_token
     stripe/resources/v2/core/account_session
+    stripe/resources/v2/core/account_tax_information_requirements_update_result
     stripe/resources/v2/core/account_token
     stripe/resources/v2/core/approval_request
     stripe/resources/v2/core/batch_job
@@ -2440,6 +2471,7 @@ module Stripe
     stripe/resources/v2/core/health/alert_history_entry
     stripe/resources/v2/core/vault/gb_bank_account
     stripe/resources/v2/core/vault/network_token
+    stripe/resources/v2/core/vault/outbound_route
     stripe/resources/v2/core/vault/us_bank_account
     stripe/resources/v2/data/analytics/metric_query_result
     stripe/resources/v2/data/query_run
@@ -2861,6 +2893,12 @@ module Stripe
     stripe/events/v2_core_account_including_identity_updated_event
     stripe/events/v2_core_account_including_requirements_updated_event
     stripe/events/v2_core_account_link_returned_event
+    stripe/events/v2_core_account_merge_created_event
+    stripe/events/v2_core_account_merge_failed_event
+    stripe/events/v2_core_account_merge_pending_event
+    stripe/events/v2_core_account_merge_reverted_event
+    stripe/events/v2_core_account_merge_succeeded_event
+    stripe/events/v2_core_account_merge_updated_event
     stripe/events/v2_core_account_person_created_event
     stripe/events/v2_core_account_person_deleted_event
     stripe/events/v2_core_account_person_updated_event
@@ -2924,6 +2962,9 @@ module Stripe
     stripe/events/v2_core_vault_network_token_deactivated_event
     stripe/events/v2_core_vault_network_token_details_updated_event
     stripe/events/v2_core_vault_network_token_suspended_event
+    stripe/events/v2_core_vault_outbound_route_created_event
+    stripe/events/v2_core_vault_outbound_route_deleted_event
+    stripe/events/v2_core_vault_outbound_route_updated_event
     stripe/events/v2_data_query_run_created_event
     stripe/events/v2_data_query_run_failed_event
     stripe/events/v2_data_query_run_succeeded_event

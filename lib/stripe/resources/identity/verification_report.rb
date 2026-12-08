@@ -190,6 +190,8 @@ module Stripe
         attr_reader :observed_domain_tenure_days
         # The observed number of days the email address has existed.
         attr_reader :observed_email_tenure_days
+        # Whether ownership of the email address has been verified.
+        attr_reader :ownership_verified
         # Confidence that the provided phone matches the email records.
         attr_reader :phone_match_confidence
         # Status of this `email` check.
@@ -330,6 +332,8 @@ module Stripe
         attr_reader :name_match_confidence
         # The observed number of days the person has owned the phone number.
         attr_reader :observed_phone_tenure_days
+        # Whether ownership of the phone number has been verified.
+        attr_reader :ownership_verified
         # Phone to be verified.
         attr_reader :phone
         # Status of this `phone` check.
@@ -605,7 +609,7 @@ module Stripe
       attr_reader :id
       # Result from an id_number check
       attr_reader :id_number
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # String representing the object's type. Objects of the same type share the same value.
       attr_reader :object

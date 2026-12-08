@@ -508,6 +508,12 @@ module Stripe
         Events::V2CoreAccountIncludingRequirementsUpdatedEvent.lookup_type =>
         Events::V2CoreAccountIncludingRequirementsUpdatedEvent,
         Events::V2CoreAccountLinkReturnedEvent.lookup_type => Events::V2CoreAccountLinkReturnedEvent,
+        Events::V2CoreAccountMergeCreatedEvent.lookup_type => Events::V2CoreAccountMergeCreatedEvent,
+        Events::V2CoreAccountMergeFailedEvent.lookup_type => Events::V2CoreAccountMergeFailedEvent,
+        Events::V2CoreAccountMergePendingEvent.lookup_type => Events::V2CoreAccountMergePendingEvent,
+        Events::V2CoreAccountMergeRevertedEvent.lookup_type => Events::V2CoreAccountMergeRevertedEvent,
+        Events::V2CoreAccountMergeSucceededEvent.lookup_type => Events::V2CoreAccountMergeSucceededEvent,
+        Events::V2CoreAccountMergeUpdatedEvent.lookup_type => Events::V2CoreAccountMergeUpdatedEvent,
         Events::V2CoreAccountPersonCreatedEvent.lookup_type => Events::V2CoreAccountPersonCreatedEvent,
         Events::V2CoreAccountPersonDeletedEvent.lookup_type => Events::V2CoreAccountPersonDeletedEvent,
         Events::V2CoreAccountPersonUpdatedEvent.lookup_type => Events::V2CoreAccountPersonUpdatedEvent,
@@ -614,6 +620,12 @@ module Stripe
         Events::V2CoreVaultNetworkTokenDetailsUpdatedEvent,
         Events::V2CoreVaultNetworkTokenSuspendedEvent.lookup_type =>
         Events::V2CoreVaultNetworkTokenSuspendedEvent,
+        Events::V2CoreVaultOutboundRouteCreatedEvent.lookup_type =>
+        Events::V2CoreVaultOutboundRouteCreatedEvent,
+        Events::V2CoreVaultOutboundRouteDeletedEvent.lookup_type =>
+        Events::V2CoreVaultOutboundRouteDeletedEvent,
+        Events::V2CoreVaultOutboundRouteUpdatedEvent.lookup_type =>
+        Events::V2CoreVaultOutboundRouteUpdatedEvent,
         Events::V2DataQueryRunCreatedEvent.lookup_type => Events::V2DataQueryRunCreatedEvent,
         Events::V2DataQueryRunFailedEvent.lookup_type => Events::V2DataQueryRunFailedEvent,
         Events::V2DataQueryRunSucceededEvent.lookup_type => Events::V2DataQueryRunSucceededEvent,
@@ -1558,6 +1570,18 @@ module Stripe
         Events::V2CoreAccountIncludingRequirementsUpdatedEventNotification,
         Events::V2CoreAccountLinkReturnedEventNotification.lookup_type =>
         Events::V2CoreAccountLinkReturnedEventNotification,
+        Events::V2CoreAccountMergeCreatedEventNotification.lookup_type =>
+        Events::V2CoreAccountMergeCreatedEventNotification,
+        Events::V2CoreAccountMergeFailedEventNotification.lookup_type =>
+        Events::V2CoreAccountMergeFailedEventNotification,
+        Events::V2CoreAccountMergePendingEventNotification.lookup_type =>
+        Events::V2CoreAccountMergePendingEventNotification,
+        Events::V2CoreAccountMergeRevertedEventNotification.lookup_type =>
+        Events::V2CoreAccountMergeRevertedEventNotification,
+        Events::V2CoreAccountMergeSucceededEventNotification.lookup_type =>
+        Events::V2CoreAccountMergeSucceededEventNotification,
+        Events::V2CoreAccountMergeUpdatedEventNotification.lookup_type =>
+        Events::V2CoreAccountMergeUpdatedEventNotification,
         Events::V2CoreAccountPersonCreatedEventNotification.lookup_type =>
         Events::V2CoreAccountPersonCreatedEventNotification,
         Events::V2CoreAccountPersonDeletedEventNotification.lookup_type =>
@@ -1684,6 +1708,12 @@ module Stripe
         Events::V2CoreVaultNetworkTokenDetailsUpdatedEventNotification,
         Events::V2CoreVaultNetworkTokenSuspendedEventNotification.lookup_type =>
         Events::V2CoreVaultNetworkTokenSuspendedEventNotification,
+        Events::V2CoreVaultOutboundRouteCreatedEventNotification.lookup_type =>
+        Events::V2CoreVaultOutboundRouteCreatedEventNotification,
+        Events::V2CoreVaultOutboundRouteDeletedEventNotification.lookup_type =>
+        Events::V2CoreVaultOutboundRouteDeletedEventNotification,
+        Events::V2CoreVaultOutboundRouteUpdatedEventNotification.lookup_type =>
+        Events::V2CoreVaultOutboundRouteUpdatedEventNotification,
         Events::V2DataQueryRunCreatedEventNotification.lookup_type =>
         Events::V2DataQueryRunCreatedEventNotification,
         Events::V2DataQueryRunFailedEventNotification.lookup_type =>

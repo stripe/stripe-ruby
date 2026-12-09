@@ -5,10 +5,11 @@ module Stripe
   module V2
     module Core
       class AccountService < StripeService
-        attr_reader :persons, :person_tokens
+        attr_reader :merges, :persons, :person_tokens
 
         def initialize(requestor)
           super
+          @merges = Stripe::V2::Core::Accounts::MergeService.new(@requestor)
           @persons = Stripe::V2::Core::Accounts::PersonService.new(@requestor)
           @person_tokens = Stripe::V2::Core::Accounts::PersonTokenService.new(@requestor)
         end
@@ -106,6 +107,20 @@ module Stripe
           request(
             method: :post,
             path: format("/v2/core/accounts/%<id>s", { id: CGI.escape(id) }),
+            params: params,
+            opts: opts,
+            base_address: :api
+          )
+        end
+
+        # Updates W-8/W-9 collection enrollment for an Account with a recipient configuration.
+        # Requesting collection is not supported for Accounts with a merchant configuration.
+        #
+        # ** raises RateLimitError
+        def update_tax_information_requirements(id, params = {}, opts = {})
+          request(
+            method: :post,
+            path: format("/v2/core/accounts/%<id>s/update_tax_information_requirements", { id: CGI.escape(id) }),
             params: params,
             opts: opts,
             base_address: :api

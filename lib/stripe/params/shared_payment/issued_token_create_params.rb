@@ -70,6 +70,8 @@ module Stripe
       end
       # Specifies which fields in the response should be expanded.
       attr_accessor :expand
+      # The ID of an Issuing card (`ic_...`) associated with this SharedPaymentToken.
+      attr_accessor :issuing_card
       # The PaymentMethod that is going to be shared by the SharedPaymentIssuedToken.
       attr_accessor :payment_method
       # Referral fee details for this SharedPaymentToken.
@@ -89,6 +91,7 @@ module Stripe
 
       def initialize(
         expand: nil,
+        issuing_card: nil,
         payment_method: nil,
         referral_fee_details: nil,
         return_url: nil,
@@ -99,6 +102,7 @@ module Stripe
         use_stripe_sdk: nil
       )
         @expand = expand
+        @issuing_card = issuing_card
         @payment_method = payment_method
         @referral_fee_details = referral_fee_details
         @return_url = return_url

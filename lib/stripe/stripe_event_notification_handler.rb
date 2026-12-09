@@ -1486,6 +1486,30 @@ module Stripe
       register("v2.core.account_link.returned", &callback)
     end
 
+    def on_v2_core_account_merge_created(&callback)
+      register("v2.core.account_merge.created", &callback)
+    end
+
+    def on_v2_core_account_merge_failed(&callback)
+      register("v2.core.account_merge.failed", &callback)
+    end
+
+    def on_v2_core_account_merge_pending(&callback)
+      register("v2.core.account_merge.pending", &callback)
+    end
+
+    def on_v2_core_account_merge_reverted(&callback)
+      register("v2.core.account_merge.reverted", &callback)
+    end
+
+    def on_v2_core_account_merge_succeeded(&callback)
+      register("v2.core.account_merge.succeeded", &callback)
+    end
+
+    def on_v2_core_account_merge_updated(&callback)
+      register("v2.core.account_merge.updated", &callback)
+    end
+
     def on_v2_core_account_person_created(&callback)
       register("v2.core.account_person.created", &callback)
     end
@@ -1732,6 +1756,18 @@ module Stripe
 
     def on_v2_core_vault_network_token_suspended(&callback)
       register("v2.core.vault.network_token.suspended", &callback)
+    end
+
+    def on_v2_core_vault_outbound_route_created(&callback)
+      register("v2.core.vault.outbound_route.created", &callback)
+    end
+
+    def on_v2_core_vault_outbound_route_deleted(&callback)
+      register("v2.core.vault.outbound_route.deleted", &callback)
+    end
+
+    def on_v2_core_vault_outbound_route_updated(&callback)
+      register("v2.core.vault.outbound_route.updated", &callback)
     end
 
     def on_v2_data_query_run_created(&callback)

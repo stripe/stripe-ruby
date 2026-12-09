@@ -27,17 +27,17 @@ module Stripe
               def initialize(attested: nil); end
             end
             class PersonsProvided < ::Stripe::RequestParams
-              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
               sig { returns(T.nilable(T::Boolean)) }
               def directors; end
               sig { params(_directors: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
               def directors=(_directors); end
-              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
               sig { returns(T.nilable(T::Boolean)) }
               def executives; end
               sig { params(_executives: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
               def executives=(_executives); end
-              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
               sig { returns(T.nilable(T::Boolean)) }
               def owners; end
               sig { params(_owners: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }

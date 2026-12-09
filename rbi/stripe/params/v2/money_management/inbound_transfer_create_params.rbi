@@ -77,6 +77,13 @@ module Stripe
           params(_from: ::Stripe::V2::MoneyManagement::InboundTransferCreateParams::From).returns(::Stripe::V2::MoneyManagement::InboundTransferCreateParams::From)
          }
         def from=(_from); end
+        # Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+        sig { returns(T.nilable(T::Hash[String, String])) }
+        def metadata; end
+        sig {
+          params(_metadata: T.nilable(T::Hash[String, String])).returns(T.nilable(T::Hash[String, String]))
+         }
+        def metadata=(_metadata); end
         # Network-specific details for the InboundTransfer.
         sig {
           returns(T.nilable(::Stripe::V2::MoneyManagement::InboundTransferCreateParams::NetworkDetails))
@@ -100,12 +107,13 @@ module Stripe
          }
         def to=(_to); end
         sig {
-          params(amount: ::Stripe::V2::Amount, description: T.nilable(String), from: ::Stripe::V2::MoneyManagement::InboundTransferCreateParams::From, network_details: T.nilable(::Stripe::V2::MoneyManagement::InboundTransferCreateParams::NetworkDetails), statement_descriptor: T.nilable(String), to: ::Stripe::V2::MoneyManagement::InboundTransferCreateParams::To).void
+          params(amount: ::Stripe::V2::Amount, description: T.nilable(String), from: ::Stripe::V2::MoneyManagement::InboundTransferCreateParams::From, metadata: T.nilable(T::Hash[String, String]), network_details: T.nilable(::Stripe::V2::MoneyManagement::InboundTransferCreateParams::NetworkDetails), statement_descriptor: T.nilable(String), to: ::Stripe::V2::MoneyManagement::InboundTransferCreateParams::To).void
          }
         def initialize(
           amount: nil,
           description: nil,
           from: nil,
+          metadata: nil,
           network_details: nil,
           statement_descriptor: nil,
           to: nil

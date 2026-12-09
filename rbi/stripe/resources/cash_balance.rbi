@@ -28,7 +28,7 @@ module Stripe
     # The ID of an Account representing a customer whose cash balance this object represents.
     sig { returns(T.nilable(String)) }
     def customer_account; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.

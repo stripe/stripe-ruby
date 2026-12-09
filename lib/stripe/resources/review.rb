@@ -67,7 +67,7 @@ module Stripe
     attr_reader :ip_address
     # Information related to the location of the payment. Note that this information is an approximation and attempts to locate the nearest population center - it should not be used to determine a specific address.
     attr_reader :ip_address_location
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # String representing the object's type. Objects of the same type share the same value.
     attr_reader :object
@@ -77,6 +77,8 @@ module Stripe
     attr_reader :opened_reason
     # The PaymentIntent ID associated with this review, if one exists.
     attr_reader :payment_intent
+    # The PaymentRecord associated with the review, if any.
+    attr_reader :payment_record
     # The reason the review is currently open or closed. One of `rule`, `manual`, `approved`, `refunded`, `refunded_as_fraud`, `disputed`, `redacted`, `canceled`, `payment_never_settled`, or `acknowledged`.
     attr_reader :reason
     # Information related to the browsing session of the user who initiated the payment.

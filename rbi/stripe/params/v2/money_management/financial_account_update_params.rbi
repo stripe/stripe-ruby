@@ -9,12 +9,14 @@ module Stripe
         class FlowSettings < ::Stripe::RequestParams
           class ReceivedDebits < ::Stripe::RequestParams
             class Ach < ::Stripe::RequestParams
-              # Whether ACH received debits are enabled. Omit to preserve the current setting, which defaults to true. Other restrictions still apply.
+              # Whether ACH received debits are enabled. Omit to preserve the current setting, which defaults to true.
               sig { returns(T.nilable(T::Boolean)) }
               def enabled; end
               sig { params(_enabled: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
               def enabled=(_enabled); end
-              # Controls whether ACH debits without a matching active mandate are allowed or rejected.
+              # Whether ACH debits need a matching active SpendingMandate.
+              # If `required`, every non-micro deposit ACH debit without an active SpendingMandate is rejected.
+              # If `optional`, ACH debits are allowed with or without one.
               sig { returns(T.nilable(String)) }
               def mandate_behavior; end
               sig { params(_mandate_behavior: T.nilable(String)).returns(T.nilable(String)) }

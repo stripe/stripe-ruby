@@ -82,6 +82,7 @@ module Stripe
   autoload :PayoutService, "stripe/services/payout_service"
   autoload :PlanService, "stripe/services/plan_service"
   autoload :PriceService, "stripe/services/price_service"
+  autoload :PricingExperimentService, "stripe/services/pricing_experiment_service"
   autoload :PrivacyService, "stripe/services/privacy_service"
   autoload :ProductCatalogService, "stripe/services/product_catalog_service"
   autoload :ProductFeatureService, "stripe/services/product_feature_service"
@@ -464,6 +465,7 @@ module Stripe
       autoload :VaultService, "stripe/services/v2/core/vault_service"
 
       module Accounts
+        autoload :MergeService, "stripe/services/v2/core/accounts/merge_service"
         autoload :PersonService, "stripe/services/v2/core/accounts/person_service"
         autoload :PersonTokenService, "stripe/services/v2/core/accounts/person_token_service"
       end
@@ -479,6 +481,7 @@ module Stripe
       module Vault
         autoload :GbBankAccountService, "stripe/services/v2/core/vault/gb_bank_account_service"
         autoload :NetworkTokenService, "stripe/services/v2/core/vault/network_token_service"
+        autoload :OutboundRouteService, "stripe/services/v2/core/vault/outbound_route_service"
         autoload :UsBankAccountService, "stripe/services/v2/core/vault/us_bank_account_service"
       end
     end
@@ -773,6 +776,7 @@ module Stripe
     stripe/services/payout_service
     stripe/services/plan_service
     stripe/services/price_service
+    stripe/services/pricing_experiment_service
     stripe/services/privacy/redaction_job_service
     stripe/services/privacy/redaction_job_validation_error_service
     stripe/services/privacy_service
@@ -927,6 +931,7 @@ module Stripe
     stripe/services/v2/core/account_service
     stripe/services/v2/core/account_session_service
     stripe/services/v2/core/account_token_service
+    stripe/services/v2/core/accounts/merge_service
     stripe/services/v2/core/accounts/person_service
     stripe/services/v2/core/accounts/person_token_service
     stripe/services/v2/core/approval_request_service
@@ -942,6 +947,7 @@ module Stripe
     stripe/services/v2/core/health_service
     stripe/services/v2/core/vault/gb_bank_account_service
     stripe/services/v2/core/vault/network_token_service
+    stripe/services/v2/core/vault/outbound_route_service
     stripe/services/v2/core/vault/us_bank_account_service
     stripe/services/v2/core/vault_service
     stripe/services/v2/core_service

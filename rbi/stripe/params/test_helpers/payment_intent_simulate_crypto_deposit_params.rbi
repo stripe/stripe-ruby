@@ -25,7 +25,7 @@ module Stripe
       def token_currency; end
       sig { params(_token_currency: String).returns(String) }
       def token_currency=(_token_currency); end
-      # A testmode transaction hash that determines the outcome of the simulated deposit.
+      # A sandbox transaction hash that determines the outcome of the simulated deposit.
       sig { returns(String) }
       def transaction_hash; end
       sig { params(_transaction_hash: String).returns(String) }

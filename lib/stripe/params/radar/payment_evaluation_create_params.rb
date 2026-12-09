@@ -300,7 +300,7 @@ module Stripe
       attr_accessor :metadata
       # Details about the payment.
       attr_accessor :payment_details
-      # The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted, only `fraudulent_payment` is returned.
+      # The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted for a tokenized card payment, the default signals are `fraudulent_payment`, `fraudulent_dispute`, and `early_fraud_warning`.
       attr_accessor :requested_signals
 
       def initialize(

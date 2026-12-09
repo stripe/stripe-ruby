@@ -291,7 +291,7 @@ module Stripe
     # Attribute for field invoice_settings
     sig { returns(T.nilable(InvoiceSettings)) }
     def invoice_settings; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Advertising attribution information for this customer.

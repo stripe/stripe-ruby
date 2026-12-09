@@ -6676,7 +6676,7 @@ module Stripe
       attr_accessor :sequra
       # If this is a `sezzle` PaymentMethod, this sub-hash contains details about the Sezzle payment method options.
       attr_accessor :sezzle
-      # If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+      # If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
       attr_accessor :shopeepay
       # If this is a `sofort` PaymentMethod, this sub-hash contains details about the SOFORT payment method options.
       attr_accessor :sofort

@@ -352,7 +352,7 @@ module Stripe
       attr_reader :future_usage
       # Unique identifier for the object.
       attr_reader :id
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # Indicates whether this 3DS Authentication is being performed for a payment or non-payment use case.
       attr_reader :message_category

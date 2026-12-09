@@ -16,6 +16,18 @@ module Stripe
         end
       end
 
+      class AtmData < ::Stripe::RequestParams
+        # The ATM location to simulate, such as a street address or branch descriptor.
+        attr_accessor :location_descriptor
+        # The ATM institution or operator name, label, or identifier to simulate.
+        attr_accessor :name_descriptor
+
+        def initialize(location_descriptor: nil, name_descriptor: nil)
+          @location_descriptor = location_descriptor
+          @name_descriptor = name_descriptor
+        end
+      end
+
       class Fleet < ::Stripe::RequestParams
         class CardholderPromptData < ::Stripe::RequestParams
           # Driver ID.
@@ -398,6 +410,8 @@ module Stripe
       attr_accessor :amount
       # Detailed breakdown of amount components. These amounts are denominated in `currency` and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
       attr_accessor :amount_details
+      # Details about ATM activity to simulate. Only allowed when `merchant_data.category` is `automated_cash_disburse`.
+      attr_accessor :atm_data
       # How the card details were provided. Defaults to online.
       attr_accessor :authorization_method
       # Card associated with this authorization.
@@ -440,6 +454,7 @@ module Stripe
       def initialize(
         amount: nil,
         amount_details: nil,
+        atm_data: nil,
         authorization_method: nil,
         card: nil,
         currency: nil,
@@ -462,6 +477,7 @@ module Stripe
       )
         @amount = amount
         @amount_details = amount_details
+        @atm_data = atm_data
         @authorization_method = authorization_method
         @card = card
         @currency = currency

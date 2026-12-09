@@ -201,6 +201,41 @@ module Stripe
             @field_remappings = {}
           end
         end
+
+        class LatestTrackingEvent < ::Stripe::StripeObject
+          class Location < ::Stripe::StripeObject
+            # City of the carrier facility, when the carrier reports one.
+            attr_reader :city
+            # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+            attr_reader :country
+            # ZIP or postal code of the carrier facility. For `delivery_inferred`, the destination postal code.
+            attr_reader :postal_code
+            # State, county, province, or region of the carrier facility, when the carrier reports one.
+            attr_reader :state
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # What the carrier reported.
+          attr_reader :event_type
+          # Where the carrier reports the event occurred, when known.
+          attr_reader :location
+          # Time at which the carrier reports the event occurred.
+          attr_reader :occurred_at
+
+          def self.inner_class_types
+            @inner_class_types = { location: Location }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         # Attribute for field address
         attr_reader :address
         # Address validation details for the shipment.
@@ -215,6 +250,8 @@ module Stripe
         attr_reader :delivered_at
         # A unix timestamp representing a best estimate of when the card will be delivered.
         attr_reader :eta
+        # The most recent tracking event the carrier reported for the current shipment. Tracking events are observations reported by the carrier and do not change `status`.
+        attr_reader :latest_tracking_event
         # Recipient name.
         attr_reader :name
         # The phone number of the receiver of the shipment. Our courier partners will use this number to contact you in the event of card delivery issues. For individual shipments to the EU/UK, if this field is empty, we will provide them with the phone number provided when the cardholder was initially created.
@@ -239,6 +276,7 @@ module Stripe
             address: Address,
             address_validation: AddressValidation,
             customs: Customs,
+            latest_tracking_event: LatestTrackingEvent,
           }
         end
 
@@ -371,7 +409,7 @@ module Stripe
       attr_reader :latest_fraud_warning
       # Rules that control the lifecycle of this card, such as automatic cancellation. Refer to our [documentation](/issuing/controls/lifecycle-controls) for more details.
       attr_reader :lifecycle_controls
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
       attr_reader :metadata

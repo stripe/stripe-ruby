@@ -190,6 +190,43 @@ module Stripe
             @field_remappings = {}
           end
         end
+        class LatestTrackingEvent < ::Stripe::StripeObject
+          class Location < ::Stripe::StripeObject
+            # City of the carrier facility, when the carrier reports one.
+            sig { returns(T.nilable(String)) }
+            def city; end
+            # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+            sig { returns(String) }
+            def country; end
+            # ZIP or postal code of the carrier facility. For `delivery_inferred`, the destination postal code.
+            sig { returns(T.nilable(String)) }
+            def postal_code; end
+            # State, county, province, or region of the carrier facility, when the carrier reports one.
+            sig { returns(T.nilable(String)) }
+            def state; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # What the carrier reported.
+          sig { returns(String) }
+          def event_type; end
+          # Where the carrier reports the event occurred, when known.
+          sig { returns(T.nilable(Location)) }
+          def location; end
+          # Time at which the carrier reports the event occurred.
+          sig { returns(Integer) }
+          def occurred_at; end
+          def self.inner_class_types
+            @inner_class_types = {location: Location}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         # Attribute for field address
         sig { returns(Address) }
         def address; end
@@ -211,6 +248,9 @@ module Stripe
         # A unix timestamp representing a best estimate of when the card will be delivered.
         sig { returns(T.nilable(Integer)) }
         def eta; end
+        # The most recent tracking event the carrier reported for the current shipment. Tracking events are observations reported by the carrier and do not change `status`.
+        sig { returns(T.nilable(LatestTrackingEvent)) }
+        def latest_tracking_event; end
         # Recipient name.
         sig { returns(String) }
         def name; end
@@ -243,6 +283,7 @@ module Stripe
             address: Address,
             address_validation: AddressValidation,
             customs: Customs,
+            latest_tracking_event: LatestTrackingEvent,
           }
         end
         def self.field_remappings
@@ -396,7 +437,7 @@ module Stripe
       # Rules that control the lifecycle of this card, such as automatic cancellation. Refer to our [documentation](/issuing/controls/lifecycle-controls) for more details.
       sig { returns(T.nilable(LifecycleControls)) }
       def lifecycle_controls; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.

@@ -385,6 +385,21 @@ module Stripe
         end
       end
 
+      class ContractDetails < ::Stripe::StripeObject
+        # The reason the contract generated this invoice.
+        attr_reader :billing_reason
+        # The contract that generated this invoice
+        attr_reader :contract
+
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class QuoteDetails < ::Stripe::StripeObject
         # The quote that generated this invoice
         attr_reader :quote
@@ -448,6 +463,8 @@ module Stripe
       end
       # Details about the billing group that generated this invoice
       attr_reader :billing_group_details
+      # Details about the contract that generated this invoice
+      attr_reader :contract_details
       # Details about the quote that generated this invoice
       attr_reader :quote_details
       # Details about the schedule that generated this invoice
@@ -460,6 +477,7 @@ module Stripe
       def self.inner_class_types
         @inner_class_types = {
           billing_group_details: BillingGroupDetails,
+          contract_details: ContractDetails,
           quote_details: QuoteDetails,
           schedule_details: ScheduleDetails,
           subscription_details: SubscriptionDetails,
@@ -1299,7 +1317,7 @@ module Stripe
     attr_reader :latest_revision
     # The individual line items that make up the invoice. `lines` is sorted as follows: (1) pending invoice items (including prorations) in reverse chronological order, (2) subscription items in reverse chronological order, and (3) invoice items added after invoice creation in chronological order.
     attr_reader :lines
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Attribute for field managed_payments
     attr_reader :managed_payments

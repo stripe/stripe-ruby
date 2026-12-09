@@ -21,7 +21,7 @@ module Stripe
       attr_reader :end_time
       # Unique identifier for the object.
       attr_reader :id
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # The meter associated with this event summary.
       attr_reader :meter

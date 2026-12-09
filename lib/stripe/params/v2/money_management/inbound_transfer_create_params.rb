@@ -53,6 +53,8 @@ module Stripe
         attr_accessor :description
         # The verified bank account credential to debit for this InboundTransfer.
         attr_accessor :from
+        # Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+        attr_accessor :metadata
         # Network-specific details for the InboundTransfer.
         attr_accessor :network_details
         # An optional statement descriptor surfaced on the payer's bank statement. Max 10 characters.
@@ -65,6 +67,7 @@ module Stripe
           amount: nil,
           description: nil,
           from: nil,
+          metadata: nil,
           network_details: nil,
           statement_descriptor: nil,
           to: nil
@@ -72,6 +75,7 @@ module Stripe
           @amount = amount
           @description = description
           @from = from
+          @metadata = metadata
           @network_details = network_details
           @statement_descriptor = statement_descriptor
           @to = to

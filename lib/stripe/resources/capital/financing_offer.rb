@@ -88,6 +88,8 @@ module Stripe
       attr_reader :account
       # The time at which this financing offer was charged off, if applicable. Given in seconds since unix epoch.
       attr_reader :charged_off_at
+      # Two-letter ISO 3166-1 alpha-2 country code of the connected account when the financing offer was created.
+      attr_reader :country
       # Time at which the offer was created. Given in seconds since unix epoch.
       attr_reader :created
       # The type of disclaimer to use for a financing offer in user-facing surfaces. The corresponding disclaimer text to use for each disclaimer_variant value can be found in the [marketing docs](https://docs.stripe.com/capital/marketing).
@@ -100,7 +102,7 @@ module Stripe
       attr_reader :financing_type
       # A unique identifier for the financing object.
       attr_reader :id
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
       attr_reader :metadata

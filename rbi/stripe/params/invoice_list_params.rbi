@@ -66,6 +66,11 @@ module Stripe
     def collection_method; end
     sig { params(_collection_method: T.nilable(String)).returns(T.nilable(String)) }
     def collection_method=(_collection_method); end
+    # Only return invoices for the contract specified by this contract ID.
+    sig { returns(T.nilable(String)) }
+    def contract; end
+    sig { params(_contract: T.nilable(String)).returns(T.nilable(String)) }
+    def contract=(_contract); end
     # Only return invoices that were created during the given date interval.
     sig { returns(T.nilable(T.any(::Stripe::InvoiceListParams::Created, Integer))) }
     def created; end
@@ -121,11 +126,12 @@ module Stripe
     sig { params(_subscription: T.nilable(String)).returns(T.nilable(String)) }
     def subscription=(_subscription); end
     sig {
-      params(billing_group: T.nilable(String), collection_method: T.nilable(String), created: T.nilable(T.any(::Stripe::InvoiceListParams::Created, Integer)), customer: T.nilable(String), customer_account: T.nilable(String), due_date: T.nilable(T.any(::Stripe::InvoiceListParams::DueDate, Integer)), ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), starting_after: T.nilable(String), status: T.nilable(String), subscription: T.nilable(String)).void
+      params(billing_group: T.nilable(String), collection_method: T.nilable(String), contract: T.nilable(String), created: T.nilable(T.any(::Stripe::InvoiceListParams::Created, Integer)), customer: T.nilable(String), customer_account: T.nilable(String), due_date: T.nilable(T.any(::Stripe::InvoiceListParams::DueDate, Integer)), ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), starting_after: T.nilable(String), status: T.nilable(String), subscription: T.nilable(String)).void
      }
     def initialize(
       billing_group: nil,
       collection_method: nil,
+      contract: nil,
       created: nil,
       customer: nil,
       customer_account: nil,

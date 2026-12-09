@@ -48,6 +48,35 @@ module Stripe
     end
 
     class Parent < ::Stripe::StripeObject
+      class ContractDetails < ::Stripe::StripeObject
+        class Term < ::Stripe::StripeObject
+          # Whether the term supplies the source price or an applied override.
+          attr_reader :role
+          # The contract term applied to this item.
+          attr_reader :term
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # The contract that generated this invoice item
+        attr_reader :contract
+        # The saved source term followed by applied override terms, or null when references were not recorded.
+        attr_reader :terms
+
+        def self.inner_class_types
+          @inner_class_types = { terms: Term }
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class PricingPlanSubscriptionDetails < ::Stripe::StripeObject
         # The pricing plan subscription that manages this charge
         attr_reader :pricing_plan_subscription
@@ -107,6 +136,8 @@ module Stripe
           @field_remappings = {}
         end
       end
+      # Details about the contract that generated this invoice item
+      attr_reader :contract_details
       # Details about the pricing plan subscription that generated this invoice item
       attr_reader :pricing_plan_subscription_details
       # Details about the rate card subscription that generated this invoice item
@@ -120,6 +151,7 @@ module Stripe
 
       def self.inner_class_types
         @inner_class_types = {
+          contract_details: ContractDetails,
           pricing_plan_subscription_details: PricingPlanSubscriptionDetails,
           rate_card_subscription_details: RateCardSubscriptionDetails,
           schedule_details: ScheduleDetails,
@@ -331,7 +363,7 @@ module Stripe
     attr_reader :invoice
     # The rules that control when this invoice item is eligible for invoicing. All rules must be satisfied for the item to be invoiced.
     attr_reader :invoicing_rules
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Attribute for field managed_payments
     attr_reader :managed_payments

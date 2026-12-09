@@ -9128,6 +9128,53 @@ module Stripe
       account = client.v2.core.accounts.unreject("id_123")
       assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/core/accounts/id_123/unreject"
     end
+    should "Test v2 core account post 6 (service)" do
+      stub_request(
+        :post,
+        "#{Stripe::DEFAULT_API_BASE}/v2/core/accounts/id_123/update_tax_information_requirements"
+      ).to_return(
+        body: '{"object":"v2.core.account_tax_information_requirements_update_result","livemode":true,"success":true}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      account_tax_information_requirements_update_result = client.v2.core.accounts.update_tax_information_requirements("id_123")
+      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/core/accounts/id_123/update_tax_information_requirements"
+    end
+    should "Test v2 core accounts merge post (service)" do
+      stub_request(
+        :post,
+        "#{Stripe::DEFAULT_API_BASE}/v2/core/accounts/account_id_123/merges"
+      ).to_return(
+        body: '{"object":"v2.core.account_merge","account":"account","created":"1970-01-12T21:42:34.472Z","id":"obj_123","livemode":true,"populate_null_target_fields_from_source":true,"source":{"customer":"customer","type":"customer"},"status":"reverted"}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      account_merge = client.v2.core.accounts.merges.create(
+        "account_id_123",
+        {
+          source: {
+            customer: "customer",
+            type: "customer",
+          },
+        }
+      )
+      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/core/accounts/account_id_123/merges"
+    end
+    should "Test v2 core accounts merge get (service)" do
+      stub_request(
+        :get,
+        "#{Stripe::DEFAULT_API_BASE}/v2/core/accounts/account_id_123/merges/id_123"
+      ).to_return(
+        body: '{"object":"v2.core.account_merge","account":"account","created":"1970-01-12T21:42:34.472Z","id":"obj_123","livemode":true,"populate_null_target_fields_from_source":true,"source":{"customer":"customer","type":"customer"},"status":"reverted"}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      account_merge = client.v2.core.accounts.merges.retrieve("account_id_123", "id_123")
+      assert_requested :get, "#{Stripe::DEFAULT_API_BASE}/v2/core/accounts/account_id_123/merges/id_123"
+    end
     should "Test v2 core accounts person get (service)" do
       stub_request(
         :get,
@@ -9797,6 +9844,67 @@ module Stripe
 
       network_token = client.v2.core.vault.network_tokens.generate_cryptogram("id_123")
       assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/network_tokens/id_123/generate_cryptogram"
+    end
+    should "Test v2 core vault outbound route get (service)" do
+      stub_request(:get, "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/outbound_routes").to_return(
+        body: '{"data":[{"object":"v2.core.vault.outbound_route","content_type":"FORM_URLENCODED","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}],"next_page_url":null,"previous_page_url":null}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      outbound_routes = client.v2.core.vault.outbound_routes.list
+      assert_requested :get, "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/outbound_routes"
+    end
+    should "Test v2 core vault outbound route post (service)" do
+      stub_request(:post, "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/outbound_routes").to_return(
+        body: '{"object":"v2.core.vault.outbound_route","content_type":"FORM_URLENCODED","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      outbound_route = client.v2.core.vault.outbound_routes.create({
+        content_type: "FORM_URLENCODED",
+        host: "host",
+        name: "name",
+        operation: { type: "POST" },
+      })
+      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/outbound_routes"
+    end
+    should "Test v2 core vault outbound route delete (service)" do
+      stub_request(
+        :delete,
+        "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/outbound_routes/id_123"
+      ).to_return(body: '{"id":"abc_123","object":"some.object.tag"}', status: 200)
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      deleted = client.v2.core.vault.outbound_routes.delete("id_123")
+      assert_requested :delete, "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/outbound_routes/id_123"
+    end
+    should "Test v2 core vault outbound route get 2 (service)" do
+      stub_request(
+        :get,
+        "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/outbound_routes/id_123"
+      ).to_return(
+        body: '{"object":"v2.core.vault.outbound_route","content_type":"FORM_URLENCODED","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      outbound_route = client.v2.core.vault.outbound_routes.retrieve("id_123")
+      assert_requested :get, "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/outbound_routes/id_123"
+    end
+    should "Test v2 core vault outbound route post 2 (service)" do
+      stub_request(
+        :post,
+        "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/outbound_routes/id_123"
+      ).to_return(
+        body: '{"object":"v2.core.vault.outbound_route","content_type":"FORM_URLENCODED","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      outbound_route = client.v2.core.vault.outbound_routes.update("id_123")
+      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/outbound_routes/id_123"
     end
     should "Test v2 core vault us bank account get (service)" do
       stub_request(:get, "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/us_bank_accounts").to_return(

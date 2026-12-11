@@ -8,6 +8,8 @@ module Stripe
   # recover both a resource a call returns as well as a response object that
   # contains information on the HTTP call.
   class APIRequestor
+    StripeRequestMetrics = Stripe::StripeRequestMetrics
+
     # A set of all known thread contexts across all threads and a mutex to
     # synchronize global access to them.
     @thread_contexts_with_connection_managers = Set.new
@@ -46,6 +48,11 @@ module Stripe
     # include the API key held by the configuration.
     def inspect
       "#<#{self.class}:0x#{object_id.to_s(16)}>"
+    end
+
+    # Expose only the configuration's diagnostics, without transport state.
+    def as_json(*)
+      { "config" => @config.as_json }
     end
 
     # Implements custom encoding for YAML (Psych). Without it, Psych dumps
@@ -221,7 +228,7 @@ module Stripe
     def execute_request(method, path, base_address,
                         params: {}, opts: {}, usage: [])
       params = params.to_h if params.is_a?(RequestParams)
-      http_resp, req_opts = execute_request_internal(
+      http_resp, req_opts, record_metric = execute_request_internal(
         method, path, base_address, params, opts, usage
       )
       req_opts = RequestOptions.extract_opts_from_hash(req_opts)
@@ -229,7 +236,7 @@ module Stripe
       notice = http_resp["stripe-notice"]
       maybe_emit_stripe_notice(notice)
 
-      resp = interpret_response(http_resp)
+      resp = interpret_response(http_resp, record_metric)
 
       api_mode = Util.get_api_mode(path)
       Util.convert_to_stripe_object_with_params(resp.data, params, RequestOptions.persistable(req_opts), resp,
@@ -262,12 +269,12 @@ module Stripe
 
       params = params.to_h if params.is_a?(RequestParams)
 
-      http_resp, req_opts = execute_request_internal(
+      http_resp, req_opts, record_metric = execute_request_internal(
         method, path, base_address, params, opts, usage
       )
       req_opts = RequestOptions.extract_opts_from_hash(req_opts)
 
-      resp = interpret_response(http_resp)
+      resp = interpret_response(http_resp, record_metric)
 
       if Util.object_name_matches_class?(resp.data[:object], object.class)
         object.send(:initialize_from,
@@ -280,11 +287,16 @@ module Stripe
       end
     end
 
-    def interpret_response(http_resp)
+    # Parses a response body. `record_metric` is the callback returned by
+    # `execute_request_internal`; it is invoked here so that telemetry reflects
+    # whether the body was a valid response.
+    def interpret_response(http_resp, record_metric = nil)
       resp = StripeResponse.from_net_http(http_resp)
       store_last_response(resp)
+      record_metric&.call
       resp
     rescue JSON::ParserError
+      record_metric&.call(:invalid_response)
       raise general_api_error(http_resp.code.to_i, http_resp.body)
     end
 
@@ -561,8 +573,8 @@ module Stripe
           end
         end
 
-      http_resp =
-        execute_request_with_rescues(base_url, headers, api_mode, usage, context) do
+      http_resp, record_metric =
+        execute_request_with_rescues(base_url, headers, api_mode, usage, context, defer_metric: !block_given?) do
           self.class
               .default_connection_manager(config)
               .execute_request(method, url,
@@ -572,7 +584,7 @@ module Stripe
                                &response_block)
         end
 
-      [http_resp, opts]
+      [http_resp, opts, record_metric]
     end
 
     private def api_url(url, base_url)
@@ -642,16 +654,22 @@ module Stripe
       http_status >= 400
     end
 
-    private def execute_request_with_rescues(base_url, headers, api_mode, usage, context)
+    # Returns the response and, when `defer_metric` is set, a callback that
+    # records the telemetry for it. Deferring lets the caller report a body that
+    # turns out not to be valid JSON as an invalid response.
+    private def execute_request_with_rescues(base_url, headers, api_mode, usage, context, defer_metric: false)
       num_retries = 0
+      record_metric = nil
 
       begin
         request_start = nil
+        request_start_ms = nil
         user_data = nil
 
         log_request(context, num_retries)
         user_data = notify_request_begin(context)
 
+        request_start_ms = (Time.now.to_f * 1000).to_i
         request_start = Util.monotonic_time
         resp = yield
         request_duration = Util.monotonic_time - request_start
@@ -665,10 +683,12 @@ module Stripe
         notify_request_end(context, request_duration, http_status,
                            num_retries, user_data, resp, headers)
 
-        if config.enable_telemetry? && context.request_id
-          request_duration_ms = (request_duration * 1000).to_i
-          @last_request_metrics << StripeRequestMetrics.new(context.request_id, request_duration_ms, usage: usage)
+        outcome = { request_id: context.request_id, http_status: http_status,
+                    request_start_ms: request_start_ms, retry_count: num_retries, }
+        record_metric = lambda do |error = nil|
+          record_request_metrics(outcome.merge(error: error), request_duration, usage)
         end
+        record_metric.call unless defer_metric
 
       # We rescue all exceptions from a request so that we have an easy spot to
       # implement our retry logic across the board. We'll re-raise if it's a
@@ -699,6 +719,9 @@ module Stripe
           retry
         end
 
+        record_failed_request_metrics(e, error_context, request_start_ms, num_retries,
+                                      request_duration, usage)
+
         case e
         when Stripe::StripeError
           raise
@@ -712,7 +735,24 @@ module Stripe
         end
       end
 
-      resp
+      [resp, defer_metric ? record_metric : nil]
+    end
+
+    # Records telemetry for a request that failed terminally.
+    private def record_failed_request_metrics(error, context, request_start_ms, num_retries,
+                                              request_duration, usage)
+      outcome = RequestMetrics.failure_outcome(
+        error,
+        request_id: context.request_id, request_start_ms: request_start_ms,
+        retry_count: num_retries, network_errors: NETWORK_ERROR_MESSAGES_MAP.keys
+      )
+      record_request_metrics(outcome, request_duration, usage) if outcome
+    end
+
+    private def record_request_metrics(outcome, request_duration, usage)
+      return unless config.enable_telemetry?
+
+      RequestMetrics.record(@last_request_metrics, outcome, request_duration, usage)
     end
 
     private def notify_request_begin(context)
@@ -1218,31 +1258,6 @@ module Stripe
         ua[:ai_agent] = ai_agent unless ai_agent.empty?
 
         ua
-      end
-    end
-
-    # StripeRequestMetrics tracks metadata to be reported to stripe for metrics
-    # collection
-    class StripeRequestMetrics
-      # The Stripe request ID of the response.
-      attr_accessor :request_id
-
-      # Request duration in milliseconds
-      attr_accessor :request_duration_ms
-
-      # list of names of tracked behaviors associated with this request
-      attr_accessor :usage
-
-      def initialize(request_id, request_duration_ms, usage: [])
-        self.request_id = request_id
-        self.request_duration_ms = request_duration_ms
-        self.usage = usage
-      end
-
-      def payload
-        ret = { request_id: request_id, request_duration_ms: request_duration_ms }
-        ret[:usage] = usage if !usage.nil? && !usage.empty?
-        ret
       end
     end
   end

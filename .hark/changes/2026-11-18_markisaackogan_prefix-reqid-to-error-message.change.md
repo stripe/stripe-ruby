@@ -1,5 +1,5 @@
 ---
-title: Prefix request ID to the error message as `[req_xxx]` if a request ID exists
+title: Format request ID in `StripeError#to_s` as `[req_xxx]`
 ---
 
-`StripeError#message` is now the same as `StripeError#to_s`, and returns `(Status N) [req_xxx] message` (the status and request ID are included only when present). Previously `#message` returned the raw message, and `#to_s` returned `(Status N) (Request req_xxx) message`.
+`StripeError#to_s` now formats the request ID as `[req_xxx]` instead of `(Request req_xxx)`, e.g. `(Status 404) [req_xxx] message`.

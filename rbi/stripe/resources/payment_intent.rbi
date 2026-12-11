@@ -5504,6 +5504,20 @@ module Stripe
         end
       end
       class Vipps < ::Stripe::StripeObject
+        class MandateOptions < ::Stripe::StripeObject
+          # HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+          sig { returns(T.nilable(String)) }
+          def management_url; end
+          # Product name displayed when the customer approves the agreement.
+          sig { returns(T.nilable(String)) }
+          def product_name; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class PaymentDetails < ::Stripe::StripeObject
           class MoneyServices < ::Stripe::StripeObject
             class AccountFunding < ::Stripe::StripeObject
@@ -5540,6 +5554,9 @@ module Stripe
         # Controls when the funds will be captured from the customer's account.
         sig { returns(T.nilable(String)) }
         def capture_method; end
+        # Attribute for field mandate_options
+        sig { returns(T.nilable(MandateOptions)) }
+        def mandate_options; end
         # Attribute for field payment_details
         sig { returns(T.nilable(PaymentDetails)) }
         def payment_details; end
@@ -5556,7 +5573,7 @@ module Stripe
         sig { returns(T.nilable(String)) }
         def setup_future_usage; end
         def self.inner_class_types
-          @inner_class_types = {payment_details: PaymentDetails}
+          @inner_class_types = {mandate_options: MandateOptions, payment_details: PaymentDetails}
         end
         def self.field_remappings
           @field_remappings = {}
@@ -5977,17 +5994,6 @@ module Stripe
         @field_remappings = {}
       end
     end
-    class RadarOptions < ::Stripe::StripeObject
-      # The value you provided for whether this transaction starts a free trial. This field is omitted if you haven't explicitly set it.
-      sig { returns(T.nilable(T::Boolean)) }
-      def is_free_trial_transaction; end
-      def self.inner_class_types
-        @inner_class_types = {}
-      end
-      def self.field_remappings
-        @field_remappings = {}
-      end
-    end
     class Redaction < ::Stripe::StripeObject
       # Indicates whether this object and its related objects have been redacted or not.
       sig { returns(String) }
@@ -6232,9 +6238,6 @@ module Stripe
     # If present, this property tells you about the processing state of the payment.
     sig { returns(T.nilable(Processing)) }
     def processing; end
-    # Options to configure Radar.
-    sig { returns(T.nilable(RadarOptions)) }
-    def radar_options; end
     # Email address that the receipt for the resulting payment will be sent to. If `receipt_email` is specified for a payment in live mode, a receipt will be sent regardless of your [email settings](https://dashboard.stripe.com/account/emails).
     sig { returns(T.nilable(String)) }
     def receipt_email; end

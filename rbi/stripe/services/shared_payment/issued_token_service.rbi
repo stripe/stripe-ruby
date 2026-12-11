@@ -5,7 +5,7 @@
 module Stripe
   module SharedPayment
     class IssuedTokenService < StripeService
-      # Creates a new SharedPaymentIssuedToken object
+      # Creates a SharedPaymentIssuedToken.
       sig {
         params(params: T.any(::Stripe::SharedPayment::IssuedTokenCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::SharedPayment::IssuedToken)
        }

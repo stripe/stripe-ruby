@@ -637,6 +637,18 @@ module Stripe
           end
         end
         class NetworkToken < ::Stripe::StripeObject
+          # Two-digit number representing the network token's expiration month.
+          sig { returns(T.nilable(Integer)) }
+          def exp_month; end
+          # Four-digit number representing the network token's expiration year.
+          sig { returns(T.nilable(Integer)) }
+          def exp_year; end
+          # Uniquely identifies this particular network token number.
+          sig { returns(T.nilable(String)) }
+          def fingerprint; end
+          # The last four digits of the network token.
+          sig { returns(T.nilable(String)) }
+          def last4; end
           # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
           sig { returns(T::Boolean) }
           def used; end
@@ -766,6 +778,18 @@ module Stripe
                   end
                 end
                 class NetworkToken < ::Stripe::StripeObject
+                  # Two-digit number representing the network token's expiration month.
+                  sig { returns(T.nilable(Integer)) }
+                  def exp_month; end
+                  # Four-digit number representing the network token's expiration year.
+                  sig { returns(T.nilable(Integer)) }
+                  def exp_year; end
+                  # Uniquely identifies this particular network token number.
+                  sig { returns(T.nilable(String)) }
+                  def fingerprint; end
+                  # The last four digits of the network token.
+                  sig { returns(T.nilable(String)) }
+                  def last4; end
                   # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
                   sig { returns(T::Boolean) }
                   def used; end
@@ -2007,6 +2031,18 @@ module Stripe
               end
             end
             class NetworkToken < ::Stripe::StripeObject
+              # Two-digit number representing the network token's expiration month.
+              sig { returns(T.nilable(Integer)) }
+              def exp_month; end
+              # Four-digit number representing the network token's expiration year.
+              sig { returns(T.nilable(Integer)) }
+              def exp_year; end
+              # Uniquely identifies this particular network token number.
+              sig { returns(T.nilable(String)) }
+              def fingerprint; end
+              # The last four digits of the network token.
+              sig { returns(T.nilable(String)) }
+              def last4; end
               # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
               sig { returns(T::Boolean) }
               def used; end

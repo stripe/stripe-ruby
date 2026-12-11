@@ -56,7 +56,7 @@ module Stripe
           # The FinancialAccount ID.
           sig { returns(String) }
           def id; end
-          # The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
+          # The rails used to move the funds. A FinancialAccount can only move funds over `stripe`.
           sig { returns(String) }
           def network; end
           def self.inner_class_types

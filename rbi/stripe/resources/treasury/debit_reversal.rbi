@@ -20,7 +20,7 @@ module Stripe
         end
       end
       class StatusTransitions < ::Stripe::StripeObject
-        # Timestamp describing when the DebitReversal changed status to `completed`.
+        # Timestamp describing when the DebitReversal reached its final status.
         sig { returns(T.nilable(Integer)) }
         def completed_at; end
         def self.inner_class_types

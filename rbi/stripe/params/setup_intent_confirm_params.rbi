@@ -1472,6 +1472,37 @@ module Stripe
             supported_types: nil
           ); end
         end
+        class NetworkToken < ::Stripe::RequestParams
+          # The cryptogram, also known as the "token authentication verification value" (TAVV).
+          # This value is base64-encoded and is retrieved from your Token Service
+          # Provider.
+          sig { returns(String) }
+          def cryptogram; end
+          sig { params(_cryptogram: String).returns(String) }
+          def cryptogram=(_cryptogram); end
+          # The dynamic CVC (dCVC) for an externally provisioned American Express or
+          # Discover network token. This is a 3 to 6 digit one-time value retrieved from
+          # your Token Service Provider, and is the credential those networks use in
+          # place of a cryptogram. It is not the card's CVC.
+          sig { returns(T.nilable(String)) }
+          def dynamic_cvc; end
+          sig { params(_dynamic_cvc: T.nilable(String)).returns(T.nilable(String)) }
+          def dynamic_cvc=(_dynamic_cvc); end
+          # The Electronic Commerce Indicator (ECI) is returned by your Token Service
+          # Provider along with a cryptogram for some networks. Please note that if
+          # used alongside 3-D Secure, this ECI should still be the ECI returned by
+          # your Token Service Provider.
+          sig { returns(T.nilable(String)) }
+          def electronic_commerce_indicator; end
+          sig {
+            params(_electronic_commerce_indicator: T.nilable(String)).returns(T.nilable(String))
+           }
+          def electronic_commerce_indicator=(_electronic_commerce_indicator); end
+          sig {
+            params(cryptogram: String, dynamic_cvc: T.nilable(String), electronic_commerce_indicator: T.nilable(String)).void
+           }
+          def initialize(cryptogram: nil, dynamic_cvc: nil, electronic_commerce_indicator: nil); end
+        end
         class ThreeDSecure < ::Stripe::RequestParams
           class NetworkOptions < ::Stripe::RequestParams
             class CartesBancaires < ::Stripe::RequestParams
@@ -1600,6 +1631,15 @@ module Stripe
         def network; end
         sig { params(_network: T.nilable(String)).returns(T.nilable(String)) }
         def network=(_network); end
+        # Network Token specific transaction options.
+        sig {
+          returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Card::NetworkToken))
+         }
+        def network_token; end
+        sig {
+          params(_network_token: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Card::NetworkToken)).returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Card::NetworkToken))
+         }
+        def network_token=(_network_token); end
         # We strongly recommend that you rely on our SCA Engine to automatically prompt your customers for authentication based on risk level and [other requirements](https://docs.stripe.com/strong-customer-authentication). However, if you wish to request 3D Secure based on logic from your own fraud engine, provide this option. If not provided, this value defaults to `automatic`. Read our guide on [manually requesting 3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow#manual-three-ds) for more information on how this configuration interacts with Radar and our SCA Engine.
         sig { returns(T.nilable(String)) }
         def request_three_d_secure; end
@@ -1621,12 +1661,13 @@ module Stripe
          }
         def three_d_secure=(_three_d_secure); end
         sig {
-          params(mandate_options: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Card::MandateOptions), moto: T.nilable(T::Boolean), network: T.nilable(String), request_three_d_secure: T.nilable(String), setup_credential_usage: T.nilable(String), three_d_secure: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Card::ThreeDSecure)).void
+          params(mandate_options: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Card::MandateOptions), moto: T.nilable(T::Boolean), network: T.nilable(String), network_token: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Card::NetworkToken), request_three_d_secure: T.nilable(String), setup_credential_usage: T.nilable(String), three_d_secure: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Card::ThreeDSecure)).void
          }
         def initialize(
           mandate_options: nil,
           moto: nil,
           network: nil,
+          network_token: nil,
           request_three_d_secure: nil,
           setup_credential_usage: nil,
           three_d_secure: nil
@@ -2169,6 +2210,42 @@ module Stripe
           verification_method: nil
         ); end
       end
+      class Vipps < ::Stripe::RequestParams
+        class MandateOptions < ::Stripe::RequestParams
+          # Three-letter ISO currency code for the agreement, in lowercase.
+          sig { returns(T.nilable(String)) }
+          def currency; end
+          sig { params(_currency: T.nilable(String)).returns(T.nilable(String)) }
+          def currency=(_currency); end
+          # HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+          sig { returns(T.nilable(String)) }
+          def management_url; end
+          sig { params(_management_url: T.nilable(String)).returns(T.nilable(String)) }
+          def management_url=(_management_url); end
+          # Product name displayed when the customer approves the agreement.
+          sig { returns(T.nilable(String)) }
+          def product_name; end
+          sig { params(_product_name: T.nilable(String)).returns(T.nilable(String)) }
+          def product_name=(_product_name); end
+          sig {
+            params(currency: T.nilable(String), management_url: T.nilable(String), product_name: T.nilable(String)).void
+           }
+          def initialize(currency: nil, management_url: nil, product_name: nil); end
+        end
+        # Details of the Vipps agreement to create.
+        sig {
+          returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Vipps::MandateOptions))
+         }
+        def mandate_options; end
+        sig {
+          params(_mandate_options: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Vipps::MandateOptions)).returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Vipps::MandateOptions))
+         }
+        def mandate_options=(_mandate_options); end
+        sig {
+          params(mandate_options: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Vipps::MandateOptions)).void
+         }
+        def initialize(mandate_options: nil); end
+      end
       # If this is a `acss_debit` SetupIntent, this sub-hash contains details about the ACSS Debit payment method options.
       sig {
         returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::AcssDebit))
@@ -2295,8 +2372,15 @@ module Stripe
         params(_us_bank_account: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::UsBankAccount)).returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::UsBankAccount))
        }
       def us_bank_account=(_us_bank_account); end
+      # Details of the Vipps agreement to create.
+      sig { returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Vipps)) }
+      def vipps; end
       sig {
-        params(acss_debit: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::AcssDebit), amazon_pay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::AmazonPay), bacs_debit: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::BacsDebit), bizum: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Bizum), blik: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Blik), card: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Card), card_present: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::CardPresent), klarna: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Klarna), link: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Link), paypal: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Paypal), payto: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Payto), pix: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Pix), sepa_debit: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::SepaDebit), stripe_balance: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::StripeBalance), upi: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Upi), us_bank_account: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::UsBankAccount)).void
+        params(_vipps: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Vipps)).returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Vipps))
+       }
+      def vipps=(_vipps); end
+      sig {
+        params(acss_debit: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::AcssDebit), amazon_pay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::AmazonPay), bacs_debit: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::BacsDebit), bizum: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Bizum), blik: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Blik), card: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Card), card_present: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::CardPresent), klarna: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Klarna), link: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Link), paypal: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Paypal), payto: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Payto), pix: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Pix), sepa_debit: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::SepaDebit), stripe_balance: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::StripeBalance), upi: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Upi), us_bank_account: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::UsBankAccount), vipps: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions::Vipps)).void
        }
       def initialize(
         acss_debit: nil,
@@ -2314,26 +2398,27 @@ module Stripe
         sepa_debit: nil,
         stripe_balance: nil,
         upi: nil,
-        us_bank_account: nil
+        us_bank_account: nil,
+        vipps: nil
       ); end
     end
     class RadarOptions < ::Stripe::RequestParams
       # Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+      sig { returns(T.nilable(T::Boolean)) }
+      def is_free_trial; end
+      sig { params(_is_free_trial: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
+      def is_free_trial=(_is_free_trial); end
+      # Deprecated. Use `is_free_trial` instead, which takes precedence when both are provided.
       sig { returns(T.nilable(T::Boolean)) }
       def is_free_trial_transaction; end
       sig {
         params(_is_free_trial_transaction: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean))
        }
       def is_free_trial_transaction=(_is_free_trial_transaction); end
-      # A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
-      sig { returns(T.nilable(String)) }
-      def session; end
-      sig { params(_session: T.nilable(String)).returns(T.nilable(String)) }
-      def session=(_session); end
       sig {
-        params(is_free_trial_transaction: T.nilable(T::Boolean), session: T.nilable(String)).void
+        params(is_free_trial: T.nilable(T::Boolean), is_free_trial_transaction: T.nilable(T::Boolean)).void
        }
-      def initialize(is_free_trial_transaction: nil, session: nil); end
+      def initialize(is_free_trial: nil, is_free_trial_transaction: nil); end
     end
     class SetupDetails < ::Stripe::RequestParams
       class Benefit < ::Stripe::RequestParams

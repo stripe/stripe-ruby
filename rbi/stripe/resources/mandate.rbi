@@ -434,6 +434,20 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class Vipps < ::Stripe::StripeObject
+        # HTTPS URL where the customer can manage the agreement.
+        sig { returns(T.nilable(String)) }
+        def management_url; end
+        # Product name displayed when the customer approved the agreement.
+        sig { returns(String) }
+        def product_name; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       # Attribute for field acss_debit
       sig { returns(T.nilable(AcssDebit)) }
       def acss_debit; end
@@ -518,6 +532,9 @@ module Stripe
       # Attribute for field us_bank_account
       sig { returns(T.nilable(UsBankAccount)) }
       def us_bank_account; end
+      # Attribute for field vipps
+      sig { returns(T.nilable(Vipps)) }
+      def vipps; end
       def self.inner_class_types
         @inner_class_types = {
           acss_debit: AcssDebit,
@@ -547,6 +564,7 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
         }
       end
       def self.field_remappings

@@ -1963,6 +1963,8 @@ module Stripe
   module Terminal
     autoload :Configuration, "stripe/resources/terminal/configuration"
     autoload :ConnectionToken, "stripe/resources/terminal/connection_token"
+    autoload :DeployPlan, "stripe/resources/terminal/deploy_plan"
+    autoload :DeviceAssetVersion, "stripe/resources/terminal/device_asset_version"
     autoload :Location, "stripe/resources/terminal/location"
     autoload :OnboardingLink, "stripe/resources/terminal/onboarding_link"
     autoload :Reader, "stripe/resources/terminal/reader"
@@ -2395,6 +2397,8 @@ module Stripe
     stripe/resources/tax_rate
     stripe/resources/terminal/configuration
     stripe/resources/terminal/connection_token
+    stripe/resources/terminal/deploy_plan
+    stripe/resources/terminal/device_asset_version
     stripe/resources/terminal/location
     stripe/resources/terminal/onboarding_link
     stripe/resources/terminal/reader

@@ -157,7 +157,7 @@ module Stripe
       def object; end
       # Redirect your users to the URL for a prebuilt frontend integration of the crypto onramp on the standalone hosted onramp.
       #
-      # Related guide: [Mint a session with a redirect url](https://docs.stripe.com/crypto/standalone-hosted-onramp#mint-a-session-with-a-redirect-url)
+      # Related guide: [Mint a session with a redirect URL](https://docs.stripe.com/crypto/onramp/stripe-hosted#mint-session-redirect-url)
       sig { returns(T.nilable(String)) }
       def redirect_url; end
       # The status of the Onramp Session. One of = `{initialized, rejected, requires_payment, fulfillment_processing, fulfillment_complete}`

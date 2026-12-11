@@ -636,6 +636,14 @@ module Stripe
         end
 
         class NetworkToken < ::Stripe::StripeObject
+          # Two-digit number representing the network token's expiration month.
+          attr_reader :exp_month
+          # Four-digit number representing the network token's expiration year.
+          attr_reader :exp_year
+          # Uniquely identifies this particular network token number.
+          attr_reader :fingerprint
+          # The last four digits of the network token.
+          attr_reader :last4
           # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
           attr_reader :used
 
@@ -773,6 +781,14 @@ module Stripe
                 end
 
                 class NetworkToken < ::Stripe::StripeObject
+                  # Two-digit number representing the network token's expiration month.
+                  attr_reader :exp_month
+                  # Four-digit number representing the network token's expiration year.
+                  attr_reader :exp_year
+                  # Uniquely identifies this particular network token number.
+                  attr_reader :fingerprint
+                  # The last four digits of the network token.
+                  attr_reader :last4
                   # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
                   attr_reader :used
 
@@ -1882,6 +1898,14 @@ module Stripe
             end
 
             class NetworkToken < ::Stripe::StripeObject
+              # Two-digit number representing the network token's expiration month.
+              attr_reader :exp_month
+              # Four-digit number representing the network token's expiration year.
+              attr_reader :exp_year
+              # Uniquely identifies this particular network token number.
+              attr_reader :fingerprint
+              # The last four digits of the network token.
+              attr_reader :last4
               # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
               attr_reader :used
 

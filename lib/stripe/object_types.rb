@@ -205,6 +205,8 @@ module Stripe
         TaxRate.object_name => TaxRate,
         Terminal::Configuration.object_name => Terminal::Configuration,
         Terminal::ConnectionToken.object_name => Terminal::ConnectionToken,
+        Terminal::DeployPlan.object_name => Terminal::DeployPlan,
+        Terminal::DeviceAssetVersion.object_name => Terminal::DeviceAssetVersion,
         Terminal::Location.object_name => Terminal::Location,
         Terminal::OnboardingLink.object_name => Terminal::OnboardingLink,
         Terminal::Reader.object_name => Terminal::Reader,

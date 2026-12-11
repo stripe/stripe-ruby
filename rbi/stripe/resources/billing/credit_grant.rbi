@@ -59,7 +59,7 @@ module Stripe
           # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
           sig { returns(String) }
           def currency; end
-          # A positive integer representing the amount.
+          # A non-negative integer representing the amount.
           sig { returns(Integer) }
           def value; end
           def self.inner_class_types

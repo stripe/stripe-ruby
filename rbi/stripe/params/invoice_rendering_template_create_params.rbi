@@ -86,6 +86,71 @@ module Stripe
          }
         def initialize(blocks: nil); end
       end
+      class LineItems < ::Stripe::RequestParams
+        class Column < ::Stripe::RequestParams
+          class CustomPlainTextCel < ::Stripe::RequestParams
+            # A CEL expression that takes an invoice line item and returns a string. Maximum 1,024 characters. Required for a new custom column.
+            sig { returns(String) }
+            def cel_expression; end
+            sig { params(_cel_expression: String).returns(String) }
+            def cel_expression=(_cel_expression); end
+            sig { params(cel_expression: String).void }
+            def initialize(cel_expression: nil); end
+          end
+          # Configuration for a custom column. Rejected for standard columns.
+          sig {
+            returns(T.nilable(::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::LineItems::Column::CustomPlainTextCel))
+           }
+          def custom_plain_text_cel; end
+          sig {
+            params(_custom_plain_text_cel: T.nilable(::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::LineItems::Column::CustomPlainTextCel)).returns(T.nilable(::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::LineItems::Column::CustomPlainTextCel))
+           }
+          def custom_plain_text_cel=(_custom_plain_text_cel); end
+          # A unique key within this template's columns. Generated when omitted. Maximum 100 ASCII letters, digits, underscores, or hyphens.
+          sig { returns(T.nilable(String)) }
+          def key; end
+          sig { params(_key: T.nilable(String)).returns(T.nilable(String)) }
+          def key=(_key); end
+          # The column heading. Standard columns use the localized default heading when empty. Omission preserves an existing column's label. Custom columns require a nonempty label.
+          sig { returns(T.nilable(String)) }
+          def label; end
+          sig { params(_label: T.nilable(String)).returns(T.nilable(String)) }
+          def label=(_label); end
+          # The standard column to display, or custom_plain_text_cel for a CEL column.
+          sig { returns(String) }
+          def type; end
+          sig { params(_type: String).returns(String) }
+          def type=(_type); end
+          # Tax defaults to auto, following invoice tax-display rules, and can be overridden with visible or hidden. Other columns default to visible and support visible or hidden. Omission preserves an existing column's visibility.
+          sig { returns(T.nilable(String)) }
+          def visibility; end
+          sig { params(_visibility: T.nilable(String)).returns(T.nilable(String)) }
+          def visibility=(_visibility); end
+          sig {
+            params(custom_plain_text_cel: T.nilable(::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::LineItems::Column::CustomPlainTextCel), key: T.nilable(String), label: T.nilable(String), type: String, visibility: T.nilable(String)).void
+           }
+          def initialize(
+            custom_plain_text_cel: nil,
+            key: nil,
+            label: nil,
+            type: nil,
+            visibility: nil
+          ); end
+        end
+        # An ordered list of up to ten columns, including description, quantity, unit_price, tax, and amount exactly once each. Omit for the default table. Empty strings and empty lists are rejected.
+        sig {
+          returns(T.nilable(T::Array[::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::LineItems::Column]))
+         }
+        def columns; end
+        sig {
+          params(_columns: T.nilable(T::Array[::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::LineItems::Column])).returns(T.nilable(T::Array[::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::LineItems::Column]))
+         }
+        def columns=(_columns); end
+        sig {
+          params(columns: T.nilable(T::Array[::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::LineItems::Column])).void
+         }
+        def initialize(columns: nil); end
+      end
       # Rendering settings for the invoice PDF.
       sig {
         returns(T.nilable(::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::InvoicePdf))
@@ -95,10 +160,19 @@ module Stripe
         params(_invoice_pdf: T.nilable(::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::InvoicePdf)).returns(T.nilable(::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::InvoicePdf))
        }
       def invoice_pdf=(_invoice_pdf); end
+      # Rendering settings for invoice line items.
       sig {
-        params(invoice_pdf: T.nilable(::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::InvoicePdf)).void
+        returns(T.nilable(::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::LineItems))
        }
-      def initialize(invoice_pdf: nil); end
+      def line_items; end
+      sig {
+        params(_line_items: T.nilable(::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::LineItems)).returns(T.nilable(::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::LineItems))
+       }
+      def line_items=(_line_items); end
+      sig {
+        params(invoice_pdf: T.nilable(::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::InvoicePdf), line_items: T.nilable(::Stripe::InvoiceRenderingTemplateCreateParams::RenderingSettings::LineItems)).void
+       }
+      def initialize(invoice_pdf: nil, line_items: nil); end
     end
     class SummaryItemPolicy < ::Stripe::RequestParams
       # Controls how each summary group is rendered on the invoice. `all` displays the summary line item, its constituent line items, and a group subtotal. `none` displays only the summary line item. Defaults to `all`.

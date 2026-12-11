@@ -168,6 +168,32 @@ module Stripe
         @field_remappings = {}
       end
     end
+    class FailureDetails < ::Stripe::StripeObject
+      # For some errors that could be handled programmatically, a short string indicating the [error code](https://docs.stripe.com/error-codes) reported.
+      sig { returns(T.nilable(String)) }
+      def code; end
+      # The normalized Stripe [decline code](https://docs.stripe.com/declines/codes) for the failure, if available. Adds detail to `code`, which is the main reason for the failure. Mostly present for card declines.
+      sig { returns(T.nilable(String)) }
+      def decline_code; end
+      # A human-readable message providing more details about the error. For card errors, these messages can be shown to your users.
+      sig { returns(T.nilable(String)) }
+      def message; end
+      # The raw decline code reported by the processor.
+      sig { returns(T.nilable(String)) }
+      def processor_decline_code; end
+      # The raw message reported by the processor.
+      sig { returns(T.nilable(String)) }
+      def processor_message; end
+      # The type of failure that occurred
+      sig { returns(T.nilable(String)) }
+      def type; end
+      def self.inner_class_types
+        @inner_class_types = {}
+      end
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
     class PaymentMethodDetails < ::Stripe::StripeObject
       class AchCreditTransfer < ::Stripe::StripeObject
         # Account number to transfer funds to.
@@ -2964,6 +2990,9 @@ module Stripe
     # Summary information about disputes associated with this Payment Attempt Record.
     sig { returns(T.nilable(DisputeDetails)) }
     def dispute_details; end
+    # Information about why this payment attempt failed.
+    sig { returns(T.nilable(FailureDetails)) }
+    def failure_details; end
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end

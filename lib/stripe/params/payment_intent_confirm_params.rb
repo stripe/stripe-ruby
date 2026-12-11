@@ -687,7 +687,7 @@ module Stripe
             attr_accessor :day
             # Month of birth (1-12).
             attr_accessor :month
-            # Year of birth (must be greater than 1900).
+            # Year of birth (1900 or later).
             attr_accessor :year
 
             def initialize(day: nil, month: nil, year: nil)
@@ -3618,6 +3618,29 @@ module Stripe
           end
         end
 
+        class NetworkToken < ::Stripe::RequestParams
+          # The cryptogram, also known as the "token authentication verification value" (TAVV).
+          # This value is base64-encoded and is retrieved from your Token Service
+          # Provider.
+          attr_accessor :cryptogram
+          # The dynamic CVC (dCVC) for an externally provisioned American Express or
+          # Discover network token. This is a 3 to 6 digit one-time value retrieved from
+          # your Token Service Provider, and is the credential those networks use in
+          # place of a cryptogram. It is not the card's CVC.
+          attr_accessor :dynamic_cvc
+          # The Electronic Commerce Indicator (ECI) is returned by your Token Service
+          # Provider along with a cryptogram for some networks. Please note that if
+          # used alongside 3-D Secure, this ECI should still be the ECI returned by
+          # your Token Service Provider.
+          attr_accessor :electronic_commerce_indicator
+
+          def initialize(cryptogram: nil, dynamic_cvc: nil, electronic_commerce_indicator: nil)
+            @cryptogram = cryptogram
+            @dynamic_cvc = dynamic_cvc
+            @electronic_commerce_indicator = electronic_commerce_indicator
+          end
+        end
+
         class PaymentDetails < ::Stripe::RequestParams
           class MoneyServices < ::Stripe::RequestParams
             class AccountFunding < ::Stripe::RequestParams
@@ -3787,6 +3810,8 @@ module Stripe
         attr_accessor :moto
         # Selected network to process this PaymentIntent on. Depends on the available networks of the card attached to the PaymentIntent. Can be only set confirm-time.
         attr_accessor :network
+        # Network Token specific transaction options.
+        attr_accessor :network_token
         # Payment details for payment method specific funding fields.
         attr_accessor :payment_details
         # Controls whether Stripe may synchronously request a real-time card account update on this confirmation. Use `if_available` to allow the update and `never` to opt out. Defaults to `if_available` when omitted. Only valid on confirmation; does not affect batch Card Account Updater.
@@ -3848,6 +3873,7 @@ module Stripe
           mandate_options: nil,
           moto: nil,
           network: nil,
+          network_token: nil,
           payment_details: nil,
           request_card_account_update: nil,
           request_decremental_authorization: nil,
@@ -3875,6 +3901,7 @@ module Stripe
           @mandate_options = mandate_options
           @moto = moto
           @network = network
+          @network_token = network_token
           @payment_details = payment_details
           @request_card_account_update = request_card_account_update
           @request_decremental_authorization = request_decremental_authorization
@@ -6450,6 +6477,18 @@ module Stripe
       end
 
       class Vipps < ::Stripe::RequestParams
+        class MandateOptions < ::Stripe::RequestParams
+          # HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+          attr_accessor :management_url
+          # Product name displayed when the customer approves the agreement.
+          attr_accessor :product_name
+
+          def initialize(management_url: nil, product_name: nil)
+            @management_url = management_url
+            @product_name = product_name
+          end
+        end
+
         class PaymentDetails < ::Stripe::RequestParams
           class MoneyServices < ::Stripe::RequestParams
             class AccountFunding < ::Stripe::RequestParams
@@ -6480,6 +6519,8 @@ module Stripe
         #
         # If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
         attr_accessor :capture_method
+        # Details of the Vipps agreement to create.
+        attr_accessor :mandate_options
         # Payment details for payment method specific funding transaction fields.
         attr_accessor :payment_details
         # Request ability to make [multiple captures](https://docs.stripe.com/payments/multicapture) for this PaymentIntent.
@@ -6497,11 +6538,13 @@ module Stripe
 
         def initialize(
           capture_method: nil,
+          mandate_options: nil,
           payment_details: nil,
           request_multicapture: nil,
           setup_future_usage: nil
         )
           @capture_method = capture_method
+          @mandate_options = mandate_options
           @payment_details = payment_details
           @request_multicapture = request_multicapture
           @setup_future_usage = setup_future_usage
@@ -6857,7 +6900,7 @@ module Stripe
     end
 
     class RadarOptions < ::Stripe::RequestParams
-      # Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+      # Deprecated. Use `is_free_trial` instead, which takes precedence when both are provided.
       attr_accessor :is_free_trial_transaction
       # The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
       attr_accessor :referrer

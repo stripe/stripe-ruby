@@ -6,13 +6,25 @@ module Stripe
   module Issuing
     class CardUpdateParams < ::Stripe::RequestParams
       class CryptoWallet < ::Stripe::RequestParams
-        # Updates the crypto wallet's funding currency for subsequent card movements. This doesn't convert existing balances or change the wallet's address, chain, or type.
-        sig { returns(String) }
+        # Updates the public address of the card's crypto wallet. Omit to keep the current address.
+        sig { returns(T.nilable(String)) }
+        def address; end
+        sig { params(_address: T.nilable(String)).returns(T.nilable(String)) }
+        def address=(_address); end
+        # Updates the blockchain network of the card's crypto wallet. Omit to keep the current chain.
+        sig { returns(T.nilable(String)) }
+        def chain; end
+        sig { params(_chain: T.nilable(String)).returns(T.nilable(String)) }
+        def chain=(_chain); end
+        # Updates the crypto wallet's funding currency for subsequent card movements. This doesn't convert existing balances or change the wallet's type.
+        sig { returns(T.nilable(String)) }
         def currency; end
-        sig { params(_currency: String).returns(String) }
+        sig { params(_currency: T.nilable(String)).returns(T.nilable(String)) }
         def currency=(_currency); end
-        sig { params(currency: String).void }
-        def initialize(currency: nil); end
+        sig {
+          params(address: T.nilable(String), chain: T.nilable(String), currency: T.nilable(String)).void
+         }
+        def initialize(address: nil, chain: nil, currency: nil); end
       end
       class Pin < ::Stripe::RequestParams
         # The card's desired new PIN, encrypted under Stripe's public key.
@@ -244,7 +256,7 @@ module Stripe
       def cancellation_reason; end
       sig { params(_cancellation_reason: T.nilable(String)).returns(T.nilable(String)) }
       def cancellation_reason=(_cancellation_reason); end
-      # Updates the cryptocurrency used to fund this card's existing crypto wallet.
+      # Updates this card's existing crypto wallet.
       sig { returns(T.nilable(::Stripe::Issuing::CardUpdateParams::CryptoWallet)) }
       def crypto_wallet; end
       sig {

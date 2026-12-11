@@ -74,7 +74,7 @@ module Stripe
         @lte = lte
       end
     end
-    # Only return subscription schedules that were created canceled the given date interval.
+    # Only return subscription schedules that were canceled during the given date interval.
     attr_accessor :canceled_at
     # Only return subscription schedules that completed during the given date interval.
     attr_accessor :completed_at

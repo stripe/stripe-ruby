@@ -88,11 +88,58 @@ module Stripe
           @field_remappings = {}
         end
       end
+
+      class LineItems < ::Stripe::StripeObject
+        class Column < ::Stripe::StripeObject
+          class CustomPlainTextCel < ::Stripe::StripeObject
+            # The merchant's CEL expression for this column.
+            attr_reader :cel_expression
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field custom_plain_text_cel
+          attr_reader :custom_plain_text_cel
+          # The stable key of this column within the template.
+          attr_reader :key
+          # The merchant's column heading. Null uses the standard heading in the invoice's language.
+          attr_reader :label
+          # The type of column.
+          attr_reader :type
+          # The column visibility mode. Tax defaults to auto, following invoice tax-display rules. Merchants can override it with visible or hidden; other columns use visible or hidden.
+          attr_reader :visibility
+
+          def self.inner_class_types
+            @inner_class_types = { custom_plain_text_cel: CustomPlainTextCel }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # The ordered line item columns. Null uses the default columns.
+        attr_reader :columns
+
+        def self.inner_class_types
+          @inner_class_types = { columns: Column }
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       # Attribute for field invoice_pdf
       attr_reader :invoice_pdf
+      # Rendering settings for invoice line items.
+      attr_reader :line_items
 
       def self.inner_class_types
-        @inner_class_types = { invoice_pdf: InvoicePdf }
+        @inner_class_types = { invoice_pdf: InvoicePdf, line_items: LineItems }
       end
 
       def self.field_remappings

@@ -5,10 +5,16 @@ module Stripe
   module Issuing
     class CardUpdateParams < ::Stripe::RequestParams
       class CryptoWallet < ::Stripe::RequestParams
-        # Updates the crypto wallet's funding currency for subsequent card movements. This doesn't convert existing balances or change the wallet's address, chain, or type.
+        # Updates the public address of the card's crypto wallet. Omit to keep the current address.
+        attr_accessor :address
+        # Updates the blockchain network of the card's crypto wallet. Omit to keep the current chain.
+        attr_accessor :chain
+        # Updates the crypto wallet's funding currency for subsequent card movements. This doesn't convert existing balances or change the wallet's type.
         attr_accessor :currency
 
-        def initialize(currency: nil)
+        def initialize(address: nil, chain: nil, currency: nil)
+          @address = address
+          @chain = chain
           @currency = currency
         end
       end
@@ -163,7 +169,7 @@ module Stripe
       end
       # Reason why the `status` of this card is `canceled`.
       attr_accessor :cancellation_reason
-      # Updates the cryptocurrency used to fund this card's existing crypto wallet.
+      # Updates this card's existing crypto wallet.
       attr_accessor :crypto_wallet
       # Specifies which fields in the response should be expanded.
       attr_accessor :expand

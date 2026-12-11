@@ -352,6 +352,8 @@ module Stripe
             attr_reader :enable_customer_cancellation
             # Override showing a tipping selection screen on this transaction.
             attr_reader :skip_tipping
+            # Surcharge notice to be displayed to the cardholder on the reader screen.
+            attr_reader :surcharge_notice
             # Represents a per-transaction tipping configuration
             attr_reader :tipping
 
@@ -363,32 +365,12 @@ module Stripe
               @field_remappings = {}
             end
           end
-          # Account the payment intent belongs to.
-          attr_reader :account
-          # Represents a per-transaction override of a reader configuration
-          attr_reader :collect_config
-          # Most recent PaymentIntent processed by the reader.
-          attr_reader :payment_intent
-          # PaymentMethod objects represent your customer's payment instruments.
-          # You can use them with [PaymentIntents](https://docs.stripe.com/payments/payment-intents) to collect payments or save them to
-          # Customer objects to store instrument details for future payments.
-          #
-          # Related guides: [Payment Methods](https://docs.stripe.com/payments/payment-methods) and [More Payment Scenarios](https://docs.stripe.com/payments/more-payment-scenarios).
-          attr_reader :payment_method
 
-          def self.inner_class_types
-            @inner_class_types = { collect_config: CollectConfig }
-          end
-
-          def self.field_remappings
-            @field_remappings = {}
-          end
-        end
-
-        class ConfirmPaymentIntent < ::Stripe::StripeObject
-          class ConfirmConfig < ::Stripe::StripeObject
-            # If the customer doesn't abandon authenticating the payment, they're redirected to this URL after completion.
-            attr_reader :return_url
+          class Surcharge < ::Stripe::StripeObject
+            # The maximum surcharge amount allowed for this PaymentIntent. Not returned when surcharge validation is disabled.
+            attr_reader :maximum_amount
+            # Whether a surcharge can be applied to this PaymentIntent.
+            attr_reader :status
 
             def self.inner_class_types
               @inner_class_types = {}
@@ -401,7 +383,80 @@ module Stripe
           # Account the payment intent belongs to.
           attr_reader :account
           # Represents a per-transaction override of a reader configuration
+          attr_reader :collect_config
+          # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+          attr_reader :currency
+          # Most recent PaymentIntent processed by the reader.
+          attr_reader :payment_intent
+          # PaymentMethod objects represent your customer's payment instruments.
+          # You can use them with [PaymentIntents](https://docs.stripe.com/payments/payment-intents) to collect payments or save them to
+          # Customer objects to store instrument details for future payments.
+          #
+          # Related guides: [Payment Methods](https://docs.stripe.com/payments/payment-methods) and [More Payment Scenarios](https://docs.stripe.com/payments/more-payment-scenarios).
+          attr_reader :payment_method
+          # Represents a surcharge to be displayed on the reader
+          attr_reader :surcharge
+
+          def self.inner_class_types
+            @inner_class_types = { collect_config: CollectConfig, surcharge: Surcharge }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
+        class ConfirmPaymentIntent < ::Stripe::StripeObject
+          class ConfirmConfig < ::Stripe::StripeObject
+            class Surcharge < ::Stripe::StripeObject
+              class Consent < ::Stripe::StripeObject
+                # Surcharge amount to be used when confirming the PaymentIntent
+                attr_reader :collection
+                # The notice to display to the customer when collecting consent for surcharging.
+                attr_reader :notice
+
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
+              # Surcharge amount to be used when confirming the PaymentIntent
+              attr_reader :amount
+              # The consent information for the surcharge.
+              attr_reader :consent
+
+              def self.inner_class_types
+                @inner_class_types = { consent: Consent }
+              end
+
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # Surcharge amount to be used when confirming the PaymentIntent
+            attr_reader :amount_surcharge
+            # If the customer doesn't abandon authenticating the payment, they're redirected to this URL after completion.
+            attr_reader :return_url
+            # Configure surcharge related parameters for the transaction.
+            attr_reader :surcharge
+
+            def self.inner_class_types
+              @inner_class_types = { surcharge: Surcharge }
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Account the payment intent belongs to.
+          attr_reader :account
+          # Represents a per-transaction override of a reader configuration
           attr_reader :confirm_config
+          # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+          attr_reader :currency
           # Most recent PaymentIntent processed by the reader.
           attr_reader :payment_intent
 

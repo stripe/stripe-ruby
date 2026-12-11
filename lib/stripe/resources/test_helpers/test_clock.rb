@@ -61,7 +61,7 @@ module Stripe
       # Attribute for field status_details
       attr_reader :status_details
 
-      # Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+      # Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
       def advance(params = {}, opts = {})
         request_stripe_object(
           method: :post,
@@ -71,7 +71,7 @@ module Stripe
         )
       end
 
-      # Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+      # Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
       def self.advance(test_clock, params = {}, opts = {})
         request_stripe_object(
           method: :post,

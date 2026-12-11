@@ -227,6 +227,43 @@ module Stripe
             @field_remappings = {}
           end
         end
+        class TrackingEvent < ::Stripe::StripeObject
+          class Location < ::Stripe::StripeObject
+            # City of the carrier facility, when the carrier reports one.
+            sig { returns(T.nilable(String)) }
+            def city; end
+            # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+            sig { returns(String) }
+            def country; end
+            # ZIP or postal code of the carrier facility. For `delivery_inferred`, the destination postal code.
+            sig { returns(T.nilable(String)) }
+            def postal_code; end
+            # State, county, province, or region of the carrier facility, when the carrier reports one.
+            sig { returns(T.nilable(String)) }
+            def state; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # What the carrier reported.
+          sig { returns(String) }
+          def event_type; end
+          # Where the carrier reports the event occurred, when known.
+          sig { returns(T.nilable(Location)) }
+          def location; end
+          # Time at which the carrier reports the event occurred.
+          sig { returns(Integer) }
+          def occurred_at; end
+          def self.inner_class_types
+            @inner_class_types = {location: Location}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         # Attribute for field address
         sig { returns(Address) }
         def address; end
@@ -269,6 +306,9 @@ module Stripe
         # The delivery status of the card.
         sig { returns(T.nilable(String)) }
         def status; end
+        # Up to 50 of the most recent tracking events the carrier reported for the current shipment, newest first. Null when there are none. Only returned when expanded.
+        sig { returns(T.nilable(T::Array[TrackingEvent])) }
+        def tracking_events; end
         # A tracking number for a card shipment.
         sig { returns(T.nilable(String)) }
         def tracking_number; end
@@ -284,6 +324,7 @@ module Stripe
             address_validation: AddressValidation,
             customs: Customs,
             latest_tracking_event: LatestTrackingEvent,
+            tracking_events: TrackingEvent,
           }
         end
         def self.field_remappings

@@ -236,6 +236,41 @@ module Stripe
             @field_remappings = {}
           end
         end
+
+        class TrackingEvent < ::Stripe::StripeObject
+          class Location < ::Stripe::StripeObject
+            # City of the carrier facility, when the carrier reports one.
+            attr_reader :city
+            # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+            attr_reader :country
+            # ZIP or postal code of the carrier facility. For `delivery_inferred`, the destination postal code.
+            attr_reader :postal_code
+            # State, county, province, or region of the carrier facility, when the carrier reports one.
+            attr_reader :state
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # What the carrier reported.
+          attr_reader :event_type
+          # Where the carrier reports the event occurred, when known.
+          attr_reader :location
+          # Time at which the carrier reports the event occurred.
+          attr_reader :occurred_at
+
+          def self.inner_class_types
+            @inner_class_types = { location: Location }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         # Attribute for field address
         attr_reader :address
         # Address validation details for the shipment.
@@ -264,6 +299,8 @@ module Stripe
         attr_reader :shipped_at
         # The delivery status of the card.
         attr_reader :status
+        # Up to 50 of the most recent tracking events the carrier reported for the current shipment, newest first. Null when there are none. Only returned when expanded.
+        attr_reader :tracking_events
         # A tracking number for a card shipment.
         attr_reader :tracking_number
         # A link to the shipping carrier's site where you can view detailed information about a card shipment.
@@ -277,6 +314,7 @@ module Stripe
             address_validation: AddressValidation,
             customs: Customs,
             latest_tracking_event: LatestTrackingEvent,
+            tracking_events: TrackingEvent,
           }
         end
 

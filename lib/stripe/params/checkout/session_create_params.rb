@@ -860,7 +860,7 @@ module Stripe
             class PriceData < ::Stripe::RequestParams
               class ProductData < ::Stripe::RequestParams
                 class TaxDetails < ::Stripe::RequestParams
-                  # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+                  # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
                   attr_accessor :performance_location
                   # A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
                   attr_accessor :tax_code
@@ -1065,7 +1065,7 @@ module Stripe
             class PriceData < ::Stripe::RequestParams
               class ProductData < ::Stripe::RequestParams
                 class TaxDetails < ::Stripe::RequestParams
-                  # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+                  # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
                   attr_accessor :performance_location
                   # A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
                   attr_accessor :tax_code
@@ -1380,7 +1380,7 @@ module Stripe
         class PriceData < ::Stripe::RequestParams
           class ProductData < ::Stripe::RequestParams
             class TaxDetails < ::Stripe::RequestParams
-              # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+              # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
               attr_accessor :performance_location
               # A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
               attr_accessor :tax_code
@@ -3741,7 +3741,7 @@ module Stripe
             @end_behavior = end_behavior
           end
         end
-        # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the request must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+        # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the checkout session must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key, or have `subscription_data.transfer_data.destination` set. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
         attr_accessor :application_fee_percent
         # A future timestamp to anchor the subscription's billing cycle for new subscriptions.
         attr_accessor :billing_cycle_anchor
@@ -4016,7 +4016,8 @@ module Stripe
       # Describes the type of transaction being performed by Checkout in order
       # to customize relevant text on the page, such as the submit button.
       #  `submit_type` can only be specified on Checkout Sessions in
-      # `payment` or `subscription` mode. If blank or `auto`, `pay` is used.
+      # `payment` or `subscription` mode. If blank or `auto`, `pay` is used for
+      # `payment` mode sessions and `subscribe` for `subscription` mode sessions.
       # You can't set this parameter if `ui_mode` is `elements`.
       attr_accessor :submit_type
       # A subset of parameters to be passed to subscription creation for Checkout Sessions in `subscription` mode.

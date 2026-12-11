@@ -1268,7 +1268,7 @@ module Stripe
             class PriceData < ::Stripe::RequestParams
               class ProductData < ::Stripe::RequestParams
                 class TaxDetails < ::Stripe::RequestParams
-                  # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+                  # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
                   sig { returns(T.nilable(String)) }
                   def performance_location; end
                   sig {
@@ -1577,7 +1577,7 @@ module Stripe
             class PriceData < ::Stripe::RequestParams
               class ProductData < ::Stripe::RequestParams
                 class TaxDetails < ::Stripe::RequestParams
-                  # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+                  # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
                   sig { returns(T.nilable(String)) }
                   def performance_location; end
                   sig {
@@ -2055,7 +2055,7 @@ module Stripe
         class PriceData < ::Stripe::RequestParams
           class ProductData < ::Stripe::RequestParams
             class TaxDetails < ::Stripe::RequestParams
-              # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+              # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
               sig { returns(T.nilable(String)) }
               def performance_location; end
               sig { params(_performance_location: T.nilable(String)).returns(T.nilable(String)) }
@@ -5532,7 +5532,7 @@ module Stripe
            }
           def initialize(end_behavior: nil); end
         end
-        # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the request must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+        # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the checkout session must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key, or have `subscription_data.transfer_data.destination` set. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
         sig { returns(T.nilable(Float)) }
         def application_fee_percent; end
         sig { params(_application_fee_percent: T.nilable(Float)).returns(T.nilable(Float)) }
@@ -6108,7 +6108,8 @@ module Stripe
       # Describes the type of transaction being performed by Checkout in order
       # to customize relevant text on the page, such as the submit button.
       #  `submit_type` can only be specified on Checkout Sessions in
-      # `payment` or `subscription` mode. If blank or `auto`, `pay` is used.
+      # `payment` or `subscription` mode. If blank or `auto`, `pay` is used for
+      # `payment` mode sessions and `subscribe` for `subscription` mode sessions.
       # You can't set this parameter if `ui_mode` is `elements`.
       sig { returns(T.nilable(String)) }
       def submit_type; end

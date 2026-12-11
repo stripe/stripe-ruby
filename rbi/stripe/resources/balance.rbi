@@ -11,6 +11,20 @@ module Stripe
   # Related guide: [Balances and settlement time](https://docs.stripe.com/payments/balances), [Understanding Connect account balances](https://docs.stripe.com/connect/account-balances)
   class Balance < SingletonAPIResource
     class Available < ::Stripe::StripeObject
+      class ForCurrencyConversion < ::Stripe::StripeObject
+        # Balance amount eligible for conversion.
+        sig { returns(Integer) }
+        def amount; end
+        # Supported destination currencies.
+        sig { returns(T::Array[String]) }
+        def to_currencies; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class SourceTypes < ::Stripe::StripeObject
         # Amount coming from [legacy US ACH payments](https://docs.stripe.com/ach-deprecated).
         sig { returns(T.nilable(Integer)) }
@@ -34,11 +48,17 @@ module Stripe
       # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
       sig { returns(String) }
       def currency; end
+      # Funds eligible for [currency conversion](https://docs.stripe.com/api/v2/money-management/currency-conversions?api-version=preview).
+      sig { returns(T.nilable(ForCurrencyConversion)) }
+      def for_currency_conversion; end
       # Attribute for field source_types
       sig { returns(T.nilable(SourceTypes)) }
       def source_types; end
       def self.inner_class_types
-        @inner_class_types = {source_types: SourceTypes}
+        @inner_class_types = {
+          for_currency_conversion: ForCurrencyConversion,
+          source_types: SourceTypes,
+        }
       end
       def self.field_remappings
         @field_remappings = {}

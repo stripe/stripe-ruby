@@ -6,28 +6,6 @@ module Stripe
   module Radar
     # Payment Evaluations represent the risk lifecycle of an externally processed payment. It includes the Radar risk score from Stripe, payment outcome taken by the merchant or processor, and any post transaction events, such as refunds or disputes. See the [Radar API guide](https://docs.stripe.com/radar/multiprocessor) for integration steps.
     class PaymentEvaluation < APIResource
-      class AdditionalDetails < ::Stripe::StripeObject
-        class NameVerification < ::Stripe::StripeObject
-          # The name verification result.
-          sig { returns(String) }
-          def outcome; end
-          def self.inner_class_types
-            @inner_class_types = {}
-          end
-          def self.field_remappings
-            @field_remappings = {}
-          end
-        end
-        # Attribute for field name_verification
-        sig { returns(T.nilable(NameVerification)) }
-        def name_verification; end
-        def self.inner_class_types
-          @inner_class_types = {name_verification: NameVerification}
-        end
-        def self.field_remappings
-          @field_remappings = {}
-        end
-      end
       class ClientDeviceMetadataDetails < ::Stripe::StripeObject
         class Data < ::Stripe::StripeObject
           # The IP address of the client device.
@@ -440,17 +418,65 @@ module Stripe
               @field_remappings = {}
             end
           end
+          class Cashapp < ::Stripe::StripeObject
+            # A unique and immutable identifier assigned by Cash App to every buyer.
+            sig { returns(String) }
+            def buyer_id; end
+            # A public identifier for buyers using Cash App.
+            sig { returns(T.nilable(String)) }
+            def cashtag; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          class Paypal < ::Stripe::StripeObject
+            # Two-letter ISO code representing the buyer's country.
+            sig { returns(T.nilable(String)) }
+            def country; end
+            # PayPal account owner's email.
+            sig { returns(String) }
+            def payer_email; end
+            # PayPal account PayerID. This identifier uniquely identifies the PayPal customer.
+            sig { returns(String) }
+            def payer_id; end
+            # PayPal account owner's full name.
+            sig { returns(T.nilable(String)) }
+            def payer_name; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
           # Billing information associated with the payment evaluation.
           sig { returns(T.nilable(BillingDetails)) }
           def billing_details; end
           # Card details associated with the payment evaluation.
           sig { returns(T.nilable(Card)) }
           def card; end
+          # Cash App Pay details associated with the payment evaluation.
+          sig { returns(T.nilable(Cashapp)) }
+          def cashapp; end
           # The payment method used in this payment evaluation.
           sig { returns(T.any(String, ::Stripe::PaymentMethod)) }
           def payment_method; end
+          # PayPal details associated with the payment evaluation.
+          sig { returns(T.nilable(Paypal)) }
+          def paypal; end
+          # Type of the inline payment method details.
+          sig { returns(T.nilable(String)) }
+          def type; end
           def self.inner_class_types
-            @inner_class_types = {billing_details: BillingDetails, card: Card}
+            @inner_class_types = {
+              billing_details: BillingDetails,
+              card: Card,
+              cashapp: Cashapp,
+              paypal: Paypal,
+            }
           end
           def self.field_remappings
             @field_remappings = {}
@@ -532,14 +558,34 @@ module Stripe
         end
       end
       class Rules < ::Stripe::StripeObject
+        class Dependencies < ::Stripe::StripeObject
+          # Card data to report on the Payment Record.
+          sig { returns(T.nilable(T::Array[String])) }
+          def card; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Data to report on the Payment Record before the rules in `pending` can be evaluated. Not present when there is nothing to report.
+        sig { returns(T.nilable(Dependencies)) }
+        def dependencies; end
         # List of Radar rule tokens that matched during evaluation. Expandable to full rule objects.
         sig { returns(T.nilable(T::Array[T.any(String, ::Stripe::Radar::Rule)])) }
         def matched; end
+        # List of Radar rule tokens that can't be evaluated until the data in `dependencies` is reported. Expandable to full rule objects.
+        sig { returns(T.nilable(T::Array[T.any(String, ::Stripe::Radar::Rule)])) }
+        def pending; end
         # The Radar rule token selected as the decisive rule for this evaluation. Expandable to the full rule object.
         sig { returns(T.nilable(T.any(String, ::Stripe::Radar::Rule))) }
         def selected; end
+        # Whether rule evaluation is final. If `requires_dependencies`, report the data listed in `dependencies` on the Payment Record, then evaluate the Payment Record again.
+        sig { returns(T.nilable(String)) }
+        def status; end
         def self.inner_class_types
-          @inner_class_types = {}
+          @inner_class_types = {dependencies: Dependencies}
         end
         def self.field_remappings
           @field_remappings = {}
@@ -680,9 +726,6 @@ module Stripe
           @field_remappings = {}
         end
       end
-      # Attribute for field additional_details
-      sig { returns(T.nilable(AdditionalDetails)) }
-      def additional_details; end
       # Client device metadata attached to this payment evaluation.
       sig { returns(T.nilable(ClientDeviceMetadataDetails)) }
       def client_device_metadata_details; end

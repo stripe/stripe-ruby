@@ -3,7 +3,11 @@
 
 module Stripe
   module SharedPayment
-    # A SharedPaymentIssuedToken is a limited-use reference to a PaymentMethod that can be created with a secret key. When shared with another Stripe account (Seller), it enables that account to either process a payment on Stripe against a PaymentMethod that your Stripe account owns, or to forward a usable credential created against the originalPaymentMethod to then process the payment off-Stripe.
+    # A SharedPaymentIssuedToken is a limited-use reference to a PaymentMethod that you create on your server. Sharing it with another Stripe account (the seller) lets that account process a payment on Stripe with your account's PaymentMethod, or forward a usable credential to process the payment off-Stripe.
+    #
+    # {% if $features.spt_issuer_scoped_creation_lifecycle %}
+    # With Vault for agents you can also create a token that you resolve yourself. To do this, omit `seller_details` or supply your account's own network business profile.
+    # {% /if %}
     class IssuedToken < APIResource
       extend Stripe::APIOperations::Create
 
@@ -299,7 +303,7 @@ module Stripe
       # Set to true when using Stripe.js, iOS, or Android client-side SDKs to handle next actions.
       attr_reader :use_stripe_sdk
 
-      # Creates a new SharedPaymentIssuedToken object
+      # Creates a SharedPaymentIssuedToken.
       def self.create(params = {}, opts = {})
         request_stripe_object(
           method: :post,

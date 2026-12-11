@@ -10,7 +10,7 @@ module Stripe
     # and API.
     class RedactionJob < APIResource
       class Objects < ::Stripe::StripeObject
-        # Charge object identifiers usually starting with `ch_`
+        # Charge object identifiers usually starting with `ch_` or `py_`
         sig { returns(T.nilable(T::Array[String])) }
         def charges; end
         # CheckoutSession object identifiers starting with `cs_`

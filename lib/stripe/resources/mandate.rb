@@ -460,6 +460,21 @@ module Stripe
           @field_remappings = {}
         end
       end
+
+      class Vipps < ::Stripe::StripeObject
+        # HTTPS URL where the customer can manage the agreement.
+        attr_reader :management_url
+        # Product name displayed when the customer approved the agreement.
+        attr_reader :product_name
+
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       # Attribute for field acss_debit
       attr_reader :acss_debit
       # Attribute for field aeon_pay
@@ -516,6 +531,8 @@ module Stripe
       attr_reader :upi
       # Attribute for field us_bank_account
       attr_reader :us_bank_account
+      # Attribute for field vipps
+      attr_reader :vipps
 
       def self.inner_class_types
         @inner_class_types = {
@@ -546,6 +563,7 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
         }
       end
 

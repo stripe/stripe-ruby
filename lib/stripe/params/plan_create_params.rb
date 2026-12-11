@@ -5,7 +5,7 @@ module Stripe
   class PlanCreateParams < ::Stripe::RequestParams
     class Product < ::Stripe::RequestParams
       class TaxDetails < ::Stripe::RequestParams
-        # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+        # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
         attr_accessor :performance_location
         # A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
         attr_accessor :tax_code

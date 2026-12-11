@@ -15,6 +15,21 @@ module Stripe
     end
 
     class Available < ::Stripe::StripeObject
+      class ForCurrencyConversion < ::Stripe::StripeObject
+        # Balance amount eligible for conversion.
+        attr_reader :amount
+        # Supported destination currencies.
+        attr_reader :to_currencies
+
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class SourceTypes < ::Stripe::StripeObject
         # Amount coming from [legacy US ACH payments](https://docs.stripe.com/ach-deprecated).
         attr_reader :bank_account
@@ -35,11 +50,16 @@ module Stripe
       attr_reader :amount
       # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
       attr_reader :currency
+      # Funds eligible for [currency conversion](https://docs.stripe.com/api/v2/money-management/currency-conversions?api-version=preview).
+      attr_reader :for_currency_conversion
       # Attribute for field source_types
       attr_reader :source_types
 
       def self.inner_class_types
-        @inner_class_types = { source_types: SourceTypes }
+        @inner_class_types = {
+          for_currency_conversion: ForCurrencyConversion,
+          source_types: SourceTypes,
+        }
       end
 
       def self.field_remappings

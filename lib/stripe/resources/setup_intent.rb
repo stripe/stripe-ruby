@@ -804,6 +804,35 @@ module Stripe
           @field_remappings = {}
         end
       end
+
+      class Vipps < ::Stripe::StripeObject
+        class MandateOptions < ::Stripe::StripeObject
+          # Three-letter ISO currency code for the agreement, in lowercase.
+          attr_reader :currency
+          # HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+          attr_reader :management_url
+          # Product name displayed when the customer approves the agreement.
+          attr_reader :product_name
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Attribute for field mandate_options
+        attr_reader :mandate_options
+
+        def self.inner_class_types
+          @inner_class_types = { mandate_options: MandateOptions }
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       # Attribute for field acss_debit
       attr_reader :acss_debit
       # Attribute for field amazon_pay
@@ -836,6 +865,8 @@ module Stripe
       attr_reader :upi
       # Attribute for field us_bank_account
       attr_reader :us_bank_account
+      # Attribute for field vipps
+      attr_reader :vipps
 
       def self.inner_class_types
         @inner_class_types = {
@@ -855,22 +886,8 @@ module Stripe
           stripe_balance: StripeBalance,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
         }
-      end
-
-      def self.field_remappings
-        @field_remappings = {}
-      end
-    end
-
-    class RadarOptions < ::Stripe::StripeObject
-      # The value you provided for whether this transaction starts a free trial. This field is omitted if you haven't explicitly set it.
-      attr_reader :is_free_trial_transaction
-      # A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
-      attr_reader :session
-
-      def self.inner_class_types
-        @inner_class_types = {}
       end
 
       def self.field_remappings
@@ -993,8 +1010,6 @@ module Stripe
     attr_reader :payment_method_options
     # The list of payment method types (e.g. card) that this SetupIntent is allowed to set up. A list of valid payment method types can be found [here](https://docs.stripe.com/api/payment_methods/object#payment_method_object-type).
     attr_reader :payment_method_types
-    # Options to configure Radar.
-    attr_reader :radar_options
     # Redaction status of this SetupIntent. If the SetupIntent isn't redacted, this field is null.
     attr_reader :redaction
     # Attribute for field setup_details
@@ -1129,7 +1144,6 @@ module Stripe
         next_action: NextAction,
         payment_method_configuration_details: PaymentMethodConfigurationDetails,
         payment_method_options: PaymentMethodOptions,
-        radar_options: RadarOptions,
         redaction: Redaction,
         setup_details: SetupDetails,
       }

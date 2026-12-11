@@ -76,11 +76,59 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class LineItems < ::Stripe::StripeObject
+        class Column < ::Stripe::StripeObject
+          class CustomPlainTextCel < ::Stripe::StripeObject
+            # The merchant's CEL expression for this column.
+            sig { returns(String) }
+            def cel_expression; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field custom_plain_text_cel
+          sig { returns(T.nilable(CustomPlainTextCel)) }
+          def custom_plain_text_cel; end
+          # The stable key of this column within the template.
+          sig { returns(String) }
+          def key; end
+          # The merchant's column heading. Null uses the standard heading in the invoice's language.
+          sig { returns(T.nilable(String)) }
+          def label; end
+          # The type of column.
+          sig { returns(String) }
+          def type; end
+          # The column visibility mode. Tax defaults to auto, following invoice tax-display rules. Merchants can override it with visible or hidden; other columns use visible or hidden.
+          sig { returns(String) }
+          def visibility; end
+          def self.inner_class_types
+            @inner_class_types = {custom_plain_text_cel: CustomPlainTextCel}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # The ordered line item columns. Null uses the default columns.
+        sig { returns(T.nilable(T::Array[Column])) }
+        def columns; end
+        def self.inner_class_types
+          @inner_class_types = {columns: Column}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       # Attribute for field invoice_pdf
       sig { returns(InvoicePdf) }
       def invoice_pdf; end
+      # Rendering settings for invoice line items.
+      sig { returns(T.nilable(LineItems)) }
+      def line_items; end
       def self.inner_class_types
-        @inner_class_types = {invoice_pdf: InvoicePdf}
+        @inner_class_types = {invoice_pdf: InvoicePdf, line_items: LineItems}
       end
       def self.field_remappings
         @field_remappings = {}

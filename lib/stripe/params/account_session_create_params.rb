@@ -981,7 +981,7 @@ module Stripe
       attr_accessor :app_install
       # Configuration for the [app viewport](/connect/supported-embedded-components/app-viewport/) embedded component.
       attr_accessor :app_viewport
-      # Configuration for the [balance report](/connect/supported-embedded-components/financial-reports#balance-report) embedded component.
+      # Configuration for the [balance report](/connect/supported-embedded-components/balance-report/) embedded component.
       attr_accessor :balance_report
       # Configuration for the [balances](/connect/supported-embedded-components/balances/) embedded component.
       attr_accessor :balances
@@ -1029,7 +1029,7 @@ module Stripe
       attr_accessor :notification_banner
       # Configuration for the [payment details](/connect/supported-embedded-components/payment-details/) embedded component.
       attr_accessor :payment_details
-      # Configuration for the [payment disputes](/connect/supported-embedded-components/payment-disputes/) embedded component.
+      # Configuration for the [payment disputes](/connect/supported-embedded-components/disputes-for-a-payment/) embedded component.
       attr_accessor :payment_disputes
       # Configuration for the [payment method settings](/connect/supported-embedded-components/payment-method-settings/) embedded component.
       attr_accessor :payment_method_settings
@@ -1037,7 +1037,7 @@ module Stripe
       attr_accessor :payments
       # Configuration for the [payout details](/connect/supported-embedded-components/payout-details/) embedded component.
       attr_accessor :payout_details
-      # Configuration for the [payout reconciliation report](/connect/supported-embedded-components/financial-reports#payout-reconciliation-report) embedded component.
+      # Configuration for the [payout reconciliation report](/connect/supported-embedded-components/payout-reconciliation-report/) embedded component.
       attr_accessor :payout_reconciliation_report
       # Configuration for the [payouts](/connect/supported-embedded-components/payouts/) embedded component.
       attr_accessor :payouts

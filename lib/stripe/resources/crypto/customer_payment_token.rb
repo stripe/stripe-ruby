@@ -46,7 +46,7 @@ module Stripe
       end
 
       class UsBankAccount < ::Stripe::StripeObject
-        # Account type: `checkings` or `savings`.
+        # Account type: `checking` or `savings`.
         attr_reader :account_type
         # The name of the bank.
         attr_reader :bank_name

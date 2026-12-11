@@ -5296,6 +5296,21 @@ module Stripe
       end
 
       class Vipps < ::Stripe::StripeObject
+        class MandateOptions < ::Stripe::StripeObject
+          # HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+          attr_reader :management_url
+          # Product name displayed when the customer approves the agreement.
+          attr_reader :product_name
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
         class PaymentDetails < ::Stripe::StripeObject
           class MoneyServices < ::Stripe::StripeObject
             class AccountFunding < ::Stripe::StripeObject
@@ -5334,6 +5349,8 @@ module Stripe
         end
         # Controls when the funds will be captured from the customer's account.
         attr_reader :capture_method
+        # Attribute for field mandate_options
+        attr_reader :mandate_options
         # Attribute for field payment_details
         attr_reader :payment_details
         # Request ability to make [multiple captures](https://docs.stripe.com/payments/multicapture) for this PaymentIntent.
@@ -5348,7 +5365,7 @@ module Stripe
         attr_reader :setup_future_usage
 
         def self.inner_class_types
-          @inner_class_types = { payment_details: PaymentDetails }
+          @inner_class_types = { mandate_options: MandateOptions, payment_details: PaymentDetails }
         end
 
         def self.field_remappings
@@ -5704,19 +5721,6 @@ module Stripe
       end
     end
 
-    class RadarOptions < ::Stripe::StripeObject
-      # The value you provided for whether this transaction starts a free trial. This field is omitted if you haven't explicitly set it.
-      attr_reader :is_free_trial_transaction
-
-      def self.inner_class_types
-        @inner_class_types = {}
-      end
-
-      def self.field_remappings
-        @field_remappings = {}
-      end
-    end
-
     class Redaction < ::Stripe::StripeObject
       # Indicates whether this object and its related objects have been redacted or not.
       attr_reader :status
@@ -5910,8 +5914,6 @@ module Stripe
     attr_reader :presentment_details
     # If present, this property tells you about the processing state of the payment.
     attr_reader :processing
-    # Options to configure Radar.
-    attr_reader :radar_options
     # Email address that the receipt for the resulting payment will be sent to. If `receipt_email` is specified for a payment in live mode, a receipt will be sent regardless of your [email settings](https://dashboard.stripe.com/account/emails).
     attr_reader :receipt_email
     # Redaction status of this PaymentIntent. If the PaymentIntent isn't redacted, this field is null.
@@ -6390,7 +6392,6 @@ module Stripe
         payments_orchestration: PaymentsOrchestration,
         presentment_details: PresentmentDetails,
         processing: Processing,
-        radar_options: RadarOptions,
         redaction: Redaction,
         shipping: Shipping,
         transfer_data: TransferData,

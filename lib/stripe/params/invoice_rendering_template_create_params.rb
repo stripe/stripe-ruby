@@ -55,11 +55,57 @@ module Stripe
           @blocks = blocks
         end
       end
+
+      class LineItems < ::Stripe::RequestParams
+        class Column < ::Stripe::RequestParams
+          class CustomPlainTextCel < ::Stripe::RequestParams
+            # A CEL expression that takes an invoice line item and returns a string. Maximum 1,024 characters. Required for a new custom column.
+            attr_accessor :cel_expression
+
+            def initialize(cel_expression: nil)
+              @cel_expression = cel_expression
+            end
+          end
+          # Configuration for a custom column. Rejected for standard columns.
+          attr_accessor :custom_plain_text_cel
+          # A unique key within this template's columns. Generated when omitted. Maximum 100 ASCII letters, digits, underscores, or hyphens.
+          attr_accessor :key
+          # The column heading. Standard columns use the localized default heading when empty. Omission preserves an existing column's label. Custom columns require a nonempty label.
+          attr_accessor :label
+          # The standard column to display, or custom_plain_text_cel for a CEL column.
+          attr_accessor :type
+          # Tax defaults to auto, following invoice tax-display rules, and can be overridden with visible or hidden. Other columns default to visible and support visible or hidden. Omission preserves an existing column's visibility.
+          attr_accessor :visibility
+
+          def initialize(
+            custom_plain_text_cel: nil,
+            key: nil,
+            label: nil,
+            type: nil,
+            visibility: nil
+          )
+            @custom_plain_text_cel = custom_plain_text_cel
+            @key = key
+            @label = label
+            @type = type
+            @visibility = visibility
+          end
+        end
+        # An ordered list of up to ten columns, including description, quantity, unit_price, tax, and amount exactly once each. Omit for the default table. Empty strings and empty lists are rejected.
+        attr_accessor :columns
+
+        def initialize(columns: nil)
+          @columns = columns
+        end
+      end
       # Rendering settings for the invoice PDF.
       attr_accessor :invoice_pdf
+      # Rendering settings for invoice line items.
+      attr_accessor :line_items
 
-      def initialize(invoice_pdf: nil)
+      def initialize(invoice_pdf: nil, line_items: nil)
         @invoice_pdf = invoice_pdf
+        @line_items = line_items
       end
     end
 

@@ -550,6 +550,29 @@ module Stripe
         end
       end
 
+      class NetworkToken < ::Stripe::StripeObject
+        # Two-digit number representing the network token's expiration month.
+        attr_reader :exp_month
+        # Four-digit number representing the network token's expiration year.
+        attr_reader :exp_year
+        # Uniquely identifies this particular network token number.
+        attr_reader :fingerprint
+        # The last four digits of the network token.
+        attr_reader :last4
+        # The source integration type of the network token.
+        attr_reader :source
+        # The status of the network token.
+        attr_reader :status
+
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class Networks < ::Stripe::StripeObject
         # All networks available for selection via [payment_method_options.card.network](/api/payment_intents/confirm#confirm_payment_intent-payment_method_options-card-network).
         attr_reader :available
@@ -827,6 +850,8 @@ module Stripe
       attr_reader :issuer
       # The last four digits of the card.
       attr_reader :last4
+      # If this card has a network token credential, this contains the details of the network token credential.
+      attr_reader :network_token
       # Contains information about card networks that can be used to process the payment.
       attr_reader :networks
       # Status of a card based on the card issuer.
@@ -841,6 +866,7 @@ module Stripe
           benefits: Benefits,
           checks: Checks,
           generated_from: GeneratedFrom,
+          network_token: NetworkToken,
           networks: Networks,
           three_d_secure_usage: ThreeDSecureUsage,
           wallet: Wallet,

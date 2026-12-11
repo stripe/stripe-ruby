@@ -8,6 +8,20 @@ module Stripe
   #
   # Related guide: [Connect Onboarding](https://docs.stripe.com/connect/custom/hosted-onboarding)
   class AccountLink < APIResource
+    class CollectionOptions < ::Stripe::StripeObject
+      # Whether the platform asked Connect Onboarding to collect external account information from the connected account. Defaults to `true` when not specified.
+      sig { returns(T::Boolean) }
+      def external_account_collection; end
+      def self.inner_class_types
+        @inner_class_types = {}
+      end
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
+    # The collection options requested for this link. Present for `account_onboarding` and `account_update` links.
+    sig { returns(T.nilable(CollectionOptions)) }
+    def collection_options; end
     # Time at which the object was created. Measured in seconds since the Unix epoch.
     sig { returns(Integer) }
     def created; end

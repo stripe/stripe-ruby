@@ -57,7 +57,7 @@ module Stripe
         class FinancialAccount < ::Stripe::StripeObject
           # The FinancialAccount ID.
           attr_reader :id
-          # The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
+          # The rails used to move the funds. A FinancialAccount can only move funds over `stripe`.
           attr_reader :network
 
           def self.inner_class_types

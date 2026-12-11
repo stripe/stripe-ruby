@@ -78,7 +78,11 @@ module Stripe
       attr_accessor :referral_fee_details
       # If the customer does not exit their browser while authenticating, they will be redirected to this specified URL after completion.
       attr_accessor :return_url
+      # {% if $features.spt_issuer_scoped_creation_lifecycle %}
+      # The recipient of the SharedPaymentIssuedToken. Omit this parameter or set `seller_details.network_business_profile` to your account's own business profile to create a token that you resolve yourself.
+      # {% else /%}
       # Seller details of the SharedPaymentIssuedToken, including network_id and external_id.
+      # {% /if %}
       attr_accessor :seller_details
       # Indicates that you intend to save the PaymentMethod of this SharedPaymentToken to a customer later.
       attr_accessor :setup_future_usage

@@ -44,7 +44,7 @@ module Stripe
         end
       end
       class UsBankAccount < ::Stripe::StripeObject
-        # Account type: `checkings` or `savings`.
+        # Account type: `checking` or `savings`.
         sig { returns(T.nilable(String)) }
         def account_type; end
         # The name of the bank.

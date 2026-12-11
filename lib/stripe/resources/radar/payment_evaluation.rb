@@ -12,31 +12,6 @@ module Stripe
         "radar.payment_evaluation"
       end
 
-      class AdditionalDetails < ::Stripe::StripeObject
-        class NameVerification < ::Stripe::StripeObject
-          # The name verification result.
-          attr_reader :outcome
-
-          def self.inner_class_types
-            @inner_class_types = {}
-          end
-
-          def self.field_remappings
-            @field_remappings = {}
-          end
-        end
-        # Attribute for field name_verification
-        attr_reader :name_verification
-
-        def self.inner_class_types
-          @inner_class_types = { name_verification: NameVerification }
-        end
-
-        def self.field_remappings
-          @field_remappings = {}
-        end
-      end
-
       class ClientDeviceMetadataDetails < ::Stripe::StripeObject
         class Data < ::Stripe::StripeObject
           # The IP address of the client device.
@@ -437,15 +412,60 @@ module Stripe
               @field_remappings = {}
             end
           end
+
+          class Cashapp < ::Stripe::StripeObject
+            # A unique and immutable identifier assigned by Cash App to every buyer.
+            attr_reader :buyer_id
+            # A public identifier for buyers using Cash App.
+            attr_reader :cashtag
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+
+          class Paypal < ::Stripe::StripeObject
+            # Two-letter ISO code representing the buyer's country.
+            attr_reader :country
+            # PayPal account owner's email.
+            attr_reader :payer_email
+            # PayPal account PayerID. This identifier uniquely identifies the PayPal customer.
+            attr_reader :payer_id
+            # PayPal account owner's full name.
+            attr_reader :payer_name
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
           # Billing information associated with the payment evaluation.
           attr_reader :billing_details
           # Card details associated with the payment evaluation.
           attr_reader :card
+          # Cash App Pay details associated with the payment evaluation.
+          attr_reader :cashapp
           # The payment method used in this payment evaluation.
           attr_reader :payment_method
+          # PayPal details associated with the payment evaluation.
+          attr_reader :paypal
+          # Type of the inline payment method details.
+          attr_reader :type
 
           def self.inner_class_types
-            @inner_class_types = { billing_details: BillingDetails, card: Card }
+            @inner_class_types = {
+              billing_details: BillingDetails,
+              card: Card,
+              cashapp: Cashapp,
+              paypal: Paypal,
+            }
           end
 
           def self.field_remappings
@@ -520,13 +540,31 @@ module Stripe
       end
 
       class Rules < ::Stripe::StripeObject
+        class Dependencies < ::Stripe::StripeObject
+          # Card data to report on the Payment Record.
+          attr_reader :card
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Data to report on the Payment Record before the rules in `pending` can be evaluated. Not present when there is nothing to report.
+        attr_reader :dependencies
         # List of Radar rule tokens that matched during evaluation. Expandable to full rule objects.
         attr_reader :matched
+        # List of Radar rule tokens that can't be evaluated until the data in `dependencies` is reported. Expandable to full rule objects.
+        attr_reader :pending
         # The Radar rule token selected as the decisive rule for this evaluation. Expandable to the full rule object.
         attr_reader :selected
+        # Whether rule evaluation is final. If `requires_dependencies`, report the data listed in `dependencies` on the Payment Record, then evaluate the Payment Record again.
+        attr_reader :status
 
         def self.inner_class_types
-          @inner_class_types = {}
+          @inner_class_types = { dependencies: Dependencies }
         end
 
         def self.field_remappings
@@ -664,8 +702,6 @@ module Stripe
           @field_remappings = {}
         end
       end
-      # Attribute for field additional_details
-      attr_reader :additional_details
       # Client device metadata attached to this payment evaluation.
       attr_reader :client_device_metadata_details
       # Time at which the object was created. Measured in seconds since the Unix epoch.
@@ -707,7 +743,6 @@ module Stripe
 
       def self.inner_class_types
         @inner_class_types = {
-          additional_details: AdditionalDetails,
           client_device_metadata_details: ClientDeviceMetadataDetails,
           customer_details: CustomerDetails,
           events: Event,

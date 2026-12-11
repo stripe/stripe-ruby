@@ -187,7 +187,7 @@ module Stripe
         class SubscriptionUpdate < ::Stripe::RequestParams
           class Product < ::Stripe::RequestParams
             class AdjustableQuantity < ::Stripe::RequestParams
-              # Set to true if the quantity can be adjusted to any non-negative integer.
+              # Set to true if the quantity can be adjusted within the `minimum` and `maximum` bounds.
               sig { returns(T::Boolean) }
               def enabled; end
               sig { params(_enabled: T::Boolean).returns(T::Boolean) }
@@ -414,7 +414,7 @@ module Stripe
         params(_features: ::Stripe::BillingPortal::ConfigurationCreateParams::Features).returns(::Stripe::BillingPortal::ConfigurationCreateParams::Features)
        }
       def features=(_features); end
-      # The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).
+      # The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).
       sig { returns(T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::LoginPage)) }
       def login_page; end
       sig {

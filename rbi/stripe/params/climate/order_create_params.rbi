@@ -14,7 +14,7 @@ module Stripe
         sig { params(public_name: String).void }
         def initialize(public_name: nil); end
       end
-      # Requested amount of carbon removal units. Either this or `metric_tons` must be specified.
+      # Requested amount of carbon removal to purchase, in the order currency's smallest unit (for example, 1000 for 10.00 USD), including fees. Stripe orders the largest quantity that fits within this amount, so the order's total can differ from it slightly because of currency rounding. Either this or `metric_tons` must be specified.
       sig { returns(T.nilable(Integer)) }
       def amount; end
       sig { params(_amount: T.nilable(Integer)).returns(T.nilable(Integer)) }

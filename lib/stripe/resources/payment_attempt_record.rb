@@ -182,6 +182,29 @@ module Stripe
       end
     end
 
+    class FailureDetails < ::Stripe::StripeObject
+      # For some errors that could be handled programmatically, a short string indicating the [error code](https://docs.stripe.com/error-codes) reported.
+      attr_reader :code
+      # The normalized Stripe [decline code](https://docs.stripe.com/declines/codes) for the failure, if available. Adds detail to `code`, which is the main reason for the failure. Mostly present for card declines.
+      attr_reader :decline_code
+      # A human-readable message providing more details about the error. For card errors, these messages can be shown to your users.
+      attr_reader :message
+      # The raw decline code reported by the processor.
+      attr_reader :processor_decline_code
+      # The raw message reported by the processor.
+      attr_reader :processor_message
+      # The type of failure that occurred
+      attr_reader :type
+
+      def self.inner_class_types
+        @inner_class_types = {}
+      end
+
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
+
     class PaymentMethodDetails < ::Stripe::StripeObject
       class AchCreditTransfer < ::Stripe::StripeObject
         # Account number to transfer funds to.
@@ -2788,6 +2811,8 @@ module Stripe
     attr_reader :description
     # Summary information about disputes associated with this Payment Attempt Record.
     attr_reader :dispute_details
+    # Information about why this payment attempt failed.
+    attr_reader :failure_details
     # Unique identifier for the object.
     attr_reader :id
     # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
@@ -2988,6 +3013,7 @@ module Stripe
         amount_requested: AmountRequested,
         customer_details: CustomerDetails,
         dispute_details: DisputeDetails,
+        failure_details: FailureDetails,
         payment_method_details: PaymentMethodDetails,
         processor_details: ProcessorDetails,
         shipping_details: ShippingDetails,

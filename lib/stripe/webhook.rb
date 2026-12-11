@@ -10,6 +10,7 @@ module Stripe
     # `construct_event_without_verification`.
     def self.construct_event(payload, sig_header, secret,
                              tolerance: DEFAULT_TOLERANCE)
+      payload = payload.dup
       Signature.verify_header(payload, sig_header, secret, tolerance: tolerance)
 
       # It's a good idea to parse the payload only after verifying it. We use
@@ -120,7 +121,11 @@ module Stripe
       # Verifies the authenticity (and recency) of a webhook, raising a `SignatureVerificationError` if
       # there's a mismatch. Useful for quickly validating incoming webhooks before storing them for later
       # processing (at which time you can use the `*_without_verification` methods for parsing).
-      def self.verify_header(payload, header, secret, tolerance: nil)
+      #
+      # Webhooks older than `tolerance` seconds (`DEFAULT_TOLERANCE` by default) are rejected to protect
+      # against replay attacks. Pass `tolerance: nil` to skip the timestamp check; this should only be
+      # done in tests or when processing webhooks that were already verified.
+      def self.verify_header(payload, header, secret, tolerance: DEFAULT_TOLERANCE)
         begin
           timestamp, signatures =
             get_timestamp_and_signatures(header, EXPECTED_SCHEME)

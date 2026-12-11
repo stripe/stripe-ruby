@@ -108,7 +108,7 @@ module Stripe
        }
       def initialize(gt: nil, gte: nil, lt: nil, lte: nil); end
     end
-    # Only return subscription schedules that were created canceled the given date interval.
+    # Only return subscription schedules that were canceled during the given date interval.
     sig { returns(T.nilable(T.any(::Stripe::SubscriptionScheduleListParams::CanceledAt, Integer))) }
     def canceled_at; end
     sig {

@@ -628,12 +628,46 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class DeploymentDetails < ::Stripe::StripeObject
+        # The result of the update
+        sig { returns(String) }
+        def completion_status; end
+        # The DeployPlan this reader most recently checked for updates against
+        sig { returns(String) }
+        def latest_deploy_plan; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class Software < ::Stripe::StripeObject
+        # list of installed android apks on this reader
+        sig { returns(T.nilable(T::Array[T.any(String, ::Stripe::Terminal::DeviceAssetVersion)])) }
+        def device_asset_versions; end
+        # A description of software versions on this reader
+        sig { returns(String) }
+        def version; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       # The most recent action performed by the reader.
       sig { returns(T.nilable(Action)) }
       def action; end
       # Always true for a deleted object
       sig { returns(T.nilable(T::Boolean)) }
       def deleted; end
+      # Details about the last deployment for this Reader.
+      sig { returns(T.nilable(DeploymentDetails)) }
+      def deployment_details; end
+      # The DeviceDeployGroup which this reader belongs to.
+      sig { returns(T.nilable(T.any(String, ::Stripe::Terminal::DeviceDeployGroup))) }
+      def device_deploy_group; end
       # The current software version of the reader.
       sig { returns(T.nilable(String)) }
       def device_sw_version; end
@@ -649,10 +683,13 @@ module Stripe
       # Custom label given to the reader for easier identification.
       sig { returns(String) }
       def label; end
+      # The last time this reader reported to Stripe backend. Measured in seconds since the Unix epoch.
+      sig { returns(T.nilable(Integer)) }
+      def last_reported_at; end
       # The last time this reader reported to Stripe backend. Timestamp is measured in milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use seconds, this field uses milliseconds.
       sig { returns(T.nilable(Integer)) }
       def last_seen_at; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # The location identifier of the reader.
@@ -667,6 +704,9 @@ module Stripe
       # Serial number of the reader.
       sig { returns(String) }
       def serial_number; end
+      # A description of software versions on this reader.
+      sig { returns(T.nilable(Software)) }
+      def software; end
       # The networking status of the reader. This value is `null` for mobile readers. We do not recommend using this field in flows that may block taking payments.
       sig { returns(T.nilable(String)) }
       def status; end

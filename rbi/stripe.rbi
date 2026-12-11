@@ -64,7 +64,7 @@ module Stripe
       # The list of entitlements this customer has.
       sig { returns(::Stripe::ListObject) }
       def entitlements; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -86,7 +86,7 @@ module Stripe
       # ID of customer for which the alert triggered
       sig { returns(String) }
       def customer; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -100,6 +100,7 @@ module Stripe
 end
 # typed: true
 module Stripe
+  # A Connect platform application.
   class Application < APIResource
     # Always true for a deleted object
     sig { returns(T.nilable(T::Boolean)) }
@@ -235,7 +236,7 @@ module Stripe
       # The name of the institution that this authorization belongs to.
       sig { returns(String) }
       def institution_name; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -475,7 +476,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -653,7 +654,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -1718,7 +1719,7 @@ module Stripe
     # The `funding_type` of the returned instructions
     sig { returns(String) }
     def funding_type; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -1783,7 +1784,7 @@ module Stripe
       # Whether there are any funds available to release on this ReserveHold. Note that if the ReserveHold is in the process of being released, this could be false, even though the funds haven't been fully released yet.
       sig { returns(T.nilable(T::Boolean)) }
       def is_releasable; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -1958,6 +1959,9 @@ module Stripe
           @field_remappings = {}
         end
       end
+      # The amount, in the smallest unit of the plan's currency, at or above which the plan pauses collection. Stripe compares the threshold with the amount in the plan's destination balance in that currency. The plan stays `active` and resumes collection when the balance falls below the threshold. Omitted if no threshold is set. The plan may briefly collect above the threshold while the collection status update propagates.
+      sig { returns(T.nilable(Integer)) }
+      def collection_threshold; end
       # Time at which the object was created. Measured in seconds since the Unix epoch.
       sig { returns(Integer) }
       def created; end
@@ -1979,7 +1983,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Attribute for field manual_release
@@ -2046,7 +2050,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -2153,7 +2157,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -2228,7 +2232,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -2387,7 +2391,7 @@ module Stripe
           # Whether external account collection is enabled. This feature can only be `false` for accounts where you’re responsible for collecting updated information when requirements are due or change, like Custom accounts. The default value for this feature is `true`.
           sig { returns(T::Boolean) }
           def external_account_collection; end
-          # Whether to allow creation of instant payouts. The default value is `enabled` when Stripe is responsible for negative account balances, and `use_dashboard_rules` otherwise.
+          # Whether to allow creation of instant payouts. Defaults to `true` when `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
           sig { returns(T::Boolean) }
           def instant_payouts; end
           # Whether to allow creation of standard payouts. Defaults to `true` when `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
@@ -2539,7 +2543,7 @@ module Stripe
           # Whether external account collection is enabled. This feature can only be `false` for accounts where you’re responsible for collecting updated information when requirements are due or change, like Custom accounts. The default value for this feature is `true`.
           sig { returns(T::Boolean) }
           def external_account_collection; end
-          # Whether to allow creation of instant payouts. The default value is `enabled` when Stripe is responsible for negative account balances, and `use_dashboard_rules` otherwise.
+          # Whether to allow creation of instant payouts. Defaults to `true` when `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
           sig { returns(T::Boolean) }
           def instant_payouts; end
           def self.inner_class_types
@@ -2849,7 +2853,7 @@ module Stripe
           # Whether external account collection is enabled. This feature can only be `false` for accounts where you’re responsible for collecting updated information when requirements are due or change, like Custom accounts. The default value for this feature is `true`.
           sig { returns(T::Boolean) }
           def external_account_collection; end
-          # Whether to allow creation of instant payouts. The default value is `enabled` when Stripe is responsible for negative account balances, and `use_dashboard_rules` otherwise.
+          # Whether to allow creation of instant payouts. Defaults to `true` when `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
           sig { returns(T::Boolean) }
           def instant_payouts; end
           # Whether to allow creation of standard payouts. Defaults to `true` when `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
@@ -3131,7 +3135,7 @@ module Stripe
     # The timestamp at which this AccountSession will expire.
     sig { returns(Integer) }
     def expires_at; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -3149,8 +3153,9 @@ module Stripe
   # For new integrations, we recommend using the [Accounts v2 API](https://docs.stripe.com/api/v2/core/accounts), in place of /v1/accounts and /v1/customers to represent a user.
   #
   # This is an object representing a Stripe account. You can retrieve it to see
-  # properties on the account like its current requirements or if the account is
-  # enabled to make live charges or receive payouts.
+  # properties on the account like whether the account is enabled to make live charges
+  # or receive payouts. Connect platforms can also retrieve a connected account to see
+  # its current requirements.
   #
   # For accounts where [controller.requirement_collection](https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection)
   # is `application`, which includes Custom accounts, the properties below are always
@@ -4504,7 +4509,7 @@ module Stripe
 
     # With [Connect](https://docs.stripe.com/connect), you can delete accounts you manage.
     #
-    # Test-mode accounts can be deleted at any time.
+    # Sandbox accounts can be deleted at any time.
     #
     # Live-mode accounts that have access to the standard dashboard and Stripe is responsible for negative account balances cannot be deleted, which includes Standard accounts. All other Live-mode accounts, can be deleted when all [balances](https://docs.stripe.com/api/balance/balance_object) are zero.
     #
@@ -4516,7 +4521,7 @@ module Stripe
 
     # With [Connect](https://docs.stripe.com/connect), you can delete accounts you manage.
     #
-    # Test-mode accounts can be deleted at any time.
+    # Sandbox accounts can be deleted at any time.
     #
     # Live-mode accounts that have access to the standard dashboard and Stripe is responsible for negative account balances cannot be deleted, which includes Standard accounts. All other Live-mode accounts, can be deleted when all [balances](https://docs.stripe.com/api/balance/balance_object) are zero.
     #
@@ -5307,7 +5312,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -5393,7 +5398,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -5521,7 +5526,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -5607,7 +5612,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # A name for the secret that's unique within the scope.
@@ -5969,7 +5974,7 @@ module Stripe
     # Attribute for field issuing
     sig { returns(T.nilable(Issuing)) }
     def issuing; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -6029,7 +6034,7 @@ module Stripe
         # The minimum balance amount to retain per currency after automatic payouts. Only funds that exceed these amounts are paid out. Learn more about the [minimum balances for automatic payouts](/payouts/minimum-balances-for-automatic-payouts).
         sig { returns(T.nilable(T::Hash[String, Integer])) }
         def minimum_balance_by_currency; end
-        # Details on when funds from charges are available, and when they are paid out to an external account. See our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation for details.
+        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
         sig { returns(T.nilable(Schedule)) }
         def schedule; end
         # The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard.
@@ -6085,9 +6090,15 @@ module Stripe
       # A Boolean indicating if Stripe should try to reclaim negative balances from an attached bank account. See [Understanding Connect account balances](/connect/account-balances) for details. The default value is `false` when [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts, otherwise `true`.
       sig { returns(T.nilable(T::Boolean)) }
       def debit_negative_balances; end
+      # The default settlement currency for the account.
+      sig { returns(String) }
+      def default_settlement_currency; end
       # Settings specific to the account's payouts.
       sig { returns(T.nilable(Payouts)) }
       def payouts; end
+      # A hash of settlement currencies and their states. Each key is an ISO 4217 currency code, and the value is one of `enabled`, `disabled`, or `restricted_by_application`.
+      sig { returns(T.nilable(T::Hash[String, String])) }
+      def settlement_currencies; end
       # Attribute for field settlement_timing
       sig { returns(SettlementTiming) }
       def settlement_timing; end
@@ -6240,7 +6251,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -6267,13 +6278,13 @@ module Stripe
        }
       def self.activate(id, params = {}, opts = {}); end
 
-      # Archives this alert, removing it from the list view and APIs. This is non-reversible.
+      # Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
       sig {
         params(params: T.any(::Stripe::Billing::AlertArchiveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Billing::Alert)
        }
       def archive(params = {}, opts = {}); end
 
-      # Archives this alert, removing it from the list view and APIs. This is non-reversible.
+      # Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
       sig {
         params(id: String, params: T.any(::Stripe::Billing::AlertArchiveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Billing::Alert)
        }
@@ -6316,7 +6327,7 @@ module Stripe
             # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
             sig { returns(String) }
             def currency; end
-            # A positive integer representing the amount.
+            # A non-negative integer representing the amount.
             sig { returns(Integer) }
             def value; end
             def self.inner_class_types
@@ -6344,7 +6355,7 @@ module Stripe
             # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
             sig { returns(String) }
             def currency; end
-            # A positive integer representing the amount.
+            # A non-negative integer representing the amount.
             sig { returns(Integer) }
             def value; end
             def self.inner_class_types
@@ -6389,7 +6400,7 @@ module Stripe
       # The account the balance is for.
       sig { returns(T.nilable(String)) }
       def customer_account; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -6409,7 +6420,7 @@ module Stripe
             # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
             sig { returns(String) }
             def currency; end
-            # A positive integer representing the amount.
+            # A non-negative integer representing the amount.
             sig { returns(Integer) }
             def value; end
             def self.inner_class_types
@@ -6471,7 +6482,7 @@ module Stripe
             # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
             sig { returns(String) }
             def currency; end
-            # A positive integer representing the amount.
+            # A non-negative integer representing the amount.
             sig { returns(Integer) }
             def value; end
             def self.inner_class_types
@@ -6542,7 +6553,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -6565,7 +6576,7 @@ end
 # typed: true
 module Stripe
   module Billing
-    # A credit grant is an API resource that documents the allocation of some billing credits to a customer.
+    # A credit grant is an API resource that documents the allocation of billing credits to a customer you invoice for a metered subscription.
     #
     # Related guide: [Billing credits](https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits)
     class CreditGrant < APIResource
@@ -6574,7 +6585,7 @@ module Stripe
           # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
           sig { returns(String) }
           def currency; end
-          # A positive integer representing the amount.
+          # A non-negative integer representing the amount.
           sig { returns(Integer) }
           def value; end
           def self.inner_class_types
@@ -6660,7 +6671,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -6754,7 +6765,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -6820,7 +6831,7 @@ module Stripe
       # The name of the meter event. Corresponds with the `event_name` field on a meter.
       sig { returns(String) }
       def event_name; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -6854,7 +6865,7 @@ module Stripe
       # A unique identifier for the event.
       sig { returns(String) }
       def identifier; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -6949,7 +6960,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -7019,7 +7030,7 @@ module Stripe
     #
     # Note: Meters events are aggregated asynchronously so the meter event summaries provide an eventually consistent view of the reported usage.
     class MeterEventSummary < APIResource
-      # Aggregated value of all the events within `start_time` (inclusive) and `end_time` (inclusive). The aggregation strategy is defined on meter via `default_aggregation`.
+      # Aggregated value of all the events within `start_time` (inclusive) and `end_time` (exclusive). The aggregation strategy is defined on meter via `default_aggregation`.
       sig { returns(Float) }
       def aggregated_value; end
       # End timestamp for this event summary (exclusive). Must be aligned with minute boundaries.
@@ -7028,7 +7039,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # The meter associated with this event summary.
@@ -7066,6 +7077,17 @@ module Stripe
         end
       end
       class Features < ::Stripe::StripeObject
+        class BrowserBinding < ::Stripe::StripeObject
+          # Whether the feature is enabled.
+          sig { returns(T::Boolean) }
+          def enabled; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class CustomerUpdate < ::Stripe::StripeObject
           # The types of customer updates that are supported. When empty, customers are not updateable.
           sig { returns(T::Array[String]) }
@@ -7187,7 +7209,7 @@ module Stripe
         class SubscriptionUpdate < ::Stripe::StripeObject
           class Product < ::Stripe::StripeObject
             class AdjustableQuantity < ::Stripe::StripeObject
-              # If true, the quantity can be adjusted to any non-negative integer.
+              # If true, the quantity can be adjusted to any integer between `minimum` and `maximum`.
               sig { returns(T::Boolean) }
               def enabled; end
               # The maximum quantity that can be set for the product.
@@ -7269,6 +7291,9 @@ module Stripe
             @field_remappings = {}
           end
         end
+        # Attribute for field browser_binding
+        sig { returns(T.nilable(BrowserBinding)) }
+        def browser_binding; end
         # Attribute for field customer_update
         sig { returns(CustomerUpdate) }
         def customer_update; end
@@ -7289,6 +7314,7 @@ module Stripe
         def subscription_update; end
         def self.inner_class_types
           @inner_class_types = {
+            browser_binding: BrowserBinding,
             customer_update: CustomerUpdate,
             invoice_history: InvoiceHistory,
             payment_method_update: PaymentMethodUpdate,
@@ -7341,7 +7367,7 @@ module Stripe
       # Whether the configuration is the default. If `true`, this configuration can be managed in the Dashboard and portal sessions will use this configuration unless it is overriden when creating the session.
       sig { returns(T::Boolean) }
       def is_default; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Attribute for field login_page
@@ -7635,7 +7661,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # The IETF language tag of the locale Customer Portal is displayed in. If blank or auto, the customer’s `preferred_locales` or browser’s locale is used.
@@ -10032,6 +10058,43 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class Vipps < ::Stripe::StripeObject
+        class Card < ::Stripe::StripeObject
+          # Brand of the card used in the transaction
+          sig { returns(T.nilable(String)) }
+          def brand; end
+          # Two-letter ISO code representing the country of the card
+          sig { returns(T.nilable(String)) }
+          def country; end
+          # Two digit number representing the card's expiration month
+          sig { returns(T.nilable(Integer)) }
+          def exp_month; end
+          # Two digit number representing the card's expiration year
+          sig { returns(T.nilable(Integer)) }
+          def exp_year; end
+          # The last 4 digits of the card
+          sig { returns(T.nilable(String)) }
+          def last4; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Internal card details
+        sig { returns(T.nilable(Card)) }
+        def card; end
+        # The order reference that will be displayed to customers in the Vipps application
+        sig { returns(T.nilable(String)) }
+        def reference; end
+        def self.inner_class_types
+          @inner_class_types = {card: Card}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class Wechat < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
@@ -10053,6 +10116,14 @@ module Stripe
         # Transaction ID of this particular WeChat Pay transaction.
         sig { returns(T.nilable(String)) }
         def transaction_id; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class Wero < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -10253,12 +10324,18 @@ module Stripe
       # Attribute for field us_bank_account
       sig { returns(T.nilable(UsBankAccount)) }
       def us_bank_account; end
+      # Attribute for field vipps
+      sig { returns(T.nilable(Vipps)) }
+      def vipps; end
       # Attribute for field wechat
       sig { returns(T.nilable(Wechat)) }
       def wechat; end
       # Attribute for field wechat_pay
       sig { returns(T.nilable(WechatPay)) }
       def wechat_pay; end
+      # Attribute for field wero
+      sig { returns(T.nilable(Wero)) }
+      def wero; end
       # Attribute for field zip
       sig { returns(T.nilable(Zip)) }
       def zip; end
@@ -10324,8 +10401,10 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat: Wechat,
           wechat_pay: WechatPay,
+          wero: Wero,
           zip: Zip,
         }
       end
@@ -10487,7 +10566,7 @@ module Stripe
     # Attribute for field level3
     sig { returns(T.nilable(Level3)) }
     def level3; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -13031,7 +13110,7 @@ module Stripe
       # The line items purchased by the customer.
       sig { returns(T.nilable(::Stripe::ListObject)) }
       def line_items; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # The IETF language tag of the locale Checkout is displayed in. If blank or `auto`, the browser's locale is used.
@@ -13121,7 +13200,8 @@ module Stripe
       def status; end
       # Describes the type of transaction being performed by Checkout in order to customize
       # relevant text on the page, such as the submit button. `submit_type` can only be
-      # specified on Checkout Sessions in `payment` mode. If blank or `auto`, `pay` is used.
+      # specified on Checkout Sessions in `payment` or `subscription` mode. If blank or `auto`,
+      # `pay` is used for `payment` mode sessions and `subscribe` for `subscription` mode sessions.
       sig { returns(T.nilable(String)) }
       def submit_type; end
       # The ID of the [Subscription](https://docs.stripe.com/api/subscriptions) for Checkout Sessions in `subscription` mode.
@@ -13191,7 +13271,7 @@ module Stripe
 
       # Updates a Checkout Session object.
       #
-      # Related guide: [Dynamically update a Checkout Session](https://docs.stripe.com/payments/advanced/dynamic-updates)
+      # Related guide: [Dynamically update a Checkout Session](https://docs.stripe.com/payments/checkout/dynamic-updates)
       sig {
         params(session: String, params: T.any(::Stripe::Checkout::SessionUpdateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Checkout::Session)
        }
@@ -13490,6 +13570,8 @@ module Stripe
   # ConfirmationTokens help transport client side data collected by Stripe JS over
   # to your server for confirming a PaymentIntent or SetupIntent. If the confirmation
   # is successful, values present on the ConfirmationToken are written onto the Intent.
+  #
+  # If unused, the ConfirmationToken expires 12 hours after creation.
   #
   # To learn more about how to use ConfirmationToken, visit the related guides:
   # - [Finalize payments on the server](https://docs.stripe.com/payments/finalize-payments-on-the-server)
@@ -15000,7 +15082,23 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class Vipps < ::Stripe::StripeObject
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class WechatPay < ::Stripe::StripeObject
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class Wero < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -15199,9 +15297,15 @@ module Stripe
       # Attribute for field us_bank_account
       sig { returns(T.nilable(UsBankAccount)) }
       def us_bank_account; end
+      # Attribute for field vipps
+      sig { returns(T.nilable(Vipps)) }
+      def vipps; end
       # Attribute for field wechat_pay
       sig { returns(T.nilable(WechatPay)) }
       def wechat_pay; end
+      # Attribute for field wero
+      sig { returns(T.nilable(Wero)) }
+      def wero; end
       # Attribute for field zip
       sig { returns(T.nilable(Zip)) }
       def zip; end
@@ -15264,7 +15368,9 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat_pay: WechatPay,
+          wero: Wero,
           zip: Zip,
         }
       end
@@ -15318,13 +15424,13 @@ module Stripe
     # Time at which the object was created. Measured in seconds since the Unix epoch.
     sig { returns(Integer) }
     def created; end
-    # Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent.
+    # Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent. If unused, the ConfirmationToken expires 12 hours after creation.
     sig { returns(T.nilable(Integer)) }
     def expires_at; end
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Data used for generating a Mandate.
@@ -15504,7 +15610,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Maximum number of times this coupon can be redeemed, in total, across all customers, before it is no longer valid.
@@ -15759,7 +15865,7 @@ module Stripe
     # Line items that make up the credit note
     sig { returns(::Stripe::ListObject) }
     def lines; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Customer-facing text that appears on the credit note PDF.
@@ -15972,7 +16078,7 @@ module Stripe
     # ID of the invoice line item being credited
     sig { returns(T.nilable(String)) }
     def invoice_line_item; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -16099,7 +16205,7 @@ module Stripe
           # If a customer checks the box, the [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) value on the PaymentMethod is set to `'always'` at confirmation time. For PaymentIntents, the [`setup_future_usage`](https://docs.stripe.com/api/payment_intents/object#payment_intent_object-setup_future_usage) value is also set to the value defined in `payment_method_save_usage`.
           sig { returns(T.nilable(String)) }
           def payment_method_save; end
-          # Allows overriding the value of allow_override when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
+          # Allows overriding the value of [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
           #
           # If not specified, defaults to `nil` (no override value).
           sig { returns(T.nilable(String)) }
@@ -16239,7 +16345,7 @@ module Stripe
     # The timestamp at which this Customer Session will expire.
     sig { returns(Integer) }
     def expires_at; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -16479,7 +16585,7 @@ module Stripe
     # Attribute for field invoice_settings
     sig { returns(T.nilable(InvoiceSettings)) }
     def invoice_settings; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -16670,7 +16776,7 @@ module Stripe
     # The ID of the invoice (if any) related to the transaction.
     sig { returns(T.nilable(T.any(String, ::Stripe::Invoice))) }
     def invoice; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -16702,7 +16808,7 @@ module Stripe
         @field_remappings = {}
       end
     end
-    # A hash of all cash balances available to this customer. You cannot delete a customer with any cash balances, even if the balance is 0. Amounts are represented in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
+    # A hash of all cash balances available to this customer. You can't delete a customer that has a positive cash balance in any currency. You can delete it after all of its cash balances are 0. Amounts are represented in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
     sig { returns(T.nilable(T::Hash[String, Integer])) }
     def available; end
     # The ID of the customer whose cash balance this object represents.
@@ -16711,7 +16817,7 @@ module Stripe
     # The ID of an Account representing a customer whose cash balance this object represents.
     sig { returns(T.nilable(String)) }
     def customer_account; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -16921,7 +17027,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # The amount by which the cash balance changed, represented in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). A positive value represents funds being added to the cash balance, a negative value represents funds being removed from the cash balance.
@@ -17306,6 +17412,9 @@ module Stripe
           @field_remappings = {}
         end
       end
+      # If the dispute was eligible for appeal, whether the appeal was submitted manually, with Smart Disputes, or not submitted.
+      sig { returns(T.nilable(String)) }
+      def appeal_method; end
       # Date by which evidence must be submitted in order to successfully challenge dispute. Will be 0 if the customer's bank or credit card company doesn't allow a response for this particular dispute.
       sig { returns(T.nilable(Integer)) }
       def due_by; end
@@ -17367,6 +17476,9 @@ module Stripe
         # Chargeback loss reason mapped by Stripe from Klarna's chargeback loss reason
         sig { returns(T.nilable(String)) }
         def chargeback_loss_reason_code; end
+        # The ID of the dispute in Klarna.
+        sig { returns(T.nilable(String)) }
+        def dispute_id; end
         # The reason for the dispute as defined by Klarna
         sig { returns(T.nilable(String)) }
         def reason_code; end
@@ -17446,7 +17558,7 @@ module Stripe
     # If true, it's still possible to refund the disputed payment. After the payment has been fully refunded, no further funds are withdrawn from your Stripe account as a result of this dispute.
     sig { returns(T::Boolean) }
     def is_charge_refundable; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -17512,7 +17624,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # A unique key you provide as your own system identifier. This may be up to 80 characters.
@@ -17535,13 +17647,13 @@ module Stripe
     # A feature represents a monetizable ability or functionality in your system.
     # Features can be assigned to products, and when those products are purchased, Stripe will create an entitlement to the feature for the purchasing customer.
     class Feature < APIResource
-      # Inactive features cannot be attached to new products and will not be returned from the features list endpoint.
+      # Inactive features cannot be attached to new products. The features list endpoint returns them unless you set `archived` to `false`.
       sig { returns(T::Boolean) }
       def active; end
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # A unique key you provide as your own system identifier. This may be up to 80 characters.
@@ -17592,7 +17704,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -17681,7 +17793,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -17773,7 +17885,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -17868,16 +17980,16 @@ module Stripe
     # A Financial Connections Account represents an account that exists outside of Stripe, to which you have been granted some degree of access.
     class Account < APIResource
       class AccountHolder < ::Stripe::StripeObject
-        # The ID of the Stripe account that this account belongs to. Only available when `account_holder.type` is `account`.
+        # The ID of the Stripe account that is the account holder. Only available when `account_holder.type` is `account`.
         sig { returns(T.nilable(T.any(String, ::Stripe::Account))) }
         def account; end
-        # The ID for an Account representing a customer that this account belongs to. Only available when `account_holder.type` is `customer`.
+        # The ID for an Account representing a customer that is the account holder. Only available when `account_holder.type` is `customer`.
         sig { returns(T.nilable(T.any(String, ::Stripe::Customer))) }
         def customer; end
         # Attribute for field customer_account
         sig { returns(T.nilable(String)) }
         def customer_account; end
-        # Type of account holder that this account belongs to.
+        # Type of account holder.
         sig { returns(String) }
         def type; end
         def self.inner_class_types
@@ -18076,7 +18188,7 @@ module Stripe
       # The last 4 digits of the account number. If present, this will be 4 numeric characters.
       sig { returns(T.nilable(String)) }
       def last4; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -18196,16 +18308,16 @@ module Stripe
     # A Financial Connections Session is the secure way to programmatically launch the client-side Stripe.js modal that lets your users link their accounts.
     class Session < APIResource
       class AccountHolder < ::Stripe::StripeObject
-        # The ID of the Stripe account that this account belongs to. Only available when `account_holder.type` is `account`.
+        # The ID of the Stripe account that is the account holder. Only available when `account_holder.type` is `account`.
         sig { returns(T.nilable(T.any(String, ::Stripe::Account))) }
         def account; end
-        # The ID for an Account representing a customer that this account belongs to. Only available when `account_holder.type` is `customer`.
+        # The ID for an Account representing a customer that is the account holder. Only available when `account_holder.type` is `customer`.
         sig { returns(T.nilable(T.any(String, ::Stripe::Customer))) }
         def customer; end
         # Attribute for field customer_account
         sig { returns(T.nilable(String)) }
         def customer_account; end
-        # Type of account holder that this account belongs to.
+        # Type of account holder.
         sig { returns(String) }
         def type; end
         def self.inner_class_types
@@ -18294,7 +18406,7 @@ module Stripe
       # Attribute for field limits
       sig { returns(T.nilable(Limits)) }
       def limits; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Attribute for field manual_entry
@@ -18354,7 +18466,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -18485,7 +18597,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -18907,7 +19019,7 @@ module Stripe
       # Result from an id_number check
       sig { returns(T.nilable(IdNumber)) }
       def id_number; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -19202,7 +19314,7 @@ module Stripe
       # ID of the most recent VerificationReport. [Learn more about accessing detailed verification results.](https://docs.stripe.com/identity/verification-sessions#results)
       sig { returns(T.nilable(T.any(String, ::Stripe::Identity::VerificationReport))) }
       def last_verification_report; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -19264,7 +19376,7 @@ module Stripe
       #
       # After the VerificationSession is created, display a verification modal using the session client_secret or send your users to the session's url.
       #
-      # If your API key is in test mode, verification checks won't actually process, though everything else will occur as if in live mode.
+      # If you use a sandbox API key, verification checks don't process, though everything else occurs as if in live mode.
       #
       # Related guide: [Verify your users' identity documents](https://docs.stripe.com/docs/identity/verify-identity-documents)
       sig {
@@ -19282,8 +19394,8 @@ module Stripe
       # the VerificationSession and all objects related to it, including VerificationReports, Events,
       # request logs, etc.
       #
-      # A VerificationSession object can be redacted when it is in requires_input or verified
-      # [status](https://docs.stripe.com/docs/identity/how-sessions-work). Redacting a VerificationSession in requires_action
+      # A VerificationSession object can be redacted when it is in requires_input, verified or canceled
+      # [status](https://docs.stripe.com/docs/identity/how-sessions-work). Redacting a VerificationSession in requires_input
       # state will automatically cancel it.
       #
       # The redaction process may take up to four days. When the redaction process is in progress, the
@@ -19306,8 +19418,8 @@ module Stripe
       # the VerificationSession and all objects related to it, including VerificationReports, Events,
       # request logs, etc.
       #
-      # A VerificationSession object can be redacted when it is in requires_input or verified
-      # [status](https://docs.stripe.com/docs/identity/how-sessions-work). Redacting a VerificationSession in requires_action
+      # A VerificationSession object can be redacted when it is in requires_input, verified or canceled
+      # [status](https://docs.stripe.com/docs/identity/how-sessions-work). Redacting a VerificationSession in requires_input
       # state will automatically cancel it.
       #
       # The redaction process may take up to four days. When the redaction process is in progress, the
@@ -19403,7 +19515,7 @@ module Stripe
     # Stripe automatically creates a default InvoicePayment when the invoice is finalized, and keeps it synchronized with the invoice’s `amount_remaining`. The PaymentIntent associated with the default payment can’t be edited or canceled directly.
     sig { returns(T::Boolean) }
     def is_default; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -19436,7 +19548,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -19681,7 +19793,7 @@ module Stripe
     # The rules that control when this invoice item is eligible for invoicing. All rules must be satisfied for the item to be invoiced.
     sig { returns(T.nilable(T::Array[InvoicingRule])) }
     def invoicing_rules; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -20905,7 +21017,7 @@ module Stripe
     # The individual line items that make up the invoice. `lines` is sorted as follows: (1) pending invoice items (including prorations) in reverse chronological order, (2) subscription items in reverse chronological order, and (3) invoice items added after invoice creation in chronological order.
     sig { returns(::Stripe::ListObject) }
     def lines; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -21141,7 +21253,7 @@ module Stripe
 
     # Stripe will automatically send invoices to customers according to your [subscriptions settings](https://dashboard.stripe.com/account/billing/automatic). However, if you'd like to manually send an invoice to your customer out of the normal schedule, you can do so. When sending invoices that have already been paid, there will be no reference to the payment in the email.
     #
-    # Requests made in test-mode result in no emails being sent, despite sending an invoice.sent event.
+    # Requests made in a sandbox result in no emails being sent, despite sending an invoice.sent event.
     sig {
       params(params: T.any(::Stripe::InvoiceSendInvoiceParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Invoice)
      }
@@ -21149,7 +21261,7 @@ module Stripe
 
     # Stripe will automatically send invoices to customers according to your [subscriptions settings](https://dashboard.stripe.com/account/billing/automatic). However, if you'd like to manually send an invoice to your customer out of the normal schedule, you can do so. When sending invoices that have already been paid, there will be no reference to the payment in the email.
     #
-    # Requests made in test-mode result in no emails being sent, despite sending an invoice.sent event.
+    # Requests made in a sandbox result in no emails being sent, despite sending an invoice.sent event.
     sig {
       params(invoice: String, params: T.any(::Stripe::InvoiceSendInvoiceParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Invoice)
      }
@@ -21458,7 +21570,7 @@ module Stripe
     # The ID of the invoice that contains this line item.
     sig { returns(T.nilable(String)) }
     def invoice; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Note that for line items with `type=subscription`, `metadata` reflects the current metadata from the subscription associated with the line item, unless the invoice line was directly updated with different metadata after creation.
@@ -21833,7 +21945,7 @@ module Stripe
         # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
         sig { returns(String) }
         def currency; end
-        # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+        # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
         sig { returns(T::Boolean) }
         def is_amount_controllable; end
         # The amount the merchant is requesting to be authorized in the `merchant_currency`. The amount is in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
@@ -22026,7 +22138,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # The total amount that was authorized or rejected. This amount is in the `merchant_currency` and in the [smallest currency unit](https://stripe.com/docs/currencies#zero-decimal). `merchant_amount` should be the same as `amount`, unless `merchant_currency` and `currency` are different.
@@ -22345,7 +22457,7 @@ module Stripe
       # Additional information about an `individual` cardholder.
       sig { returns(T.nilable(Individual)) }
       def individual; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -22545,7 +22657,7 @@ module Stripe
         # The phone number of the receiver of the shipment. Our courier partners will use this number to contact you in the event of card delivery issues. For individual shipments to the EU/UK, if this field is empty, we will provide them with the phone number provided when the cardholder was initially created.
         sig { returns(T.nilable(String)) }
         def phone_number; end
-        # Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. The default value for standard shipping service is false and for express and priority services is true.
+        # Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. Defaults to `false` for `standard`, `express`, and `priority` shipping; set it to `true` to require a signature for `express` or `priority` shipments.
         sig { returns(T.nilable(T::Boolean)) }
         def require_signature; end
         # Shipment service, such as `standard` or `express`.
@@ -22712,7 +22824,7 @@ module Stripe
       # Rules that control the lifecycle of this card, such as automatic cancellation. Refer to our [documentation](/issuing/controls/lifecycle-controls) for more details.
       sig { returns(T.nilable(LifecycleControls)) }
       def lifecycle_controls; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -23041,7 +23153,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # The enum that describes the dispute loss outcome. If the dispute is not lost, this field will be absent. New enum values may be added in the future, so be sure to handle unknown values.
@@ -23159,7 +23271,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # A lookup key used to retrieve personalization designs dynamically from a static string. This may be up to 200 characters.
@@ -23234,7 +23346,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Friendly display name.
@@ -23423,7 +23535,7 @@ module Stripe
       # The last four digits of the token.
       sig { returns(T.nilable(String)) }
       def last4; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # The token service provider / card network associated with the token.
@@ -23960,7 +24072,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # The amount that the merchant will receive, denominated in `merchant_currency` and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). It will be different from `amount` if the merchant is taking payment in a different currency.
@@ -24473,7 +24585,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Attribute for field multi_use
@@ -25108,6 +25220,9 @@ module Stripe
             end
           end
           class Link < ::Stripe::StripeObject
+            # The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.
+            sig { returns(T.nilable(String)) }
+            def funding_source_group; end
             def self.inner_class_types
               @inner_class_types = {}
             end
@@ -25729,14 +25844,156 @@ module Stripe
         end
       end
       class Link < ::Stripe::StripeObject
+        class FundingSource < ::Stripe::StripeObject
+          class Card < ::Stripe::StripeObject
+            class Checks < ::Stripe::StripeObject
+              # If you provide a value for `address.line1`, the check result is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+              sig { returns(T.nilable(String)) }
+              def address_line1_check; end
+              # If you provide an address postal code, the check result is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+              sig { returns(T.nilable(String)) }
+              def address_postal_code_check; end
+              # If you provide a CVC, the check results is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+              sig { returns(T.nilable(String)) }
+              def cvc_check; end
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            class NetworkToken < ::Stripe::StripeObject
+              # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
+              sig { returns(T::Boolean) }
+              def used; end
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            class ThreeDSecure < ::Stripe::StripeObject
+              # For authenticated transactions: Indicates how the issuing bank authenticated the customer.
+              sig { returns(T.nilable(String)) }
+              def authentication_flow; end
+              # The Electronic Commerce Indicator (ECI). A protocol-level field indicating what degree of authentication was performed.
+              sig { returns(T.nilable(String)) }
+              def electronic_commerce_indicator; end
+              # The exemption requested via 3DS and accepted by the issuer at authentication time.
+              sig { returns(T.nilable(String)) }
+              def exemption_indicator; end
+              # Whether Stripe requested the value of `exemption_indicator` in the transaction. This will depend on the outcome of Stripe's internal risk assessment.
+              sig { returns(T.nilable(T::Boolean)) }
+              def exemption_indicator_applied; end
+              # Indicates the outcome of 3D Secure authentication.
+              sig { returns(T.nilable(String)) }
+              def result; end
+              # Additional information about why 3D Secure succeeded or failed, based on the `result`.
+              sig { returns(T.nilable(String)) }
+              def result_reason; end
+              # The version of 3D Secure that was used.
+              sig { returns(T.nilable(String)) }
+              def version; end
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # The authorization code of the payment.
+            sig { returns(T.nilable(String)) }
+            def authorization_code; end
+            # Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
+            sig { returns(T.nilable(String)) }
+            def brand; end
+            # Check results by Card networks on Card address and CVC at time of payment.
+            sig { returns(T.nilable(Checks)) }
+            def checks; end
+            # Two-letter ISO code representing the country of the card. You could use this attribute to get a sense of the international breakdown of cards you've collected.
+            sig { returns(T.nilable(String)) }
+            def country; end
+            # A high-level description of the type of cards issued in this range.
+            sig { returns(T.nilable(String)) }
+            def description; end
+            # Two-digit number representing the card's expiration month.
+            sig { returns(T.nilable(Integer)) }
+            def exp_month; end
+            # Four-digit number representing the card's expiration year.
+            sig { returns(T.nilable(Integer)) }
+            def exp_year; end
+            # Uniquely identifies this particular card number. You can use this attribute to check whether two customers who’ve signed up with you are using the same card number, for example. For payment methods that tokenize card information (Apple Pay, Google Pay), the tokenized number might be provided instead of the underlying card number.
+            #
+            # *As of May 1, 2021, card fingerprint in India for Connect changed to allow two fingerprints for the same card---one for India and one for the rest of the world.*
+            sig { returns(T.nilable(String)) }
+            def fingerprint; end
+            # Card funding type. Can be `credit`, `debit`, `prepaid`, or `unknown`.
+            sig { returns(T.nilable(String)) }
+            def funding; end
+            # Issuer identification number of the card.
+            sig { returns(T.nilable(String)) }
+            def iin; end
+            # The name of the card's issuing bank.
+            sig { returns(T.nilable(String)) }
+            def issuer; end
+            # The last four digits of the card.
+            sig { returns(T.nilable(String)) }
+            def last4; end
+            # Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
+            sig { returns(T.nilable(String)) }
+            def network; end
+            # Advice code from the card network for the failed payment.
+            sig { returns(T.nilable(String)) }
+            def network_advice_code; end
+            # Decline code from the card network for the failed payment.
+            sig { returns(T.nilable(String)) }
+            def network_decline_code; end
+            # If this card has network token credentials, this contains the details of the network token credentials.
+            sig { returns(T.nilable(NetworkToken)) }
+            def network_token; end
+            # This is used by the financial networks to identify a transaction. Visa calls this the Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the Acquirer Reference Data. This value will be present if it is returned by the financial network in the authorization response, and null otherwise.
+            sig { returns(T.nilable(String)) }
+            def network_transaction_id; end
+            # Populated if this transaction used 3D Secure authentication.
+            sig { returns(T.nilable(ThreeDSecure)) }
+            def three_d_secure; end
+            def self.inner_class_types
+              @inner_class_types = {
+                checks: Checks,
+                network_token: NetworkToken,
+                three_d_secure: ThreeDSecure,
+              }
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field card
+          sig { returns(T.nilable(Card)) }
+          def card; end
+          # The type of the underlying funding source.
+          sig { returns(T.nilable(String)) }
+          def type; end
+          def self.inner_class_types
+            @inner_class_types = {card: Card}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         # Two-letter ISO code representing the funding source country beneath the Link payment. You could use this attribute to get a sense of international fees.
         sig { returns(T.nilable(String)) }
         def country; end
         # The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.
         sig { returns(T.nilable(String)) }
         def funding_source_group; end
+        # The underlying funding sources used to fund the Link payment.
+        sig { returns(T.nilable(T::Array[FundingSource])) }
+        def funding_sources; end
         def self.inner_class_types
-          @inner_class_types = {}
+          @inner_class_types = {funding_sources: FundingSource}
         end
         def self.field_remappings
           @field_remappings = {}
@@ -26295,6 +26552,43 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class Vipps < ::Stripe::StripeObject
+        class Card < ::Stripe::StripeObject
+          # Brand of the card used in the transaction
+          sig { returns(T.nilable(String)) }
+          def brand; end
+          # Two-letter ISO code representing the country of the card
+          sig { returns(T.nilable(String)) }
+          def country; end
+          # Two digit number representing the card's expiration month
+          sig { returns(T.nilable(Integer)) }
+          def exp_month; end
+          # Two digit number representing the card's expiration year
+          sig { returns(T.nilable(Integer)) }
+          def exp_year; end
+          # The last 4 digits of the card
+          sig { returns(T.nilable(String)) }
+          def last4; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Internal card details
+        sig { returns(T.nilable(Card)) }
+        def card; end
+        # The order reference that will be displayed to customers in the Vipps application
+        sig { returns(T.nilable(String)) }
+        def reference; end
+        def self.inner_class_types
+          @inner_class_types = {card: Card}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class Wechat < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
@@ -26316,6 +26610,14 @@ module Stripe
         # Transaction ID of this particular WeChat Pay transaction.
         sig { returns(T.nilable(String)) }
         def transaction_id; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class Wero < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -26530,12 +26832,18 @@ module Stripe
       # Attribute for field us_bank_account
       sig { returns(T.nilable(UsBankAccount)) }
       def us_bank_account; end
+      # Attribute for field vipps
+      sig { returns(T.nilable(Vipps)) }
+      def vipps; end
       # Attribute for field wechat
       sig { returns(T.nilable(Wechat)) }
       def wechat; end
       # Attribute for field wechat_pay
       sig { returns(T.nilable(WechatPay)) }
       def wechat_pay; end
+      # Attribute for field wero
+      sig { returns(T.nilable(Wero)) }
+      def wero; end
       # Attribute for field zip
       sig { returns(T.nilable(Zip)) }
       def zip; end
@@ -26604,8 +26912,10 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat: Wechat,
           wechat_pay: WechatPay,
+          wero: Wero,
           zip: Zip,
         }
       end
@@ -26722,7 +27032,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -27839,19 +28149,19 @@ module Stripe
       end
       class PixDisplayQrCode < ::Stripe::StripeObject
         # The raw data string used to generate QR code, it should be used together with QR code library.
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         def data; end
         # The date (unix timestamp) when the PIX expires.
-        sig { returns(T.nilable(Integer)) }
+        sig { returns(Integer) }
         def expires_at; end
         # The URL to the hosted pix instructions page, which allows customers to view the pix QR code.
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         def hosted_instructions_url; end
         # The image_url_png string used to render png QR code
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         def image_url_png; end
         # The image_url_svg string used to render svg QR code
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         def image_url_svg; end
         def self.inner_class_types
           @inner_class_types = {}
@@ -29242,7 +29552,7 @@ module Stripe
         # Configuration options for setting up an eMandate for cards issued in India.
         sig { returns(T.nilable(MandateOptions)) }
         def mandate_options; end
-        # Selected network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can be only set confirm-time.
+        # Requested network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can only be set at confirm-time. Adhered on a best-effort basis and doesn’t guarantee that the payment will process on the requested network.
         sig { returns(T.nilable(String)) }
         def network; end
         # Request ability to [capture beyond the standard authorization validity window](https://docs.stripe.com/payments/extended-authorization) for this PaymentIntent.
@@ -30250,6 +30560,26 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class Vipps < ::Stripe::StripeObject
+        # Controls when the funds will be captured from the customer's account.
+        sig { returns(T.nilable(String)) }
+        def capture_method; end
+        # Indicates that you intend to make future payments with this PaymentIntent's payment method.
+        #
+        # If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+        #
+        # If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+        #
+        # When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
+        sig { returns(T.nilable(String)) }
+        def setup_future_usage; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class WechatPay < ::Stripe::StripeObject
         # The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
         sig { returns(T.nilable(String)) }
@@ -30257,6 +30587,23 @@ module Stripe
         # The client type that the end customer will pay from
         sig { returns(T.nilable(String)) }
         def client; end
+        # Indicates that you intend to make future payments with this PaymentIntent's payment method.
+        #
+        # If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+        #
+        # If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+        #
+        # When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
+        sig { returns(T.nilable(String)) }
+        def setup_future_usage; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class Wero < ::Stripe::StripeObject
         # Indicates that you intend to make future payments with this PaymentIntent's payment method.
         #
         # If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
@@ -30458,9 +30805,15 @@ module Stripe
       # Attribute for field us_bank_account
       sig { returns(T.nilable(UsBankAccount)) }
       def us_bank_account; end
+      # Attribute for field vipps
+      sig { returns(T.nilable(Vipps)) }
+      def vipps; end
       # Attribute for field wechat_pay
       sig { returns(T.nilable(WechatPay)) }
       def wechat_pay; end
+      # Attribute for field wero
+      sig { returns(T.nilable(Wero)) }
+      def wero; end
       # Attribute for field zip
       sig { returns(T.nilable(Zip)) }
       def zip; end
@@ -30522,7 +30875,9 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat_pay: WechatPay,
+          wero: Wero,
           zip: Zip,
         }
       end
@@ -30752,7 +31107,7 @@ module Stripe
     # ID of the latest [Charge object](https://docs.stripe.com/api/charges) created by this PaymentIntent. This property is `null` until PaymentIntent confirmation is attempted.
     sig { returns(T.nilable(T.any(String, ::Stripe::Charge))) }
     def latest_charge; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Settings for Managed Payments.
@@ -31077,6 +31432,7 @@ module Stripe
 end
 # typed: true
 module Stripe
+  # A line item of a given PaymentIntent.
   class PaymentIntentAmountDetailsLineItem < APIResource
     class PaymentMethodOptions < ::Stripe::StripeObject
       class Card < ::Stripe::StripeObject
@@ -31959,7 +32315,7 @@ module Stripe
     # The line items representing what is being sold.
     sig { returns(T.nilable(::Stripe::ListObject)) }
     def line_items; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Settings for Managed Payments for this Payment Link and resulting [CheckoutSessions](/api/checkout/sessions/object), [PaymentIntents](/api/payment_intents/object), [Invoices](/api/invoices/object), and [Subscriptions](/api/subscriptions/object).
@@ -33865,7 +34221,69 @@ module Stripe
         @field_remappings = {}
       end
     end
+    class Vipps < ::Stripe::StripeObject
+      class DisplayPreference < ::Stripe::StripeObject
+        # For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+        sig { returns(T.nilable(T::Boolean)) }
+        def overridable; end
+        # The account's display preference.
+        sig { returns(String) }
+        def preference; end
+        # The effective display preference value.
+        sig { returns(String) }
+        def value; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      # Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+      sig { returns(T::Boolean) }
+      def available; end
+      # Attribute for field display_preference
+      sig { returns(DisplayPreference) }
+      def display_preference; end
+      def self.inner_class_types
+        @inner_class_types = {display_preference: DisplayPreference}
+      end
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
     class WechatPay < ::Stripe::StripeObject
+      class DisplayPreference < ::Stripe::StripeObject
+        # For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+        sig { returns(T.nilable(T::Boolean)) }
+        def overridable; end
+        # The account's display preference.
+        sig { returns(String) }
+        def preference; end
+        # The effective display preference value.
+        sig { returns(String) }
+        def value; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      # Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+      sig { returns(T::Boolean) }
+      def available; end
+      # Attribute for field display_preference
+      sig { returns(DisplayPreference) }
+      def display_preference; end
+      def self.inner_class_types
+        @inner_class_types = {display_preference: DisplayPreference}
+      end
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
+    class Wero < ::Stripe::StripeObject
       class DisplayPreference < ::Stripe::StripeObject
         # For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
         sig { returns(T.nilable(T::Boolean)) }
@@ -34032,7 +34450,7 @@ module Stripe
     # Attribute for field link
     sig { returns(T.nilable(Link)) }
     def link; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Attribute for field mb_way
@@ -34125,9 +34543,15 @@ module Stripe
     # Attribute for field us_bank_account
     sig { returns(T.nilable(UsBankAccount)) }
     def us_bank_account; end
+    # Attribute for field vipps
+    sig { returns(T.nilable(Vipps)) }
+    def vipps; end
     # Attribute for field wechat_pay
     sig { returns(T.nilable(WechatPay)) }
     def wechat_pay; end
+    # Attribute for field wero
+    sig { returns(T.nilable(Wero)) }
+    def wero; end
     # Attribute for field zip
     sig { returns(T.nilable(Zip)) }
     def zip; end
@@ -34334,7 +34758,7 @@ module Stripe
     # Indicates the status of a specific payment method on a payment method domain.
     sig { returns(Link) }
     def link; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -35845,7 +36269,23 @@ module Stripe
         @field_remappings = {}
       end
     end
+    class Vipps < ::Stripe::StripeObject
+      def self.inner_class_types
+        @inner_class_types = {}
+      end
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
     class WechatPay < ::Stripe::StripeObject
+      def self.inner_class_types
+        @inner_class_types = {}
+      end
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
+    class Wero < ::Stripe::StripeObject
       def self.inner_class_types
         @inner_class_types = {}
       end
@@ -35969,7 +36409,7 @@ module Stripe
     # Attribute for field link
     sig { returns(T.nilable(Link)) }
     def link; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Attribute for field mb_way
@@ -36065,9 +36505,15 @@ module Stripe
     # Attribute for field us_bank_account
     sig { returns(T.nilable(UsBankAccount)) }
     def us_bank_account; end
+    # Attribute for field vipps
+    sig { returns(T.nilable(Vipps)) }
+    def vipps; end
     # Attribute for field wechat_pay
     sig { returns(T.nilable(WechatPay)) }
     def wechat_pay; end
+    # Attribute for field wero
+    sig { returns(T.nilable(Wero)) }
+    def wero; end
     # Attribute for field zip
     sig { returns(T.nilable(Zip)) }
     def zip; end
@@ -36746,6 +37192,9 @@ module Stripe
             end
           end
           class Link < ::Stripe::StripeObject
+            # The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.
+            sig { returns(T.nilable(String)) }
+            def funding_source_group; end
             def self.inner_class_types
               @inner_class_types = {}
             end
@@ -37367,14 +37816,156 @@ module Stripe
         end
       end
       class Link < ::Stripe::StripeObject
+        class FundingSource < ::Stripe::StripeObject
+          class Card < ::Stripe::StripeObject
+            class Checks < ::Stripe::StripeObject
+              # If you provide a value for `address.line1`, the check result is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+              sig { returns(T.nilable(String)) }
+              def address_line1_check; end
+              # If you provide an address postal code, the check result is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+              sig { returns(T.nilable(String)) }
+              def address_postal_code_check; end
+              # If you provide a CVC, the check results is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+              sig { returns(T.nilable(String)) }
+              def cvc_check; end
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            class NetworkToken < ::Stripe::StripeObject
+              # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
+              sig { returns(T::Boolean) }
+              def used; end
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            class ThreeDSecure < ::Stripe::StripeObject
+              # For authenticated transactions: Indicates how the issuing bank authenticated the customer.
+              sig { returns(T.nilable(String)) }
+              def authentication_flow; end
+              # The Electronic Commerce Indicator (ECI). A protocol-level field indicating what degree of authentication was performed.
+              sig { returns(T.nilable(String)) }
+              def electronic_commerce_indicator; end
+              # The exemption requested via 3DS and accepted by the issuer at authentication time.
+              sig { returns(T.nilable(String)) }
+              def exemption_indicator; end
+              # Whether Stripe requested the value of `exemption_indicator` in the transaction. This will depend on the outcome of Stripe's internal risk assessment.
+              sig { returns(T.nilable(T::Boolean)) }
+              def exemption_indicator_applied; end
+              # Indicates the outcome of 3D Secure authentication.
+              sig { returns(T.nilable(String)) }
+              def result; end
+              # Additional information about why 3D Secure succeeded or failed, based on the `result`.
+              sig { returns(T.nilable(String)) }
+              def result_reason; end
+              # The version of 3D Secure that was used.
+              sig { returns(T.nilable(String)) }
+              def version; end
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # The authorization code of the payment.
+            sig { returns(T.nilable(String)) }
+            def authorization_code; end
+            # Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
+            sig { returns(T.nilable(String)) }
+            def brand; end
+            # Check results by Card networks on Card address and CVC at time of payment.
+            sig { returns(T.nilable(Checks)) }
+            def checks; end
+            # Two-letter ISO code representing the country of the card. You could use this attribute to get a sense of the international breakdown of cards you've collected.
+            sig { returns(T.nilable(String)) }
+            def country; end
+            # A high-level description of the type of cards issued in this range.
+            sig { returns(T.nilable(String)) }
+            def description; end
+            # Two-digit number representing the card's expiration month.
+            sig { returns(T.nilable(Integer)) }
+            def exp_month; end
+            # Four-digit number representing the card's expiration year.
+            sig { returns(T.nilable(Integer)) }
+            def exp_year; end
+            # Uniquely identifies this particular card number. You can use this attribute to check whether two customers who’ve signed up with you are using the same card number, for example. For payment methods that tokenize card information (Apple Pay, Google Pay), the tokenized number might be provided instead of the underlying card number.
+            #
+            # *As of May 1, 2021, card fingerprint in India for Connect changed to allow two fingerprints for the same card---one for India and one for the rest of the world.*
+            sig { returns(T.nilable(String)) }
+            def fingerprint; end
+            # Card funding type. Can be `credit`, `debit`, `prepaid`, or `unknown`.
+            sig { returns(T.nilable(String)) }
+            def funding; end
+            # Issuer identification number of the card.
+            sig { returns(T.nilable(String)) }
+            def iin; end
+            # The name of the card's issuing bank.
+            sig { returns(T.nilable(String)) }
+            def issuer; end
+            # The last four digits of the card.
+            sig { returns(T.nilable(String)) }
+            def last4; end
+            # Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
+            sig { returns(T.nilable(String)) }
+            def network; end
+            # Advice code from the card network for the failed payment.
+            sig { returns(T.nilable(String)) }
+            def network_advice_code; end
+            # Decline code from the card network for the failed payment.
+            sig { returns(T.nilable(String)) }
+            def network_decline_code; end
+            # If this card has network token credentials, this contains the details of the network token credentials.
+            sig { returns(T.nilable(NetworkToken)) }
+            def network_token; end
+            # This is used by the financial networks to identify a transaction. Visa calls this the Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the Acquirer Reference Data. This value will be present if it is returned by the financial network in the authorization response, and null otherwise.
+            sig { returns(T.nilable(String)) }
+            def network_transaction_id; end
+            # Populated if this transaction used 3D Secure authentication.
+            sig { returns(T.nilable(ThreeDSecure)) }
+            def three_d_secure; end
+            def self.inner_class_types
+              @inner_class_types = {
+                checks: Checks,
+                network_token: NetworkToken,
+                three_d_secure: ThreeDSecure,
+              }
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field card
+          sig { returns(T.nilable(Card)) }
+          def card; end
+          # The type of the underlying funding source.
+          sig { returns(T.nilable(String)) }
+          def type; end
+          def self.inner_class_types
+            @inner_class_types = {card: Card}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         # Two-letter ISO code representing the funding source country beneath the Link payment. You could use this attribute to get a sense of international fees.
         sig { returns(T.nilable(String)) }
         def country; end
         # The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.
         sig { returns(T.nilable(String)) }
         def funding_source_group; end
+        # The underlying funding sources used to fund the Link payment.
+        sig { returns(T.nilable(T::Array[FundingSource])) }
+        def funding_sources; end
         def self.inner_class_types
-          @inner_class_types = {}
+          @inner_class_types = {funding_sources: FundingSource}
         end
         def self.field_remappings
           @field_remappings = {}
@@ -37933,6 +38524,43 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class Vipps < ::Stripe::StripeObject
+        class Card < ::Stripe::StripeObject
+          # Brand of the card used in the transaction
+          sig { returns(T.nilable(String)) }
+          def brand; end
+          # Two-letter ISO code representing the country of the card
+          sig { returns(T.nilable(String)) }
+          def country; end
+          # Two digit number representing the card's expiration month
+          sig { returns(T.nilable(Integer)) }
+          def exp_month; end
+          # Two digit number representing the card's expiration year
+          sig { returns(T.nilable(Integer)) }
+          def exp_year; end
+          # The last 4 digits of the card
+          sig { returns(T.nilable(String)) }
+          def last4; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Internal card details
+        sig { returns(T.nilable(Card)) }
+        def card; end
+        # The order reference that will be displayed to customers in the Vipps application
+        sig { returns(T.nilable(String)) }
+        def reference; end
+        def self.inner_class_types
+          @inner_class_types = {card: Card}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class Wechat < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
@@ -37954,6 +38582,14 @@ module Stripe
         # Transaction ID of this particular WeChat Pay transaction.
         sig { returns(T.nilable(String)) }
         def transaction_id; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class Wero < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -38168,12 +38804,18 @@ module Stripe
       # Attribute for field us_bank_account
       sig { returns(T.nilable(UsBankAccount)) }
       def us_bank_account; end
+      # Attribute for field vipps
+      sig { returns(T.nilable(Vipps)) }
+      def vipps; end
       # Attribute for field wechat
       sig { returns(T.nilable(Wechat)) }
       def wechat; end
       # Attribute for field wechat_pay
       sig { returns(T.nilable(WechatPay)) }
       def wechat_pay; end
+      # Attribute for field wero
+      sig { returns(T.nilable(Wero)) }
+      def wero; end
       # Attribute for field zip
       sig { returns(T.nilable(Zip)) }
       def zip; end
@@ -38242,8 +38884,10 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat: Wechat,
           wechat_pay: WechatPay,
+          wero: Wero,
           zip: Zip,
         }
       end
@@ -38363,7 +39007,7 @@ module Stripe
     # ID of the latest Payment Attempt Record attached to this Payment Record.
     sig { returns(T.nilable(String)) }
     def latest_payment_attempt_record; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -38548,7 +39192,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -38601,7 +39245,7 @@ module Stripe
 
     # To send funds to your own bank account, create a new payout object. Your [Stripe balance](https://docs.stripe.com/api#balance) must cover the payout amount. If it doesn't, you receive an “Insufficient Funds” error.
     #
-    # If your API key is in test mode, money won't actually be sent, though every other action occurs as if you're in live mode.
+    # If you use a sandbox API key, Stripe doesn't send money, though every other action occurs as if you're in live mode.
     #
     # If you create a manual payout on a Stripe account that uses multiple payment source types, you need to specify the source type balance that the payout draws from. The [balance object](https://docs.stripe.com/api/balances/object) details available and pending amounts by source type.
     sig {
@@ -38722,7 +39366,7 @@ module Stripe
     # The number of intervals (specified in the `interval` attribute) between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months.
     sig { returns(Integer) }
     def interval_count; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -38986,7 +39630,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # A lookup key used to retrieve prices dynamically from a static string. This may be up to 200 characters.
@@ -39128,7 +39772,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # A brief description of the trial offer, hidden from customers.
@@ -39240,7 +39884,7 @@ module Stripe
     # A list of up to 8 URLs of images for this product, meant to be displayable to the customer.
     sig { returns(T::Array[String]) }
     def images; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # A list of up to 15 marketing features for this product. These are displayed in [pricing tables](https://docs.stripe.com/payments/checkout/pricing-table).
@@ -39338,7 +39982,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -39420,7 +40064,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Maximum number of times this promotion code can be redeemed.
@@ -39991,7 +40635,7 @@ module Stripe
     # A list of items the customer is being quoted for.
     sig { returns(T.nilable(::Stripe::ListObject)) }
     def line_items; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -40144,7 +40788,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -40166,6 +40810,28 @@ module Stripe
   module Radar
     # Payment Evaluations represent the risk lifecycle of an externally processed payment. It includes the Radar risk score from Stripe, payment outcome taken by the merchant or processor, and any post transaction events, such as refunds or disputes. See the [Radar API guide](https://docs.stripe.com/radar/multiprocessor) for integration steps.
     class PaymentEvaluation < APIResource
+      class AdditionalDetails < ::Stripe::StripeObject
+        class NameVerification < ::Stripe::StripeObject
+          # The name verification result.
+          sig { returns(String) }
+          def outcome; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Attribute for field name_verification
+        sig { returns(T.nilable(NameVerification)) }
+        def name_verification; end
+        def self.inner_class_types
+          @inner_class_types = {name_verification: NameVerification}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class ClientDeviceMetadataDetails < ::Stripe::StripeObject
         # ID for the Radar Session associated with the payment evaluation. A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
         sig { returns(String) }
@@ -40584,6 +41250,40 @@ module Stripe
         end
       end
       class Signals < ::Stripe::StripeObject
+        class Bot < ::Stripe::StripeObject
+          # The time when this signal was evaluated.
+          sig { returns(Integer) }
+          def evaluated_at; end
+          # Risk level of this signal, based on the score.
+          sig { returns(String) }
+          def risk_level; end
+          # Numeric score for this signal, returned with two decimal places. Possible values for evaluated payments are between 0 and 100, where higher scores indicate a higher likelihood of the signal being true.
+          sig { returns(T.nilable(Float)) }
+          def score; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class CardTesting < ::Stripe::StripeObject
+          # The time when this signal was evaluated.
+          sig { returns(Integer) }
+          def evaluated_at; end
+          # Risk level of this signal, based on the score.
+          sig { returns(String) }
+          def risk_level; end
+          # Numeric score for this signal, returned with two decimal places. Possible values for evaluated payments are between 0 and 100, where higher scores indicate a higher likelihood of the signal being true.
+          sig { returns(T.nilable(Float)) }
+          def score; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class EarlyFraudWarning < ::Stripe::StripeObject
           # The time when this signal was evaluated.
           sig { returns(Integer) }
@@ -40635,6 +41335,12 @@ module Stripe
             @field_remappings = {}
           end
         end
+        # The likelihood that a bot, agent, or automated process is responsible for this `PaymentEvaluation`.
+        sig { returns(T.nilable(Bot)) }
+        def bot; end
+        # The likelihood that this `PaymentEvaluation` is part of a card testing attack.
+        sig { returns(T.nilable(CardTesting)) }
+        def card_testing; end
         # The likelihood that this `PaymentEvaluation` results in an early fraud warning.
         sig { returns(T.nilable(EarlyFraudWarning)) }
         def early_fraud_warning; end
@@ -40646,6 +41352,8 @@ module Stripe
         def fraudulent_payment; end
         def self.inner_class_types
           @inner_class_types = {
+            bot: Bot,
+            card_testing: CardTesting,
             early_fraud_warning: EarlyFraudWarning,
             fraudulent_dispute: FraudulentDispute,
             fraudulent_payment: FraudulentPayment,
@@ -40655,6 +41363,9 @@ module Stripe
           @field_remappings = {}
         end
       end
+      # Attribute for field additional_details
+      sig { returns(T.nilable(AdditionalDetails)) }
+      def additional_details; end
       # Client device metadata attached to this payment evaluation.
       sig { returns(T.nilable(ClientDeviceMetadataDetails)) }
       def client_device_metadata_details; end
@@ -40670,7 +41381,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -40718,7 +41429,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -40784,7 +41495,7 @@ module Stripe
       # List of items contained within this value list.
       sig { returns(::Stripe::ListObject) }
       def list_items; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -41620,7 +42331,7 @@ module Stripe
     # where you can retrieve your results. For an overview, see
     # [API Access to Reports](https://docs.stripe.com/reporting/statements/api).
     #
-    # Note that certain report types can only be run based on your live-mode data (not test-mode
+    # Certain report types can only be run based on your live-mode data (not sandbox
     # data), and will error when queried without a [live-mode API key](https://docs.stripe.com/keys#test-live-modes).
     class ReportRun < APIResource
       class Parameters < ::Stripe::StripeObject
@@ -41716,7 +42427,7 @@ module Stripe
     # [API Access to Reports documentation](https://docs.stripe.com/reporting/statements/api)
     # for those Report Type IDs, along with required and optional parameters.
     #
-    # Note that certain report types can only be run based on your live-mode data (not test-mode
+    # Certain report types can only be run based on your live-mode data (not sandbox
     # data), and will error when queried without a [live-mode API key](https://docs.stripe.com/keys#test-live-modes).
     class ReportType < APIResource
       # Most recent time for which this Report Type is available. Measured in seconds since the Unix epoch.
@@ -41731,7 +42442,7 @@ module Stripe
       # The [ID of the Report Type](https://docs.stripe.com/reporting/statements/api#available-report-types), such as `balance.summary.1`.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Human-readable name of the Report Type
@@ -41825,7 +42536,7 @@ module Stripe
     # Information related to the location of the payment. Note that this information is an approximation and attempts to locate the nearest population center - it should not be used to determine a specific address.
     sig { returns(T.nilable(IpAddressLocation)) }
     def ip_address_location; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -42552,7 +43263,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -43436,7 +44147,7 @@ module Stripe
     # The most recent SetupAttempt for this SetupIntent.
     sig { returns(T.nilable(T.any(String, ::Stripe::SetupAttempt))) }
     def latest_attempt; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Attribute for field managed_payments
@@ -43664,7 +44375,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -43735,7 +44446,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -43892,7 +44603,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -44905,7 +45616,7 @@ module Stripe
     # Attribute for field klarna
     sig { returns(T.nilable(Klarna)) }
     def klarna; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -45239,7 +45950,7 @@ module Stripe
         # A list of up to 4 custom fields to be displayed on the invoice.
         sig { returns(T.nilable(T::Array[CustomField])) }
         def custom_fields; end
-        # Number of days within which a customer must pay invoices generated by this subscription schedule. This value will be `null` for subscription schedules where `billing=charge_automatically`.
+        # Number of days within which a customer must pay invoices generated by this subscription schedule. This value will be `null` for subscription schedules where `collection_method=charge_automatically`.
         sig { returns(T.nilable(Integer)) }
         def days_until_due; end
         # An arbitrary string attached to the object. Often useful for displaying to users.
@@ -45680,7 +46391,7 @@ module Stripe
         # A list of up to 4 custom fields to be displayed on the invoice.
         sig { returns(T.nilable(T::Array[CustomField])) }
         def custom_fields; end
-        # Number of days within which a customer must pay invoices generated by this subscription schedule. This value will be `null` for subscription schedules where `billing=charge_automatically`.
+        # Number of days within which a customer must pay invoices generated by this subscription schedule. This value will be `null` for subscription schedules where `collection_method=charge_automatically`.
         sig { returns(T.nilable(Integer)) }
         def days_until_due; end
         # An arbitrary string attached to the object. Often useful for displaying to users.
@@ -45881,7 +46592,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -46136,6 +46847,45 @@ module Stripe
       def reason; end
       def self.inner_class_types
         @inner_class_types = {}
+      end
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
+    class CollectionDetails < ::Stripe::StripeObject
+      class RequiresAttention < ::Stripe::StripeObject
+        class FailedInvoiceFinalization < ::Stripe::StripeObject
+          # Unix timestamp in seconds when the invoice failed finalization.
+          sig { returns(Integer) }
+          def failed_at; end
+          # ID of the invoice that failed finalization.
+          sig { returns(T.any(String, ::Stripe::Invoice)) }
+          def invoice; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # The invoice whose finalization failed and when it failed.
+        sig { returns(FailedInvoiceFinalization) }
+        def failed_invoice_finalization; end
+        # Reason collection requires attention.
+        sig { returns(String) }
+        def reason; end
+        def self.inner_class_types
+          @inner_class_types = {failed_invoice_finalization: FailedInvoiceFinalization}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      # Information about a collection issue requiring attention, if any.
+      sig { returns(T.nilable(RequiresAttention)) }
+      def requires_attention; end
+      def self.inner_class_types
+        @inner_class_types = {requires_attention: RequiresAttention}
       end
       def self.field_remappings
         @field_remappings = {}
@@ -46807,6 +47557,9 @@ module Stripe
     # Details about why this subscription was cancelled
     sig { returns(T.nilable(CancellationDetails)) }
     def cancellation_details; end
+    # Details about collection issues that require attention on this subscription.
+    sig { returns(T.nilable(CollectionDetails)) }
+    def collection_details; end
     # Either `charge_automatically`, or `send_invoice`. When charging automatically, Stripe will attempt to pay this subscription at the end of the cycle using the default source attached to the customer. When sending an invoice, Stripe will email your customer an invoice with payment instructions and mark the subscription as `active`.
     sig { returns(String) }
     def collection_method; end
@@ -46857,7 +47610,7 @@ module Stripe
     # The most recent invoice this subscription has generated over its lifecycle (for example, when it cycles or is updated).
     sig { returns(T.nilable(T.any(String, ::Stripe::Invoice))) }
     def latest_invoice; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Settings for Managed Payments for this Subscription and resulting [Invoices](/api/invoices/object) and [PaymentIntents](/api/payment_intents/object).
@@ -47333,7 +48086,7 @@ module Stripe
       # The list of items the customer is purchasing.
       sig { returns(T.nilable(::Stripe::ListObject)) }
       def line_items; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -47354,7 +48107,7 @@ module Stripe
       # Breakdown of individual tax amounts that add up to the total.
       sig { returns(T::Array[TaxBreakdown]) }
       def tax_breakdown; end
-      # The calculation uses the tax rules and rates that are in effect at this timestamp. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window.
+      # The calculation uses the tax rules and rates that are in effect at this timestamp, expressed in seconds since the Unix epoch (January 1, 1970, at 00:00 UTC). Stripe Tax interprets this timestamp in each taxing jurisdiction's timezone to determine the applicable rules and rates. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window.
       sig { returns(Integer) }
       def tax_date; end
       # Calculates tax based on the input and returns a Tax Calculation object.
@@ -47417,7 +48170,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -49801,7 +50554,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -49932,7 +50685,7 @@ module Stripe
       # The place where your business is located.
       sig { returns(T.nilable(HeadOffice)) }
       def head_office; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -50172,7 +50925,7 @@ module Stripe
       # The tax collected or refunded, by line item.
       sig { returns(T.nilable(::Stripe::ListObject)) }
       def line_items; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -50196,7 +50949,7 @@ module Stripe
       # The shipping cost details for the transaction.
       sig { returns(T.nilable(ShippingCost)) }
       def shipping_cost; end
-      # The calculation uses the tax rules and rates that are in effect at this timestamp. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window.
+      # The calculation uses the tax rules and rates that are in effect at this timestamp, expressed in seconds since the Unix epoch (January 1, 1970, at 00:00 UTC). Stripe Tax interprets this timestamp in each taxing jurisdiction's timezone to determine the applicable rules and rates. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window.
       sig { returns(Integer) }
       def tax_date; end
       # If `reversal`, this transaction reverses an earlier transaction.
@@ -50330,7 +51083,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -50428,7 +51181,7 @@ module Stripe
     # The level of the jurisdiction that imposes this tax rate. Will be `null` for manually defined tax rates.
     sig { returns(T.nilable(String)) }
     def jurisdiction_level; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -51083,7 +51836,7 @@ module Stripe
       end
       class Wifi < ::Stripe::StripeObject
         class EnterpriseEapPeap < ::Stripe::StripeObject
-          # A File ID representing a PEM file containing the server certificate
+          # A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update.
           sig { returns(T.nilable(String)) }
           def ca_certificate_file; end
           # Password for connecting to the WiFi network
@@ -51180,7 +51933,7 @@ module Stripe
       # Whether this Configuration is the default for your account
       sig { returns(T.nilable(T::Boolean)) }
       def is_account_default; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String indicating the name of the Configuration object, set by the user
@@ -51281,6 +52034,571 @@ module Stripe
         params(params: T.any(::Stripe::Terminal::ConnectionTokenCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::ConnectionToken)
        }
       def self.create(params = {}, opts = {}); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    # A DeployPlan includes deployment instructions and to-be-deployed assets for a given deploy group.
+    class DeployPlan < APIResource
+      class ActivatedRolloutStage < ::Stripe::StripeObject
+        # Time at which the rollout stage completed. Measured in seconds since the Unix epoch.
+        sig { returns(T.nilable(Integer)) }
+        def completed_at; end
+        # Total number of devices in deploy group checking for updates since this stage was activated
+        sig { returns(Integer) }
+        def connected_device_count; end
+        # Total number of devices served for this deploy plan
+        sig { returns(Integer) }
+        def cumulative_served_device_count; end
+        # Percent value of stage from rollout plan
+        sig { returns(Integer) }
+        def rollout_percent; end
+        # Total number of devices in deploy group served updates from this deploy plan since the stage was activated
+        sig { returns(Integer) }
+        def served_device_count; end
+        # Time at which the rollout stage started. Measured in seconds since the Unix epoch.
+        sig { returns(Integer) }
+        def started_at; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class CurrentRolloutStage < ::Stripe::StripeObject
+        # Time at which the rollout stage completed. Measured in seconds since the Unix epoch.
+        sig { returns(T.nilable(Integer)) }
+        def completed_at; end
+        # Total number of devices in deploy group checking for updates since this stage was activated
+        sig { returns(Integer) }
+        def connected_device_count; end
+        # Total number of devices served for this deploy plan
+        sig { returns(Integer) }
+        def cumulative_served_device_count; end
+        # Percent value of stage from rollout plan
+        sig { returns(Integer) }
+        def rollout_percent; end
+        # Total number of devices in deploy group served updates from this deploy plan since the stage was activated
+        sig { returns(Integer) }
+        def served_device_count; end
+        # Time at which the rollout stage started. Measured in seconds since the Unix epoch.
+        sig { returns(Integer) }
+        def started_at; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class InstallDeployStatus < ::Stripe::StripeObject
+        class Progress < ::Stripe::StripeObject
+          # The number of devices on which the asset version was successfully installed.
+          sig { returns(Integer) }
+          def applied; end
+          # The number of devices on which the asset version failed to install.
+          sig { returns(Integer) }
+          def error; end
+          # The number of devices that have not yet checked the Terminal backend for updates.
+          sig { returns(Integer) }
+          def pending; end
+          # The number of devices to which the asset version has been served.
+          sig { returns(Integer) }
+          def served; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Device asset version id this status associated to
+        sig { returns(String) }
+        def device_asset_version; end
+        # Attribute for field progress
+        sig { returns(Progress) }
+        def progress; end
+        def self.inner_class_types
+          @inner_class_types = {progress: Progress}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class MandatoryUpdateConfiguration < ::Stripe::StripeObject
+        class Deferred < ::Stripe::StripeObject
+          # A timestamp (measured in seconds since the Unix epoch) representing when the updates should be enforced.
+          sig { returns(Integer) }
+          def mandatory_at; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Configuration for updates that become mandatory at a specified future time.
+        sig { returns(T.nilable(Deferred)) }
+        def deferred; end
+        # Configuration for updates that become mandatory immediately.
+        sig { returns(T.nilable(T::Hash[String, T.untyped])) }
+        def immediate; end
+        # Configuration for updates that never become mandatory.
+        sig { returns(T.nilable(T::Hash[String, T.untyped])) }
+        def never; end
+        # The type of mandatory update configuration.
+        sig { returns(String) }
+        def type; end
+        def self.inner_class_types
+          @inner_class_types = {deferred: Deferred}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class PreferredDeviceAssets < ::Stripe::StripeObject
+        class AndroidApk < ::Stripe::StripeObject
+          # ID of the DeviceAsset for the app that launches automatically when the device starts
+          sig { returns(T.nilable(String)) }
+          def default_launch_app; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Preferred Android APK device assets
+        sig { returns(AndroidApk) }
+        def android_apk; end
+        def self.inner_class_types
+          @inner_class_types = {android_apk: AndroidApk}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class UninstallDeployStatus < ::Stripe::StripeObject
+        class Progress < ::Stripe::StripeObject
+          # The number of devices on which the asset was successfully uninstalled.
+          sig { returns(Integer) }
+          def applied; end
+          # The number of devices on which the asset failed to uninstall.
+          sig { returns(Integer) }
+          def error; end
+          # The number of devices that have not yet checked the Terminal backend for the asset uninstallation request.
+          sig { returns(Integer) }
+          def pending; end
+          # The number of devices to which the asset uninstallation request has been served.
+          sig { returns(Integer) }
+          def served; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Device asset id this status associated to
+        sig { returns(String) }
+        def device_asset; end
+        # Attribute for field progress
+        sig { returns(Progress) }
+        def progress; end
+        def self.inner_class_types
+          @inner_class_types = {progress: Progress}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      # List of activated rollout stages and device counts. For non-progressive plans, `rollout_percent` defaults to `100` and device counts default to `0`. `0` means the count is unavailable, not that no devices checked for or received updates. To see device counts by stage for your next deployment, create a new plan with progressive rollout.
+      sig { returns(T::Array[ActivatedRolloutStage]) }
+      def activated_rollout_stages; end
+      # Time at which the object was created. Measured in seconds since the Unix epoch.
+      sig { returns(Integer) }
+      def created; end
+      # Rollout state info
+      sig { returns(CurrentRolloutStage) }
+      def current_rollout_stage; end
+      # Detailed explanation about changes brought by this deploy plan
+      sig { returns(T.nilable(String)) }
+      def description; end
+      # A list of IDs of DeviceAssetVersion objects to install.
+      sig { returns(T::Array[String]) }
+      def device_asset_versions_to_install; end
+      # A list of IDs of DeviceAsset objects to uninstall. Any version of this asset will be uninstalled.
+      sig { returns(T::Array[String]) }
+      def device_assets_to_uninstall; end
+      # The ID of DeviceDeployGroup this deploy plan points to
+      sig { returns(String) }
+      def device_deploy_group; end
+      # Unique identifier for the object.
+      sig { returns(String) }
+      def id; end
+      # Aggregate installation status for each DeviceAssetVersion in this deploy plan. Defaults to an empty array when stats are unavailable.
+      sig { returns(T::Array[InstallDeployStatus]) }
+      def install_deploy_statuses; end
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
+      sig { returns(T::Boolean) }
+      def livemode; end
+      # Mandatory update configuration for a deploy plan.
+      sig { returns(MandatoryUpdateConfiguration) }
+      def mandatory_update_configuration; end
+      # Brief explanation about changes brought by this deploy plan
+      sig { returns(String) }
+      def name; end
+      # String representing the object's type. Objects of the same type share the same value.
+      sig { returns(String) }
+      def object; end
+      # Preferred device assets to use for the deployment
+      sig { returns(PreferredDeviceAssets) }
+      def preferred_device_assets; end
+      # List of stages in percentages which deploy plan should follow
+      sig { returns(T::Array[Integer]) }
+      def rollout_percentages; end
+      # The current status of the deploy plan.
+      sig { returns(String) }
+      def status; end
+      # Total device count affected by this deploy plan. Defaults to 0 when stats are unavailable.
+      sig { returns(Integer) }
+      def total_device_count; end
+      # Aggregate uninstallation status for each DeviceAsset in this deploy plan. Defaults to an empty array when stats are unavailable.
+      sig { returns(T::Array[UninstallDeployStatus]) }
+      def uninstall_deploy_statuses; end
+      # Moving DeployPlan to activated state.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeployPlanActivateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeployPlan)
+       }
+      def activate(params = {}, opts = {}); end
+
+      # Moving DeployPlan to activated state.
+      sig {
+        params(deploy_plan: String, params: T.any(::Stripe::Terminal::DeployPlanActivateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeployPlan)
+       }
+      def self.activate(deploy_plan, params = {}, opts = {}); end
+
+      # Advancing progress DeployPlan object to next rollout stage.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeployPlanAdvanceParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeployPlan)
+       }
+      def advance(params = {}, opts = {}); end
+
+      # Advancing progress DeployPlan object to next rollout stage.
+      sig {
+        params(deploy_plan: String, params: T.any(::Stripe::Terminal::DeployPlanAdvanceParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeployPlan)
+       }
+      def self.advance(deploy_plan, params = {}, opts = {}); end
+
+      # Creates a new DeployPlan object.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeployPlanCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeployPlan)
+       }
+      def self.create(params = {}, opts = {}); end
+
+      # Returns a list of DeployPlan objects.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeployPlanListParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::ListObject)
+       }
+      def self.list(params = {}, opts = {}); end
+
+      # Moving DeployPlan to paused state.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeployPlanPauseParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeployPlan)
+       }
+      def pause(params = {}, opts = {}); end
+
+      # Moving DeployPlan to paused state.
+      sig {
+        params(deploy_plan: String, params: T.any(::Stripe::Terminal::DeployPlanPauseParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeployPlan)
+       }
+      def self.pause(deploy_plan, params = {}, opts = {}); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    # A DeviceAssetVersion defines a unique version of a DeviceAsset.
+    class DeviceAssetVersion < APIResource
+      class AndroidApk < ::Stripe::StripeObject
+        class AppReview < ::Stripe::StripeObject
+          # Optional instructions and test credentials for the app reviewer to complete review
+          sig { returns(T.nilable(String)) }
+          def instructions; end
+          # Current P2PE compliance status.
+          sig { returns(String) }
+          def p2pe_compliance_status; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Attribute for field app_review
+        sig { returns(AppReview) }
+        def app_review; end
+        # Positive integer used to determine whether one version is more recent than another, with higher numbers indicating more recent versions
+        sig { returns(T.nilable(Integer)) }
+        def version_code; end
+        # String version number shown to users
+        sig { returns(T.nilable(String)) }
+        def version_name; end
+        def self.inner_class_types
+          @inner_class_types = {app_review: AppReview}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      # Attribute for field android_apk
+      sig { returns(T.nilable(AndroidApk)) }
+      def android_apk; end
+      # List of compatible device types for this object
+      sig { returns(T::Array[String]) }
+      def compatible_device_types; end
+      # Time at which the object was created. Measured in seconds since the Unix epoch.
+      sig { returns(Integer) }
+      def created; end
+      # ID of this object's DeviceAsset
+      sig { returns(String) }
+      def device_asset; end
+      # ID of the File containing the APK used to create this DeviceAssetVersion.
+      sig { returns(String) }
+      def file; end
+      # Unique identifier for the object.
+      sig { returns(String) }
+      def id; end
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
+      sig { returns(T::Boolean) }
+      def livemode; end
+      # String representing the object's type. Objects of the same type share the same value.
+      sig { returns(String) }
+      def object; end
+      # The status of this device asset version.
+      sig { returns(String) }
+      def status; end
+      # The asset type of the File object used when creating this object
+      sig { returns(String) }
+      def type; end
+      # Archives a DeviceAssetVersion object.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceAssetVersionArchiveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAssetVersion)
+       }
+      def archive(params = {}, opts = {}); end
+
+      # Archives a DeviceAssetVersion object.
+      sig {
+        params(device_asset_version: String, params: T.any(::Stripe::Terminal::DeviceAssetVersionArchiveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAssetVersion)
+       }
+      def self.archive(device_asset_version, params = {}, opts = {}); end
+
+      # Creates a new DeviceAssetVersion object.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceAssetVersionCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAssetVersion)
+       }
+      def self.create(params = {}, opts = {}); end
+
+      # Returns a list of DeviceAssetVersion objects.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceAssetVersionListParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::ListObject)
+       }
+      def self.list(params = {}, opts = {}); end
+
+      # Unarchives a DeviceAssetVersion object.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceAssetVersionUnarchiveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAssetVersion)
+       }
+      def unarchive(params = {}, opts = {}); end
+
+      # Unarchives a DeviceAssetVersion object.
+      sig {
+        params(device_asset_version: String, params: T.any(::Stripe::Terminal::DeviceAssetVersionUnarchiveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAssetVersion)
+       }
+      def self.unarchive(device_asset_version, params = {}, opts = {}); end
+
+      # Update a DeviceAssetVersion object.
+      sig {
+        params(device_asset_version: String, params: T.any(::Stripe::Terminal::DeviceAssetVersionUpdateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAssetVersion)
+       }
+      def self.update(device_asset_version, params = {}, opts = {}); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    # A DeviceAsset includes metadata to define an asset class for a device.
+    class DeviceAsset < APIResource
+      class AndroidApk < ::Stripe::StripeObject
+        # Package name of this Android APK
+        sig { returns(String) }
+        def package_name; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      # Attribute for field android_apk
+      sig { returns(T.nilable(AndroidApk)) }
+      def android_apk; end
+      # Time at which the object was created. Measured in seconds since the Unix epoch.
+      sig { returns(Integer) }
+      def created; end
+      # Unique identifier for the object.
+      sig { returns(String) }
+      def id; end
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
+      sig { returns(T::Boolean) }
+      def livemode; end
+      # Name of this device asset
+      sig { returns(String) }
+      def name; end
+      # String representing the object's type. Objects of the same type share the same value.
+      sig { returns(String) }
+      def object; end
+      # Status of this device asset
+      sig { returns(String) }
+      def status; end
+      # Type of this device asset
+      sig { returns(String) }
+      def type; end
+      # Archives a DeviceAsset object.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceAssetArchiveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAsset)
+       }
+      def archive(params = {}, opts = {}); end
+
+      # Archives a DeviceAsset object.
+      sig {
+        params(device_asset: String, params: T.any(::Stripe::Terminal::DeviceAssetArchiveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAsset)
+       }
+      def self.archive(device_asset, params = {}, opts = {}); end
+
+      # Creates a new DeviceAsset object.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceAssetCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAsset)
+       }
+      def self.create(params = {}, opts = {}); end
+
+      # Returns a list of DeviceAsset objects.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceAssetListParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::ListObject)
+       }
+      def self.list(params = {}, opts = {}); end
+
+      # Unarchives a DeviceAsset object.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceAssetUnarchiveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAsset)
+       }
+      def unarchive(params = {}, opts = {}); end
+
+      # Unarchives a DeviceAsset object.
+      sig {
+        params(device_asset: String, params: T.any(::Stripe::Terminal::DeviceAssetUnarchiveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAsset)
+       }
+      def self.unarchive(device_asset, params = {}, opts = {}); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    # A device deploy group represents the deployable device assets for a set of readers with the same device type at a particular location.
+    class DeviceDeployGroup < APIResource
+      class PreferredDeviceAssets < ::Stripe::StripeObject
+        class AndroidApk < ::Stripe::StripeObject
+          # ID of the DeviceAsset for the app that launches automatically when the device starts
+          sig { returns(T.nilable(String)) }
+          def default_launch_app; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Preferred Android APK device assets
+        sig { returns(AndroidApk) }
+        def android_apk; end
+        def self.inner_class_types
+          @inner_class_types = {android_apk: AndroidApk}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      # List of compatible device types for this deploy group
+      sig { returns(T::Array[String]) }
+      def compatible_device_types; end
+      # Number of devices served assets from this device deploy group within the last 24 hours.
+      sig { returns(Integer) }
+      def connected_devices_last_24_hours_count; end
+      # Time at which the object was created. Measured in seconds since the Unix epoch.
+      sig { returns(Integer) }
+      def created; end
+      # A list of device asset versions currently in this device deploy group
+      sig { returns(T::Array[T.any(String, ::Stripe::Terminal::DeviceAssetVersion)]) }
+      def current_device_asset_versions; end
+      # Always true for a deleted object
+      sig { returns(T.nilable(T::Boolean)) }
+      def deleted; end
+      # Unique identifier for the object.
+      sig { returns(String) }
+      def id; end
+      # Whether or not this is the default device deploy group
+      sig { returns(T::Boolean) }
+      def is_default; end
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
+      sig { returns(T::Boolean) }
+      def livemode; end
+      # Name of this device deploy group
+      sig { returns(String) }
+      def name; end
+      # String representing the object's type. Objects of the same type share the same value.
+      sig { returns(String) }
+      def object; end
+      # Preferred device assets to use for the deployment
+      sig { returns(PreferredDeviceAssets) }
+      def preferred_device_assets; end
+      # Number of devices assigned to this device deploy group.
+      sig { returns(Integer) }
+      def total_device_count; end
+      # Creates a new DeviceDeployGroup object.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceDeployGroupCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceDeployGroup)
+       }
+      def self.create(params = {}, opts = {}); end
+
+      # Deletes a DeviceDeployGroup object. Remove all location assignments from the deploy group before deleting it.
+      sig {
+        params(device_deploy_group: String, params: T.any(::Stripe::Terminal::DeviceDeployGroupDeleteParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceDeployGroup)
+       }
+      def self.delete(device_deploy_group, params = {}, opts = {}); end
+
+      # Deletes a DeviceDeployGroup object. Remove all location assignments from the deploy group before deleting it.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceDeployGroupDeleteParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceDeployGroup)
+       }
+      def delete(params = {}, opts = {}); end
+
+      # Returns a list of DeviceDeployGroup objects.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceDeployGroupListParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::ListObject)
+       }
+      def self.list(params = {}, opts = {}); end
+
+      # Updates a new DeviceDeployGroup object.
+      sig {
+        params(device_deploy_group: String, params: T.any(::Stripe::Terminal::DeviceDeployGroupUpdateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceDeployGroup)
+       }
+      def self.update(device_deploy_group, params = {}, opts = {}); end
     end
   end
 end
@@ -51390,6 +52708,12 @@ module Stripe
       # Always true for a deleted object
       sig { returns(T.nilable(T::Boolean)) }
       def deleted; end
+      # A hash with key as device_type, value as ID of a device deploy group.
+      sig { returns(T.nilable(T::Hash[String, T.untyped])) }
+      def device_deploy_group_details; end
+      # An array of device deploy groups.
+      sig { returns(T.nilable(T::Array[String])) }
+      def device_deploy_groups; end
       # The display name of the location.
       sig { returns(String) }
       def display_name; end
@@ -51402,7 +52726,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -51489,10 +52813,11 @@ module Stripe
       # Stripe account ID to generate the link for.
       sig { returns(T.nilable(String)) }
       def on_behalf_of; end
-      # The link passed back to the user for their onboarding.
+      # The link passed back to the user for their onboarding. This URL expires 30 minutes after creation. If it expires, create a new onboarding link.
       sig { returns(String) }
       def redirect_url; end
       # Creates a new OnboardingLink object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone.
+      # The returned URL expires 30 minutes after creation.
       sig {
         params(params: T.any(::Stripe::Terminal::OnboardingLinkCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::OnboardingLink)
        }
@@ -52127,12 +53452,46 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class DeploymentDetails < ::Stripe::StripeObject
+        # The result of the update
+        sig { returns(String) }
+        def completion_status; end
+        # The DeployPlan this reader most recently checked for updates against
+        sig { returns(String) }
+        def latest_deploy_plan; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class Software < ::Stripe::StripeObject
+        # list of installed android apks on this reader
+        sig { returns(T.nilable(T::Array[T.any(String, ::Stripe::Terminal::DeviceAssetVersion)])) }
+        def device_asset_versions; end
+        # A description of software versions on this reader
+        sig { returns(String) }
+        def version; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       # The most recent action performed by the reader.
       sig { returns(T.nilable(Action)) }
       def action; end
       # Always true for a deleted object
       sig { returns(T.nilable(T::Boolean)) }
       def deleted; end
+      # Details about the last deployment for this Reader.
+      sig { returns(T.nilable(DeploymentDetails)) }
+      def deployment_details; end
+      # The DeviceDeployGroup which this reader belongs to.
+      sig { returns(T.nilable(T.any(String, ::Stripe::Terminal::DeviceDeployGroup))) }
+      def device_deploy_group; end
       # The current software version of the reader.
       sig { returns(T.nilable(String)) }
       def device_sw_version; end
@@ -52148,10 +53507,13 @@ module Stripe
       # Custom label given to the reader for easier identification.
       sig { returns(String) }
       def label; end
+      # The last time this reader reported to Stripe backend. Measured in seconds since the Unix epoch.
+      sig { returns(T.nilable(Integer)) }
+      def last_reported_at; end
       # The last time this reader reported to Stripe backend. Timestamp is measured in milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use seconds, this field uses milliseconds.
       sig { returns(T.nilable(Integer)) }
       def last_seen_at; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # The location identifier of the reader.
@@ -52166,6 +53528,9 @@ module Stripe
       # Serial number of the reader.
       sig { returns(String) }
       def serial_number; end
+      # A description of software versions on this reader.
+      sig { returns(T.nilable(Software)) }
+      def software; end
       # The networking status of the reader. This value is `null` for mobile readers. We do not recommend using this field in flows that may block taking payments.
       sig { returns(T.nilable(String)) }
       def status; end
@@ -52300,7 +53665,7 @@ end
 # typed: true
 module Stripe
   module TestHelpers
-    # A test clock enables deterministic control over objects in testmode. With a test clock, you can create
+    # A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create
     # objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances,
     # you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time.
     class TestClock < APIResource
@@ -52341,7 +53706,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # The custom name supplied at creation.
@@ -52356,13 +53721,13 @@ module Stripe
       # Attribute for field status_details
       sig { returns(StatusDetails) }
       def status_details; end
-      # Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+      # Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
       sig {
         params(params: T.any(::Stripe::TestHelpers::TestClockAdvanceParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::TestHelpers::TestClock)
        }
       def advance(params = {}, opts = {}); end
 
-      # Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+      # Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
       sig {
         params(test_clock: String, params: T.any(::Stripe::TestHelpers::TestClockAdvanceParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::TestHelpers::TestClock)
        }
@@ -52694,7 +54059,7 @@ module Stripe
         # The 3DS protocol version used for this 3DS Authentication.
         sig { returns(String) }
         def protocol_version; end
-        # The indicator provided to the issuer by Stripe in the AReq that indicates whether a challenge is requested for this Authentication. This indicator should match the flow_preference you specified but may be overridden (for compliance reasons for example).
+        # The indicator provided to the issuer by Stripe in the AReq that indicates whether a challenge is requested for this Authentication. This indicator should match the flow_preference you specified but may be overridden (for compliance reasons or protocol version supportability for example).
         sig { returns(T.nilable(String)) }
         def requestor_challenge_indicator; end
         # The Results Request Message (RReq) communicates the results of the authentication or verification.
@@ -52772,7 +54137,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Indicates whether this 3DS Authentication is being performed for a payment or non-payment use case.
@@ -52894,7 +54259,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # String representing the object's type. Objects of the same type share the same value.
@@ -52974,7 +54339,7 @@ module Stripe
     # Indicates whether the top-up was initiated by Stripe or by the user.
     sig { returns(T.nilable(String)) }
     def initiated_by; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -53072,7 +54437,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -53201,7 +54566,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -53258,7 +54623,7 @@ module Stripe
         end
       end
       class StatusTransitions < ::Stripe::StripeObject
-        # Timestamp describing when the DebitReversal changed status to `completed`.
+        # Timestamp describing when the DebitReversal reached its final status.
         sig { returns(T.nilable(Integer)) }
         def completed_at; end
         def self.inner_class_types
@@ -53289,7 +54654,7 @@ module Stripe
       # Other flows linked to a DebitReversal.
       sig { returns(T.nilable(LinkedFlows)) }
       def linked_flows; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -53357,7 +54722,7 @@ module Stripe
           # The name of the person or business that owns the bank account.
           sig { returns(String) }
           def account_holder_name; end
-          # The account number.
+          # The account number. If your request doesn't have permission to read full FinancialAccount credentials, we will redact the account number on read requests.
           sig { returns(T.nilable(String)) }
           def account_number; end
           # The last four characters of the account number.
@@ -53366,7 +54731,7 @@ module Stripe
           # Name of the bank.
           sig { returns(String) }
           def bank_name; end
-          # Routing number for the account.
+          # The routing number for the account. If your request doesn't have permission to read full FinancialAccount credentials, we will redact the routing number on read requests.
           sig { returns(String) }
           def routing_number; end
           def self.inner_class_types
@@ -53453,7 +54818,7 @@ module Stripe
       # Attribute for field is_default
       sig { returns(T.nilable(T::Boolean)) }
       def is_default; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -53737,7 +55102,7 @@ module Stripe
       # Attribute for field linked_flows
       sig { returns(LinkedFlows) }
       def linked_flows; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -53800,7 +55165,7 @@ module Stripe
     #
     # Use [OutboundPayments](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments) to send funds to another party's external bank account or [FinancialAccount](https://docs.stripe.com/api#financial_accounts). To send money to an account belonging to the same user, use an [OutboundTransfer](https://docs.stripe.com/api#outbound_transfers).
     #
-    # Simulate OutboundPayment state changes with the `/v1/test_helpers/treasury/outbound_payments` endpoints. These methods can only be called on test mode objects.
+    # Simulate OutboundPayment state changes with the `/v1/test_helpers/treasury/outbound_payments` endpoints. These methods can only be called on objects in a sandbox.
     #
     # Related guide: [Moving money with Treasury using OutboundPayment objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments)
     class OutboundPayment < APIResource
@@ -54077,7 +55442,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -54137,7 +55502,7 @@ module Stripe
     #
     # Use [OutboundTransfers](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers) to transfer funds from a [FinancialAccount](https://docs.stripe.com/api#financial_accounts) to a PaymentMethod belonging to the same entity. To send funds to a different party, use [OutboundPayments](https://docs.stripe.com/api#outbound_payments) instead. You can send funds over ACH rails or through a domestic wire transfer to a user's own external bank account.
     #
-    # Simulate OutboundTransfer state changes with the `/v1/test_helpers/treasury/outbound_transfers` endpoints. These methods can only be called on test mode objects.
+    # Simulate OutboundTransfer state changes with the `/v1/test_helpers/treasury/outbound_transfers` endpoints. These methods can only be called on objects in a sandbox.
     #
     # Related guide: [Moving money with Treasury using OutboundTransfer objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers)
     class OutboundTransfer < APIResource
@@ -54394,7 +55759,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -54502,7 +55867,7 @@ module Stripe
           # The FinancialAccount ID.
           sig { returns(String) }
           def id; end
-          # The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
+          # The rails used to move the funds. A FinancialAccount can only move funds over `stripe`.
           sig { returns(String) }
           def network; end
           def self.inner_class_types
@@ -54569,7 +55934,7 @@ module Stripe
           #
           # Use [OutboundPayments](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments) to send funds to another party's external bank account or [FinancialAccount](https://docs.stripe.com/api#financial_accounts). To send money to an account belonging to the same user, use an [OutboundTransfer](https://docs.stripe.com/api#outbound_transfers).
           #
-          # Simulate OutboundPayment state changes with the `/v1/test_helpers/treasury/outbound_payments` endpoints. These methods can only be called on test mode objects.
+          # Simulate OutboundPayment state changes with the `/v1/test_helpers/treasury/outbound_payments` endpoints. These methods can only be called on objects in a sandbox.
           #
           # Related guide: [Moving money with Treasury using OutboundPayment objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments)
           sig { returns(T.nilable(::Stripe::Treasury::OutboundPayment)) }
@@ -54578,7 +55943,7 @@ module Stripe
           #
           # Use [OutboundTransfers](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers) to transfer funds from a [FinancialAccount](https://docs.stripe.com/api#financial_accounts) to a PaymentMethod belonging to the same entity. To send funds to a different party, use [OutboundPayments](https://docs.stripe.com/api#outbound_payments) instead. You can send funds over ACH rails or through a domestic wire transfer to a user's own external bank account.
           #
-          # Simulate OutboundTransfer state changes with the `/v1/test_helpers/treasury/outbound_transfers` endpoints. These methods can only be called on test mode objects.
+          # Simulate OutboundTransfer state changes with the `/v1/test_helpers/treasury/outbound_transfers` endpoints. These methods can only be called on objects in a sandbox.
           #
           # Related guide: [Moving money with Treasury using OutboundTransfer objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers)
           sig { returns(T.nilable(::Stripe::Treasury::OutboundTransfer)) }
@@ -54672,7 +56037,7 @@ module Stripe
       # Attribute for field linked_flows
       sig { returns(LinkedFlows) }
       def linked_flows; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # The rails used to send the funds.
@@ -54753,7 +56118,7 @@ module Stripe
           # The FinancialAccount ID.
           sig { returns(String) }
           def id; end
-          # The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
+          # The rails used to move the funds. A FinancialAccount can only move funds over `stripe`.
           sig { returns(String) }
           def network; end
           def self.inner_class_types
@@ -54819,7 +56184,7 @@ module Stripe
         # Set if the ReceivedDebit was created due to an [Issuing Authorization](https://docs.stripe.com/api#issuing_authorizations) object.
         sig { returns(T.nilable(String)) }
         def issuing_authorization; end
-        # Set if the ReceivedDebit is also viewable as an [Issuing Dispute](https://docs.stripe.com/api#issuing_disputes) object.
+        # Set if the ReceivedDebit is also viewable as an [Issuing Transaction](https://docs.stripe.com/api#issuing_transactions) object.
         sig { returns(T.nilable(String)) }
         def issuing_transaction; end
         # Set if the ReceivedDebit was created due to a [Payout](https://docs.stripe.com/api#payouts) object.
@@ -54879,7 +56244,7 @@ module Stripe
       # Attribute for field linked_flows
       sig { returns(LinkedFlows) }
       def linked_flows; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # The network used for the ReceivedDebit.
@@ -54958,7 +56323,7 @@ module Stripe
         #
         # Use [OutboundPayments](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments) to send funds to another party's external bank account or [FinancialAccount](https://docs.stripe.com/api#financial_accounts). To send money to an account belonging to the same user, use an [OutboundTransfer](https://docs.stripe.com/api#outbound_transfers).
         #
-        # Simulate OutboundPayment state changes with the `/v1/test_helpers/treasury/outbound_payments` endpoints. These methods can only be called on test mode objects.
+        # Simulate OutboundPayment state changes with the `/v1/test_helpers/treasury/outbound_payments` endpoints. These methods can only be called on objects in a sandbox.
         #
         # Related guide: [Moving money with Treasury using OutboundPayment objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments)
         sig { returns(T.nilable(::Stripe::Treasury::OutboundPayment)) }
@@ -54967,7 +56332,7 @@ module Stripe
         #
         # Use [OutboundTransfers](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers) to transfer funds from a [FinancialAccount](https://docs.stripe.com/api#financial_accounts) to a PaymentMethod belonging to the same entity. To send funds to a different party, use [OutboundPayments](https://docs.stripe.com/api#outbound_payments) instead. You can send funds over ACH rails or through a domestic wire transfer to a user's own external bank account.
         #
-        # Simulate OutboundTransfer state changes with the `/v1/test_helpers/treasury/outbound_transfers` endpoints. These methods can only be called on test mode objects.
+        # Simulate OutboundTransfer state changes with the `/v1/test_helpers/treasury/outbound_transfers` endpoints. These methods can only be called on objects in a sandbox.
         #
         # Related guide: [Moving money with Treasury using OutboundTransfer objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers)
         sig { returns(T.nilable(::Stripe::Treasury::OutboundTransfer)) }
@@ -55019,7 +56384,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -55092,7 +56457,7 @@ module Stripe
         #
         # Use [OutboundPayments](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments) to send funds to another party's external bank account or [FinancialAccount](https://docs.stripe.com/api#financial_accounts). To send money to an account belonging to the same user, use an [OutboundTransfer](https://docs.stripe.com/api#outbound_transfers).
         #
-        # Simulate OutboundPayment state changes with the `/v1/test_helpers/treasury/outbound_payments` endpoints. These methods can only be called on test mode objects.
+        # Simulate OutboundPayment state changes with the `/v1/test_helpers/treasury/outbound_payments` endpoints. These methods can only be called on objects in a sandbox.
         #
         # Related guide: [Moving money with Treasury using OutboundPayment objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments)
         sig { returns(T.nilable(::Stripe::Treasury::OutboundPayment)) }
@@ -55101,7 +56466,7 @@ module Stripe
         #
         # Use [OutboundTransfers](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers) to transfer funds from a [FinancialAccount](https://docs.stripe.com/api#financial_accounts) to a PaymentMethod belonging to the same entity. To send funds to a different party, use [OutboundPayments](https://docs.stripe.com/api#outbound_payments) instead. You can send funds over ACH rails or through a domestic wire transfer to a user's own external bank account.
         #
-        # Simulate OutboundTransfer state changes with the `/v1/test_helpers/treasury/outbound_transfers` endpoints. These methods can only be called on test mode objects.
+        # Simulate OutboundTransfer state changes with the `/v1/test_helpers/treasury/outbound_transfers` endpoints. These methods can only be called on objects in a sandbox.
         #
         # Related guide: [Moving money with Treasury using OutboundTransfer objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers)
         sig { returns(T.nilable(::Stripe::Treasury::OutboundTransfer)) }
@@ -55173,7 +56538,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # String representing the object's type. Objects of the same type share the same value.
@@ -55224,7 +56589,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -55277,7 +56642,7 @@ end
 module Stripe
   module V2
     module Billing
-      # A Meter Event Adjustment is used to cancel or modify previously recorded meter events. Meter Event Adjustments allow you to correct billing data by canceling individual events or event ranges, with tracking of adjustment status and creation time.
+      # A Meter Event Adjustment cancels a previously recorded meter event. Meter Event Adjustments let you correct billing data by canceling individual events, with tracking of adjustment status and creation time.
       class MeterEventAdjustment < APIResource
         class Cancel < ::Stripe::StripeObject
           # The identifier that was originally assigned to the meter event. You can only cancel events within 24 hours of Stripe receiving them.
@@ -55371,7 +56736,7 @@ module Stripe
         # The payload of the event. This must contain the fields corresponding to a meter's
         # `customer_mapping.event_payload_key` (default is `stripe_customer_id`) and
         # `value_settings.event_payload_key` (default is `value`). Read more about
-        # the [payload](https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage#payload-key-overrides)..
+        # the [payload](https://docs.stripe.com/billing/subscriptions/usage-based/meters/configure#meter-configuration-attributes).
         sig { returns(T::Hash[String, String]) }
         def payload; end
         # The time of the event. Must be within the past 35 calendar days or up to
@@ -55856,7 +57221,7 @@ module Stripe
                     @field_remappings = {}
                   end
                 end
-                # The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty string to remove previously-defined fields.
+                # The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty array to remove previously-defined fields.
                 sig { returns(T::Array[CustomField]) }
                 def custom_fields; end
                 # Default invoice footer.
@@ -57534,6 +58899,34 @@ module Stripe
                   @field_remappings = {}
                 end
               end
+              class WeroPayments < ::Stripe::StripeObject
+                class StatusDetail < ::Stripe::StripeObject
+                  # Machine-readable code explaining the reason for the Capability to be in its current status.
+                  sig { returns(String) }
+                  def code; end
+                  # Machine-readable code explaining how to make the Capability active.
+                  sig { returns(String) }
+                  def resolution; end
+                  def self.inner_class_types
+                    @inner_class_types = {}
+                  end
+                  def self.field_remappings
+                    @field_remappings = {}
+                  end
+                end
+                # The status of the Capability.
+                sig { returns(String) }
+                def status; end
+                # Additional details about the capability's status. This value is empty when `status` is `active`.
+                sig { returns(T::Array[StatusDetail]) }
+                def status_details; end
+                def self.inner_class_types
+                  @inner_class_types = {status_details: StatusDetail}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
               class ZipPayments < ::Stripe::StripeObject
                 class StatusDetail < ::Stripe::StripeObject
                   # Machine-readable code explaining the reason for the Capability to be in its current status.
@@ -57721,6 +59114,9 @@ module Stripe
               # Allow the merchant to process US bank transfer payments.
               sig { returns(T.nilable(UsBankTransferPayments)) }
               def us_bank_transfer_payments; end
+              # Allow the merchant to process Wero payments.
+              sig { returns(T.nilable(WeroPayments)) }
+              def wero_payments; end
               # Allow the merchant to process Zip payments.
               sig { returns(T.nilable(ZipPayments)) }
               def zip_payments; end
@@ -57779,6 +59175,7 @@ module Stripe
                   swish_payments: SwishPayments,
                   twint_payments: TwintPayments,
                   us_bank_transfer_payments: UsBankTransferPayments,
+                  wero_payments: WeroPayments,
                   zip_payments: ZipPayments,
                 }
               end
@@ -58274,6 +59671,34 @@ module Stripe
                     @field_remappings = {}
                   end
                 end
+                class SepaInstant < ::Stripe::StripeObject
+                  class StatusDetail < ::Stripe::StripeObject
+                    # Machine-readable code explaining the reason for the Capability to be in its current status.
+                    sig { returns(String) }
+                    def code; end
+                    # Machine-readable code explaining how to make the Capability active.
+                    sig { returns(String) }
+                    def resolution; end
+                    def self.inner_class_types
+                      @inner_class_types = {}
+                    end
+                    def self.field_remappings
+                      @field_remappings = {}
+                    end
+                  end
+                  # The status of the Capability.
+                  sig { returns(String) }
+                  def status; end
+                  # Additional details about the capability's status. This value is empty when `status` is `active`.
+                  sig { returns(T::Array[StatusDetail]) }
+                  def status_details; end
+                  def self.inner_class_types
+                    @inner_class_types = {status_details: StatusDetail}
+                  end
+                  def self.field_remappings
+                    @field_remappings = {}
+                  end
+                end
                 class Swift < ::Stripe::StripeObject
                   class StatusDetail < ::Stripe::StripeObject
                     # Machine-readable code explaining the reason for the Capability to be in its current status.
@@ -58320,6 +59745,9 @@ module Stripe
                 # Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails.
                 sig { returns(T.nilable(Sepa)) }
                 def sepa; end
+                # Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+                sig { returns(T.nilable(SepaInstant)) }
+                def sepa_instant; end
                 # Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
                 sig { returns(T.nilable(Swift)) }
                 def swift; end
@@ -58331,6 +59759,7 @@ module Stripe
                     local: Local,
                     rtp: Rtp,
                     sepa: Sepa,
+                    sepa_instant: SepaInstant,
                     swift: Swift,
                   }
                 end
@@ -58426,7 +59855,7 @@ module Stripe
                 # Enables this Account to complete payouts from their Stripe Balance (/v1/balance).
                 sig { returns(T.nilable(Payouts)) }
                 def payouts; end
-                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
                 sig { returns(T.nilable(StripeTransfers)) }
                 def stripe_transfers; end
                 def self.inner_class_types
@@ -58475,7 +59904,7 @@ module Stripe
           # Enables the Account to act as a connected account and collect payments facilitated by a Connect platform. You must onboard your platform to Connect before you can add this configuration to your connected accounts. Utilize this configuration when the Account will be the Merchant of Record, like with Direct charges or Destination Charges with on_behalf_of set.
           sig { returns(T.nilable(Merchant)) }
           def merchant; end
-          # The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+          # The Recipient Configuration allows the Account to receive funds from you.
           sig { returns(T.nilable(Recipient)) }
           def recipient; end
           def self.inner_class_types
@@ -58504,6 +59933,9 @@ module Stripe
             end
           end
           class Responsibilities < ::Stripe::StripeObject
+            # The application that controls this account, relative to the caller. Null when no application controls the account.
+            sig { returns(T.nilable(String)) }
+            def application_controller; end
             # Controls who pays Stripe fees for direct charges and other pricing-control-eligible Stripe products. For new integrations, setting `losses_collector=application` requires `fees_collector=application`; legacy Custom and Express accounts can also use `application_custom` or `application_express`. For destination charges and separate charges and transfers, Stripe bills the platform regardless of this setting. Learn more about [fee behavior on connected accounts](https://docs.stripe.com/connect/direct-charges-fee-payer-behavior), including application fees and pricing considerations.
             sig { returns(T.nilable(String)) }
             def fees_collector; end
@@ -58564,7 +59996,7 @@ module Stripe
                   # If `inquiry` is the type, the inquiry token.
                   sig { returns(T.nilable(String)) }
                   def inquiry; end
-                  # If `resource` is the type, the resource token.
+                  # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                   sig { returns(T.nilable(String)) }
                   def resource; end
                   # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -58612,7 +60044,7 @@ module Stripe
                 # If `inquiry` is the type, the inquiry token.
                 sig { returns(T.nilable(String)) }
                 def inquiry; end
-                # If `resource` is the type, the resource token.
+                # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                 sig { returns(T.nilable(String)) }
                 def resource; end
                 # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -58721,7 +60153,7 @@ module Stripe
               # If `inquiry` is the type, the inquiry token.
               sig { returns(T.nilable(String)) }
               def inquiry; end
-              # If `resource` is the type, the resource token.
+              # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
               sig { returns(T.nilable(String)) }
               def resource; end
               # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -58795,7 +60227,7 @@ module Stripe
                 @field_remappings = {}
               end
             end
-            # The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
+            # The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.
             sig { returns(T.nilable(MinimumDeadline)) }
             def minimum_deadline; end
             def self.inner_class_types
@@ -58861,13 +60293,13 @@ module Stripe
               end
             end
             class PersonsProvided < ::Stripe::StripeObject
-              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def directors; end
-              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def executives; end
-              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def owners; end
               # Reason for why the company is exempt from providing ownership information.
@@ -59267,6 +60699,9 @@ module Stripe
               # Open Enum. The ID number type of a business entity.
               sig { returns(String) }
               def type; end
+              # The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+              sig { returns(T.nilable(String)) }
+              def value; end
               def self.inner_class_types
                 @inner_class_types = {}
               end
@@ -59375,6 +60810,17 @@ module Stripe
               end
             end
             class ScriptNames < ::Stripe::StripeObject
+              class Chinese < ::Stripe::StripeObject
+                # Registered name of the business.
+                sig { returns(T.nilable(String)) }
+                def registered_name; end
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
               class Kana < ::Stripe::StripeObject
                 # Registered name of the business.
                 sig { returns(T.nilable(String)) }
@@ -59397,6 +60843,9 @@ module Stripe
                   @field_remappings = {}
                 end
               end
+              # Chinese name. The registered name can't exceed 32 characters.
+              sig { returns(T.nilable(Chinese)) }
+              def chinese; end
               # Kana name.
               sig { returns(T.nilable(Kana)) }
               def kana; end
@@ -59404,7 +60853,7 @@ module Stripe
               sig { returns(T.nilable(Kanji)) }
               def kanji; end
               def self.inner_class_types
-                @inner_class_types = {kana: Kana, kanji: Kanji}
+                @inner_class_types = {chinese: Chinese, kana: Kana, kanji: Kanji}
               end
               def self.field_remappings
                 @field_remappings = {}
@@ -59724,6 +61173,9 @@ module Stripe
               # The ID number type of an individual.
               sig { returns(String) }
               def type; end
+              # The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+              sig { returns(T.nilable(String)) }
+              def value; end
               def self.inner_class_types
                 @inner_class_types = {}
               end
@@ -59839,6 +61291,20 @@ module Stripe
               end
             end
             class ScriptNames < ::Stripe::StripeObject
+              class Chinese < ::Stripe::StripeObject
+                # The person's first or given name.
+                sig { returns(T.nilable(String)) }
+                def given_name; end
+                # The person's last or family name.
+                sig { returns(T.nilable(String)) }
+                def surname; end
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
               class Kana < ::Stripe::StripeObject
                 # The person's first or given name.
                 sig { returns(T.nilable(String)) }
@@ -59867,6 +61333,9 @@ module Stripe
                   @field_remappings = {}
                 end
               end
+              # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+              sig { returns(T.nilable(Chinese)) }
+              def chinese; end
               # Persons name in kana script.
               sig { returns(T.nilable(Kana)) }
               def kana; end
@@ -59874,7 +61343,7 @@ module Stripe
               sig { returns(T.nilable(Kanji)) }
               def kanji; end
               def self.inner_class_types
-                @inner_class_types = {kana: Kana, kanji: Kanji}
+                @inner_class_types = {chinese: Chinese, kana: Kana, kanji: Kanji}
               end
               def self.field_remappings
                 @field_remappings = {}
@@ -60008,6 +61477,28 @@ module Stripe
             }
           end
         end
+        class Rejection < ::Stripe::StripeObject
+          class PlatformRejection < ::Stripe::StripeObject
+            # The reason the platform rejected the Account.
+            sig { returns(String) }
+            def reason; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Details about the platform's rejection of the Account. Null if the platform hasn't rejected the Account.
+          sig { returns(T.nilable(PlatformRejection)) }
+          def platform_rejection; end
+          def self.inner_class_types
+            @inner_class_types = {platform_rejection: PlatformRejection}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class Requirements < ::Stripe::StripeObject
           class Alternative < ::Stripe::StripeObject
             class Option < ::Stripe::StripeObject
@@ -60030,7 +61521,7 @@ module Stripe
                   # If `inquiry` is the type, the inquiry token.
                   sig { returns(T.nilable(String)) }
                   def inquiry; end
-                  # If `resource` is the type, the resource token.
+                  # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                   sig { returns(T.nilable(String)) }
                   def resource; end
                   # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -60078,7 +61569,7 @@ module Stripe
                 # If `inquiry` is the type, the inquiry token.
                 sig { returns(T.nilable(String)) }
                 def inquiry; end
-                # If `resource` is the type, the resource token.
+                # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                 sig { returns(T.nilable(String)) }
                 def resource; end
                 # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -60187,7 +61678,7 @@ module Stripe
               # If `inquiry` is the type, the inquiry token.
               sig { returns(T.nilable(String)) }
               def inquiry; end
-              # If `resource` is the type, the resource token.
+              # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
               sig { returns(T.nilable(String)) }
               def resource; end
               # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -60261,7 +61752,7 @@ module Stripe
                 @field_remappings = {}
               end
             end
-            # The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
+            # The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.
             sig { returns(T.nilable(MinimumDeadline)) }
             def minimum_deadline; end
             def self.inner_class_types
@@ -60332,6 +61823,9 @@ module Stripe
         # String representing the object's type. Objects of the same type share the same value of the object field.
         sig { returns(String) }
         def object; end
+        # Information about the rejection of the Account. Null if the platform has not rejected the Account.
+        sig { returns(T.nilable(Rejection)) }
+        def rejection; end
         # Information about the active requirements for the Account, including what information needs to be collected, and by when.
         sig { returns(T.nilable(Requirements)) }
         def requirements; end
@@ -60632,6 +62126,9 @@ module Stripe
           # The ID number type of an individual.
           sig { returns(String) }
           def type; end
+          # The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+          sig { returns(T.nilable(String)) }
+          def value; end
           def self.inner_class_types
             @inner_class_types = {}
           end
@@ -60747,6 +62244,20 @@ module Stripe
           end
         end
         class ScriptNames < ::Stripe::StripeObject
+          class Chinese < ::Stripe::StripeObject
+            # The person's first or given name.
+            sig { returns(T.nilable(String)) }
+            def given_name; end
+            # The person's last or family name.
+            sig { returns(T.nilable(String)) }
+            def surname; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
           class Kana < ::Stripe::StripeObject
             # The person's first or given name.
             sig { returns(T.nilable(String)) }
@@ -60775,6 +62286,9 @@ module Stripe
               @field_remappings = {}
             end
           end
+          # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+          sig { returns(T.nilable(Chinese)) }
+          def chinese; end
           # Persons name in kana script.
           sig { returns(T.nilable(Kana)) }
           def kana; end
@@ -60782,7 +62296,7 @@ module Stripe
           sig { returns(T.nilable(Kanji)) }
           def kanji; end
           def self.inner_class_types
-            @inner_class_types = {kana: Kana, kanji: Kanji}
+            @inner_class_types = {chinese: Chinese, kana: Kana, kanji: Kanji}
           end
           def self.field_remappings
             @field_remappings = {}
@@ -61281,7 +62795,7 @@ end
 module Stripe
   module V2
     module Core
-      # Events are generated to keep you informed of activity in your business account. APIs in the /v2 namespace generate [thin events](https://docs.stripe.com/event-destinations#benefits-of-thin-events) which have small, unversioned payloads that include a reference to the ID of the object that has changed. The Events v2 API returns these new thin events. [Retrieve the event object](https://docs.stripe.com/event-destinations#fetch-data) for additional data about the event. Use the related object ID in the event payload to [fetch the API resource](https://docs.stripe.com/event-destinations#retrieve-the-object-associated-with-thin-events) of the object associated with the event. Comparatively, events generated by most API v1 include a versioned snapshot of an API object in their payload.
+      # Events are generated to keep you informed of activity in your business account. APIs in the /v2 namespace generate [thin events](https://docs.stripe.com/events/how-events-work#thin-events) which have small, unversioned payloads that include a reference to the ID of the object that has changed. The Events v2 API returns these new thin events. [Retrieve the event object](https://docs.stripe.com/events/how-events-work#fetch-data) for additional data about the event. Use the related object ID in the event payload to [fetch the API resource](https://docs.stripe.com/events/how-events-work#fetch-data) of the object associated with the event. Comparatively, events generated by most API v1 include a versioned snapshot of an API object in their payload.
       # You can access events through the [Retrieve Event API](https://docs.stripe.com/api/v2/core/events/retrieve) for 30 days.
       class Event < EventBase
         class Reason < ::Stripe::StripeObject
@@ -61402,7 +62916,7 @@ module Stripe
               # Time when microdeposits will expire and have to be re-sent.
               sig { returns(String) }
               def expires; end
-              # Microdeposit type can be amounts or descriptor_type.
+              # Microdeposit type can be `amounts` or `descriptor_code`.
               sig { returns(String) }
               def microdeposit_type; end
               # Time when microdeposits were sent.
@@ -61792,7 +63306,7 @@ module Stripe
         # String representing the object's type. Objects of the same type share the same value of the object field.
         sig { returns(String) }
         def object; end
-        # Attribute for field settlement_currency
+        # Open Enum. The currency the FinancialAddress settles into the FinancialAccount.
         sig { returns(String) }
         def settlement_currency; end
         # Closed Enum. The status of the FinancialAddress.
@@ -61817,7 +63331,7 @@ module Stripe
             # The type of PaymentMethod used to create the InboundTransfer. Clients should tolerate future values.
             sig { returns(String) }
             def type; end
-            # The destination US bank account identifier. eg "usba_***".
+            # The ID of the US bank account credential debited for this InboundTransfer, for example `usba_...`.
             sig { returns(T.nilable(String)) }
             def us_bank_account; end
             def self.inner_class_types
@@ -61959,6 +63473,9 @@ module Stripe
         # Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
         sig { returns(T::Boolean) }
         def livemode; end
+        # Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+        sig { returns(T.nilable(T::Hash[String, String])) }
+        def metadata; end
         # String representing the object's type. Objects of the same type share the same value of the object field.
         sig { returns(String) }
         def object; end
@@ -62129,7 +63646,7 @@ module Stripe
               @field_remappings = {}
             end
           end
-          # The monetary amount being credited to the destination.
+          # The monetary amount being credited to the payout method.
           sig { returns(::Stripe::V2::Amount) }
           def credited; end
           # The payout method which the OutboundPayment uses to send payout.
@@ -62447,6 +63964,9 @@ module Stripe
             end
           end
           class HandleFailure < ::Stripe::StripeObject
+            # A human-readable message with more detail about the failure, such as the limit that was exceeded and how to resolve it.
+            sig { returns(T.nilable(String)) }
+            def failure_message; end
             # Open Enum. The reason for the failure.
             sig { returns(String) }
             def failure_reason; end
@@ -62703,7 +64223,7 @@ module Stripe
       # Use the PayoutMethods API to list and interact with PayoutMethod objects.
       class PayoutMethod < APIResource
         class BankAccount < ::Stripe::StripeObject
-          # The type of bank account (checking or savings).
+          # The type of bank account. `futsu` and `toza` are Japan-specific types.
           sig { returns(String) }
           def bank_account_type; end
           # The name of the bank this bank account is in. This field is populated automatically by Stripe.
@@ -63269,6 +64789,9 @@ module Stripe
             # If applicable, the ID of the FeeBatch that created this Transaction.
             sig { returns(T.nilable(String)) }
             def fee_batch; end
+            # If applicable, the ID of the Hold that created this Transaction.
+            sig { returns(T.nilable(String)) }
+            def hold; end
             # If applicable, the ID of the InboundTransfer that created this Transaction.
             sig { returns(T.nilable(String)) }
             def inbound_transfer; end
@@ -63388,6 +64911,9 @@ module Stripe
           # If applicable, the ID of the FeeBatch that created this Transaction.
           sig { returns(T.nilable(String)) }
           def fee_batch; end
+          # If applicable, the ID of the Hold that created this Transaction.
+          sig { returns(T.nilable(String)) }
+          def hold; end
           # If applicable, the ID of the InboundTransfer that created this Transaction.
           sig { returns(T.nilable(String)) }
           def inbound_transfer; end
@@ -63505,6 +65031,624 @@ module Stripe
 end
 # typed: true
 module Stripe
+  module V2
+    module Signals
+      # Account Activity resource for the Signals API. Account activities are available through the API for 180 days after creation.
+      class AccountActivity < APIResource
+        class AccountDetails < ::Stripe::StripeObject
+          class Data < ::Stripe::StripeObject
+            class Defaults < ::Stripe::StripeObject
+              class Profile < ::Stripe::StripeObject
+                # The business URL.
+                sig { returns(String) }
+                def business_url; end
+                # Doing business as (DBA) name.
+                sig { returns(T.nilable(String)) }
+                def doing_business_as; end
+                # Description of the account's product or service.
+                sig { returns(T.nilable(String)) }
+                def product_description; end
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
+              # Account profile data.
+              sig { returns(Profile) }
+              def profile; end
+              def self.inner_class_types
+                @inner_class_types = {profile: Profile}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # The account's contact email.
+            sig { returns(T.nilable(String)) }
+            def contact_email; end
+            # Default account settings.
+            sig { returns(T.nilable(Defaults)) }
+            def defaults; end
+            def self.inner_class_types
+              @inner_class_types = {defaults: Defaults}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # The v2 account ID of the account.
+          sig { returns(T.nilable(String)) }
+          def account; end
+          # The v1 customer ID of the account, for users not yet migrated to v2 accounts.
+          sig { returns(T.nilable(String)) }
+          def customer; end
+          # Inline account data for the activity.
+          sig { returns(T.nilable(Data)) }
+          def data; end
+          def self.inner_class_types
+            @inner_class_types = {data: Data}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class LoginAttempt < ::Stripe::StripeObject
+          class ClientDetails < ::Stripe::StripeObject
+            class Data < ::Stripe::StripeObject
+              # The IP address associated with the activity.
+              sig { returns(String) }
+              def ip; end
+              # The referrer associated with the activity.
+              sig { returns(T.nilable(String)) }
+              def referrer; end
+              # The user agent associated with the activity.
+              sig { returns(T.nilable(String)) }
+              def user_agent; end
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # Raw client details for the activity, when a Radar session is not available.
+            sig { returns(T.nilable(Data)) }
+            def data; end
+            # The Radar session ID capturing client details for the activity.
+            sig { returns(T.nilable(String)) }
+            def radar_session; end
+            def self.inner_class_types
+              @inner_class_types = {data: Data}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Client details captured for the attempt.
+          sig { returns(ClientDetails) }
+          def client_details; end
+          def self.inner_class_types
+            @inner_class_types = {client_details: ClientDetails}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class LoginDecision < ::Stripe::StripeObject
+          # The action the merchant took following the evaluation.
+          sig { returns(String) }
+          def status; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class RegistrationAttempt < ::Stripe::StripeObject
+          class ClientDetails < ::Stripe::StripeObject
+            class Data < ::Stripe::StripeObject
+              # The IP address associated with the activity.
+              sig { returns(String) }
+              def ip; end
+              # The referrer associated with the activity.
+              sig { returns(T.nilable(String)) }
+              def referrer; end
+              # The user agent associated with the activity.
+              sig { returns(T.nilable(String)) }
+              def user_agent; end
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # Raw client details for the activity, when a Radar session is not available.
+            sig { returns(T.nilable(Data)) }
+            def data; end
+            # The Radar session ID capturing client details for the activity.
+            sig { returns(T.nilable(String)) }
+            def radar_session; end
+            def self.inner_class_types
+              @inner_class_types = {data: Data}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Client details captured for the attempt.
+          sig { returns(ClientDetails) }
+          def client_details; end
+          def self.inner_class_types
+            @inner_class_types = {client_details: ClientDetails}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class RegistrationDecision < ::Stripe::StripeObject
+          # The action the merchant took following the evaluation.
+          sig { returns(String) }
+          def status; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # The account, customer, or inline account data associated with the activity.
+        sig { returns(T.nilable(AccountDetails)) }
+        def account_details; end
+        # The account evaluation this activity is associated with, when applicable.
+        sig { returns(T.nilable(String)) }
+        def account_evaluation; end
+        # Timestamp at which the account activity was created.
+        sig { returns(String) }
+        def created; end
+        # Unique identifier for the account activity.
+        sig { returns(String) }
+        def id; end
+        # Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+        sig { returns(T::Boolean) }
+        def livemode; end
+        # Details for the login attempt. Present only when type is login_attempt.
+        sig { returns(T.nilable(LoginAttempt)) }
+        def login_attempt; end
+        # Details for the login decision. Present only when type is login_decision.
+        sig { returns(T.nilable(LoginDecision)) }
+        def login_decision; end
+        # String representing the object's type. Objects of the same type share the same value of the object field.
+        sig { returns(String) }
+        def object; end
+        # Timestamp at which the activity occurred. Defaults to the created time if not provided.
+        sig { returns(String) }
+        def occurred_at; end
+        # Details for the registration attempt. Present only when type is registration_attempt.
+        sig { returns(T.nilable(RegistrationAttempt)) }
+        def registration_attempt; end
+        # Details for the registration decision. Present only when type is registration_decision.
+        sig { returns(T.nilable(RegistrationDecision)) }
+        def registration_decision; end
+        # The type of activity.
+        sig { returns(String) }
+        def type; end
+      end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    module Signals
+      # Account Evaluation resource for the Signals API. Account evaluations are available through the API for 180 days after creation.
+      class AccountEvaluation < APIResource
+        class AccountActivityDetails < ::Stripe::StripeObject
+          # The ID of the account activity created or associated with the evaluation.
+          sig { returns(T.nilable(String)) }
+          def account_activity; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class AccountDetails < ::Stripe::StripeObject
+          class Data < ::Stripe::StripeObject
+            class Defaults < ::Stripe::StripeObject
+              class Profile < ::Stripe::StripeObject
+                # The business URL.
+                sig { returns(String) }
+                def business_url; end
+                # Doing business as (DBA) name.
+                sig { returns(T.nilable(String)) }
+                def doing_business_as; end
+                # Description of the account's product or service.
+                sig { returns(T.nilable(String)) }
+                def product_description; end
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
+              # Account profile data.
+              sig { returns(Profile) }
+              def profile; end
+              def self.inner_class_types
+                @inner_class_types = {profile: Profile}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            class Identity < ::Stripe::StripeObject
+              class BusinessDetails < ::Stripe::StripeObject
+                # Registered business name.
+                sig { returns(T.nilable(String)) }
+                def registered_name; end
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
+              # Business details for identity data.
+              sig { returns(BusinessDetails) }
+              def business_details; end
+              def self.inner_class_types
+                @inner_class_types = {business_details: BusinessDetails}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # The account's contact email.
+            sig { returns(T.nilable(String)) }
+            def contact_email; end
+            # Default account settings.
+            sig { returns(T.nilable(Defaults)) }
+            def defaults; end
+            # Identity data.
+            sig { returns(T.nilable(Identity)) }
+            def identity; end
+            def self.inner_class_types
+              @inner_class_types = {defaults: Defaults, identity: Identity}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # The v2 account ID of the account.
+          sig { returns(T.nilable(String)) }
+          def account; end
+          # The v1 customer ID of the account, for users not yet migrated to v2 accounts.
+          sig { returns(T.nilable(String)) }
+          def customer; end
+          # Inline account data to evaluate without creating a v2 account.
+          sig { returns(T.nilable(Data)) }
+          def data; end
+          def self.inner_class_types
+            @inner_class_types = {data: Data}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class EvaluatedSignals < ::Stripe::StripeObject
+          class FraudulentWebsite < ::Stripe::StripeObject
+            class AdditionalDetails < ::Stripe::StripeObject
+              # Human-readable explanation of the fraudulent website evaluation.
+              sig { returns(String) }
+              def explanation; end
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # Additional information about the fraudulent website evaluation, when available.
+            sig { returns(T.nilable(AdditionalDetails)) }
+            def additional_details; end
+            # Timestamp at which the signal was evaluated.
+            sig { returns(T.nilable(String)) }
+            def evaluated_at; end
+            # Categorical assessment of the fraudulent website risk.
+            sig { returns(String) }
+            def risk_level; end
+            # The account signal ID containing the full fraudulent website signal result.
+            sig { returns(T.nilable(String)) }
+            def signal; end
+            def self.inner_class_types
+              @inner_class_types = {additional_details: AdditionalDetails}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          class UserAccountSharing < ::Stripe::StripeObject
+            # Timestamp at which the signal was evaluated.
+            sig { returns(T.nilable(String)) }
+            def evaluated_at; end
+            # Categorical assessment of the account-sharing risk.
+            sig { returns(String) }
+            def risk_level; end
+            # The specific risk score for the account, between 0.00 and 100.00, when available.
+            sig { returns(T.nilable(BigDecimal)) }
+            def score; end
+            # The account signal ID containing the full user account-sharing signal result.
+            sig { returns(T.nilable(String)) }
+            def signal; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+            def self.field_encodings
+              @field_encodings = {score: :decimal_string}
+            end
+          end
+          class UserMultiAccounting < ::Stripe::StripeObject
+            # Timestamp at which the signal was evaluated.
+            sig { returns(T.nilable(String)) }
+            def evaluated_at; end
+            # Categorical assessment of the multi-accounting risk.
+            sig { returns(String) }
+            def risk_level; end
+            # The specific risk score for the account, between 0.00 and 100.00, when available.
+            sig { returns(T.nilable(BigDecimal)) }
+            def score; end
+            # The account signal ID containing the full user multi-accounting signal result.
+            sig { returns(T.nilable(String)) }
+            def signal; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+            def self.field_encodings
+              @field_encodings = {score: :decimal_string}
+            end
+          end
+          # Fraudulent website result for the evaluation, when available.
+          sig { returns(T.nilable(FraudulentWebsite)) }
+          def fraudulent_website; end
+          # User account-sharing result for the evaluation, when available.
+          sig { returns(T.nilable(UserAccountSharing)) }
+          def user_account_sharing; end
+          # User multi-accounting result for the evaluation, when available.
+          sig { returns(T.nilable(UserMultiAccounting)) }
+          def user_multi_accounting; end
+          def self.inner_class_types
+            @inner_class_types = {
+              fraudulent_website: FraudulentWebsite,
+              user_account_sharing: UserAccountSharing,
+              user_multi_accounting: UserMultiAccounting,
+            }
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+          def self.field_encodings
+            @field_encodings = {
+              user_account_sharing: {kind: :object, fields: {score: :decimal_string}},
+              user_multi_accounting: {kind: :object, fields: {score: :decimal_string}},
+            }
+          end
+        end
+        # Account activity recorded alongside this evaluation, when applicable.
+        sig { returns(T.nilable(AccountActivityDetails)) }
+        def account_activity_details; end
+        # The account, customer, or inline account data being evaluated.
+        sig { returns(AccountDetails) }
+        def account_details; end
+        # Timestamp at which the evaluation was created.
+        sig { returns(String) }
+        def created; end
+        # Signal results that are available for the evaluation.
+        sig { returns(T.nilable(EvaluatedSignals)) }
+        def evaluated_signals; end
+        # Unique identifier for the account evaluation.
+        sig { returns(String) }
+        def id; end
+        # Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+        sig { returns(T::Boolean) }
+        def livemode; end
+        # String representing the object's type. Objects of the same type share the same value of the object field.
+        sig { returns(String) }
+        def object; end
+        # List of signals still pending evaluation.
+        sig { returns(T::Array[String]) }
+        def pending_signals; end
+        # List of signals requested for evaluation.
+        sig { returns(T::Array[String]) }
+        def requested_signals; end
+      end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    module Signals
+      # An automatically evaluated signal on an account. Each Account Signal object corresponds to
+      # exactly one signal type, indicated by type. Only the type-specific field is populated; other
+      # type-specific payload fields are null. If an account has multiple signals, Stripe creates
+      # separate account signal objects. Account signals are available through the API for 180 days after creation.
+      class AccountSignal < APIResource
+        class AccountDetails < ::Stripe::StripeObject
+          # The v2 account ID of the account.
+          sig { returns(T.nilable(String)) }
+          def account; end
+          # The v1 customer ID of the account, for users not yet migrated to v2/accounts.
+          sig { returns(T.nilable(String)) }
+          def customer; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class FraudulentMerchant < ::Stripe::StripeObject
+          class AdditionalDetails < ::Stripe::StripeObject
+            class Indicator < ::Stripe::StripeObject
+              # A brief explanation of how this indicator contributed to the fraudulent merchant probability.
+              sig { returns(String) }
+              def explanation; end
+              # The effect this indicator had on the overall risk level.
+              sig { returns(String) }
+              def impact; end
+              # The name of the specific indicator used in the risk assessment.
+              sig { returns(String) }
+              def indicator; end
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # Array of objects representing individual factors that contributed to the calculated probability. Absent when risk level is unknown,
+            # or when the user is not on a product tier that includes indicators.
+            sig { returns(T::Array[Indicator]) }
+            def indicators; end
+            def self.inner_class_types
+              @inner_class_types = {indicators: Indicator}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Supplementary contextual data for the signal, including indicators.
+          sig { returns(T.nilable(AdditionalDetails)) }
+          def additional_details; end
+          # The probability of the merchant being fraudulent. Can be between 0.00 and 100.00. Absent when risk level is unknown,
+          # or when the user is not on a product tier that includes numeric scores.
+          sig { returns(T.nilable(BigDecimal)) }
+          def probability; end
+          # Categorical assessment of the fraudulent merchant risk based on probability.
+          sig { returns(String) }
+          def risk_level; end
+          def self.inner_class_types
+            @inner_class_types = {additional_details: AdditionalDetails}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+          def self.field_encodings
+            @field_encodings = {probability: :decimal_string}
+          end
+        end
+        class FraudulentWebsite < ::Stripe::StripeObject
+          class AdditionalDetails < ::Stripe::StripeObject
+            # Human-readable explanation of the fraudulent website evaluation.
+            sig { returns(String) }
+            def explanation; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Additional information about the fraudulent website evaluation, when available.
+          sig { returns(T.nilable(AdditionalDetails)) }
+          def additional_details; end
+          # Categorical assessment of the fraudulent website risk.
+          sig { returns(String) }
+          def risk_level; end
+          def self.inner_class_types
+            @inner_class_types = {additional_details: AdditionalDetails}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class UserAccountSharing < ::Stripe::StripeObject
+          # Categorical assessment of the account-sharing risk.
+          sig { returns(String) }
+          def risk_level; end
+          # The specific risk score for the account, between 0.00 and 100.00. Absent when risk level is
+          # not_assessed or unknown, or when the user is not on a product tier that includes numeric scores.
+          sig { returns(T.nilable(BigDecimal)) }
+          def score; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+          def self.field_encodings
+            @field_encodings = {score: :decimal_string}
+          end
+        end
+        class UserMultiAccounting < ::Stripe::StripeObject
+          # Categorical assessment of the multi-accounting risk.
+          sig { returns(String) }
+          def risk_level; end
+          # The specific risk score for the account, between 0.00 and 100.00. Absent when risk level is
+          # not_assessed or unknown, or when the user is not on a product tier that includes numeric scores.
+          sig { returns(T.nilable(BigDecimal)) }
+          def score; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+          def self.field_encodings
+            @field_encodings = {score: :decimal_string}
+          end
+        end
+        # The account or customer this signal is associated with.
+        sig { returns(T.nilable(AccountDetails)) }
+        def account_details; end
+        # The account evaluation that produced this signal, if applicable.
+        sig { returns(T.nilable(String)) }
+        def account_evaluation; end
+        # Timestamp at which the signal was created.
+        sig { returns(String) }
+        def created; end
+        # Data for the fraudulent merchant signal. Present only when type is fraudulent_merchant.
+        sig { returns(T.nilable(FraudulentMerchant)) }
+        def fraudulent_merchant; end
+        # Data for the fraudulent website signal. Present only when type is fraudulent_website.
+        sig { returns(T.nilable(FraudulentWebsite)) }
+        def fraudulent_website; end
+        # Unique identifier for the account signal.
+        sig { returns(String) }
+        def id; end
+        # Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+        sig { returns(T::Boolean) }
+        def livemode; end
+        # String representing the object's type. Objects of the same type share the same value of the object field.
+        sig { returns(String) }
+        def object; end
+        # The type of signal.
+        sig { returns(String) }
+        def type; end
+        # Data for the user account-sharing signal. Present only when type is user_account_sharing.
+        sig { returns(T.nilable(UserAccountSharing)) }
+        def user_account_sharing; end
+        # Data for the user multi-accounting signal. Present only when type is user_multi_accounting.
+        sig { returns(T.nilable(UserMultiAccounting)) }
+        def user_multi_accounting; end
+      end
+    end
+  end
+end
+# typed: true
+module Stripe
   class V1Services < StripeService
     attr_reader :accounts
     attr_reader :account_links
@@ -63602,7 +65746,7 @@ module Stripe
 
     # With [Connect](https://docs.stripe.com/connect), you can delete accounts you manage.
     #
-    # Test-mode accounts can be deleted at any time.
+    # Sandbox accounts can be deleted at any time.
     #
     # Live-mode accounts that have access to the standard dashboard and Stripe is responsible for negative account balances cannot be deleted, which includes Standard accounts. All other Live-mode accounts, can be deleted when all [balances](https://docs.stripe.com/api/balance/balance_object) are zero.
     #
@@ -63850,9 +65994,8 @@ module Stripe
     # You can optionally refund only part of an application fee.
     # You can do so multiple times, until the entire fee has been refunded.
     #
-    # Once entirely refunded, an application fee can't be refunded again.
-    # This method will raise an error when called on an already-refunded application fee,
-    # or when trying to refund more money than is left on an application fee.
+    # Once entirely refunded, an application fee can't be refunded further.
+    # This method raises an error when you pass an amount greater than what's left on the application fee.
     sig {
       params(id: String, params: T.any(::Stripe::ApplicationFeeRefundCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::ApplicationFeeRefund)
      }
@@ -64024,7 +66167,7 @@ module Stripe
        }
       def activate(id, params = {}, opts = {}); end
 
-      # Archives this alert, removing it from the list view and APIs. This is non-reversible.
+      # Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
       sig {
         params(id: String, params: T.any(::Stripe::Billing::AlertArchiveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Billing::Alert)
        }
@@ -64376,7 +66519,7 @@ module Stripe
 
       # Updates a Checkout Session object.
       #
-      # Related guide: [Dynamically update a Checkout Session](https://docs.stripe.com/payments/advanced/dynamic-updates)
+      # Related guide: [Dynamically update a Checkout Session](https://docs.stripe.com/payments/checkout/dynamic-updates)
       sig {
         params(session: String, params: T.any(::Stripe::Checkout::SessionUpdateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Checkout::Session)
        }
@@ -65208,7 +67351,7 @@ module Stripe
       #
       # After the VerificationSession is created, display a verification modal using the session client_secret or send your users to the session's url.
       #
-      # If your API key is in test mode, verification checks won't actually process, though everything else will occur as if in live mode.
+      # If you use a sandbox API key, verification checks don't process, though everything else occurs as if in live mode.
       #
       # Related guide: [Verify your users' identity documents](https://docs.stripe.com/docs/identity/verify-identity-documents)
       sig {
@@ -65226,8 +67369,8 @@ module Stripe
       # the VerificationSession and all objects related to it, including VerificationReports, Events,
       # request logs, etc.
       #
-      # A VerificationSession object can be redacted when it is in requires_input or verified
-      # [status](https://docs.stripe.com/docs/identity/how-sessions-work). Redacting a VerificationSession in requires_action
+      # A VerificationSession object can be redacted when it is in requires_input, verified or canceled
+      # [status](https://docs.stripe.com/docs/identity/how-sessions-work). Redacting a VerificationSession in requires_input
       # state will automatically cancel it.
       #
       # The redaction process may take up to four days. When the redaction process is in progress, the
@@ -65364,7 +67507,7 @@ module Stripe
 
     # Stripe will automatically send invoices to customers according to your [subscriptions settings](https://dashboard.stripe.com/account/billing/automatic). However, if you'd like to manually send an invoice to your customer out of the normal schedule, you can do so. When sending invoices that have already been paid, there will be no reference to the payment in the email.
     #
-    # Requests made in test-mode result in no emails being sent, despite sending an invoice.sent event.
+    # Requests made in a sandbox result in no emails being sent, despite sending an invoice.sent event.
     sig {
       params(invoice: String, params: T.any(::Stripe::InvoiceSendInvoiceParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Invoice)
      }
@@ -66164,7 +68307,7 @@ module Stripe
 
     # To send funds to your own bank account, create a new payout object. Your [Stripe balance](https://docs.stripe.com/api#balance) must cover the payout amount. If it doesn't, you receive an “Insufficient Funds” error.
     #
-    # If your API key is in test mode, money won't actually be sent, though every other action occurs as if you're in live mode.
+    # If you use a sandbox API key, Stripe doesn't send money, though every other action occurs as if you're in live mode.
     #
     # If you create a manual payout on a Stripe account that uses multiple payment source types, you need to specify the source type balance that the payout draws from. The [balance object](https://docs.stripe.com/api/balances/object) details available and pending amounts by source type.
     sig {
@@ -67300,6 +69443,10 @@ module Stripe
   class TerminalService < StripeService
     attr_reader :configurations
     attr_reader :connection_tokens
+    attr_reader :deploy_plans
+    attr_reader :device_assets
+    attr_reader :device_asset_versions
+    attr_reader :device_deploy_groups
     attr_reader :locations
     attr_reader :onboarding_links
     attr_reader :readers
@@ -67356,6 +69503,162 @@ end
 # typed: true
 module Stripe
   module Terminal
+    class DeployPlanService < StripeService
+      # Moving DeployPlan to activated state.
+      sig {
+        params(deploy_plan: String, params: T.any(::Stripe::Terminal::DeployPlanActivateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeployPlan)
+       }
+      def activate(deploy_plan, params = {}, opts = {}); end
+
+      # Advancing progress DeployPlan object to next rollout stage.
+      sig {
+        params(deploy_plan: String, params: T.any(::Stripe::Terminal::DeployPlanAdvanceParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeployPlan)
+       }
+      def advance(deploy_plan, params = {}, opts = {}); end
+
+      # Creates a new DeployPlan object.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeployPlanCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeployPlan)
+       }
+      def create(params = {}, opts = {}); end
+
+      # Returns a list of DeployPlan objects.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeployPlanListParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::ListObject)
+       }
+      def list(params = {}, opts = {}); end
+
+      # Moving DeployPlan to paused state.
+      sig {
+        params(deploy_plan: String, params: T.any(::Stripe::Terminal::DeployPlanPauseParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeployPlan)
+       }
+      def pause(deploy_plan, params = {}, opts = {}); end
+
+      # Retrieve a DeployPlan object.
+      sig {
+        params(deploy_plan: String, params: T.any(::Stripe::Terminal::DeployPlanRetrieveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeployPlan)
+       }
+      def retrieve(deploy_plan, params = {}, opts = {}); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceAssetService < StripeService
+      # Archives a DeviceAsset object.
+      sig {
+        params(device_asset: String, params: T.any(::Stripe::Terminal::DeviceAssetArchiveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAsset)
+       }
+      def archive(device_asset, params = {}, opts = {}); end
+
+      # Creates a new DeviceAsset object.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceAssetCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAsset)
+       }
+      def create(params = {}, opts = {}); end
+
+      # Returns a list of DeviceAsset objects.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceAssetListParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::ListObject)
+       }
+      def list(params = {}, opts = {}); end
+
+      # Retrieve a DeviceAsset object.
+      sig {
+        params(device_asset: String, params: T.any(::Stripe::Terminal::DeviceAssetRetrieveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAsset)
+       }
+      def retrieve(device_asset, params = {}, opts = {}); end
+
+      # Unarchives a DeviceAsset object.
+      sig {
+        params(device_asset: String, params: T.any(::Stripe::Terminal::DeviceAssetUnarchiveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAsset)
+       }
+      def unarchive(device_asset, params = {}, opts = {}); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceAssetVersionService < StripeService
+      # Archives a DeviceAssetVersion object.
+      sig {
+        params(device_asset_version: String, params: T.any(::Stripe::Terminal::DeviceAssetVersionArchiveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAssetVersion)
+       }
+      def archive(device_asset_version, params = {}, opts = {}); end
+
+      # Creates a new DeviceAssetVersion object.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceAssetVersionCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAssetVersion)
+       }
+      def create(params = {}, opts = {}); end
+
+      # Returns a list of DeviceAssetVersion objects.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceAssetVersionListParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::ListObject)
+       }
+      def list(params = {}, opts = {}); end
+
+      # Retrieve a DeviceAssetVersion object.
+      sig {
+        params(device_asset_version: String, params: T.any(::Stripe::Terminal::DeviceAssetVersionRetrieveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAssetVersion)
+       }
+      def retrieve(device_asset_version, params = {}, opts = {}); end
+
+      # Unarchives a DeviceAssetVersion object.
+      sig {
+        params(device_asset_version: String, params: T.any(::Stripe::Terminal::DeviceAssetVersionUnarchiveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAssetVersion)
+       }
+      def unarchive(device_asset_version, params = {}, opts = {}); end
+
+      # Update a DeviceAssetVersion object.
+      sig {
+        params(device_asset_version: String, params: T.any(::Stripe::Terminal::DeviceAssetVersionUpdateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceAssetVersion)
+       }
+      def update(device_asset_version, params = {}, opts = {}); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceDeployGroupService < StripeService
+      # Creates a new DeviceDeployGroup object.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceDeployGroupCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceDeployGroup)
+       }
+      def create(params = {}, opts = {}); end
+
+      # Deletes a DeviceDeployGroup object. Remove all location assignments from the deploy group before deleting it.
+      sig {
+        params(device_deploy_group: String, params: T.any(::Stripe::Terminal::DeviceDeployGroupDeleteParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceDeployGroup)
+       }
+      def delete(device_deploy_group, params = {}, opts = {}); end
+
+      # Returns a list of DeviceDeployGroup objects.
+      sig {
+        params(params: T.any(::Stripe::Terminal::DeviceDeployGroupListParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::ListObject)
+       }
+      def list(params = {}, opts = {}); end
+
+      # Retrieves a DeviceDeployGroup object.
+      sig {
+        params(device_deploy_group: String, params: T.any(::Stripe::Terminal::DeviceDeployGroupRetrieveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceDeployGroup)
+       }
+      def retrieve(device_deploy_group, params = {}, opts = {}); end
+
+      # Updates a new DeviceDeployGroup object.
+      sig {
+        params(device_deploy_group: String, params: T.any(::Stripe::Terminal::DeviceDeployGroupUpdateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::DeviceDeployGroup)
+       }
+      def update(device_deploy_group, params = {}, opts = {}); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
     class LocationService < StripeService
       # Creates a new Location object.
       # For further details, including which address fields are required in each country, see the [Manage locations](https://docs.stripe.com/docs/terminal/fleet/locations) guide.
@@ -67395,6 +69698,7 @@ module Stripe
   module Terminal
     class OnboardingLinkService < StripeService
       # Creates a new OnboardingLink object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone.
+      # The returned URL expires 30 minutes after creation.
       sig {
         params(params: T.any(::Stripe::Terminal::OnboardingLinkCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Terminal::OnboardingLink)
        }
@@ -67502,7 +69806,7 @@ end
 module Stripe
   module TestHelpers
     class ConfirmationTokenService < StripeService
-      # Creates a test mode Confirmation Token server side for your integration tests.
+      # Creates a test Confirmation Token server side for your integration tests.
       sig {
         params(params: T.any(::Stripe::TestHelpers::ConfirmationTokenCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::ConfirmationToken)
        }
@@ -67538,19 +69842,19 @@ module Stripe
   module TestHelpers
     module Issuing
       class AuthorizationService < StripeService
-        # Capture a test-mode authorization.
+        # Capture an Authorization in a sandbox.
         sig {
           params(authorization: String, params: T.any(::Stripe::TestHelpers::Issuing::AuthorizationCaptureParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Issuing::Authorization)
          }
         def capture(authorization, params = {}, opts = {}); end
 
-        # Create a test-mode authorization.
+        # Create an Authorization in a sandbox.
         sig {
           params(params: T.any(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Issuing::Authorization)
          }
         def create(params = {}, opts = {}); end
 
-        # Expire a test-mode Authorization.
+        # Expire an Authorization in a sandbox.
         sig {
           params(authorization: String, params: T.any(::Stripe::TestHelpers::Issuing::AuthorizationExpireParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Issuing::Authorization)
          }
@@ -67562,19 +69866,19 @@ module Stripe
          }
         def finalize_amount(authorization, params = {}, opts = {}); end
 
-        # Increment a test-mode Authorization.
+        # Increment an Authorization in a sandbox.
         sig {
           params(authorization: String, params: T.any(::Stripe::TestHelpers::Issuing::AuthorizationIncrementParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Issuing::Authorization)
          }
         def increment(authorization, params = {}, opts = {}); end
 
-        # Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+        # Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
         sig {
           params(authorization: String, params: T.any(::Stripe::TestHelpers::Issuing::AuthorizationRespondParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Issuing::Authorization)
          }
         def respond(authorization, params = {}, opts = {}); end
 
-        # Reverse a test-mode Authorization.
+        # Reverse an Authorization in a sandbox.
         sig {
           params(authorization: String, params: T.any(::Stripe::TestHelpers::Issuing::AuthorizationReverseParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Issuing::Authorization)
          }
@@ -67626,19 +69930,19 @@ module Stripe
   module TestHelpers
     module Issuing
       class PersonalizationDesignService < StripeService
-        # Updates the status of the specified testmode personalization design object to active.
+        # Updates the status of the specified personalization design object in a sandbox to active.
         sig {
           params(personalization_design: String, params: T.any(::Stripe::TestHelpers::Issuing::PersonalizationDesignActivateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Issuing::PersonalizationDesign)
          }
         def activate(personalization_design, params = {}, opts = {}); end
 
-        # Updates the status of the specified testmode personalization design object to inactive.
+        # Updates the status of the specified personalization design object in a sandbox to inactive.
         sig {
           params(personalization_design: String, params: T.any(::Stripe::TestHelpers::Issuing::PersonalizationDesignDeactivateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Issuing::PersonalizationDesign)
          }
         def deactivate(personalization_design, params = {}, opts = {}); end
 
-        # Updates the status of the specified testmode personalization design object to rejected.
+        # Updates the status of the specified personalization design object in a sandbox to rejected.
         sig {
           params(personalization_design: String, params: T.any(::Stripe::TestHelpers::Issuing::PersonalizationDesignRejectParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Issuing::PersonalizationDesign)
          }
@@ -67664,7 +69968,7 @@ module Stripe
          }
         def create_unlinked_refund(params = {}, opts = {}); end
 
-        # Refund a test-mode Transaction.
+        # Refund a Transaction in a sandbox.
         sig {
           params(transaction: String, params: T.any(::Stripe::TestHelpers::Issuing::TransactionRefundParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Issuing::Transaction)
          }
@@ -67723,7 +70027,7 @@ end
 module Stripe
   module TestHelpers
     class TestClockService < StripeService
-      # Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+      # Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
       sig {
         params(test_clock: String, params: T.any(::Stripe::TestHelpers::TestClockAdvanceParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::TestHelpers::TestClock)
        }
@@ -68367,6 +70671,7 @@ module Stripe
     attr_reader :commerce
     attr_reader :core
     attr_reader :money_management
+    attr_reader :signals
     attr_reader :test_helpers
   end
 end
@@ -68517,6 +70822,7 @@ module Stripe
         # Create an Account that represents a company, individual, or other entity that your business interacts with. Accounts contain identifying information about the entity, and configurations that store the features an account has access to. An account can be configured as any or all of the following configurations: Customer, Merchant and/or Recipient.
         #
         # ** raises RateLimitError
+        # ** raises InactiveApiOperationConfirmationRequiredError
         sig {
           params(params: T.any(::Stripe::V2::Core::AccountCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Core::Account)
          }
@@ -68530,6 +70836,14 @@ module Stripe
          }
         def list(params = {}, opts = {}); end
 
+        # Rejects an Account and prevents it from operating across its configurations.
+        #
+        # ** raises RateLimitError
+        sig {
+          params(id: String, params: T.any(::Stripe::V2::Core::AccountRejectParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Core::Account)
+         }
+        def reject(id, params = {}, opts = {}); end
+
         # Retrieves the details of an Account.
         #
         # ** raises RateLimitError
@@ -68538,9 +70852,18 @@ module Stripe
          }
         def retrieve(id, params = {}, opts = {}); end
 
+        # Reverses a platform rejection on an Account. Restrictions applied by Stripe or other risk controls remain in place.
+        #
+        # ** raises RateLimitError
+        sig {
+          params(id: String, params: T.any(::Stripe::V2::Core::AccountUnrejectParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Core::Account)
+         }
+        def unreject(id, params = {}, opts = {}); end
+
         # Updates the details of an Account.
         #
         # ** raises RateLimitError
+        # ** raises InactiveApiOperationConfirmationRequiredError
         sig {
           params(id: String, params: T.any(::Stripe::V2::Core::AccountUpdateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Core::Account)
          }
@@ -68910,7 +71233,7 @@ module Stripe
            }
           def unarchive(id, params = {}, opts = {}); end
 
-          # Update a USBankAccount object. This is limited to supplying a previously empty routing_number field.
+          # Update a USBankAccount object. This is limited to supplying a previously empty `routing_number` or `fedwire_routing_number` field.
           #
           # ** raises BlockedByStripeError
           # ** raises InvalidPaymentMethodError
@@ -69387,6 +71710,84 @@ module Stripe
         # Retrieves the details of a TransactionEntry by ID.
         sig {
           params(id: String, params: T.any(::Stripe::V2::MoneyManagement::TransactionEntryRetrieveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::MoneyManagement::TransactionEntry)
+         }
+        def retrieve(id, params = {}, opts = {}); end
+      end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    class SignalsService < StripeService
+      attr_reader :account_activities
+      attr_reader :account_evaluations
+      attr_reader :account_signals
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    module Signals
+      class AccountActivityService < StripeService
+        # Creates a new account activity to report account registration, login, or evaluation follow-up activity.
+        sig {
+          params(params: T.any(::Stripe::V2::Signals::AccountActivityCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Signals::AccountActivity)
+         }
+        def create(params = {}, opts = {}); end
+
+        # Deletes an AccountActivity by its ID.
+        sig {
+          params(id: String, params: T.any(::Stripe::V2::Signals::AccountActivityDeleteParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::DeletedObject)
+         }
+        def delete(id, params = {}, opts = {}); end
+
+        # Retrieves an AccountActivity by its ID.
+        sig {
+          params(id: String, params: T.any(::Stripe::V2::Signals::AccountActivityRetrieveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Signals::AccountActivity)
+         }
+        def retrieve(id, params = {}, opts = {}); end
+      end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    module Signals
+      class AccountEvaluationService < StripeService
+        # Creates a new account evaluation to request signal evaluations on an account, customer, or inline account data.
+        sig {
+          params(params: T.any(::Stripe::V2::Signals::AccountEvaluationCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Signals::AccountEvaluation)
+         }
+        def create(params = {}, opts = {}); end
+
+        # Retrieves an AccountEvaluation by its ID for up to 180 days after creation. Evaluations more than 180 days old are inaccessible.
+        sig {
+          params(id: String, params: T.any(::Stripe::V2::Signals::AccountEvaluationRetrieveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Signals::AccountEvaluation)
+         }
+        def retrieve(id, params = {}, opts = {}); end
+      end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    module Signals
+      class AccountSignalService < StripeService
+        # Lists AccountSignals for a given account or customer, newest first. Signals more than 180 days old are omitted.
+        # By default, returns only the latest matching AccountSignal for each requested signal type.
+        # Set latest_per_type to false to include matching historical signals. Filtering and latest-per-type selection occur before pagination.
+        sig {
+          params(params: T.any(::Stripe::V2::Signals::AccountSignalListParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::ListObject)
+         }
+        def list(params = {}, opts = {}); end
+
+        # Retrieves an AccountSignal by its ID for up to 180 days after creation. Signals more than 180 days old are inaccessible.
+        sig {
+          params(id: String, params: T.any(::Stripe::V2::Signals::AccountSignalRetrieveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Signals::AccountSignal)
          }
         def retrieve(id, params = {}, opts = {}); end
       end
@@ -70525,7 +72926,7 @@ module Stripe
         params(_account_onboarding: T.nilable(::Stripe::AccountSessionCreateParams::Components::AccountOnboarding)).returns(T.nilable(::Stripe::AccountSessionCreateParams::Components::AccountOnboarding))
        }
       def account_onboarding=(_account_onboarding); end
-      # Configuration for the [balance report](/connect/supported-embedded-components/financial-reports#balance-report) embedded component.
+      # Configuration for the [balance report](/connect/supported-embedded-components/balance-report/) embedded component.
       sig { returns(T.nilable(::Stripe::AccountSessionCreateParams::Components::BalanceReport)) }
       def balance_report; end
       sig {
@@ -70608,7 +73009,7 @@ module Stripe
         params(_payment_details: T.nilable(::Stripe::AccountSessionCreateParams::Components::PaymentDetails)).returns(T.nilable(::Stripe::AccountSessionCreateParams::Components::PaymentDetails))
        }
       def payment_details=(_payment_details); end
-      # Configuration for the [payment disputes](/connect/supported-embedded-components/payment-disputes/) embedded component.
+      # Configuration for the [payment disputes](/connect/supported-embedded-components/disputes-for-a-payment/) embedded component.
       sig { returns(T.nilable(::Stripe::AccountSessionCreateParams::Components::PaymentDisputes)) }
       def payment_disputes; end
       sig {
@@ -70638,7 +73039,7 @@ module Stripe
         params(_payout_details: T.nilable(::Stripe::AccountSessionCreateParams::Components::PayoutDetails)).returns(T.nilable(::Stripe::AccountSessionCreateParams::Components::PayoutDetails))
        }
       def payout_details=(_payout_details); end
-      # Configuration for the [payout reconciliation report](/connect/supported-embedded-components/financial-reports#payout-reconciliation-report) embedded component.
+      # Configuration for the [payout reconciliation report](/connect/supported-embedded-components/payout-reconciliation-report/) embedded component.
       sig {
         returns(T.nilable(::Stripe::AccountSessionCreateParams::Components::PayoutReconciliationReport))
        }
@@ -73763,7 +76164,7 @@ module Stripe
           def interval; end
           sig { params(_interval: T.nilable(String)).returns(T.nilable(String)) }
           def interval=(_interval); end
-          # The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly`.
+          # The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_payout_days` is not set.
           sig { returns(T.nilable(Integer)) }
           def monthly_anchor; end
           sig { params(_monthly_anchor: T.nilable(Integer)).returns(T.nilable(Integer)) }
@@ -73775,12 +76176,12 @@ module Stripe
             params(_monthly_payout_days: T.nilable(T::Array[Integer])).returns(T.nilable(T::Array[Integer]))
            }
           def monthly_payout_days=(_monthly_payout_days); end
-          # The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly`.
+          # The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly` and `weekly_payout_days` is not set.
           sig { returns(T.nilable(String)) }
           def weekly_anchor; end
           sig { params(_weekly_anchor: T.nilable(String)).returns(T.nilable(String)) }
           def weekly_anchor=(_weekly_anchor); end
-          # The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly`.
+          # The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly` and `weekly_anchor` is not set.
           sig { returns(T.nilable(T::Array[String])) }
           def weekly_payout_days; end
           sig {
@@ -73806,7 +76207,7 @@ module Stripe
           params(_debit_negative_balances: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean))
          }
         def debit_negative_balances=(_debit_negative_balances); end
-        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](/connect/bank-transfers#payout-information) documentation.
+        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](/connect/manage-payout-schedule).
         sig { returns(T.nilable(::Stripe::AccountUpdateParams::Settings::Payouts::Schedule)) }
         def schedule; end
         sig {
@@ -76528,6 +78929,35 @@ module Stripe
         sig { params(files: T.nilable(T::Array[String])).void }
         def initialize(files: nil); end
       end
+      class ProofOfRegistration < ::Stripe::RequestParams
+        class Signer < ::Stripe::RequestParams
+          # The token of the person signing the document, if applicable.
+          sig { returns(T.nilable(String)) }
+          def person; end
+          sig { params(_person: T.nilable(String)).returns(T.nilable(String)) }
+          def person=(_person); end
+          sig { params(person: T.nilable(String)).void }
+          def initialize(person: nil); end
+        end
+        # One or more document ids returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `account_requirement`.
+        sig { returns(T.nilable(T::Array[String])) }
+        def files; end
+        sig { params(_files: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+        def files=(_files); end
+        # Information regarding the person signing the document if applicable.
+        sig {
+          returns(T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfRegistration::Signer))
+         }
+        def signer; end
+        sig {
+          params(_signer: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfRegistration::Signer)).returns(T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfRegistration::Signer))
+         }
+        def signer=(_signer); end
+        sig {
+          params(files: T.nilable(T::Array[String]), signer: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfRegistration::Signer)).void
+         }
+        def initialize(files: nil, signer: nil); end
+      end
       class ProofOfUltimateBeneficialOwnership < ::Stripe::RequestParams
         class Signer < ::Stripe::RequestParams
           # The token of the person signing the document, if applicable.
@@ -76619,6 +79049,13 @@ module Stripe
         params(_proof_of_business_presence: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfBusinessPresence)).returns(T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfBusinessPresence))
        }
       def proof_of_business_presence=(_proof_of_business_presence); end
+      # One or more documents showing the company’s proof of registration with the national business registry.
+      sig { returns(T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfRegistration)) }
+      def proof_of_registration; end
+      sig {
+        params(_proof_of_registration: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfRegistration)).returns(T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfRegistration))
+       }
+      def proof_of_registration=(_proof_of_registration); end
       # One or more documents that demonstrate proof of ultimate beneficial ownership.
       sig {
         returns(T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfUltimateBeneficialOwnership))
@@ -76629,7 +79066,7 @@ module Stripe
        }
       def proof_of_ultimate_beneficial_ownership=(_proof_of_ultimate_beneficial_ownership); end
       sig {
-        params(bank_account_ownership_verification: T.nilable(::Stripe::AccountCreateParams::Documents::BankAccountOwnershipVerification), company_license: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyLicense), company_memorandum_of_association: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyMemorandumOfAssociation), company_ministerial_decree: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyMinisterialDecree), company_registration_verification: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyRegistrationVerification), company_tax_id_verification: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyTaxIdVerification), proof_of_address: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfAddress), proof_of_business_presence: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfBusinessPresence), proof_of_ultimate_beneficial_ownership: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfUltimateBeneficialOwnership)).void
+        params(bank_account_ownership_verification: T.nilable(::Stripe::AccountCreateParams::Documents::BankAccountOwnershipVerification), company_license: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyLicense), company_memorandum_of_association: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyMemorandumOfAssociation), company_ministerial_decree: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyMinisterialDecree), company_registration_verification: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyRegistrationVerification), company_tax_id_verification: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyTaxIdVerification), proof_of_address: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfAddress), proof_of_business_presence: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfBusinessPresence), proof_of_registration: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfRegistration), proof_of_ultimate_beneficial_ownership: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfUltimateBeneficialOwnership)).void
        }
       def initialize(
         bank_account_ownership_verification: nil,
@@ -76640,6 +79077,7 @@ module Stripe
         company_tax_id_verification: nil,
         proof_of_address: nil,
         proof_of_business_presence: nil,
+        proof_of_registration: nil,
         proof_of_ultimate_beneficial_ownership: nil
       ); end
     end
@@ -77282,7 +79720,7 @@ module Stripe
           def interval; end
           sig { params(_interval: T.nilable(String)).returns(T.nilable(String)) }
           def interval=(_interval); end
-          # The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly`.
+          # The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_payout_days` is not set.
           sig { returns(T.nilable(Integer)) }
           def monthly_anchor; end
           sig { params(_monthly_anchor: T.nilable(Integer)).returns(T.nilable(Integer)) }
@@ -77294,12 +79732,12 @@ module Stripe
             params(_monthly_payout_days: T.nilable(T::Array[Integer])).returns(T.nilable(T::Array[Integer]))
            }
           def monthly_payout_days=(_monthly_payout_days); end
-          # The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly`.
+          # The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly` and `weekly_payout_days` is not set.
           sig { returns(T.nilable(String)) }
           def weekly_anchor; end
           sig { params(_weekly_anchor: T.nilable(String)).returns(T.nilable(String)) }
           def weekly_anchor=(_weekly_anchor); end
-          # The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly`.
+          # The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly` and `weekly_anchor` is not set.
           sig { returns(T.nilable(T::Array[String])) }
           def weekly_payout_days; end
           sig {
@@ -77325,7 +79763,7 @@ module Stripe
           params(_debit_negative_balances: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean))
          }
         def debit_negative_balances=(_debit_negative_balances); end
-        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](/connect/bank-transfers#payout-information) documentation.
+        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](/connect/manage-payout-schedule).
         sig { returns(T.nilable(::Stripe::AccountCreateParams::Settings::Payouts::Schedule)) }
         def schedule; end
         sig {
@@ -78423,7 +80861,7 @@ module Stripe
           params(_minimum_balance_by_currency: T.nilable(T.any(String, T::Hash[String, T.any(String, Integer)]))).returns(T.nilable(T.any(String, T::Hash[String, T.any(String, Integer)])))
          }
         def minimum_balance_by_currency=(_minimum_balance_by_currency); end
-        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](/connect/bank-transfers#payout-information) documentation.
+        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](/connect/manage-payout-schedule).
         sig {
           returns(T.nilable(::Stripe::BalanceSettingsUpdateParams::Payments::Payouts::Schedule))
          }
@@ -78502,6 +80940,13 @@ module Stripe
         params(_payouts: T.nilable(::Stripe::BalanceSettingsUpdateParams::Payments::Payouts)).returns(T.nilable(::Stripe::BalanceSettingsUpdateParams::Payments::Payouts))
        }
       def payouts=(_payouts); end
+      # A hash of settlement currencies to update. Each key is an ISO 4217 currency code, and the value is either `enabled` or `disabled`.
+      sig { returns(T.nilable(T::Hash[String, String])) }
+      def settlement_currencies; end
+      sig {
+        params(_settlement_currencies: T.nilable(T::Hash[String, String])).returns(T.nilable(T::Hash[String, String]))
+       }
+      def settlement_currencies=(_settlement_currencies); end
       # Settings related to the account's balance settlement timing.
       sig { returns(T.nilable(::Stripe::BalanceSettingsUpdateParams::Payments::SettlementTiming)) }
       def settlement_timing; end
@@ -78510,9 +80955,14 @@ module Stripe
        }
       def settlement_timing=(_settlement_timing); end
       sig {
-        params(debit_negative_balances: T.nilable(T::Boolean), payouts: T.nilable(::Stripe::BalanceSettingsUpdateParams::Payments::Payouts), settlement_timing: T.nilable(::Stripe::BalanceSettingsUpdateParams::Payments::SettlementTiming)).void
+        params(debit_negative_balances: T.nilable(T::Boolean), payouts: T.nilable(::Stripe::BalanceSettingsUpdateParams::Payments::Payouts), settlement_currencies: T.nilable(T::Hash[String, String]), settlement_timing: T.nilable(::Stripe::BalanceSettingsUpdateParams::Payments::SettlementTiming)).void
        }
-      def initialize(debit_negative_balances: nil, payouts: nil, settlement_timing: nil); end
+      def initialize(
+        debit_negative_balances: nil,
+        payouts: nil,
+        settlement_currencies: nil,
+        settlement_timing: nil
+      ); end
     end
     # Specifies which fields in the response should be expanded.
     sig { returns(T.nilable(T::Array[String])) }
@@ -78588,12 +81038,12 @@ module Stripe
     def limit; end
     sig { params(_limit: T.nilable(Integer)).returns(T.nilable(Integer)) }
     def limit=(_limit); end
-    # For automatic Stripe payouts only, only returns transactions that were paid out on the specified payout ID.
+    # For automatic Stripe payouts only, only returns transactions that were paid out on the specified payout ID. You can't combine this parameter with `source`.
     sig { returns(T.nilable(String)) }
     def payout; end
     sig { params(_payout: T.nilable(String)).returns(T.nilable(String)) }
     def payout=(_payout); end
-    # Only returns transactions associated with the given object.
+    # Only returns transactions associated with the given object. You can't combine this parameter with `payout`.
     sig { returns(T.nilable(String)) }
     def source; end
     sig { params(_source: T.nilable(String)).returns(T.nilable(String)) }
@@ -79542,6 +81992,15 @@ module Stripe
         def initialize(headline: nil, privacy_policy_url: nil, terms_of_service_url: nil); end
       end
       class Features < ::Stripe::RequestParams
+        class BrowserBinding < ::Stripe::RequestParams
+          # Whether the feature is enabled.
+          sig { returns(T::Boolean) }
+          def enabled; end
+          sig { params(_enabled: T::Boolean).returns(T::Boolean) }
+          def enabled=(_enabled); end
+          sig { params(enabled: T::Boolean).void }
+          def initialize(enabled: nil); end
+        end
         class CustomerUpdate < ::Stripe::RequestParams
           # The types of customer updates that are supported. When empty, customers are not updateable.
           sig { returns(T.nilable(T.any(String, T::Array[String]))) }
@@ -79702,7 +82161,7 @@ module Stripe
         class SubscriptionUpdate < ::Stripe::RequestParams
           class Product < ::Stripe::RequestParams
             class AdjustableQuantity < ::Stripe::RequestParams
-              # Set to true if the quantity can be adjusted to any non-negative integer.
+              # Set to true if the quantity can be adjusted within the `minimum` and `maximum` bounds.
               sig { returns(T::Boolean) }
               def enabled; end
               sig { params(_enabled: T::Boolean).returns(T::Boolean) }
@@ -79828,6 +82287,15 @@ module Stripe
             trial_update_behavior: nil
           ); end
         end
+        # Information about binding new portal sessions to their first browser.
+        sig {
+          returns(T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::BrowserBinding))
+         }
+        def browser_binding; end
+        sig {
+          params(_browser_binding: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::BrowserBinding)).returns(T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::BrowserBinding))
+         }
+        def browser_binding=(_browser_binding); end
         # Information about updating the customer details in the portal.
         sig {
           returns(T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::CustomerUpdate))
@@ -79883,9 +82351,10 @@ module Stripe
          }
         def subscription_update=(_subscription_update); end
         sig {
-          params(customer_update: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::CustomerUpdate), invoice_history: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::InvoiceHistory), payment_method_update: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::PaymentMethodUpdate), subscription_cancel: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::SubscriptionCancel), subscription_pause: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::SubscriptionPause), subscription_update: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::SubscriptionUpdate)).void
+          params(browser_binding: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::BrowserBinding), customer_update: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::CustomerUpdate), invoice_history: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::InvoiceHistory), payment_method_update: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::PaymentMethodUpdate), subscription_cancel: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::SubscriptionCancel), subscription_pause: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::SubscriptionPause), subscription_update: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::SubscriptionUpdate)).void
          }
         def initialize(
+          browser_binding: nil,
           customer_update: nil,
           invoice_history: nil,
           payment_method_update: nil,
@@ -79929,7 +82398,7 @@ module Stripe
         params(_features: ::Stripe::BillingPortal::ConfigurationCreateParams::Features).returns(::Stripe::BillingPortal::ConfigurationCreateParams::Features)
        }
       def features=(_features); end
-      # The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).
+      # The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).
       sig { returns(T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::LoginPage)) }
       def login_page; end
       sig {
@@ -79989,6 +82458,15 @@ module Stripe
         def initialize(headline: nil, privacy_policy_url: nil, terms_of_service_url: nil); end
       end
       class Features < ::Stripe::RequestParams
+        class BrowserBinding < ::Stripe::RequestParams
+          # Whether the feature is enabled.
+          sig { returns(T::Boolean) }
+          def enabled; end
+          sig { params(_enabled: T::Boolean).returns(T::Boolean) }
+          def enabled=(_enabled); end
+          sig { params(enabled: T::Boolean).void }
+          def initialize(enabled: nil); end
+        end
         class CustomerUpdate < ::Stripe::RequestParams
           # The types of customer updates that are supported. When empty, customers are not updateable.
           sig { returns(T.nilable(T.any(String, T::Array[String]))) }
@@ -80149,7 +82627,7 @@ module Stripe
         class SubscriptionUpdate < ::Stripe::RequestParams
           class Product < ::Stripe::RequestParams
             class AdjustableQuantity < ::Stripe::RequestParams
-              # Set to true if the quantity can be adjusted to any non-negative integer.
+              # Set to true if the quantity can be adjusted within the `minimum` and `maximum` bounds.
               sig { returns(T::Boolean) }
               def enabled; end
               sig { params(_enabled: T::Boolean).returns(T::Boolean) }
@@ -80275,6 +82753,15 @@ module Stripe
             trial_update_behavior: nil
           ); end
         end
+        # Information about binding new portal sessions to their first browser.
+        sig {
+          returns(T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::BrowserBinding))
+         }
+        def browser_binding; end
+        sig {
+          params(_browser_binding: T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::BrowserBinding)).returns(T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::BrowserBinding))
+         }
+        def browser_binding=(_browser_binding); end
         # Information about updating the customer details in the portal.
         sig {
           returns(T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::CustomerUpdate))
@@ -80330,9 +82817,10 @@ module Stripe
          }
         def subscription_update=(_subscription_update); end
         sig {
-          params(customer_update: T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::CustomerUpdate), invoice_history: T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::InvoiceHistory), payment_method_update: T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::PaymentMethodUpdate), subscription_cancel: T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::SubscriptionCancel), subscription_pause: T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::SubscriptionPause), subscription_update: T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::SubscriptionUpdate)).void
+          params(browser_binding: T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::BrowserBinding), customer_update: T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::CustomerUpdate), invoice_history: T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::InvoiceHistory), payment_method_update: T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::PaymentMethodUpdate), subscription_cancel: T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::SubscriptionCancel), subscription_pause: T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::SubscriptionPause), subscription_update: T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features::SubscriptionUpdate)).void
          }
         def initialize(
+          browser_binding: nil,
           customer_update: nil,
           invoice_history: nil,
           payment_method_update: nil,
@@ -80383,7 +82871,7 @@ module Stripe
         params(_features: T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features)).returns(T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::Features))
        }
       def features=(_features); end
-      # The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).
+      # The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).
       sig { returns(T.nilable(::Stripe::BillingPortal::ConfigurationUpdateParams::LoginPage)) }
       def login_page; end
       sig {
@@ -82117,7 +84605,7 @@ module Stripe
         class PriceData < ::Stripe::RequestParams
           class ProductData < ::Stripe::RequestParams
             class TaxDetails < ::Stripe::RequestParams
-              # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+              # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
               sig { returns(T.nilable(String)) }
               def performance_location; end
               sig { params(_performance_location: T.nilable(String)).returns(T.nilable(String)) }
@@ -82919,7 +85407,13 @@ module Stripe
             params(_mandate_options: T.nilable(::Stripe::Checkout::SessionCreateParams::PaymentMethodOptions::Blik::MandateOptions)).returns(T.nilable(::Stripe::Checkout::SessionCreateParams::PaymentMethodOptions::Blik::MandateOptions))
            }
           def mandate_options=(_mandate_options); end
-          # Attribute for param field setup_future_usage
+          # Indicates that you intend to make future payments with this PaymentIntent's payment method.
+          #
+          # If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+          #
+          # If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+          #
+          # When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
           sig { returns(T.nilable(String)) }
           def setup_future_usage; end
           sig { params(_setup_future_usage: T.nilable(String)).returns(T.nilable(String)) }
@@ -85073,7 +87567,7 @@ module Stripe
            }
           def initialize(end_behavior: nil); end
         end
-        # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the request must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+        # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the checkout session must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key, or have `subscription_data.transfer_data.destination` set. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
         sig { returns(T.nilable(Float)) }
         def application_fee_percent; end
         sig { params(_application_fee_percent: T.nilable(Float)).returns(T.nilable(Float)) }
@@ -85573,7 +88067,8 @@ module Stripe
       # Describes the type of transaction being performed by Checkout in order
       # to customize relevant text on the page, such as the submit button.
       #  `submit_type` can only be specified on Checkout Sessions in
-      # `payment` or `subscription` mode. If blank or `auto`, `pay` is used.
+      # `payment` or `subscription` mode. If blank or `auto`, `pay` is used for
+      # `payment` mode sessions and `subscribe` for `subscription` mode sessions.
       # You can't set this parameter if `ui_mode` is `elements`.
       sig { returns(T.nilable(String)) }
       def submit_type; end
@@ -85791,7 +88286,7 @@ module Stripe
         class PriceData < ::Stripe::RequestParams
           class ProductData < ::Stripe::RequestParams
             class TaxDetails < ::Stripe::RequestParams
-              # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+              # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
               sig { returns(T.nilable(String)) }
               def performance_location; end
               sig { params(_performance_location: T.nilable(String)).returns(T.nilable(String)) }
@@ -86394,7 +88889,7 @@ module Stripe
         sig { params(public_name: String).void }
         def initialize(public_name: nil); end
       end
-      # Requested amount of carbon removal units. Either this or `metric_tons` must be specified.
+      # Requested amount of carbon removal to purchase, in the order currency's smallest unit (for example, 1000 for 10.00 USD), including fees. Stripe orders the largest quantity that fits within this amount, so the order's total can differ from it slightly because of currency rounding. Either this or `metric_tons` must be specified.
       sig { returns(T.nilable(Integer)) }
       def amount; end
       sig { params(_amount: T.nilable(Integer)).returns(T.nilable(Integer)) }
@@ -86986,18 +89481,26 @@ module Stripe
         def routing_number; end
         sig { params(_routing_number: T.nilable(String)).returns(T.nilable(String)) }
         def routing_number=(_routing_number); end
+        # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+        sig { returns(T.nilable(String)) }
+        def token; end
+        sig { params(_token: T.nilable(String)).returns(T.nilable(String)) }
+        def token=(_token); end
         sig {
-          params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String)).void
+          params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String), token: T.nilable(String)).void
          }
         def initialize(
           account_holder_type: nil,
           account_number: nil,
           account_type: nil,
           financial_connections_account: nil,
-          routing_number: nil
+          routing_number: nil,
+          token: nil
         ); end
       end
+      class Vipps < ::Stripe::RequestParams; end
       class WechatPay < ::Stripe::RequestParams; end
+      class Wero < ::Stripe::RequestParams; end
       class Zip < ::Stripe::RequestParams; end
       # If this is an `acss_debit` PaymentMethod, this hash contains details about the ACSS Debit payment method.
       sig {
@@ -87462,6 +89965,13 @@ module Stripe
         params(_us_bank_account: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::UsBankAccount)).returns(T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::UsBankAccount))
        }
       def us_bank_account=(_us_bank_account); end
+      # If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+      sig { returns(T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Vipps)) }
+      def vipps; end
+      sig {
+        params(_vipps: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Vipps)).returns(T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Vipps))
+       }
+      def vipps=(_vipps); end
       # If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
       sig {
         returns(T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::WechatPay))
@@ -87471,6 +89981,13 @@ module Stripe
         params(_wechat_pay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::WechatPay)).returns(T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::WechatPay))
        }
       def wechat_pay=(_wechat_pay); end
+      # If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+      sig { returns(T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Wero)) }
+      def wero; end
+      sig {
+        params(_wero: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Wero)).returns(T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Wero))
+       }
+      def wero=(_wero); end
       # If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
       sig { returns(T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Zip)) }
       def zip; end
@@ -87479,7 +89996,7 @@ module Stripe
        }
       def zip=(_zip); end
       sig {
-        params(acss_debit: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::AcssDebit), affirm: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Affirm), afterpay_clearpay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::AfterpayClearpay), alipay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Alma), amazon_pay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::AmazonPay), au_becs_debit: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::AuBecsDebit), bacs_debit: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::BacsDebit), bancontact: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Bancontact), billie: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Billie), billing_details: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::BillingDetails), bizum: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Bizum), blik: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Blik), boleto: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Boleto), cashapp: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Cashapp), crypto: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Crypto), customer_balance: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::CustomerBalance), eps: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Eps), fpx: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Fpx), giropay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Giropay), grabpay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Grabpay), ideal: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Ideal), interac_present: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::InteracPresent), kakao_pay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::KakaoPay), klarna: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Klarna), konbini: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Konbini), kr_card: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::KrCard), link: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Link), mb_way: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Mobilepay), multibanco: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Multibanco), naver_pay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::NaverPay), nz_bank_account: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::NzBankAccount), oxxo: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Oxxo), p24: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::P24), pay_by_bank: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::PayByBank), payco: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Payco), paynow: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Paynow), paypal: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Paypal), paypay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Paypay), payto: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Payto), pix: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Pix), promptpay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Promptpay), radar_options: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::RadarOptions), revolut_pay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::RevolutPay), samsung_pay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::SamsungPay), satispay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Satispay), scalapay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Scalapay), sepa_debit: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::SepaDebit), sequra: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Sequra), sofort: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Sofort), sunbit: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Sunbit), swish: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Swish), twint: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Twint), type: String, upi: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Upi), us_bank_account: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::UsBankAccount), wechat_pay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::WechatPay), zip: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Zip)).void
+        params(acss_debit: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::AcssDebit), affirm: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Affirm), afterpay_clearpay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::AfterpayClearpay), alipay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Alma), amazon_pay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::AmazonPay), au_becs_debit: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::AuBecsDebit), bacs_debit: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::BacsDebit), bancontact: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Bancontact), billie: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Billie), billing_details: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::BillingDetails), bizum: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Bizum), blik: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Blik), boleto: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Boleto), cashapp: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Cashapp), crypto: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Crypto), customer_balance: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::CustomerBalance), eps: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Eps), fpx: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Fpx), giropay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Giropay), grabpay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Grabpay), ideal: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Ideal), interac_present: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::InteracPresent), kakao_pay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::KakaoPay), klarna: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Klarna), konbini: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Konbini), kr_card: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::KrCard), link: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Link), mb_way: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Mobilepay), multibanco: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Multibanco), naver_pay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::NaverPay), nz_bank_account: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::NzBankAccount), oxxo: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Oxxo), p24: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::P24), pay_by_bank: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::PayByBank), payco: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Payco), paynow: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Paynow), paypal: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Paypal), paypay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Paypay), payto: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Payto), pix: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Pix), promptpay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Promptpay), radar_options: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::RadarOptions), revolut_pay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::RevolutPay), samsung_pay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::SamsungPay), satispay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Satispay), scalapay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Scalapay), sepa_debit: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::SepaDebit), sequra: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Sequra), sofort: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Sofort), sunbit: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Sunbit), swish: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Swish), twint: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Twint), type: String, upi: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Upi), us_bank_account: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::UsBankAccount), vipps: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Vipps), wechat_pay: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::WechatPay), wero: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Wero), zip: T.nilable(::Stripe::ConfirmationTokenCreateParams::PaymentMethodData::Zip)).void
        }
       def initialize(
         acss_debit: nil,
@@ -87541,7 +90058,9 @@ module Stripe
         type: nil,
         upi: nil,
         us_bank_account: nil,
+        vipps: nil,
         wechat_pay: nil,
+        wero: nil,
         zip: nil
       ); end
     end
@@ -89015,7 +91534,7 @@ module Stripe
           def payment_method_save; end
           sig { params(_payment_method_save: T.nilable(String)).returns(T.nilable(String)) }
           def payment_method_save=(_payment_method_save); end
-          # Allows overriding the value of allow_override when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
+          # Allows overriding the value of [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
           #
           # If not specified, defaults to `nil` (no override value).
           sig { returns(T.nilable(String)) }
@@ -91047,7 +93566,7 @@ end
 module Stripe
   module Entitlements
     class FeatureUpdateParams < ::Stripe::RequestParams
-      # Inactive features cannot be attached to new products and will not be returned from the features list endpoint.
+      # Inactive features cannot be attached to new products. The features list endpoint returns them unless you set `archived` to `false`.
       sig { returns(T.nilable(T::Boolean)) }
       def active; end
       sig { params(_active: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
@@ -95776,7 +98295,7 @@ module Stripe
       class PriceData < ::Stripe::RequestParams
         class ProductData < ::Stripe::RequestParams
           class TaxDetails < ::Stripe::RequestParams
-            # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+            # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
             sig { returns(T.nilable(String)) }
             def performance_location; end
             sig { params(_performance_location: T.nilable(String)).returns(T.nilable(String)) }
@@ -96347,7 +98866,7 @@ module Stripe
       class PriceData < ::Stripe::RequestParams
         class ProductData < ::Stripe::RequestParams
           class TaxDetails < ::Stripe::RequestParams
-            # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+            # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
             sig { returns(T.nilable(String)) }
             def performance_location; end
             sig { params(_performance_location: T.nilable(String)).returns(T.nilable(String)) }
@@ -97730,7 +100249,7 @@ module Stripe
             params(_account_tax_ids: T.nilable(T.any(String, T::Array[String]))).returns(T.nilable(T.any(String, T::Array[String])))
            }
           def account_tax_ids=(_account_tax_ids); end
-          # Number of days within which a customer must pay invoices generated by this subscription schedule. This value will be `null` for subscription schedules where `billing=charge_automatically`.
+          # Number of days within which a customer must pay invoices generated by this subscription schedule. This value will be `null` for subscription schedules where `collection_method=charge_automatically`.
           sig { returns(T.nilable(Integer)) }
           def days_until_due; end
           sig { params(_days_until_due: T.nilable(Integer)).returns(T.nilable(Integer)) }
@@ -97944,7 +100463,7 @@ module Stripe
           params(_add_invoice_items: T.nilable(T::Array[::Stripe::InvoiceCreatePreviewParams::ScheduleDetails::Phase::AddInvoiceItem])).returns(T.nilable(T::Array[::Stripe::InvoiceCreatePreviewParams::ScheduleDetails::Phase::AddInvoiceItem]))
          }
         def add_invoice_items=(_add_invoice_items); end
-        # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+        # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
         sig { returns(T.nilable(Float)) }
         def application_fee_percent; end
         sig { params(_application_fee_percent: T.nilable(Float)).returns(T.nilable(Float)) }
@@ -97987,7 +100506,7 @@ module Stripe
         def default_payment_method; end
         sig { params(_default_payment_method: T.nilable(String)).returns(T.nilable(String)) }
         def default_payment_method=(_default_payment_method); end
-        # A list of [Tax Rate](https://docs.stripe.com/api/tax_rates) ids. These Tax Rates will set the Subscription's [`default_tax_rates`](https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates), which means they will be the Invoice's [`default_tax_rates`](https://docs.stripe.com/api/invoices/create#create_invoice-default_tax_rates) for any Invoices issued by the Subscription during this Phase.
+        # A list of [Tax Rate](https://docs.stripe.com/api/tax_rates) ids. These Tax Rates will set the Subscription's [`default_tax_rates`](https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates), which means they will be the Invoice's [`default_tax_rates`](https://docs.stripe.com/api/invoices/create#create-default_tax_rates) for any Invoices issued by the Subscription during this Phase.
         sig { returns(T.nilable(T.any(String, T::Array[String]))) }
         def default_tax_rates; end
         sig {
@@ -98215,7 +100734,7 @@ module Stripe
     end
     class SubscriptionDetails < ::Stripe::RequestParams
       class BillingCycleAnchor < ::Stripe::RequestParams
-        # A timestamp to use as the subscription's billing cycle anchor. Only valid when `type` is `timestamp`.
+        # A Unix timestamp to use as the subscription's billing cycle anchor in the preview. For a new subscription, the timestamp must be in the future. For an existing subscription, the timestamp must be within one price interval of the current time. If the existing subscription has multiple items, Stripe considers the smallest interval among the recurring prices in the preview. Only valid when `type` is `timestamp`.
         sig { returns(T.nilable(Integer)) }
         def timestamp; end
         sig { params(_timestamp: T.nilable(Integer)).returns(T.nilable(Integer)) }
@@ -98964,7 +101483,7 @@ module Stripe
     class PriceData < ::Stripe::RequestParams
       class ProductData < ::Stripe::RequestParams
         class TaxDetails < ::Stripe::RequestParams
-          # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+          # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
           sig { returns(T.nilable(String)) }
           def performance_location; end
           sig { params(_performance_location: T.nilable(String)).returns(T.nilable(String)) }
@@ -99409,7 +101928,7 @@ end
 module Stripe
   module Issuing
     class AuthorizationApproveParams < ::Stripe::RequestParams
-      # If the authorization's `pending_request.is_amount_controllable` property is `true`, you may provide this value to control how much to hold for the authorization. Must be positive (use [`decline`](https://docs.stripe.com/api/issuing/authorizations/decline) to decline an authorization request).
+      # If the authorization's `pending_request.is_amount_controllable` property is `true`, you may provide this value to approve a lower amount than `pending_request.amount`. Must be positive (use [`decline`](https://docs.stripe.com/api/issuing/authorizations/decline) to decline an authorization request). If you provide a higher amount, Stripe approves the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
       sig { returns(T.nilable(Integer)) }
       def amount; end
       sig { params(_amount: T.nilable(Integer)).returns(T.nilable(Integer)) }
@@ -99997,7 +102516,7 @@ module Stripe
         params(_fuel: T.nilable(::Stripe::Issuing::AuthorizationCreateParams::Fuel)).returns(T.nilable(::Stripe::Issuing::AuthorizationCreateParams::Fuel))
        }
       def fuel=(_fuel); end
-      # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+      # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
       sig { returns(T.nilable(T::Boolean)) }
       def is_amount_controllable; end
       sig { params(_is_amount_controllable: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
@@ -100012,7 +102531,7 @@ module Stripe
       def merchant_currency; end
       sig { params(_merchant_currency: T.nilable(String)).returns(T.nilable(String)) }
       def merchant_currency=(_merchant_currency); end
-      # Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened.
+      # Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened. Provide `merchant_data.state` and `merchant_data.postal_code` only if `merchant_data.country` is `US` or `CA`, or they will be ignored.
       sig { returns(T.nilable(::Stripe::Issuing::AuthorizationCreateParams::MerchantData)) }
       def merchant_data; end
       sig {
@@ -100969,7 +103488,7 @@ module Stripe
       def increment_amount; end
       sig { params(_increment_amount: Integer).returns(Integer) }
       def increment_amount=(_increment_amount); end
-      # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+      # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
       sig { returns(T.nilable(T::Boolean)) }
       def is_amount_controllable; end
       sig { params(_is_amount_controllable: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
@@ -102612,7 +105131,7 @@ module Stripe
         params(_spending_controls: T.nilable(::Stripe::Issuing::CardUpdateParams::SpendingControls)).returns(T.nilable(::Stripe::Issuing::CardUpdateParams::SpendingControls))
        }
       def spending_controls=(_spending_controls); end
-      # Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. Defaults to `inactive`. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
+      # Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
       sig { returns(T.nilable(String)) }
       def status; end
       sig { params(_status: T.nilable(String)).returns(T.nilable(String)) }
@@ -106117,7 +108636,7 @@ module Stripe
             def month; end
             sig { params(_month: Integer).returns(Integer) }
             def month=(_month); end
-            # Year of birth (must be greater than 1900).
+            # Year of birth (1900 or later).
             sig { returns(Integer) }
             def year; end
             sig { params(_year: Integer).returns(Integer) }
@@ -107547,18 +110066,26 @@ module Stripe
         def routing_number; end
         sig { params(_routing_number: T.nilable(String)).returns(T.nilable(String)) }
         def routing_number=(_routing_number); end
+        # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+        sig { returns(T.nilable(String)) }
+        def token; end
+        sig { params(_token: T.nilable(String)).returns(T.nilable(String)) }
+        def token=(_token); end
         sig {
-          params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String)).void
+          params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String), token: T.nilable(String)).void
          }
         def initialize(
           account_holder_type: nil,
           account_number: nil,
           account_type: nil,
           financial_connections_account: nil,
-          routing_number: nil
+          routing_number: nil,
+          token: nil
         ); end
       end
+      class Vipps < ::Stripe::RequestParams; end
       class WechatPay < ::Stripe::RequestParams; end
+      class Wero < ::Stripe::RequestParams; end
       class Zip < ::Stripe::RequestParams; end
       # If this is an `acss_debit` PaymentMethod, this hash contains details about the ACSS Debit payment method.
       sig { returns(T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::AcssDebit)) }
@@ -107985,6 +110512,13 @@ module Stripe
         params(_us_bank_account: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::UsBankAccount)).returns(T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::UsBankAccount))
        }
       def us_bank_account=(_us_bank_account); end
+      # If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+      sig { returns(T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Vipps)) }
+      def vipps; end
+      sig {
+        params(_vipps: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Vipps)).returns(T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Vipps))
+       }
+      def vipps=(_vipps); end
       # If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
       sig { returns(T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::WechatPay)) }
       def wechat_pay; end
@@ -107992,6 +110526,13 @@ module Stripe
         params(_wechat_pay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::WechatPay)).returns(T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::WechatPay))
        }
       def wechat_pay=(_wechat_pay); end
+      # If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+      sig { returns(T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Wero)) }
+      def wero; end
+      sig {
+        params(_wero: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Wero)).returns(T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Wero))
+       }
+      def wero=(_wero); end
       # If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
       sig { returns(T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Zip)) }
       def zip; end
@@ -108000,7 +110541,7 @@ module Stripe
        }
       def zip=(_zip); end
       sig {
-        params(acss_debit: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::AcssDebit), affirm: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Affirm), afterpay_clearpay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::AfterpayClearpay), alipay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Alma), amazon_pay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::AmazonPay), au_becs_debit: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::AuBecsDebit), bacs_debit: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::BacsDebit), bancontact: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Bancontact), billie: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Billie), billing_details: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::BillingDetails), bizum: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Bizum), blik: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Blik), boleto: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Boleto), cashapp: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Cashapp), crypto: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Crypto), customer_balance: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::CustomerBalance), eps: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Eps), fpx: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Fpx), giropay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Giropay), grabpay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Grabpay), ideal: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Ideal), interac_present: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::InteracPresent), kakao_pay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::KakaoPay), klarna: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Klarna), konbini: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Konbini), kr_card: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::KrCard), link: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Link), mb_way: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Mobilepay), multibanco: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Multibanco), naver_pay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::NaverPay), nz_bank_account: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::NzBankAccount), oxxo: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Oxxo), p24: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::P24), pay_by_bank: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::PayByBank), payco: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Payco), paynow: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Paynow), paypal: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Paypal), paypay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Paypay), payto: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Payto), pix: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Pix), promptpay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Promptpay), radar_options: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::RadarOptions), revolut_pay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::RevolutPay), samsung_pay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::SamsungPay), satispay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Satispay), scalapay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Scalapay), sepa_debit: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::SepaDebit), sequra: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Sequra), sofort: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Sofort), sunbit: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Sunbit), swish: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Swish), twint: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Twint), type: String, upi: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Upi), us_bank_account: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::UsBankAccount), wechat_pay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::WechatPay), zip: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Zip)).void
+        params(acss_debit: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::AcssDebit), affirm: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Affirm), afterpay_clearpay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::AfterpayClearpay), alipay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Alma), amazon_pay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::AmazonPay), au_becs_debit: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::AuBecsDebit), bacs_debit: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::BacsDebit), bancontact: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Bancontact), billie: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Billie), billing_details: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::BillingDetails), bizum: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Bizum), blik: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Blik), boleto: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Boleto), cashapp: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Cashapp), crypto: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Crypto), customer_balance: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::CustomerBalance), eps: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Eps), fpx: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Fpx), giropay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Giropay), grabpay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Grabpay), ideal: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Ideal), interac_present: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::InteracPresent), kakao_pay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::KakaoPay), klarna: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Klarna), konbini: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Konbini), kr_card: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::KrCard), link: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Link), mb_way: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Mobilepay), multibanco: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Multibanco), naver_pay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::NaverPay), nz_bank_account: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::NzBankAccount), oxxo: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Oxxo), p24: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::P24), pay_by_bank: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::PayByBank), payco: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Payco), paynow: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Paynow), paypal: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Paypal), paypay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Paypay), payto: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Payto), pix: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Pix), promptpay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Promptpay), radar_options: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::RadarOptions), revolut_pay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::RevolutPay), samsung_pay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::SamsungPay), satispay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Satispay), scalapay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Scalapay), sepa_debit: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::SepaDebit), sequra: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Sequra), sofort: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Sofort), sunbit: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Sunbit), swish: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Swish), twint: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Twint), type: String, upi: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Upi), us_bank_account: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::UsBankAccount), vipps: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Vipps), wechat_pay: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::WechatPay), wero: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Wero), zip: T.nilable(::Stripe::PaymentIntentCreateParams::PaymentMethodData::Zip)).void
        }
       def initialize(
         acss_debit: nil,
@@ -108062,7 +110603,9 @@ module Stripe
         type: nil,
         upi: nil,
         us_bank_account: nil,
+        vipps: nil,
         wechat_pay: nil,
+        wero: nil,
         zip: nil
       ); end
     end
@@ -110328,6 +112871,34 @@ module Stripe
           verification_method: nil
         ); end
       end
+      class Vipps < ::Stripe::RequestParams
+        # Controls when the funds are captured from the customer's account.
+        #
+        # If provided, this parameter overrides the behavior of the top-level [capture_method](/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+        #
+        # If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+        sig { returns(T.nilable(String)) }
+        def capture_method; end
+        sig { params(_capture_method: T.nilable(String)).returns(T.nilable(String)) }
+        def capture_method=(_capture_method); end
+        # Indicates that you intend to make future payments with this PaymentIntent's payment method.
+        #
+        # If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+        #
+        # If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+        #
+        # When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
+        #
+        # If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+        sig { returns(T.nilable(String)) }
+        def setup_future_usage; end
+        sig { params(_setup_future_usage: T.nilable(String)).returns(T.nilable(String)) }
+        def setup_future_usage=(_setup_future_usage); end
+        sig {
+          params(capture_method: T.nilable(String), setup_future_usage: T.nilable(String)).void
+         }
+        def initialize(capture_method: nil, setup_future_usage: nil); end
+      end
       class WechatPay < ::Stripe::RequestParams
         # The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
         sig { returns(T.nilable(String)) }
@@ -110356,6 +112927,23 @@ module Stripe
           params(app_id: T.nilable(String), client: T.nilable(String), setup_future_usage: T.nilable(String)).void
          }
         def initialize(app_id: nil, client: nil, setup_future_usage: nil); end
+      end
+      class Wero < ::Stripe::RequestParams
+        # Indicates that you intend to make future payments with this PaymentIntent's payment method.
+        #
+        # If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+        #
+        # If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+        #
+        # When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
+        #
+        # If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+        sig { returns(T.nilable(String)) }
+        def setup_future_usage; end
+        sig { params(_setup_future_usage: T.nilable(String)).returns(T.nilable(String)) }
+        def setup_future_usage=(_setup_future_usage); end
+        sig { params(setup_future_usage: T.nilable(String)).void }
+        def initialize(setup_future_usage: nil); end
       end
       class Zip < ::Stripe::RequestParams
         # Indicates that you intend to make future payments with this PaymentIntent's payment method.
@@ -110878,6 +113466,15 @@ module Stripe
         params(_us_bank_account: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::UsBankAccount))).returns(T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::UsBankAccount)))
        }
       def us_bank_account=(_us_bank_account); end
+      # If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+      sig {
+        returns(T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Vipps)))
+       }
+      def vipps; end
+      sig {
+        params(_vipps: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Vipps))).returns(T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Vipps)))
+       }
+      def vipps=(_vipps); end
       # If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
       sig {
         returns(T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::WechatPay)))
@@ -110887,6 +113484,15 @@ module Stripe
         params(_wechat_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::WechatPay))).returns(T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::WechatPay)))
        }
       def wechat_pay=(_wechat_pay); end
+      # If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
+      sig {
+        returns(T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Wero)))
+       }
+      def wero; end
+      sig {
+        params(_wero: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Wero))).returns(T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Wero)))
+       }
+      def wero=(_wero); end
       # If this is a `zip` PaymentMethod, this sub-hash contains details about the Zip payment method options.
       sig {
         returns(T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Zip)))
@@ -110897,7 +113503,7 @@ module Stripe
        }
       def zip=(_zip); end
       sig {
-        params(acss_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::AcssDebit)), affirm: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Affirm)), afterpay_clearpay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::AfterpayClearpay)), alipay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Alipay)), alma: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Alma)), amazon_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::AmazonPay)), au_becs_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::AuBecsDebit)), bacs_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::BacsDebit)), bancontact: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Bancontact)), billie: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Billie)), bizum: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Bizum)), blik: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Blik)), boleto: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Boleto)), card: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Card)), card_present: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::CardPresent)), cashapp: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Cashapp)), crypto: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Crypto)), customer_balance: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::CustomerBalance)), eps: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Eps)), fpx: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Fpx)), giropay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Giropay)), grabpay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Grabpay)), ideal: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Ideal)), interac_present: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::InteracPresent)), kakao_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::KakaoPay)), klarna: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Klarna)), konbini: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Konbini)), kr_card: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::KrCard)), link: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Link)), mb_way: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::MbWay)), mobilepay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Mobilepay)), multibanco: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Multibanco)), naver_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::NaverPay)), nz_bank_account: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::NzBankAccount)), oxxo: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Oxxo)), p24: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::P24)), pay_by_bank: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::PayByBank)), payco: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Payco)), paynow: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Paynow)), paypal: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Paypal)), paypay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Paypay)), payto: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Payto)), pix: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Pix)), promptpay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Promptpay)), revolut_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::RevolutPay)), samsung_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::SamsungPay)), satispay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Satispay)), scalapay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Scalapay)), sepa_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::SepaDebit)), sequra: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Sequra)), sofort: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Sofort)), sunbit: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Sunbit)), swish: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Swish)), twint: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Twint)), upi: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Upi)), us_bank_account: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::UsBankAccount)), wechat_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::WechatPay)), zip: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Zip))).void
+        params(acss_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::AcssDebit)), affirm: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Affirm)), afterpay_clearpay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::AfterpayClearpay)), alipay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Alipay)), alma: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Alma)), amazon_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::AmazonPay)), au_becs_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::AuBecsDebit)), bacs_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::BacsDebit)), bancontact: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Bancontact)), billie: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Billie)), bizum: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Bizum)), blik: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Blik)), boleto: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Boleto)), card: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Card)), card_present: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::CardPresent)), cashapp: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Cashapp)), crypto: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Crypto)), customer_balance: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::CustomerBalance)), eps: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Eps)), fpx: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Fpx)), giropay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Giropay)), grabpay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Grabpay)), ideal: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Ideal)), interac_present: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::InteracPresent)), kakao_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::KakaoPay)), klarna: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Klarna)), konbini: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Konbini)), kr_card: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::KrCard)), link: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Link)), mb_way: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::MbWay)), mobilepay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Mobilepay)), multibanco: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Multibanco)), naver_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::NaverPay)), nz_bank_account: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::NzBankAccount)), oxxo: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Oxxo)), p24: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::P24)), pay_by_bank: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::PayByBank)), payco: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Payco)), paynow: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Paynow)), paypal: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Paypal)), paypay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Paypay)), payto: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Payto)), pix: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Pix)), promptpay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Promptpay)), revolut_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::RevolutPay)), samsung_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::SamsungPay)), satispay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Satispay)), scalapay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Scalapay)), sepa_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::SepaDebit)), sequra: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Sequra)), sofort: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Sofort)), sunbit: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Sunbit)), swish: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Swish)), twint: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Twint)), upi: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Upi)), us_bank_account: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::UsBankAccount)), vipps: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Vipps)), wechat_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::WechatPay)), wero: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Wero)), zip: T.nilable(T.any(String, ::Stripe::PaymentIntentCreateParams::PaymentMethodOptions::Zip))).void
        }
       def initialize(
         acss_debit: nil,
@@ -110956,11 +113562,18 @@ module Stripe
         twint: nil,
         upi: nil,
         us_bank_account: nil,
+        vipps: nil,
         wechat_pay: nil,
+        wero: nil,
         zip: nil
       ); end
     end
     class RadarOptions < ::Stripe::RequestParams
+      # Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+      sig { returns(T.nilable(T::Boolean)) }
+      def is_free_trial; end
+      sig { params(_is_free_trial: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
+      def is_free_trial=(_is_free_trial); end
       # The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
       sig { returns(T.nilable(String)) }
       def referrer; end
@@ -110971,8 +113584,10 @@ module Stripe
       def session; end
       sig { params(_session: T.nilable(String)).returns(T.nilable(String)) }
       def session=(_session); end
-      sig { params(referrer: T.nilable(String), session: T.nilable(String)).void }
-      def initialize(referrer: nil, session: nil); end
+      sig {
+        params(is_free_trial: T.nilable(T::Boolean), referrer: T.nilable(String), session: T.nilable(String)).void
+       }
+      def initialize(is_free_trial: nil, referrer: nil, session: nil); end
     end
     class Shipping < ::Stripe::RequestParams
       class Address < ::Stripe::RequestParams
@@ -111759,7 +114374,7 @@ module Stripe
             def month; end
             sig { params(_month: Integer).returns(Integer) }
             def month=(_month); end
-            # Year of birth (must be greater than 1900).
+            # Year of birth (1900 or later).
             sig { returns(Integer) }
             def year; end
             sig { params(_year: Integer).returns(Integer) }
@@ -113189,18 +115804,26 @@ module Stripe
         def routing_number; end
         sig { params(_routing_number: T.nilable(String)).returns(T.nilable(String)) }
         def routing_number=(_routing_number); end
+        # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+        sig { returns(T.nilable(String)) }
+        def token; end
+        sig { params(_token: T.nilable(String)).returns(T.nilable(String)) }
+        def token=(_token); end
         sig {
-          params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String)).void
+          params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String), token: T.nilable(String)).void
          }
         def initialize(
           account_holder_type: nil,
           account_number: nil,
           account_type: nil,
           financial_connections_account: nil,
-          routing_number: nil
+          routing_number: nil,
+          token: nil
         ); end
       end
+      class Vipps < ::Stripe::RequestParams; end
       class WechatPay < ::Stripe::RequestParams; end
+      class Wero < ::Stripe::RequestParams; end
       class Zip < ::Stripe::RequestParams; end
       # If this is an `acss_debit` PaymentMethod, this hash contains details about the ACSS Debit payment method.
       sig { returns(T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::AcssDebit)) }
@@ -113627,6 +116250,13 @@ module Stripe
         params(_us_bank_account: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::UsBankAccount)).returns(T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::UsBankAccount))
        }
       def us_bank_account=(_us_bank_account); end
+      # If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+      sig { returns(T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Vipps)) }
+      def vipps; end
+      sig {
+        params(_vipps: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Vipps)).returns(T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Vipps))
+       }
+      def vipps=(_vipps); end
       # If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
       sig { returns(T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::WechatPay)) }
       def wechat_pay; end
@@ -113634,6 +116264,13 @@ module Stripe
         params(_wechat_pay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::WechatPay)).returns(T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::WechatPay))
        }
       def wechat_pay=(_wechat_pay); end
+      # If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+      sig { returns(T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Wero)) }
+      def wero; end
+      sig {
+        params(_wero: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Wero)).returns(T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Wero))
+       }
+      def wero=(_wero); end
       # If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
       sig { returns(T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Zip)) }
       def zip; end
@@ -113642,7 +116279,7 @@ module Stripe
        }
       def zip=(_zip); end
       sig {
-        params(acss_debit: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::AcssDebit), affirm: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Affirm), afterpay_clearpay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::AfterpayClearpay), alipay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Alma), amazon_pay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::AmazonPay), au_becs_debit: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::AuBecsDebit), bacs_debit: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::BacsDebit), bancontact: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Bancontact), billie: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Billie), billing_details: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::BillingDetails), bizum: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Bizum), blik: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Blik), boleto: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Boleto), cashapp: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Cashapp), crypto: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Crypto), customer_balance: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::CustomerBalance), eps: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Eps), fpx: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Fpx), giropay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Giropay), grabpay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Grabpay), ideal: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Ideal), interac_present: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::InteracPresent), kakao_pay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::KakaoPay), klarna: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Klarna), konbini: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Konbini), kr_card: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::KrCard), link: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Link), mb_way: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Mobilepay), multibanco: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Multibanco), naver_pay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::NaverPay), nz_bank_account: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::NzBankAccount), oxxo: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Oxxo), p24: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::P24), pay_by_bank: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::PayByBank), payco: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Payco), paynow: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Paynow), paypal: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Paypal), paypay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Paypay), payto: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Payto), pix: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Pix), promptpay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Promptpay), radar_options: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::RadarOptions), revolut_pay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::RevolutPay), samsung_pay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::SamsungPay), satispay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Satispay), scalapay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Scalapay), sepa_debit: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::SepaDebit), sequra: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Sequra), sofort: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Sofort), sunbit: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Sunbit), swish: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Swish), twint: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Twint), type: String, upi: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Upi), us_bank_account: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::UsBankAccount), wechat_pay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::WechatPay), zip: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Zip)).void
+        params(acss_debit: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::AcssDebit), affirm: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Affirm), afterpay_clearpay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::AfterpayClearpay), alipay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Alma), amazon_pay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::AmazonPay), au_becs_debit: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::AuBecsDebit), bacs_debit: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::BacsDebit), bancontact: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Bancontact), billie: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Billie), billing_details: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::BillingDetails), bizum: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Bizum), blik: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Blik), boleto: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Boleto), cashapp: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Cashapp), crypto: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Crypto), customer_balance: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::CustomerBalance), eps: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Eps), fpx: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Fpx), giropay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Giropay), grabpay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Grabpay), ideal: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Ideal), interac_present: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::InteracPresent), kakao_pay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::KakaoPay), klarna: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Klarna), konbini: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Konbini), kr_card: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::KrCard), link: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Link), mb_way: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Mobilepay), multibanco: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Multibanco), naver_pay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::NaverPay), nz_bank_account: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::NzBankAccount), oxxo: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Oxxo), p24: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::P24), pay_by_bank: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::PayByBank), payco: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Payco), paynow: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Paynow), paypal: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Paypal), paypay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Paypay), payto: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Payto), pix: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Pix), promptpay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Promptpay), radar_options: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::RadarOptions), revolut_pay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::RevolutPay), samsung_pay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::SamsungPay), satispay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Satispay), scalapay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Scalapay), sepa_debit: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::SepaDebit), sequra: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Sequra), sofort: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Sofort), sunbit: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Sunbit), swish: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Swish), twint: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Twint), type: String, upi: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Upi), us_bank_account: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::UsBankAccount), vipps: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Vipps), wechat_pay: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::WechatPay), wero: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Wero), zip: T.nilable(::Stripe::PaymentIntentUpdateParams::PaymentMethodData::Zip)).void
        }
       def initialize(
         acss_debit: nil,
@@ -113704,7 +116341,9 @@ module Stripe
         type: nil,
         upi: nil,
         us_bank_account: nil,
+        vipps: nil,
         wechat_pay: nil,
+        wero: nil,
         zip: nil
       ); end
     end
@@ -115970,6 +118609,34 @@ module Stripe
           verification_method: nil
         ); end
       end
+      class Vipps < ::Stripe::RequestParams
+        # Controls when the funds are captured from the customer's account.
+        #
+        # If provided, this parameter overrides the behavior of the top-level [capture_method](/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+        #
+        # If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+        sig { returns(T.nilable(String)) }
+        def capture_method; end
+        sig { params(_capture_method: T.nilable(String)).returns(T.nilable(String)) }
+        def capture_method=(_capture_method); end
+        # Indicates that you intend to make future payments with this PaymentIntent's payment method.
+        #
+        # If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+        #
+        # If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+        #
+        # When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
+        #
+        # If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+        sig { returns(T.nilable(String)) }
+        def setup_future_usage; end
+        sig { params(_setup_future_usage: T.nilable(String)).returns(T.nilable(String)) }
+        def setup_future_usage=(_setup_future_usage); end
+        sig {
+          params(capture_method: T.nilable(String), setup_future_usage: T.nilable(String)).void
+         }
+        def initialize(capture_method: nil, setup_future_usage: nil); end
+      end
       class WechatPay < ::Stripe::RequestParams
         # The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
         sig { returns(T.nilable(String)) }
@@ -115998,6 +118665,23 @@ module Stripe
           params(app_id: T.nilable(String), client: T.nilable(String), setup_future_usage: T.nilable(String)).void
          }
         def initialize(app_id: nil, client: nil, setup_future_usage: nil); end
+      end
+      class Wero < ::Stripe::RequestParams
+        # Indicates that you intend to make future payments with this PaymentIntent's payment method.
+        #
+        # If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+        #
+        # If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+        #
+        # When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
+        #
+        # If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+        sig { returns(T.nilable(String)) }
+        def setup_future_usage; end
+        sig { params(_setup_future_usage: T.nilable(String)).returns(T.nilable(String)) }
+        def setup_future_usage=(_setup_future_usage); end
+        sig { params(setup_future_usage: T.nilable(String)).void }
+        def initialize(setup_future_usage: nil); end
       end
       class Zip < ::Stripe::RequestParams
         # Indicates that you intend to make future payments with this PaymentIntent's payment method.
@@ -116520,6 +119204,15 @@ module Stripe
         params(_us_bank_account: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::UsBankAccount))).returns(T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::UsBankAccount)))
        }
       def us_bank_account=(_us_bank_account); end
+      # If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+      sig {
+        returns(T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Vipps)))
+       }
+      def vipps; end
+      sig {
+        params(_vipps: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Vipps))).returns(T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Vipps)))
+       }
+      def vipps=(_vipps); end
       # If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
       sig {
         returns(T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::WechatPay)))
@@ -116529,6 +119222,15 @@ module Stripe
         params(_wechat_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::WechatPay))).returns(T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::WechatPay)))
        }
       def wechat_pay=(_wechat_pay); end
+      # If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
+      sig {
+        returns(T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Wero)))
+       }
+      def wero; end
+      sig {
+        params(_wero: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Wero))).returns(T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Wero)))
+       }
+      def wero=(_wero); end
       # If this is a `zip` PaymentMethod, this sub-hash contains details about the Zip payment method options.
       sig {
         returns(T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Zip)))
@@ -116539,7 +119241,7 @@ module Stripe
        }
       def zip=(_zip); end
       sig {
-        params(acss_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::AcssDebit)), affirm: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Affirm)), afterpay_clearpay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::AfterpayClearpay)), alipay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Alipay)), alma: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Alma)), amazon_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::AmazonPay)), au_becs_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::AuBecsDebit)), bacs_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::BacsDebit)), bancontact: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Bancontact)), billie: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Billie)), bizum: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Bizum)), blik: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Blik)), boleto: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Boleto)), card: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Card)), card_present: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::CardPresent)), cashapp: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Cashapp)), crypto: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Crypto)), customer_balance: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::CustomerBalance)), eps: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Eps)), fpx: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Fpx)), giropay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Giropay)), grabpay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Grabpay)), ideal: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Ideal)), interac_present: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::InteracPresent)), kakao_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::KakaoPay)), klarna: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Klarna)), konbini: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Konbini)), kr_card: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::KrCard)), link: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Link)), mb_way: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::MbWay)), mobilepay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Mobilepay)), multibanco: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Multibanco)), naver_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::NaverPay)), nz_bank_account: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::NzBankAccount)), oxxo: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Oxxo)), p24: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::P24)), pay_by_bank: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::PayByBank)), payco: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Payco)), paynow: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Paynow)), paypal: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Paypal)), paypay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Paypay)), payto: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Payto)), pix: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Pix)), promptpay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Promptpay)), revolut_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::RevolutPay)), samsung_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::SamsungPay)), satispay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Satispay)), scalapay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Scalapay)), sepa_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::SepaDebit)), sequra: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Sequra)), sofort: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Sofort)), sunbit: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Sunbit)), swish: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Swish)), twint: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Twint)), upi: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Upi)), us_bank_account: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::UsBankAccount)), wechat_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::WechatPay)), zip: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Zip))).void
+        params(acss_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::AcssDebit)), affirm: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Affirm)), afterpay_clearpay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::AfterpayClearpay)), alipay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Alipay)), alma: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Alma)), amazon_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::AmazonPay)), au_becs_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::AuBecsDebit)), bacs_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::BacsDebit)), bancontact: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Bancontact)), billie: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Billie)), bizum: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Bizum)), blik: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Blik)), boleto: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Boleto)), card: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Card)), card_present: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::CardPresent)), cashapp: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Cashapp)), crypto: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Crypto)), customer_balance: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::CustomerBalance)), eps: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Eps)), fpx: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Fpx)), giropay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Giropay)), grabpay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Grabpay)), ideal: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Ideal)), interac_present: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::InteracPresent)), kakao_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::KakaoPay)), klarna: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Klarna)), konbini: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Konbini)), kr_card: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::KrCard)), link: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Link)), mb_way: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::MbWay)), mobilepay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Mobilepay)), multibanco: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Multibanco)), naver_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::NaverPay)), nz_bank_account: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::NzBankAccount)), oxxo: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Oxxo)), p24: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::P24)), pay_by_bank: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::PayByBank)), payco: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Payco)), paynow: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Paynow)), paypal: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Paypal)), paypay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Paypay)), payto: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Payto)), pix: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Pix)), promptpay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Promptpay)), revolut_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::RevolutPay)), samsung_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::SamsungPay)), satispay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Satispay)), scalapay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Scalapay)), sepa_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::SepaDebit)), sequra: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Sequra)), sofort: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Sofort)), sunbit: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Sunbit)), swish: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Swish)), twint: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Twint)), upi: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Upi)), us_bank_account: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::UsBankAccount)), vipps: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Vipps)), wechat_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::WechatPay)), wero: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Wero)), zip: T.nilable(T.any(String, ::Stripe::PaymentIntentUpdateParams::PaymentMethodOptions::Zip))).void
        }
       def initialize(
         acss_debit: nil,
@@ -116598,7 +119300,9 @@ module Stripe
         twint: nil,
         upi: nil,
         us_bank_account: nil,
+        vipps: nil,
         wechat_pay: nil,
+        wero: nil,
         zip: nil
       ); end
     end
@@ -117360,7 +120064,7 @@ module Stripe
             def month; end
             sig { params(_month: Integer).returns(Integer) }
             def month=(_month); end
-            # Year of birth (must be greater than 1900).
+            # Year of birth (1900 or later).
             sig { returns(Integer) }
             def year; end
             sig { params(_year: Integer).returns(Integer) }
@@ -118895,7 +121599,7 @@ module Stripe
             def month; end
             sig { params(_month: Integer).returns(Integer) }
             def month=(_month); end
-            # Year of birth (must be greater than 1900).
+            # Year of birth (1900 or later).
             sig { returns(Integer) }
             def year; end
             sig { params(_year: Integer).returns(Integer) }
@@ -120327,18 +123031,26 @@ module Stripe
         def routing_number; end
         sig { params(_routing_number: T.nilable(String)).returns(T.nilable(String)) }
         def routing_number=(_routing_number); end
+        # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+        sig { returns(T.nilable(String)) }
+        def token; end
+        sig { params(_token: T.nilable(String)).returns(T.nilable(String)) }
+        def token=(_token); end
         sig {
-          params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String)).void
+          params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String), token: T.nilable(String)).void
          }
         def initialize(
           account_holder_type: nil,
           account_number: nil,
           account_type: nil,
           financial_connections_account: nil,
-          routing_number: nil
+          routing_number: nil,
+          token: nil
         ); end
       end
+      class Vipps < ::Stripe::RequestParams; end
       class WechatPay < ::Stripe::RequestParams; end
+      class Wero < ::Stripe::RequestParams; end
       class Zip < ::Stripe::RequestParams; end
       # If this is an `acss_debit` PaymentMethod, this hash contains details about the ACSS Debit payment method.
       sig { returns(T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::AcssDebit)) }
@@ -120773,6 +123485,13 @@ module Stripe
         params(_us_bank_account: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::UsBankAccount)).returns(T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::UsBankAccount))
        }
       def us_bank_account=(_us_bank_account); end
+      # If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+      sig { returns(T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Vipps)) }
+      def vipps; end
+      sig {
+        params(_vipps: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Vipps)).returns(T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Vipps))
+       }
+      def vipps=(_vipps); end
       # If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
       sig { returns(T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::WechatPay)) }
       def wechat_pay; end
@@ -120780,6 +123499,13 @@ module Stripe
         params(_wechat_pay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::WechatPay)).returns(T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::WechatPay))
        }
       def wechat_pay=(_wechat_pay); end
+      # If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+      sig { returns(T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Wero)) }
+      def wero; end
+      sig {
+        params(_wero: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Wero)).returns(T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Wero))
+       }
+      def wero=(_wero); end
       # If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
       sig { returns(T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Zip)) }
       def zip; end
@@ -120788,7 +123514,7 @@ module Stripe
        }
       def zip=(_zip); end
       sig {
-        params(acss_debit: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::AcssDebit), affirm: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Affirm), afterpay_clearpay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::AfterpayClearpay), alipay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Alma), amazon_pay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::AmazonPay), au_becs_debit: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::AuBecsDebit), bacs_debit: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::BacsDebit), bancontact: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Bancontact), billie: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Billie), billing_details: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::BillingDetails), bizum: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Bizum), blik: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Blik), boleto: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Boleto), cashapp: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Cashapp), crypto: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Crypto), customer_balance: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::CustomerBalance), eps: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Eps), fpx: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Fpx), giropay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Giropay), grabpay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Grabpay), ideal: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Ideal), interac_present: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::InteracPresent), kakao_pay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::KakaoPay), klarna: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Klarna), konbini: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Konbini), kr_card: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::KrCard), link: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Link), mb_way: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Mobilepay), multibanco: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Multibanco), naver_pay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::NaverPay), nz_bank_account: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::NzBankAccount), oxxo: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Oxxo), p24: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::P24), pay_by_bank: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::PayByBank), payco: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Payco), paynow: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Paynow), paypal: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Paypal), paypay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Paypay), payto: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Payto), pix: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Pix), promptpay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Promptpay), radar_options: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::RadarOptions), revolut_pay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::RevolutPay), samsung_pay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::SamsungPay), satispay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Satispay), scalapay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Scalapay), sepa_debit: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::SepaDebit), sequra: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Sequra), sofort: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Sofort), sunbit: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Sunbit), swish: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Swish), twint: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Twint), type: String, upi: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Upi), us_bank_account: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::UsBankAccount), wechat_pay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::WechatPay), zip: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Zip)).void
+        params(acss_debit: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::AcssDebit), affirm: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Affirm), afterpay_clearpay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::AfterpayClearpay), alipay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Alma), amazon_pay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::AmazonPay), au_becs_debit: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::AuBecsDebit), bacs_debit: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::BacsDebit), bancontact: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Bancontact), billie: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Billie), billing_details: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::BillingDetails), bizum: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Bizum), blik: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Blik), boleto: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Boleto), cashapp: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Cashapp), crypto: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Crypto), customer_balance: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::CustomerBalance), eps: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Eps), fpx: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Fpx), giropay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Giropay), grabpay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Grabpay), ideal: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Ideal), interac_present: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::InteracPresent), kakao_pay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::KakaoPay), klarna: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Klarna), konbini: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Konbini), kr_card: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::KrCard), link: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Link), mb_way: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Mobilepay), multibanco: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Multibanco), naver_pay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::NaverPay), nz_bank_account: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::NzBankAccount), oxxo: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Oxxo), p24: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::P24), pay_by_bank: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::PayByBank), payco: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Payco), paynow: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Paynow), paypal: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Paypal), paypay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Paypay), payto: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Payto), pix: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Pix), promptpay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Promptpay), radar_options: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::RadarOptions), revolut_pay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::RevolutPay), samsung_pay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::SamsungPay), satispay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Satispay), scalapay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Scalapay), sepa_debit: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::SepaDebit), sequra: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Sequra), sofort: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Sofort), sunbit: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Sunbit), swish: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Swish), twint: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Twint), type: String, upi: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Upi), us_bank_account: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::UsBankAccount), vipps: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Vipps), wechat_pay: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::WechatPay), wero: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Wero), zip: T.nilable(::Stripe::PaymentIntentConfirmParams::PaymentMethodData::Zip)).void
        }
       def initialize(
         acss_debit: nil,
@@ -120850,7 +123576,9 @@ module Stripe
         type: nil,
         upi: nil,
         us_bank_account: nil,
+        vipps: nil,
         wechat_pay: nil,
+        wero: nil,
         zip: nil
       ); end
     end
@@ -123116,6 +125844,34 @@ module Stripe
           verification_method: nil
         ); end
       end
+      class Vipps < ::Stripe::RequestParams
+        # Controls when the funds are captured from the customer's account.
+        #
+        # If provided, this parameter overrides the behavior of the top-level [capture_method](/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+        #
+        # If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+        sig { returns(T.nilable(String)) }
+        def capture_method; end
+        sig { params(_capture_method: T.nilable(String)).returns(T.nilable(String)) }
+        def capture_method=(_capture_method); end
+        # Indicates that you intend to make future payments with this PaymentIntent's payment method.
+        #
+        # If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+        #
+        # If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+        #
+        # When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
+        #
+        # If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+        sig { returns(T.nilable(String)) }
+        def setup_future_usage; end
+        sig { params(_setup_future_usage: T.nilable(String)).returns(T.nilable(String)) }
+        def setup_future_usage=(_setup_future_usage); end
+        sig {
+          params(capture_method: T.nilable(String), setup_future_usage: T.nilable(String)).void
+         }
+        def initialize(capture_method: nil, setup_future_usage: nil); end
+      end
       class WechatPay < ::Stripe::RequestParams
         # The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
         sig { returns(T.nilable(String)) }
@@ -123144,6 +125900,23 @@ module Stripe
           params(app_id: T.nilable(String), client: T.nilable(String), setup_future_usage: T.nilable(String)).void
          }
         def initialize(app_id: nil, client: nil, setup_future_usage: nil); end
+      end
+      class Wero < ::Stripe::RequestParams
+        # Indicates that you intend to make future payments with this PaymentIntent's payment method.
+        #
+        # If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+        #
+        # If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+        #
+        # When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
+        #
+        # If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+        sig { returns(T.nilable(String)) }
+        def setup_future_usage; end
+        sig { params(_setup_future_usage: T.nilable(String)).returns(T.nilable(String)) }
+        def setup_future_usage=(_setup_future_usage); end
+        sig { params(setup_future_usage: T.nilable(String)).void }
+        def initialize(setup_future_usage: nil); end
       end
       class Zip < ::Stripe::RequestParams
         # Indicates that you intend to make future payments with this PaymentIntent's payment method.
@@ -123666,6 +126439,15 @@ module Stripe
         params(_us_bank_account: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::UsBankAccount))).returns(T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::UsBankAccount)))
        }
       def us_bank_account=(_us_bank_account); end
+      # If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+      sig {
+        returns(T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Vipps)))
+       }
+      def vipps; end
+      sig {
+        params(_vipps: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Vipps))).returns(T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Vipps)))
+       }
+      def vipps=(_vipps); end
       # If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
       sig {
         returns(T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::WechatPay)))
@@ -123675,6 +126457,15 @@ module Stripe
         params(_wechat_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::WechatPay))).returns(T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::WechatPay)))
        }
       def wechat_pay=(_wechat_pay); end
+      # If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
+      sig {
+        returns(T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Wero)))
+       }
+      def wero; end
+      sig {
+        params(_wero: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Wero))).returns(T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Wero)))
+       }
+      def wero=(_wero); end
       # If this is a `zip` PaymentMethod, this sub-hash contains details about the Zip payment method options.
       sig {
         returns(T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Zip)))
@@ -123685,7 +126476,7 @@ module Stripe
        }
       def zip=(_zip); end
       sig {
-        params(acss_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::AcssDebit)), affirm: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Affirm)), afterpay_clearpay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::AfterpayClearpay)), alipay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Alipay)), alma: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Alma)), amazon_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::AmazonPay)), au_becs_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::AuBecsDebit)), bacs_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::BacsDebit)), bancontact: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Bancontact)), billie: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Billie)), bizum: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Bizum)), blik: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Blik)), boleto: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Boleto)), card: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Card)), card_present: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::CardPresent)), cashapp: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Cashapp)), crypto: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Crypto)), customer_balance: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::CustomerBalance)), eps: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Eps)), fpx: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Fpx)), giropay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Giropay)), grabpay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Grabpay)), ideal: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Ideal)), interac_present: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::InteracPresent)), kakao_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::KakaoPay)), klarna: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Klarna)), konbini: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Konbini)), kr_card: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::KrCard)), link: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Link)), mb_way: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::MbWay)), mobilepay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Mobilepay)), multibanco: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Multibanco)), naver_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::NaverPay)), nz_bank_account: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::NzBankAccount)), oxxo: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Oxxo)), p24: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::P24)), pay_by_bank: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::PayByBank)), payco: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Payco)), paynow: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Paynow)), paypal: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Paypal)), paypay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Paypay)), payto: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Payto)), pix: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Pix)), promptpay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Promptpay)), revolut_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::RevolutPay)), samsung_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::SamsungPay)), satispay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Satispay)), scalapay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Scalapay)), sepa_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::SepaDebit)), sequra: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Sequra)), sofort: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Sofort)), sunbit: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Sunbit)), swish: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Swish)), twint: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Twint)), upi: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Upi)), us_bank_account: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::UsBankAccount)), wechat_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::WechatPay)), zip: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Zip))).void
+        params(acss_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::AcssDebit)), affirm: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Affirm)), afterpay_clearpay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::AfterpayClearpay)), alipay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Alipay)), alma: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Alma)), amazon_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::AmazonPay)), au_becs_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::AuBecsDebit)), bacs_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::BacsDebit)), bancontact: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Bancontact)), billie: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Billie)), bizum: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Bizum)), blik: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Blik)), boleto: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Boleto)), card: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Card)), card_present: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::CardPresent)), cashapp: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Cashapp)), crypto: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Crypto)), customer_balance: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::CustomerBalance)), eps: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Eps)), fpx: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Fpx)), giropay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Giropay)), grabpay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Grabpay)), ideal: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Ideal)), interac_present: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::InteracPresent)), kakao_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::KakaoPay)), klarna: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Klarna)), konbini: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Konbini)), kr_card: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::KrCard)), link: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Link)), mb_way: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::MbWay)), mobilepay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Mobilepay)), multibanco: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Multibanco)), naver_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::NaverPay)), nz_bank_account: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::NzBankAccount)), oxxo: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Oxxo)), p24: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::P24)), pay_by_bank: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::PayByBank)), payco: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Payco)), paynow: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Paynow)), paypal: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Paypal)), paypay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Paypay)), payto: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Payto)), pix: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Pix)), promptpay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Promptpay)), revolut_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::RevolutPay)), samsung_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::SamsungPay)), satispay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Satispay)), scalapay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Scalapay)), sepa_debit: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::SepaDebit)), sequra: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Sequra)), sofort: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Sofort)), sunbit: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Sunbit)), swish: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Swish)), twint: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Twint)), upi: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Upi)), us_bank_account: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::UsBankAccount)), vipps: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Vipps)), wechat_pay: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::WechatPay)), wero: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Wero)), zip: T.nilable(T.any(String, ::Stripe::PaymentIntentConfirmParams::PaymentMethodOptions::Zip))).void
        }
       def initialize(
         acss_debit: nil,
@@ -123744,11 +126535,18 @@ module Stripe
         twint: nil,
         upi: nil,
         us_bank_account: nil,
+        vipps: nil,
         wechat_pay: nil,
+        wero: nil,
         zip: nil
       ); end
     end
     class RadarOptions < ::Stripe::RequestParams
+      # Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+      sig { returns(T.nilable(T::Boolean)) }
+      def is_free_trial; end
+      sig { params(_is_free_trial: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
+      def is_free_trial=(_is_free_trial); end
       # The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
       sig { returns(T.nilable(String)) }
       def referrer; end
@@ -123759,8 +126557,10 @@ module Stripe
       def session; end
       sig { params(_session: T.nilable(String)).returns(T.nilable(String)) }
       def session=(_session); end
-      sig { params(referrer: T.nilable(String), session: T.nilable(String)).void }
-      def initialize(referrer: nil, session: nil); end
+      sig {
+        params(is_free_trial: T.nilable(T::Boolean), referrer: T.nilable(String), session: T.nilable(String)).void
+       }
+      def initialize(is_free_trial: nil, referrer: nil, session: nil); end
     end
     class Shipping < ::Stripe::RequestParams
       class Address < ::Stripe::RequestParams
@@ -125008,7 +127808,7 @@ module Stripe
       class PriceData < ::Stripe::RequestParams
         class ProductData < ::Stripe::RequestParams
           class TaxDetails < ::Stripe::RequestParams
-            # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+            # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
             sig { returns(T.nilable(String)) }
             def performance_location; end
             sig { params(_performance_location: T.nilable(String)).returns(T.nilable(String)) }
@@ -128591,6 +131391,30 @@ module Stripe
        }
       def initialize(display_preference: nil); end
     end
+    class Vipps < ::Stripe::RequestParams
+      class DisplayPreference < ::Stripe::RequestParams
+        # The account's preference for whether or not to display this payment method.
+        sig { returns(T.nilable(String)) }
+        def preference; end
+        sig { params(_preference: T.nilable(String)).returns(T.nilable(String)) }
+        def preference=(_preference); end
+        sig { params(preference: T.nilable(String)).void }
+        def initialize(preference: nil); end
+      end
+      # Whether or not the payment method should be displayed.
+      sig {
+        returns(T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Vipps::DisplayPreference))
+       }
+      def display_preference; end
+      sig {
+        params(_display_preference: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Vipps::DisplayPreference)).returns(T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Vipps::DisplayPreference))
+       }
+      def display_preference=(_display_preference); end
+      sig {
+        params(display_preference: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Vipps::DisplayPreference)).void
+       }
+      def initialize(display_preference: nil); end
+    end
     class WechatPay < ::Stripe::RequestParams
       class DisplayPreference < ::Stripe::RequestParams
         # The account's preference for whether or not to display this payment method.
@@ -128612,6 +131436,30 @@ module Stripe
       def display_preference=(_display_preference); end
       sig {
         params(display_preference: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::WechatPay::DisplayPreference)).void
+       }
+      def initialize(display_preference: nil); end
+    end
+    class Wero < ::Stripe::RequestParams
+      class DisplayPreference < ::Stripe::RequestParams
+        # The account's preference for whether or not to display this payment method.
+        sig { returns(T.nilable(String)) }
+        def preference; end
+        sig { params(_preference: T.nilable(String)).returns(T.nilable(String)) }
+        def preference=(_preference); end
+        sig { params(preference: T.nilable(String)).void }
+        def initialize(preference: nil); end
+      end
+      # Whether or not the payment method should be displayed.
+      sig {
+        returns(T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Wero::DisplayPreference))
+       }
+      def display_preference; end
+      sig {
+        params(_display_preference: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Wero::DisplayPreference)).returns(T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Wero::DisplayPreference))
+       }
+      def display_preference=(_display_preference); end
+      sig {
+        params(display_preference: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Wero::DisplayPreference)).void
        }
       def initialize(display_preference: nil); end
     end
@@ -129076,6 +131924,13 @@ module Stripe
       params(_us_bank_account: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::UsBankAccount)).returns(T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::UsBankAccount))
      }
     def us_bank_account=(_us_bank_account); end
+    # Vipps is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) card wallet payment method used in Norway. It allows customers to [authenticate and approve](https://docs.stripe.com/payments/payment-methods#customer-actions) payments using the Vipps app. Check this [page](https://docs.stripe.com/payments/vipps) for more details.
+    sig { returns(T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Vipps)) }
+    def vipps; end
+    sig {
+      params(_vipps: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Vipps)).returns(T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Vipps))
+     }
+    def vipps=(_vipps); end
     # WeChat, owned by Tencent, is China's leading mobile app with over 1 billion monthly active users. Chinese consumers can use WeChat Pay to pay for goods and services inside of businesses' apps and websites. WeChat Pay users buy most frequently in gaming, e-commerce, travel, online education, and food/nutrition. Check this [page](https://docs.stripe.com/payments/wechat-pay) for more details.
     sig { returns(T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::WechatPay)) }
     def wechat_pay; end
@@ -129083,6 +131938,13 @@ module Stripe
       params(_wechat_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::WechatPay)).returns(T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::WechatPay))
      }
     def wechat_pay=(_wechat_pay); end
+    # Wero is a pan-European payment method that enables secure and instant money transfers between bank accounts. Learn more about the [Wero](https://docs.stripe.com/payments/wero) payment method.
+    sig { returns(T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Wero)) }
+    def wero; end
+    sig {
+      params(_wero: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Wero)).returns(T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Wero))
+     }
+    def wero=(_wero); end
     # Zip gives your customers a way to split purchases over a series of payments. Check this [page](https://docs.stripe.com/payments/zip) for more details like country availability.
     sig { returns(T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Zip)) }
     def zip; end
@@ -129091,7 +131953,7 @@ module Stripe
      }
     def zip=(_zip); end
     sig {
-      params(acss_debit: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::AcssDebit), affirm: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Affirm), afterpay_clearpay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::AfterpayClearpay), alipay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Alipay), alma: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Alma), amazon_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::AmazonPay), apple_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::ApplePay), apple_pay_later: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::ApplePayLater), au_becs_debit: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::AuBecsDebit), bacs_debit: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::BacsDebit), bancontact: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Bancontact), billie: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Billie), bizum: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Bizum), blik: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Blik), boleto: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Boleto), card: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Card), cartes_bancaires: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::CartesBancaires), cashapp: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Cashapp), crypto: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Crypto), customer_balance: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::CustomerBalance), eps: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Eps), expand: T.nilable(T::Array[String]), fpx: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Fpx), fr_meal_voucher_conecs: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::FrMealVoucherConecs), giropay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Giropay), google_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::GooglePay), grabpay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Grabpay), ideal: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Ideal), jcb: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Jcb), kakao_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::KakaoPay), klarna: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Klarna), konbini: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Konbini), kr_card: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::KrCard), link: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Link), mb_way: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::MbWay), mobilepay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Mobilepay), multibanco: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Multibanco), name: T.nilable(String), naver_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::NaverPay), nz_bank_account: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::NzBankAccount), oxxo: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Oxxo), p24: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::P24), parent: T.nilable(String), pay_by_bank: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::PayByBank), payco: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Payco), paynow: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Paynow), paypal: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Paypal), paypay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Paypay), payto: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Payto), pix: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Pix), promptpay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Promptpay), revolut_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::RevolutPay), samsung_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::SamsungPay), satispay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Satispay), scalapay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Scalapay), sepa_debit: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::SepaDebit), sequra: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Sequra), sofort: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Sofort), sunbit: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Sunbit), swish: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Swish), twint: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Twint), upi: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Upi), us_bank_account: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::UsBankAccount), wechat_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::WechatPay), zip: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Zip)).void
+      params(acss_debit: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::AcssDebit), affirm: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Affirm), afterpay_clearpay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::AfterpayClearpay), alipay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Alipay), alma: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Alma), amazon_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::AmazonPay), apple_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::ApplePay), apple_pay_later: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::ApplePayLater), au_becs_debit: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::AuBecsDebit), bacs_debit: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::BacsDebit), bancontact: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Bancontact), billie: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Billie), bizum: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Bizum), blik: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Blik), boleto: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Boleto), card: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Card), cartes_bancaires: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::CartesBancaires), cashapp: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Cashapp), crypto: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Crypto), customer_balance: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::CustomerBalance), eps: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Eps), expand: T.nilable(T::Array[String]), fpx: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Fpx), fr_meal_voucher_conecs: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::FrMealVoucherConecs), giropay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Giropay), google_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::GooglePay), grabpay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Grabpay), ideal: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Ideal), jcb: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Jcb), kakao_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::KakaoPay), klarna: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Klarna), konbini: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Konbini), kr_card: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::KrCard), link: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Link), mb_way: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::MbWay), mobilepay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Mobilepay), multibanco: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Multibanco), name: T.nilable(String), naver_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::NaverPay), nz_bank_account: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::NzBankAccount), oxxo: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Oxxo), p24: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::P24), parent: T.nilable(String), pay_by_bank: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::PayByBank), payco: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Payco), paynow: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Paynow), paypal: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Paypal), paypay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Paypay), payto: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Payto), pix: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Pix), promptpay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Promptpay), revolut_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::RevolutPay), samsung_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::SamsungPay), satispay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Satispay), scalapay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Scalapay), sepa_debit: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::SepaDebit), sequra: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Sequra), sofort: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Sofort), sunbit: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Sunbit), swish: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Swish), twint: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Twint), upi: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Upi), us_bank_account: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::UsBankAccount), vipps: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Vipps), wechat_pay: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::WechatPay), wero: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Wero), zip: T.nilable(::Stripe::PaymentMethodConfigurationCreateParams::Zip)).void
      }
     def initialize(
       acss_debit: nil,
@@ -129157,7 +132019,9 @@ module Stripe
       twint: nil,
       upi: nil,
       us_bank_account: nil,
+      vipps: nil,
       wechat_pay: nil,
+      wero: nil,
       zip: nil
     ); end
   end
@@ -130605,6 +133469,30 @@ module Stripe
        }
       def initialize(display_preference: nil); end
     end
+    class Vipps < ::Stripe::RequestParams
+      class DisplayPreference < ::Stripe::RequestParams
+        # The account's preference for whether or not to display this payment method.
+        sig { returns(T.nilable(String)) }
+        def preference; end
+        sig { params(_preference: T.nilable(String)).returns(T.nilable(String)) }
+        def preference=(_preference); end
+        sig { params(preference: T.nilable(String)).void }
+        def initialize(preference: nil); end
+      end
+      # Whether or not the payment method should be displayed.
+      sig {
+        returns(T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Vipps::DisplayPreference))
+       }
+      def display_preference; end
+      sig {
+        params(_display_preference: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Vipps::DisplayPreference)).returns(T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Vipps::DisplayPreference))
+       }
+      def display_preference=(_display_preference); end
+      sig {
+        params(display_preference: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Vipps::DisplayPreference)).void
+       }
+      def initialize(display_preference: nil); end
+    end
     class WechatPay < ::Stripe::RequestParams
       class DisplayPreference < ::Stripe::RequestParams
         # The account's preference for whether or not to display this payment method.
@@ -130626,6 +133514,30 @@ module Stripe
       def display_preference=(_display_preference); end
       sig {
         params(display_preference: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::WechatPay::DisplayPreference)).void
+       }
+      def initialize(display_preference: nil); end
+    end
+    class Wero < ::Stripe::RequestParams
+      class DisplayPreference < ::Stripe::RequestParams
+        # The account's preference for whether or not to display this payment method.
+        sig { returns(T.nilable(String)) }
+        def preference; end
+        sig { params(_preference: T.nilable(String)).returns(T.nilable(String)) }
+        def preference=(_preference); end
+        sig { params(preference: T.nilable(String)).void }
+        def initialize(preference: nil); end
+      end
+      # Whether or not the payment method should be displayed.
+      sig {
+        returns(T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Wero::DisplayPreference))
+       }
+      def display_preference; end
+      sig {
+        params(_display_preference: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Wero::DisplayPreference)).returns(T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Wero::DisplayPreference))
+       }
+      def display_preference=(_display_preference); end
+      sig {
+        params(display_preference: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Wero::DisplayPreference)).void
        }
       def initialize(display_preference: nil); end
     end
@@ -131090,6 +134002,13 @@ module Stripe
       params(_us_bank_account: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::UsBankAccount)).returns(T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::UsBankAccount))
      }
     def us_bank_account=(_us_bank_account); end
+    # Vipps is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) card wallet payment method used in Norway. It allows customers to [authenticate and approve](https://docs.stripe.com/payments/payment-methods#customer-actions) payments using the Vipps app. Check this [page](https://docs.stripe.com/payments/vipps) for more details.
+    sig { returns(T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Vipps)) }
+    def vipps; end
+    sig {
+      params(_vipps: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Vipps)).returns(T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Vipps))
+     }
+    def vipps=(_vipps); end
     # WeChat, owned by Tencent, is China's leading mobile app with over 1 billion monthly active users. Chinese consumers can use WeChat Pay to pay for goods and services inside of businesses' apps and websites. WeChat Pay users buy most frequently in gaming, e-commerce, travel, online education, and food/nutrition. Check this [page](https://docs.stripe.com/payments/wechat-pay) for more details.
     sig { returns(T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::WechatPay)) }
     def wechat_pay; end
@@ -131097,6 +134016,13 @@ module Stripe
       params(_wechat_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::WechatPay)).returns(T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::WechatPay))
      }
     def wechat_pay=(_wechat_pay); end
+    # Wero is a pan-European payment method that enables secure and instant money transfers between bank accounts. Learn more about the [Wero](https://docs.stripe.com/payments/wero) payment method.
+    sig { returns(T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Wero)) }
+    def wero; end
+    sig {
+      params(_wero: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Wero)).returns(T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Wero))
+     }
+    def wero=(_wero); end
     # Zip gives your customers a way to split purchases over a series of payments. Check this [page](https://docs.stripe.com/payments/zip) for more details like country availability.
     sig { returns(T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Zip)) }
     def zip; end
@@ -131105,7 +134031,7 @@ module Stripe
      }
     def zip=(_zip); end
     sig {
-      params(acss_debit: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::AcssDebit), active: T.nilable(T::Boolean), affirm: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Affirm), afterpay_clearpay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::AfterpayClearpay), alipay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Alipay), alma: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Alma), amazon_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::AmazonPay), apple_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::ApplePay), apple_pay_later: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::ApplePayLater), au_becs_debit: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::AuBecsDebit), bacs_debit: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::BacsDebit), bancontact: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Bancontact), billie: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Billie), bizum: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Bizum), blik: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Blik), boleto: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Boleto), card: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Card), cartes_bancaires: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::CartesBancaires), cashapp: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Cashapp), crypto: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Crypto), customer_balance: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::CustomerBalance), eps: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Eps), expand: T.nilable(T::Array[String]), fpx: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Fpx), fr_meal_voucher_conecs: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::FrMealVoucherConecs), giropay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Giropay), google_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::GooglePay), grabpay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Grabpay), ideal: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Ideal), jcb: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Jcb), kakao_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::KakaoPay), klarna: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Klarna), konbini: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Konbini), kr_card: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::KrCard), link: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Link), mb_way: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::MbWay), mobilepay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Mobilepay), multibanco: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Multibanco), name: T.nilable(String), naver_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::NaverPay), nz_bank_account: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::NzBankAccount), oxxo: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Oxxo), p24: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::P24), pay_by_bank: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::PayByBank), payco: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Payco), paynow: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Paynow), paypal: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Paypal), paypay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Paypay), payto: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Payto), pix: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Pix), promptpay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Promptpay), revolut_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::RevolutPay), samsung_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::SamsungPay), satispay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Satispay), scalapay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Scalapay), sepa_debit: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::SepaDebit), sequra: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Sequra), sofort: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Sofort), sunbit: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Sunbit), swish: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Swish), twint: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Twint), upi: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Upi), us_bank_account: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::UsBankAccount), wechat_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::WechatPay), zip: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Zip)).void
+      params(acss_debit: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::AcssDebit), active: T.nilable(T::Boolean), affirm: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Affirm), afterpay_clearpay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::AfterpayClearpay), alipay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Alipay), alma: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Alma), amazon_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::AmazonPay), apple_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::ApplePay), apple_pay_later: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::ApplePayLater), au_becs_debit: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::AuBecsDebit), bacs_debit: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::BacsDebit), bancontact: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Bancontact), billie: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Billie), bizum: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Bizum), blik: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Blik), boleto: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Boleto), card: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Card), cartes_bancaires: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::CartesBancaires), cashapp: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Cashapp), crypto: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Crypto), customer_balance: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::CustomerBalance), eps: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Eps), expand: T.nilable(T::Array[String]), fpx: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Fpx), fr_meal_voucher_conecs: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::FrMealVoucherConecs), giropay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Giropay), google_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::GooglePay), grabpay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Grabpay), ideal: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Ideal), jcb: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Jcb), kakao_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::KakaoPay), klarna: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Klarna), konbini: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Konbini), kr_card: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::KrCard), link: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Link), mb_way: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::MbWay), mobilepay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Mobilepay), multibanco: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Multibanco), name: T.nilable(String), naver_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::NaverPay), nz_bank_account: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::NzBankAccount), oxxo: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Oxxo), p24: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::P24), pay_by_bank: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::PayByBank), payco: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Payco), paynow: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Paynow), paypal: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Paypal), paypay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Paypay), payto: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Payto), pix: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Pix), promptpay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Promptpay), revolut_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::RevolutPay), samsung_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::SamsungPay), satispay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Satispay), scalapay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Scalapay), sepa_debit: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::SepaDebit), sequra: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Sequra), sofort: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Sofort), sunbit: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Sunbit), swish: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Swish), twint: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Twint), upi: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Upi), us_bank_account: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::UsBankAccount), vipps: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Vipps), wechat_pay: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::WechatPay), wero: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Wero), zip: T.nilable(::Stripe::PaymentMethodConfigurationUpdateParams::Zip)).void
      }
     def initialize(
       acss_debit: nil,
@@ -131171,7 +134097,9 @@ module Stripe
       twint: nil,
       upi: nil,
       us_bank_account: nil,
+      vipps: nil,
       wechat_pay: nil,
+      wero: nil,
       zip: nil
     ); end
   end
@@ -131809,18 +134737,26 @@ module Stripe
       def routing_number; end
       sig { params(_routing_number: T.nilable(String)).returns(T.nilable(String)) }
       def routing_number=(_routing_number); end
+      # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+      sig { returns(T.nilable(String)) }
+      def token; end
+      sig { params(_token: T.nilable(String)).returns(T.nilable(String)) }
+      def token=(_token); end
       sig {
-        params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String)).void
+        params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String), token: T.nilable(String)).void
        }
       def initialize(
         account_holder_type: nil,
         account_number: nil,
         account_type: nil,
         financial_connections_account: nil,
-        routing_number: nil
+        routing_number: nil,
+        token: nil
       ); end
     end
+    class Vipps < ::Stripe::RequestParams; end
     class WechatPay < ::Stripe::RequestParams; end
+    class Wero < ::Stripe::RequestParams; end
     class Zip < ::Stripe::RequestParams; end
     # If this is an `acss_debit` PaymentMethod, this hash contains details about the ACSS Debit payment method.
     sig { returns(T.nilable(::Stripe::PaymentMethodCreateParams::AcssDebit)) }
@@ -132260,6 +135196,13 @@ module Stripe
       params(_us_bank_account: T.nilable(::Stripe::PaymentMethodCreateParams::UsBankAccount)).returns(T.nilable(::Stripe::PaymentMethodCreateParams::UsBankAccount))
      }
     def us_bank_account=(_us_bank_account); end
+    # If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+    sig { returns(T.nilable(::Stripe::PaymentMethodCreateParams::Vipps)) }
+    def vipps; end
+    sig {
+      params(_vipps: T.nilable(::Stripe::PaymentMethodCreateParams::Vipps)).returns(T.nilable(::Stripe::PaymentMethodCreateParams::Vipps))
+     }
+    def vipps=(_vipps); end
     # If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
     sig { returns(T.nilable(::Stripe::PaymentMethodCreateParams::WechatPay)) }
     def wechat_pay; end
@@ -132267,6 +135210,13 @@ module Stripe
       params(_wechat_pay: T.nilable(::Stripe::PaymentMethodCreateParams::WechatPay)).returns(T.nilable(::Stripe::PaymentMethodCreateParams::WechatPay))
      }
     def wechat_pay=(_wechat_pay); end
+    # If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+    sig { returns(T.nilable(::Stripe::PaymentMethodCreateParams::Wero)) }
+    def wero; end
+    sig {
+      params(_wero: T.nilable(::Stripe::PaymentMethodCreateParams::Wero)).returns(T.nilable(::Stripe::PaymentMethodCreateParams::Wero))
+     }
+    def wero=(_wero); end
     # If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
     sig { returns(T.nilable(::Stripe::PaymentMethodCreateParams::Zip)) }
     def zip; end
@@ -132275,7 +135225,7 @@ module Stripe
      }
     def zip=(_zip); end
     sig {
-      params(acss_debit: T.nilable(::Stripe::PaymentMethodCreateParams::AcssDebit), affirm: T.nilable(::Stripe::PaymentMethodCreateParams::Affirm), afterpay_clearpay: T.nilable(::Stripe::PaymentMethodCreateParams::AfterpayClearpay), alipay: T.nilable(::Stripe::PaymentMethodCreateParams::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::PaymentMethodCreateParams::Alma), amazon_pay: T.nilable(::Stripe::PaymentMethodCreateParams::AmazonPay), au_becs_debit: T.nilable(::Stripe::PaymentMethodCreateParams::AuBecsDebit), bacs_debit: T.nilable(::Stripe::PaymentMethodCreateParams::BacsDebit), bancontact: T.nilable(::Stripe::PaymentMethodCreateParams::Bancontact), billie: T.nilable(::Stripe::PaymentMethodCreateParams::Billie), billing_details: T.nilable(::Stripe::PaymentMethodCreateParams::BillingDetails), bizum: T.nilable(::Stripe::PaymentMethodCreateParams::Bizum), blik: T.nilable(::Stripe::PaymentMethodCreateParams::Blik), boleto: T.nilable(::Stripe::PaymentMethodCreateParams::Boleto), card: T.nilable(::Stripe::PaymentMethodCreateParams::Card), cashapp: T.nilable(::Stripe::PaymentMethodCreateParams::Cashapp), crypto: T.nilable(::Stripe::PaymentMethodCreateParams::Crypto), custom: T.nilable(::Stripe::PaymentMethodCreateParams::Custom), customer: T.nilable(String), customer_balance: T.nilable(::Stripe::PaymentMethodCreateParams::CustomerBalance), eps: T.nilable(::Stripe::PaymentMethodCreateParams::Eps), expand: T.nilable(T::Array[String]), fpx: T.nilable(::Stripe::PaymentMethodCreateParams::Fpx), giropay: T.nilable(::Stripe::PaymentMethodCreateParams::Giropay), grabpay: T.nilable(::Stripe::PaymentMethodCreateParams::Grabpay), ideal: T.nilable(::Stripe::PaymentMethodCreateParams::Ideal), interac_present: T.nilable(::Stripe::PaymentMethodCreateParams::InteracPresent), kakao_pay: T.nilable(::Stripe::PaymentMethodCreateParams::KakaoPay), klarna: T.nilable(::Stripe::PaymentMethodCreateParams::Klarna), konbini: T.nilable(::Stripe::PaymentMethodCreateParams::Konbini), kr_card: T.nilable(::Stripe::PaymentMethodCreateParams::KrCard), link: T.nilable(::Stripe::PaymentMethodCreateParams::Link), mb_way: T.nilable(::Stripe::PaymentMethodCreateParams::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::PaymentMethodCreateParams::Mobilepay), multibanco: T.nilable(::Stripe::PaymentMethodCreateParams::Multibanco), naver_pay: T.nilable(::Stripe::PaymentMethodCreateParams::NaverPay), nz_bank_account: T.nilable(::Stripe::PaymentMethodCreateParams::NzBankAccount), oxxo: T.nilable(::Stripe::PaymentMethodCreateParams::Oxxo), p24: T.nilable(::Stripe::PaymentMethodCreateParams::P24), pay_by_bank: T.nilable(::Stripe::PaymentMethodCreateParams::PayByBank), payco: T.nilable(::Stripe::PaymentMethodCreateParams::Payco), payment_method: T.nilable(String), paynow: T.nilable(::Stripe::PaymentMethodCreateParams::Paynow), paypal: T.nilable(::Stripe::PaymentMethodCreateParams::Paypal), paypay: T.nilable(::Stripe::PaymentMethodCreateParams::Paypay), payto: T.nilable(::Stripe::PaymentMethodCreateParams::Payto), pix: T.nilable(::Stripe::PaymentMethodCreateParams::Pix), promptpay: T.nilable(::Stripe::PaymentMethodCreateParams::Promptpay), radar_options: T.nilable(::Stripe::PaymentMethodCreateParams::RadarOptions), revolut_pay: T.nilable(::Stripe::PaymentMethodCreateParams::RevolutPay), samsung_pay: T.nilable(::Stripe::PaymentMethodCreateParams::SamsungPay), satispay: T.nilable(::Stripe::PaymentMethodCreateParams::Satispay), scalapay: T.nilable(::Stripe::PaymentMethodCreateParams::Scalapay), sepa_debit: T.nilable(::Stripe::PaymentMethodCreateParams::SepaDebit), sequra: T.nilable(::Stripe::PaymentMethodCreateParams::Sequra), sofort: T.nilable(::Stripe::PaymentMethodCreateParams::Sofort), sunbit: T.nilable(::Stripe::PaymentMethodCreateParams::Sunbit), swish: T.nilable(::Stripe::PaymentMethodCreateParams::Swish), twint: T.nilable(::Stripe::PaymentMethodCreateParams::Twint), type: T.nilable(String), upi: T.nilable(::Stripe::PaymentMethodCreateParams::Upi), us_bank_account: T.nilable(::Stripe::PaymentMethodCreateParams::UsBankAccount), wechat_pay: T.nilable(::Stripe::PaymentMethodCreateParams::WechatPay), zip: T.nilable(::Stripe::PaymentMethodCreateParams::Zip)).void
+      params(acss_debit: T.nilable(::Stripe::PaymentMethodCreateParams::AcssDebit), affirm: T.nilable(::Stripe::PaymentMethodCreateParams::Affirm), afterpay_clearpay: T.nilable(::Stripe::PaymentMethodCreateParams::AfterpayClearpay), alipay: T.nilable(::Stripe::PaymentMethodCreateParams::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::PaymentMethodCreateParams::Alma), amazon_pay: T.nilable(::Stripe::PaymentMethodCreateParams::AmazonPay), au_becs_debit: T.nilable(::Stripe::PaymentMethodCreateParams::AuBecsDebit), bacs_debit: T.nilable(::Stripe::PaymentMethodCreateParams::BacsDebit), bancontact: T.nilable(::Stripe::PaymentMethodCreateParams::Bancontact), billie: T.nilable(::Stripe::PaymentMethodCreateParams::Billie), billing_details: T.nilable(::Stripe::PaymentMethodCreateParams::BillingDetails), bizum: T.nilable(::Stripe::PaymentMethodCreateParams::Bizum), blik: T.nilable(::Stripe::PaymentMethodCreateParams::Blik), boleto: T.nilable(::Stripe::PaymentMethodCreateParams::Boleto), card: T.nilable(::Stripe::PaymentMethodCreateParams::Card), cashapp: T.nilable(::Stripe::PaymentMethodCreateParams::Cashapp), crypto: T.nilable(::Stripe::PaymentMethodCreateParams::Crypto), custom: T.nilable(::Stripe::PaymentMethodCreateParams::Custom), customer: T.nilable(String), customer_balance: T.nilable(::Stripe::PaymentMethodCreateParams::CustomerBalance), eps: T.nilable(::Stripe::PaymentMethodCreateParams::Eps), expand: T.nilable(T::Array[String]), fpx: T.nilable(::Stripe::PaymentMethodCreateParams::Fpx), giropay: T.nilable(::Stripe::PaymentMethodCreateParams::Giropay), grabpay: T.nilable(::Stripe::PaymentMethodCreateParams::Grabpay), ideal: T.nilable(::Stripe::PaymentMethodCreateParams::Ideal), interac_present: T.nilable(::Stripe::PaymentMethodCreateParams::InteracPresent), kakao_pay: T.nilable(::Stripe::PaymentMethodCreateParams::KakaoPay), klarna: T.nilable(::Stripe::PaymentMethodCreateParams::Klarna), konbini: T.nilable(::Stripe::PaymentMethodCreateParams::Konbini), kr_card: T.nilable(::Stripe::PaymentMethodCreateParams::KrCard), link: T.nilable(::Stripe::PaymentMethodCreateParams::Link), mb_way: T.nilable(::Stripe::PaymentMethodCreateParams::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::PaymentMethodCreateParams::Mobilepay), multibanco: T.nilable(::Stripe::PaymentMethodCreateParams::Multibanco), naver_pay: T.nilable(::Stripe::PaymentMethodCreateParams::NaverPay), nz_bank_account: T.nilable(::Stripe::PaymentMethodCreateParams::NzBankAccount), oxxo: T.nilable(::Stripe::PaymentMethodCreateParams::Oxxo), p24: T.nilable(::Stripe::PaymentMethodCreateParams::P24), pay_by_bank: T.nilable(::Stripe::PaymentMethodCreateParams::PayByBank), payco: T.nilable(::Stripe::PaymentMethodCreateParams::Payco), payment_method: T.nilable(String), paynow: T.nilable(::Stripe::PaymentMethodCreateParams::Paynow), paypal: T.nilable(::Stripe::PaymentMethodCreateParams::Paypal), paypay: T.nilable(::Stripe::PaymentMethodCreateParams::Paypay), payto: T.nilable(::Stripe::PaymentMethodCreateParams::Payto), pix: T.nilable(::Stripe::PaymentMethodCreateParams::Pix), promptpay: T.nilable(::Stripe::PaymentMethodCreateParams::Promptpay), radar_options: T.nilable(::Stripe::PaymentMethodCreateParams::RadarOptions), revolut_pay: T.nilable(::Stripe::PaymentMethodCreateParams::RevolutPay), samsung_pay: T.nilable(::Stripe::PaymentMethodCreateParams::SamsungPay), satispay: T.nilable(::Stripe::PaymentMethodCreateParams::Satispay), scalapay: T.nilable(::Stripe::PaymentMethodCreateParams::Scalapay), sepa_debit: T.nilable(::Stripe::PaymentMethodCreateParams::SepaDebit), sequra: T.nilable(::Stripe::PaymentMethodCreateParams::Sequra), sofort: T.nilable(::Stripe::PaymentMethodCreateParams::Sofort), sunbit: T.nilable(::Stripe::PaymentMethodCreateParams::Sunbit), swish: T.nilable(::Stripe::PaymentMethodCreateParams::Swish), twint: T.nilable(::Stripe::PaymentMethodCreateParams::Twint), type: T.nilable(String), upi: T.nilable(::Stripe::PaymentMethodCreateParams::Upi), us_bank_account: T.nilable(::Stripe::PaymentMethodCreateParams::UsBankAccount), vipps: T.nilable(::Stripe::PaymentMethodCreateParams::Vipps), wechat_pay: T.nilable(::Stripe::PaymentMethodCreateParams::WechatPay), wero: T.nilable(::Stripe::PaymentMethodCreateParams::Wero), zip: T.nilable(::Stripe::PaymentMethodCreateParams::Zip)).void
      }
     def initialize(
       acss_debit: nil,
@@ -132342,7 +135292,9 @@ module Stripe
       type: nil,
       upi: nil,
       us_bank_account: nil,
+      vipps: nil,
       wechat_pay: nil,
+      wero: nil,
       zip: nil
     ); end
   end
@@ -134015,7 +136967,7 @@ module Stripe
   class PlanCreateParams < ::Stripe::RequestParams
     class Product < ::Stripe::RequestParams
       class TaxDetails < ::Stripe::RequestParams
-        # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+        # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
         sig { returns(T.nilable(String)) }
         def performance_location; end
         sig { params(_performance_location: T.nilable(String)).returns(T.nilable(String)) }
@@ -134560,7 +137512,7 @@ module Stripe
     end
     class ProductData < ::Stripe::RequestParams
       class TaxDetails < ::Stripe::RequestParams
-        # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+        # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
         sig { returns(T.nilable(String)) }
         def performance_location; end
         sig { params(_performance_location: T.nilable(String)).returns(T.nilable(String)) }
@@ -135360,7 +138312,7 @@ module Stripe
       def initialize(height: nil, length: nil, weight: nil, width: nil); end
     end
     class TaxDetails < ::Stripe::RequestParams
-      # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+      # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
       sig { returns(T.nilable(String)) }
       def performance_location; end
       sig { params(_performance_location: T.nilable(String)).returns(T.nilable(String)) }
@@ -135883,7 +138835,7 @@ module Stripe
       def initialize(height: nil, length: nil, weight: nil, width: nil); end
     end
     class TaxDetails < ::Stripe::RequestParams
-      # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+      # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
       sig { returns(T.nilable(String)) }
       def performance_location; end
       sig { params(_performance_location: T.nilable(String)).returns(T.nilable(String)) }
@@ -137968,15 +140920,23 @@ module Stripe
         params(_payment_details: ::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails).returns(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails)
        }
       def payment_details=(_payment_details); end
+      # The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted for a tokenized card payment, the default signals are `fraudulent_payment`, `fraudulent_dispute`, and `early_fraud_warning`.
+      sig { returns(T.nilable(T::Array[String])) }
+      def requested_signals; end
       sig {
-        params(client_device_metadata_details: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::ClientDeviceMetadataDetails), customer_details: ::Stripe::Radar::PaymentEvaluationCreateParams::CustomerDetails, expand: T.nilable(T::Array[String]), metadata: T.nilable(T::Hash[String, String]), payment_details: ::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails).void
+        params(_requested_signals: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String]))
+       }
+      def requested_signals=(_requested_signals); end
+      sig {
+        params(client_device_metadata_details: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::ClientDeviceMetadataDetails), customer_details: ::Stripe::Radar::PaymentEvaluationCreateParams::CustomerDetails, expand: T.nilable(T::Array[String]), metadata: T.nilable(T::Hash[String, String]), payment_details: ::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails, requested_signals: T.nilable(T::Array[String])).void
        }
       def initialize(
         client_device_metadata_details: nil,
         customer_details: nil,
         expand: nil,
         metadata: nil,
-        payment_details: nil
+        payment_details: nil,
+        requested_signals: nil
       ); end
     end
   end
@@ -139383,18 +142343,26 @@ module Stripe
         def routing_number; end
         sig { params(_routing_number: T.nilable(String)).returns(T.nilable(String)) }
         def routing_number=(_routing_number); end
+        # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+        sig { returns(T.nilable(String)) }
+        def token; end
+        sig { params(_token: T.nilable(String)).returns(T.nilable(String)) }
+        def token=(_token); end
         sig {
-          params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String)).void
+          params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String), token: T.nilable(String)).void
          }
         def initialize(
           account_holder_type: nil,
           account_number: nil,
           account_type: nil,
           financial_connections_account: nil,
-          routing_number: nil
+          routing_number: nil,
+          token: nil
         ); end
       end
+      class Vipps < ::Stripe::RequestParams; end
       class WechatPay < ::Stripe::RequestParams; end
+      class Wero < ::Stripe::RequestParams; end
       class Zip < ::Stripe::RequestParams; end
       # If this is an `acss_debit` PaymentMethod, this hash contains details about the ACSS Debit payment method.
       sig { returns(T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::AcssDebit)) }
@@ -139817,6 +142785,13 @@ module Stripe
         params(_us_bank_account: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::UsBankAccount)).returns(T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::UsBankAccount))
        }
       def us_bank_account=(_us_bank_account); end
+      # If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+      sig { returns(T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Vipps)) }
+      def vipps; end
+      sig {
+        params(_vipps: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Vipps)).returns(T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Vipps))
+       }
+      def vipps=(_vipps); end
       # If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
       sig { returns(T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::WechatPay)) }
       def wechat_pay; end
@@ -139824,6 +142799,13 @@ module Stripe
         params(_wechat_pay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::WechatPay)).returns(T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::WechatPay))
        }
       def wechat_pay=(_wechat_pay); end
+      # If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+      sig { returns(T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Wero)) }
+      def wero; end
+      sig {
+        params(_wero: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Wero)).returns(T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Wero))
+       }
+      def wero=(_wero); end
       # If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
       sig { returns(T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Zip)) }
       def zip; end
@@ -139832,7 +142814,7 @@ module Stripe
        }
       def zip=(_zip); end
       sig {
-        params(acss_debit: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::AcssDebit), affirm: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Affirm), afterpay_clearpay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::AfterpayClearpay), alipay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Alma), amazon_pay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::AmazonPay), au_becs_debit: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::AuBecsDebit), bacs_debit: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::BacsDebit), bancontact: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Bancontact), billie: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Billie), billing_details: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::BillingDetails), bizum: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Bizum), blik: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Blik), boleto: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Boleto), cashapp: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Cashapp), crypto: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Crypto), customer_balance: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::CustomerBalance), eps: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Eps), fpx: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Fpx), giropay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Giropay), grabpay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Grabpay), ideal: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Ideal), interac_present: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::InteracPresent), kakao_pay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::KakaoPay), klarna: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Klarna), konbini: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Konbini), kr_card: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::KrCard), link: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Link), mb_way: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Mobilepay), multibanco: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Multibanco), naver_pay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::NaverPay), nz_bank_account: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::NzBankAccount), oxxo: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Oxxo), p24: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::P24), pay_by_bank: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::PayByBank), payco: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Payco), paynow: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Paynow), paypal: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Paypal), paypay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Paypay), payto: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Payto), pix: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Pix), promptpay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Promptpay), radar_options: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::RadarOptions), revolut_pay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::RevolutPay), samsung_pay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::SamsungPay), satispay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Satispay), scalapay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Scalapay), sepa_debit: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::SepaDebit), sequra: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Sequra), sofort: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Sofort), sunbit: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Sunbit), swish: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Swish), twint: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Twint), type: String, upi: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Upi), us_bank_account: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::UsBankAccount), wechat_pay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::WechatPay), zip: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Zip)).void
+        params(acss_debit: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::AcssDebit), affirm: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Affirm), afterpay_clearpay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::AfterpayClearpay), alipay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Alma), amazon_pay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::AmazonPay), au_becs_debit: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::AuBecsDebit), bacs_debit: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::BacsDebit), bancontact: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Bancontact), billie: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Billie), billing_details: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::BillingDetails), bizum: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Bizum), blik: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Blik), boleto: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Boleto), cashapp: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Cashapp), crypto: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Crypto), customer_balance: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::CustomerBalance), eps: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Eps), fpx: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Fpx), giropay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Giropay), grabpay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Grabpay), ideal: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Ideal), interac_present: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::InteracPresent), kakao_pay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::KakaoPay), klarna: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Klarna), konbini: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Konbini), kr_card: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::KrCard), link: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Link), mb_way: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Mobilepay), multibanco: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Multibanco), naver_pay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::NaverPay), nz_bank_account: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::NzBankAccount), oxxo: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Oxxo), p24: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::P24), pay_by_bank: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::PayByBank), payco: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Payco), paynow: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Paynow), paypal: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Paypal), paypay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Paypay), payto: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Payto), pix: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Pix), promptpay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Promptpay), radar_options: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::RadarOptions), revolut_pay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::RevolutPay), samsung_pay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::SamsungPay), satispay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Satispay), scalapay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Scalapay), sepa_debit: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::SepaDebit), sequra: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Sequra), sofort: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Sofort), sunbit: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Sunbit), swish: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Swish), twint: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Twint), type: String, upi: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Upi), us_bank_account: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::UsBankAccount), vipps: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Vipps), wechat_pay: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::WechatPay), wero: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Wero), zip: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData::Zip)).void
        }
       def initialize(
         acss_debit: nil,
@@ -139894,7 +142876,9 @@ module Stripe
         type: nil,
         upi: nil,
         us_bank_account: nil,
+        vipps: nil,
         wechat_pay: nil,
+        wero: nil,
         zip: nil
       ); end
     end
@@ -140846,6 +143830,15 @@ module Stripe
         us_bank_account: nil
       ); end
     end
+    class RadarOptions < ::Stripe::RequestParams
+      # Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+      sig { returns(T.nilable(T::Boolean)) }
+      def is_free_trial; end
+      sig { params(_is_free_trial: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
+      def is_free_trial=(_is_free_trial); end
+      sig { params(is_free_trial: T.nilable(T::Boolean)).void }
+      def initialize(is_free_trial: nil); end
+    end
     class SingleUse < ::Stripe::RequestParams
       # Amount the customer is granting permission to collect later. A positive integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (e.g., 100 cents to charge $1.00 or 100 to charge ¥100, a zero-decimal currency). The minimum amount is $0.50 US or [equivalent in charge currency](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts). The amount value supports up to eight digits (e.g., a value of 99999999 for a USD charge of $999,999.99).
       sig { returns(Integer) }
@@ -140977,6 +143970,13 @@ module Stripe
       params(_payment_method_options: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodOptions)).returns(T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodOptions))
      }
     def payment_method_options=(_payment_method_options); end
+    # Options to configure Radar.
+    sig { returns(T.nilable(::Stripe::SetupIntentCreateParams::RadarOptions)) }
+    def radar_options; end
+    sig {
+      params(_radar_options: T.nilable(::Stripe::SetupIntentCreateParams::RadarOptions)).returns(T.nilable(::Stripe::SetupIntentCreateParams::RadarOptions))
+     }
+    def radar_options=(_radar_options); end
     # The URL to redirect your customer back to after they authenticate or cancel their payment on the payment method's app or site. To redirect to a mobile application, you can alternatively supply an application URI scheme. This parameter can only be used with [`confirm=true`](https://docs.stripe.com/api/setup_intents/create#create_setup_intent-confirm).
     sig { returns(T.nilable(String)) }
     def return_url; end
@@ -141002,7 +144002,7 @@ module Stripe
     sig { params(_use_stripe_sdk: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
     def use_stripe_sdk=(_use_stripe_sdk); end
     sig {
-      params(allowed_payment_method_types: T.nilable(T::Array[String]), attach_to_self: T.nilable(T::Boolean), automatic_payment_methods: T.nilable(::Stripe::SetupIntentCreateParams::AutomaticPaymentMethods), confirm: T.nilable(T::Boolean), confirmation_token: T.nilable(String), customer: T.nilable(String), customer_account: T.nilable(String), description: T.nilable(String), excluded_payment_method_types: T.nilable(T::Array[String]), expand: T.nilable(T::Array[String]), flow_directions: T.nilable(T::Array[String]), mandate_data: T.nilable(T.any(String, ::Stripe::SetupIntentCreateParams::MandateData)), metadata: T.nilable(T::Hash[String, String]), on_behalf_of: T.nilable(String), payment_method: T.nilable(String), payment_method_configuration: T.nilable(String), payment_method_data: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData), payment_method_options: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodOptions), return_url: T.nilable(String), single_use: T.nilable(::Stripe::SetupIntentCreateParams::SingleUse), usage: T.nilable(String), use_stripe_sdk: T.nilable(T::Boolean)).void
+      params(allowed_payment_method_types: T.nilable(T::Array[String]), attach_to_self: T.nilable(T::Boolean), automatic_payment_methods: T.nilable(::Stripe::SetupIntentCreateParams::AutomaticPaymentMethods), confirm: T.nilable(T::Boolean), confirmation_token: T.nilable(String), customer: T.nilable(String), customer_account: T.nilable(String), description: T.nilable(String), excluded_payment_method_types: T.nilable(T::Array[String]), expand: T.nilable(T::Array[String]), flow_directions: T.nilable(T::Array[String]), mandate_data: T.nilable(T.any(String, ::Stripe::SetupIntentCreateParams::MandateData)), metadata: T.nilable(T::Hash[String, String]), on_behalf_of: T.nilable(String), payment_method: T.nilable(String), payment_method_configuration: T.nilable(String), payment_method_data: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodData), payment_method_options: T.nilable(::Stripe::SetupIntentCreateParams::PaymentMethodOptions), radar_options: T.nilable(::Stripe::SetupIntentCreateParams::RadarOptions), return_url: T.nilable(String), single_use: T.nilable(::Stripe::SetupIntentCreateParams::SingleUse), usage: T.nilable(String), use_stripe_sdk: T.nilable(T::Boolean)).void
      }
     def initialize(
       allowed_payment_method_types: nil,
@@ -141023,6 +144023,7 @@ module Stripe
       payment_method_configuration: nil,
       payment_method_data: nil,
       payment_method_options: nil,
+      radar_options: nil,
       return_url: nil,
       single_use: nil,
       usage: nil,
@@ -141450,18 +144451,26 @@ module Stripe
         def routing_number; end
         sig { params(_routing_number: T.nilable(String)).returns(T.nilable(String)) }
         def routing_number=(_routing_number); end
+        # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+        sig { returns(T.nilable(String)) }
+        def token; end
+        sig { params(_token: T.nilable(String)).returns(T.nilable(String)) }
+        def token=(_token); end
         sig {
-          params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String)).void
+          params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String), token: T.nilable(String)).void
          }
         def initialize(
           account_holder_type: nil,
           account_number: nil,
           account_type: nil,
           financial_connections_account: nil,
-          routing_number: nil
+          routing_number: nil,
+          token: nil
         ); end
       end
+      class Vipps < ::Stripe::RequestParams; end
       class WechatPay < ::Stripe::RequestParams; end
+      class Wero < ::Stripe::RequestParams; end
       class Zip < ::Stripe::RequestParams; end
       # If this is an `acss_debit` PaymentMethod, this hash contains details about the ACSS Debit payment method.
       sig { returns(T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::AcssDebit)) }
@@ -141884,6 +144893,13 @@ module Stripe
         params(_us_bank_account: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::UsBankAccount)).returns(T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::UsBankAccount))
        }
       def us_bank_account=(_us_bank_account); end
+      # If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+      sig { returns(T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Vipps)) }
+      def vipps; end
+      sig {
+        params(_vipps: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Vipps)).returns(T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Vipps))
+       }
+      def vipps=(_vipps); end
       # If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
       sig { returns(T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::WechatPay)) }
       def wechat_pay; end
@@ -141891,6 +144907,13 @@ module Stripe
         params(_wechat_pay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::WechatPay)).returns(T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::WechatPay))
        }
       def wechat_pay=(_wechat_pay); end
+      # If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+      sig { returns(T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Wero)) }
+      def wero; end
+      sig {
+        params(_wero: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Wero)).returns(T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Wero))
+       }
+      def wero=(_wero); end
       # If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
       sig { returns(T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Zip)) }
       def zip; end
@@ -141899,7 +144922,7 @@ module Stripe
        }
       def zip=(_zip); end
       sig {
-        params(acss_debit: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::AcssDebit), affirm: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Affirm), afterpay_clearpay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::AfterpayClearpay), alipay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Alma), amazon_pay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::AmazonPay), au_becs_debit: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::AuBecsDebit), bacs_debit: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::BacsDebit), bancontact: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Bancontact), billie: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Billie), billing_details: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::BillingDetails), bizum: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Bizum), blik: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Blik), boleto: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Boleto), cashapp: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Cashapp), crypto: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Crypto), customer_balance: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::CustomerBalance), eps: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Eps), fpx: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Fpx), giropay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Giropay), grabpay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Grabpay), ideal: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Ideal), interac_present: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::InteracPresent), kakao_pay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::KakaoPay), klarna: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Klarna), konbini: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Konbini), kr_card: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::KrCard), link: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Link), mb_way: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Mobilepay), multibanco: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Multibanco), naver_pay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::NaverPay), nz_bank_account: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::NzBankAccount), oxxo: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Oxxo), p24: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::P24), pay_by_bank: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::PayByBank), payco: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Payco), paynow: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Paynow), paypal: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Paypal), paypay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Paypay), payto: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Payto), pix: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Pix), promptpay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Promptpay), radar_options: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::RadarOptions), revolut_pay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::RevolutPay), samsung_pay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::SamsungPay), satispay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Satispay), scalapay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Scalapay), sepa_debit: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::SepaDebit), sequra: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Sequra), sofort: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Sofort), sunbit: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Sunbit), swish: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Swish), twint: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Twint), type: String, upi: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Upi), us_bank_account: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::UsBankAccount), wechat_pay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::WechatPay), zip: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Zip)).void
+        params(acss_debit: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::AcssDebit), affirm: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Affirm), afterpay_clearpay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::AfterpayClearpay), alipay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Alma), amazon_pay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::AmazonPay), au_becs_debit: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::AuBecsDebit), bacs_debit: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::BacsDebit), bancontact: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Bancontact), billie: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Billie), billing_details: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::BillingDetails), bizum: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Bizum), blik: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Blik), boleto: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Boleto), cashapp: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Cashapp), crypto: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Crypto), customer_balance: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::CustomerBalance), eps: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Eps), fpx: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Fpx), giropay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Giropay), grabpay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Grabpay), ideal: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Ideal), interac_present: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::InteracPresent), kakao_pay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::KakaoPay), klarna: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Klarna), konbini: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Konbini), kr_card: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::KrCard), link: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Link), mb_way: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Mobilepay), multibanco: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Multibanco), naver_pay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::NaverPay), nz_bank_account: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::NzBankAccount), oxxo: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Oxxo), p24: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::P24), pay_by_bank: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::PayByBank), payco: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Payco), paynow: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Paynow), paypal: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Paypal), paypay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Paypay), payto: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Payto), pix: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Pix), promptpay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Promptpay), radar_options: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::RadarOptions), revolut_pay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::RevolutPay), samsung_pay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::SamsungPay), satispay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Satispay), scalapay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Scalapay), sepa_debit: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::SepaDebit), sequra: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Sequra), sofort: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Sofort), sunbit: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Sunbit), swish: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Swish), twint: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Twint), type: String, upi: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Upi), us_bank_account: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::UsBankAccount), vipps: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Vipps), wechat_pay: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::WechatPay), wero: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Wero), zip: T.nilable(::Stripe::SetupIntentUpdateParams::PaymentMethodData::Zip)).void
        }
       def initialize(
         acss_debit: nil,
@@ -141961,7 +144984,9 @@ module Stripe
         type: nil,
         upi: nil,
         us_bank_account: nil,
+        vipps: nil,
         wechat_pay: nil,
+        wero: nil,
         zip: nil
       ); end
     end
@@ -143520,18 +146545,26 @@ module Stripe
         def routing_number; end
         sig { params(_routing_number: T.nilable(String)).returns(T.nilable(String)) }
         def routing_number=(_routing_number); end
+        # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+        sig { returns(T.nilable(String)) }
+        def token; end
+        sig { params(_token: T.nilable(String)).returns(T.nilable(String)) }
+        def token=(_token); end
         sig {
-          params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String)).void
+          params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String), token: T.nilable(String)).void
          }
         def initialize(
           account_holder_type: nil,
           account_number: nil,
           account_type: nil,
           financial_connections_account: nil,
-          routing_number: nil
+          routing_number: nil,
+          token: nil
         ); end
       end
+      class Vipps < ::Stripe::RequestParams; end
       class WechatPay < ::Stripe::RequestParams; end
+      class Wero < ::Stripe::RequestParams; end
       class Zip < ::Stripe::RequestParams; end
       # If this is an `acss_debit` PaymentMethod, this hash contains details about the ACSS Debit payment method.
       sig { returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::AcssDebit)) }
@@ -143956,6 +146989,13 @@ module Stripe
         params(_us_bank_account: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::UsBankAccount)).returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::UsBankAccount))
        }
       def us_bank_account=(_us_bank_account); end
+      # If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+      sig { returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Vipps)) }
+      def vipps; end
+      sig {
+        params(_vipps: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Vipps)).returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Vipps))
+       }
+      def vipps=(_vipps); end
       # If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
       sig { returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::WechatPay)) }
       def wechat_pay; end
@@ -143963,6 +147003,13 @@ module Stripe
         params(_wechat_pay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::WechatPay)).returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::WechatPay))
        }
       def wechat_pay=(_wechat_pay); end
+      # If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+      sig { returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Wero)) }
+      def wero; end
+      sig {
+        params(_wero: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Wero)).returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Wero))
+       }
+      def wero=(_wero); end
       # If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
       sig { returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Zip)) }
       def zip; end
@@ -143971,7 +147018,7 @@ module Stripe
        }
       def zip=(_zip); end
       sig {
-        params(acss_debit: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::AcssDebit), affirm: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Affirm), afterpay_clearpay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::AfterpayClearpay), alipay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Alma), amazon_pay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::AmazonPay), au_becs_debit: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::AuBecsDebit), bacs_debit: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::BacsDebit), bancontact: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Bancontact), billie: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Billie), billing_details: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::BillingDetails), bizum: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Bizum), blik: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Blik), boleto: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Boleto), cashapp: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Cashapp), crypto: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Crypto), customer_balance: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::CustomerBalance), eps: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Eps), fpx: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Fpx), giropay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Giropay), grabpay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Grabpay), ideal: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Ideal), interac_present: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::InteracPresent), kakao_pay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::KakaoPay), klarna: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Klarna), konbini: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Konbini), kr_card: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::KrCard), link: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Link), mb_way: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Mobilepay), multibanco: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Multibanco), naver_pay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::NaverPay), nz_bank_account: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::NzBankAccount), oxxo: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Oxxo), p24: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::P24), pay_by_bank: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::PayByBank), payco: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Payco), paynow: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Paynow), paypal: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Paypal), paypay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Paypay), payto: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Payto), pix: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Pix), promptpay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Promptpay), radar_options: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::RadarOptions), revolut_pay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::RevolutPay), samsung_pay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::SamsungPay), satispay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Satispay), scalapay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Scalapay), sepa_debit: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::SepaDebit), sequra: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Sequra), sofort: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Sofort), sunbit: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Sunbit), swish: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Swish), twint: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Twint), type: String, upi: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Upi), us_bank_account: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::UsBankAccount), wechat_pay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::WechatPay), zip: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Zip)).void
+        params(acss_debit: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::AcssDebit), affirm: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Affirm), afterpay_clearpay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::AfterpayClearpay), alipay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Alma), amazon_pay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::AmazonPay), au_becs_debit: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::AuBecsDebit), bacs_debit: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::BacsDebit), bancontact: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Bancontact), billie: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Billie), billing_details: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::BillingDetails), bizum: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Bizum), blik: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Blik), boleto: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Boleto), cashapp: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Cashapp), crypto: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Crypto), customer_balance: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::CustomerBalance), eps: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Eps), fpx: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Fpx), giropay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Giropay), grabpay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Grabpay), ideal: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Ideal), interac_present: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::InteracPresent), kakao_pay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::KakaoPay), klarna: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Klarna), konbini: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Konbini), kr_card: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::KrCard), link: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Link), mb_way: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Mobilepay), multibanco: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Multibanco), naver_pay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::NaverPay), nz_bank_account: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::NzBankAccount), oxxo: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Oxxo), p24: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::P24), pay_by_bank: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::PayByBank), payco: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Payco), paynow: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Paynow), paypal: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Paypal), paypay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Paypay), payto: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Payto), pix: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Pix), promptpay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Promptpay), radar_options: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::RadarOptions), revolut_pay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::RevolutPay), samsung_pay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::SamsungPay), satispay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Satispay), scalapay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Scalapay), sepa_debit: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::SepaDebit), sequra: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Sequra), sofort: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Sofort), sunbit: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Sunbit), swish: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Swish), twint: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Twint), type: String, upi: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Upi), us_bank_account: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::UsBankAccount), vipps: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Vipps), wechat_pay: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::WechatPay), wero: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Wero), zip: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData::Zip)).void
        }
       def initialize(
         acss_debit: nil,
@@ -144033,7 +147080,9 @@ module Stripe
         type: nil,
         upi: nil,
         us_bank_account: nil,
+        vipps: nil,
         wechat_pay: nil,
+        wero: nil,
         zip: nil
       ); end
     end
@@ -144993,6 +148042,15 @@ module Stripe
         us_bank_account: nil
       ); end
     end
+    class RadarOptions < ::Stripe::RequestParams
+      # Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+      sig { returns(T.nilable(T::Boolean)) }
+      def is_free_trial; end
+      sig { params(_is_free_trial: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
+      def is_free_trial=(_is_free_trial); end
+      sig { params(is_free_trial: T.nilable(T::Boolean)).void }
+      def initialize(is_free_trial: nil); end
+    end
     # The list of payment method types to allow for this SetupIntent. Stripe will only use methods in this list when determining the payment methods to offer. A list of valid payment method types can be found [here](https://docs.stripe.com/api/payment_methods/object#payment_method_object-type).
     sig { returns(T.nilable(T::Array[String])) }
     def allowed_payment_method_types; end
@@ -145039,6 +148097,13 @@ module Stripe
       params(_payment_method_options: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions)).returns(T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions))
      }
     def payment_method_options=(_payment_method_options); end
+    # Options to configure Radar.
+    sig { returns(T.nilable(::Stripe::SetupIntentConfirmParams::RadarOptions)) }
+    def radar_options; end
+    sig {
+      params(_radar_options: T.nilable(::Stripe::SetupIntentConfirmParams::RadarOptions)).returns(T.nilable(::Stripe::SetupIntentConfirmParams::RadarOptions))
+     }
+    def radar_options=(_radar_options); end
     # The URL to redirect your customer back to after they authenticate on the payment method's app or site.
     # If you'd prefer to redirect to a mobile application, you can alternatively supply an application URI scheme.
     # This parameter is only used for cards and other redirect-based payment methods.
@@ -145052,7 +148117,7 @@ module Stripe
     sig { params(_use_stripe_sdk: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
     def use_stripe_sdk=(_use_stripe_sdk); end
     sig {
-      params(allowed_payment_method_types: T.nilable(T::Array[String]), confirmation_token: T.nilable(String), expand: T.nilable(T::Array[String]), mandate_data: T.nilable(T.any(String, ::Stripe::SetupIntentConfirmParams::MandateData)), payment_method: T.nilable(String), payment_method_data: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData), payment_method_options: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions), return_url: T.nilable(String), use_stripe_sdk: T.nilable(T::Boolean)).void
+      params(allowed_payment_method_types: T.nilable(T::Array[String]), confirmation_token: T.nilable(String), expand: T.nilable(T::Array[String]), mandate_data: T.nilable(T.any(String, ::Stripe::SetupIntentConfirmParams::MandateData)), payment_method: T.nilable(String), payment_method_data: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodData), payment_method_options: T.nilable(::Stripe::SetupIntentConfirmParams::PaymentMethodOptions), radar_options: T.nilable(::Stripe::SetupIntentConfirmParams::RadarOptions), return_url: T.nilable(String), use_stripe_sdk: T.nilable(T::Boolean)).void
      }
     def initialize(
       allowed_payment_method_types: nil,
@@ -145062,6 +148127,7 @@ module Stripe
       payment_method: nil,
       payment_method_data: nil,
       payment_method_options: nil,
+      radar_options: nil,
       return_url: nil,
       use_stripe_sdk: nil
     ); end
@@ -146914,7 +149980,7 @@ module Stripe
        }
       def initialize(gt: nil, gte: nil, lt: nil, lte: nil); end
     end
-    # Only return subscription schedules that were created canceled the given date interval.
+    # Only return subscription schedules that were canceled during the given date interval.
     sig { returns(T.nilable(T.any(::Stripe::SubscriptionScheduleListParams::CanceledAt, Integer))) }
     def canceled_at; end
     sig {
@@ -147175,7 +150241,7 @@ module Stripe
         sig { params(amount_percent: T.nilable(Float), destination: String).void }
         def initialize(amount_percent: nil, destination: nil); end
       end
-      # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+      # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
       sig { returns(T.nilable(Float)) }
       def application_fee_percent; end
       sig { params(_application_fee_percent: T.nilable(Float)).returns(T.nilable(Float)) }
@@ -148022,7 +151088,7 @@ module Stripe
         params(_add_invoice_items: T.nilable(T::Array[::Stripe::SubscriptionScheduleCreateParams::Phase::AddInvoiceItem])).returns(T.nilable(T::Array[::Stripe::SubscriptionScheduleCreateParams::Phase::AddInvoiceItem]))
        }
       def add_invoice_items=(_add_invoice_items); end
-      # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+      # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
       sig { returns(T.nilable(Float)) }
       def application_fee_percent; end
       sig { params(_application_fee_percent: T.nilable(Float)).returns(T.nilable(Float)) }
@@ -148063,7 +151129,7 @@ module Stripe
       def default_payment_method; end
       sig { params(_default_payment_method: T.nilable(String)).returns(T.nilable(String)) }
       def default_payment_method=(_default_payment_method); end
-      # A list of [Tax Rate](https://docs.stripe.com/api/tax_rates) ids. These Tax Rates will set the Subscription's [`default_tax_rates`](https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates), which means they will be the Invoice's [`default_tax_rates`](https://docs.stripe.com/api/invoices/create#create_invoice-default_tax_rates) for any Invoices issued by the Subscription during this Phase.
+      # A list of [Tax Rate](https://docs.stripe.com/api/tax_rates) ids. These Tax Rates will set the Subscription's [`default_tax_rates`](https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates), which means they will be the Invoice's [`default_tax_rates`](https://docs.stripe.com/api/invoices/create#create-default_tax_rates) for any Invoices issued by the Subscription during this Phase.
       sig { returns(T.nilable(T.any(String, T::Array[String]))) }
       def default_tax_rates; end
       sig {
@@ -148139,7 +151205,7 @@ module Stripe
       def trial; end
       sig { params(_trial: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
       def trial=(_trial); end
-      # Sets the phase to trialing from the start date to this date. Must be before the phase end date, can not be combined with `trial`
+      # Sets the phase to trialing from the start date to this date. Must be on or before the phase end date, can not be combined with `trial`
       sig { returns(T.nilable(Integer)) }
       def trial_end; end
       sig { params(_trial_end: T.nilable(Integer)).returns(T.nilable(Integer)) }
@@ -148455,7 +151521,7 @@ module Stripe
         sig { params(amount_percent: T.nilable(Float), destination: String).void }
         def initialize(amount_percent: nil, destination: nil); end
       end
-      # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+      # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
       sig { returns(T.nilable(Float)) }
       def application_fee_percent; end
       sig { params(_application_fee_percent: T.nilable(Float)).returns(T.nilable(Float)) }
@@ -149308,7 +152374,7 @@ module Stripe
         params(_add_invoice_items: T.nilable(T::Array[::Stripe::SubscriptionScheduleUpdateParams::Phase::AddInvoiceItem])).returns(T.nilable(T::Array[::Stripe::SubscriptionScheduleUpdateParams::Phase::AddInvoiceItem]))
        }
       def add_invoice_items=(_add_invoice_items); end
-      # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+      # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
       sig { returns(T.nilable(Float)) }
       def application_fee_percent; end
       sig { params(_application_fee_percent: T.nilable(Float)).returns(T.nilable(Float)) }
@@ -149349,7 +152415,7 @@ module Stripe
       def default_payment_method; end
       sig { params(_default_payment_method: T.nilable(String)).returns(T.nilable(String)) }
       def default_payment_method=(_default_payment_method); end
-      # A list of [Tax Rate](https://docs.stripe.com/api/tax_rates) ids. These Tax Rates will set the Subscription's [`default_tax_rates`](https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates), which means they will be the Invoice's [`default_tax_rates`](https://docs.stripe.com/api/invoices/create#create_invoice-default_tax_rates) for any Invoices issued by the Subscription during this Phase.
+      # A list of [Tax Rate](https://docs.stripe.com/api/tax_rates) ids. These Tax Rates will set the Subscription's [`default_tax_rates`](https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates), which means they will be the Invoice's [`default_tax_rates`](https://docs.stripe.com/api/invoices/create#create-default_tax_rates) for any Invoices issued by the Subscription during this Phase.
       sig { returns(T.nilable(T.any(String, T::Array[String]))) }
       def default_tax_rates; end
       sig {
@@ -150985,7 +154051,7 @@ module Stripe
       params(_add_invoice_items: T.nilable(T::Array[::Stripe::SubscriptionUpdateParams::AddInvoiceItem])).returns(T.nilable(T::Array[::Stripe::SubscriptionUpdateParams::AddInvoiceItem]))
      }
     def add_invoice_items=(_add_invoice_items); end
-    # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+    # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
     sig { returns(T.nilable(T.any(String, Float))) }
     def application_fee_percent; end
     sig {
@@ -152748,7 +155814,7 @@ module Stripe
       params(_add_invoice_items: T.nilable(T::Array[::Stripe::SubscriptionCreateParams::AddInvoiceItem])).returns(T.nilable(T::Array[::Stripe::SubscriptionCreateParams::AddInvoiceItem]))
      }
     def add_invoice_items=(_add_invoice_items); end
-    # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+    # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
     sig { returns(T.nilable(T.any(String, Float))) }
     def application_fee_percent; end
     sig {
@@ -153357,7 +156423,7 @@ module Stripe
         ); end
       end
       class LineItem < ::Stripe::RequestParams
-        # A positive integer representing the line item's total price in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).
+        # A non-negative integer representing the line item's total price in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).
         # If `tax_behavior=inclusive`, then this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
         sig { returns(Integer) }
         def amount; end
@@ -153370,7 +156436,7 @@ module Stripe
           params(_metadata: T.nilable(T::Hash[String, String])).returns(T.nilable(T::Hash[String, String]))
          }
         def metadata=(_metadata); end
-        # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+        # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
         sig { returns(T.nilable(String)) }
         def performance_location; end
         sig { params(_performance_location: T.nilable(String)).returns(T.nilable(String)) }
@@ -153471,7 +156537,7 @@ module Stripe
         def initialize(address: nil); end
       end
       class ShippingCost < ::Stripe::RequestParams
-        # A positive integer in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units) representing the shipping charge. If `tax_behavior=inclusive`, then this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
+        # A non-negative integer in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units) representing the shipping charge. If `tax_behavior=inclusive`, then this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
         sig { returns(T.nilable(Integer)) }
         def amount; end
         sig { params(_amount: T.nilable(Integer)).returns(T.nilable(Integer)) }
@@ -153539,7 +156605,7 @@ module Stripe
         params(_shipping_cost: T.nilable(::Stripe::Tax::CalculationCreateParams::ShippingCost)).returns(T.nilable(::Stripe::Tax::CalculationCreateParams::ShippingCost))
        }
       def shipping_cost=(_shipping_cost); end
-      # The calculation uses the tax rules and rates that are in effect at this timestamp. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window.
+      # The calculation uses the tax rules and rates that are in effect at this timestamp, expressed in seconds since the Unix epoch (January 1, 1970, at 00:00 UTC). Stripe Tax interprets this timestamp in each taxing jurisdiction's timezone to determine the applicable rules and rates. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window.
       sig { returns(T.nilable(Integer)) }
       def tax_date; end
       sig { params(_tax_date: T.nilable(Integer)).returns(T.nilable(Integer)) }
@@ -157238,12 +160304,12 @@ module Stripe
   module Tax
     class TransactionCreateReversalParams < ::Stripe::RequestParams
       class LineItem < ::Stripe::RequestParams
-        # The amount to reverse, in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units) in negative.
+        # The amount to reverse, in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units), as a negative integer or zero. At least one of `amount` or `amount_tax` must be nonzero.
         sig { returns(Integer) }
         def amount; end
         sig { params(_amount: Integer).returns(Integer) }
         def amount=(_amount); end
-        # The amount of tax to reverse, in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units) in negative.
+        # The amount of tax to reverse, in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units), as a negative integer or zero. At least one of `amount` or `amount_tax` must be nonzero.
         sig { returns(Integer) }
         def amount_tax; end
         sig { params(_amount_tax: Integer).returns(Integer) }
@@ -157283,12 +160349,12 @@ module Stripe
         ); end
       end
       class ShippingCost < ::Stripe::RequestParams
-        # The amount to reverse, in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units) in negative.
+        # The amount to reverse, in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units), as a negative integer or zero.
         sig { returns(Integer) }
         def amount; end
         sig { params(_amount: Integer).returns(Integer) }
         def amount=(_amount); end
-        # The amount of tax to reverse, in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units) in negative.
+        # The amount of tax to reverse, in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units), as a negative integer or zero.
         sig { returns(Integer) }
         def amount_tax; end
         sig { params(_amount_tax: Integer).returns(Integer) }
@@ -158583,7 +161649,7 @@ module Stripe
       end
       class Wifi < ::Stripe::RequestParams
         class EnterpriseEapPeap < ::Stripe::RequestParams
-          # A File ID representing a PEM file containing the server certificate
+          # A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update.
           sig { returns(T.nilable(String)) }
           def ca_certificate_file; end
           sig { params(_ca_certificate_file: T.nilable(String)).returns(T.nilable(String)) }
@@ -159756,7 +162822,7 @@ module Stripe
       end
       class Wifi < ::Stripe::RequestParams
         class EnterpriseEapPeap < ::Stripe::RequestParams
-          # A File ID representing a PEM file containing the server certificate
+          # A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update.
           sig { returns(T.nilable(String)) }
           def ca_certificate_file; end
           sig { params(_ca_certificate_file: T.nilable(String)).returns(T.nilable(String)) }
@@ -160050,6 +163116,630 @@ end
 # typed: true
 module Stripe
   module Terminal
+    class DeployPlanListParams < ::Stripe::RequestParams
+      # The ID of DeviceDeployGroup that attaches with DeployPlans
+      sig { returns(T.nilable(String)) }
+      def device_deploy_group; end
+      sig { params(_device_deploy_group: T.nilable(String)).returns(T.nilable(String)) }
+      def device_deploy_group=(_device_deploy_group); end
+      # A cursor for use in pagination. `ending_before` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with `obj_bar`, your subsequent call can include `ending_before=obj_bar` in order to fetch the previous page of the list.
+      sig { returns(T.nilable(String)) }
+      def ending_before; end
+      sig { params(_ending_before: T.nilable(String)).returns(T.nilable(String)) }
+      def ending_before=(_ending_before); end
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      # A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 10.
+      sig { returns(T.nilable(Integer)) }
+      def limit; end
+      sig { params(_limit: T.nilable(Integer)).returns(T.nilable(Integer)) }
+      def limit=(_limit); end
+      # A cursor for use in pagination. `starting_after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with `obj_foo`, your subsequent call can include `starting_after=obj_foo` in order to fetch the next page of the list.
+      sig { returns(T.nilable(String)) }
+      def starting_after; end
+      sig { params(_starting_after: T.nilable(String)).returns(T.nilable(String)) }
+      def starting_after=(_starting_after); end
+      # One or more current statuses of DeployPlans.
+      sig { returns(T.nilable(T::Array[String])) }
+      def status; end
+      sig { params(_status: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def status=(_status); end
+      sig {
+        params(device_deploy_group: T.nilable(String), ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), starting_after: T.nilable(String), status: T.nilable(T::Array[String])).void
+       }
+      def initialize(
+        device_deploy_group: nil,
+        ending_before: nil,
+        expand: nil,
+        limit: nil,
+        starting_after: nil,
+        status: nil
+      ); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeployPlanCreateParams < ::Stripe::RequestParams
+      class MandatoryUpdateConfiguration < ::Stripe::RequestParams
+        class Deferred < ::Stripe::RequestParams
+          # A timestamp (measured in seconds since the Unix epoch) representing when the updates should be enforced.
+          sig { returns(Integer) }
+          def mandatory_at; end
+          sig { params(_mandatory_at: Integer).returns(Integer) }
+          def mandatory_at=(_mandatory_at); end
+          sig { params(mandatory_at: Integer).void }
+          def initialize(mandatory_at: nil); end
+        end
+        class Immediate < ::Stripe::RequestParams; end
+        class Never < ::Stripe::RequestParams; end
+        # Configuration for updates that become mandatory at a specified future time.
+        sig {
+          returns(T.nilable(::Stripe::Terminal::DeployPlanCreateParams::MandatoryUpdateConfiguration::Deferred))
+         }
+        def deferred; end
+        sig {
+          params(_deferred: T.nilable(::Stripe::Terminal::DeployPlanCreateParams::MandatoryUpdateConfiguration::Deferred)).returns(T.nilable(::Stripe::Terminal::DeployPlanCreateParams::MandatoryUpdateConfiguration::Deferred))
+         }
+        def deferred=(_deferred); end
+        # Configuration for updates that become mandatory immediately.
+        sig {
+          returns(T.nilable(::Stripe::Terminal::DeployPlanCreateParams::MandatoryUpdateConfiguration::Immediate))
+         }
+        def immediate; end
+        sig {
+          params(_immediate: T.nilable(::Stripe::Terminal::DeployPlanCreateParams::MandatoryUpdateConfiguration::Immediate)).returns(T.nilable(::Stripe::Terminal::DeployPlanCreateParams::MandatoryUpdateConfiguration::Immediate))
+         }
+        def immediate=(_immediate); end
+        # Configuration for updates that never become mandatory.
+        sig {
+          returns(T.nilable(::Stripe::Terminal::DeployPlanCreateParams::MandatoryUpdateConfiguration::Never))
+         }
+        def never; end
+        sig {
+          params(_never: T.nilable(::Stripe::Terminal::DeployPlanCreateParams::MandatoryUpdateConfiguration::Never)).returns(T.nilable(::Stripe::Terminal::DeployPlanCreateParams::MandatoryUpdateConfiguration::Never))
+         }
+        def never=(_never); end
+        # The type of mandatory update configuration.
+        sig { returns(String) }
+        def type; end
+        sig { params(_type: String).returns(String) }
+        def type=(_type); end
+        sig {
+          params(deferred: T.nilable(::Stripe::Terminal::DeployPlanCreateParams::MandatoryUpdateConfiguration::Deferred), immediate: T.nilable(::Stripe::Terminal::DeployPlanCreateParams::MandatoryUpdateConfiguration::Immediate), never: T.nilable(::Stripe::Terminal::DeployPlanCreateParams::MandatoryUpdateConfiguration::Never), type: String).void
+         }
+        def initialize(deferred: nil, immediate: nil, never: nil, type: nil); end
+      end
+      class PreferredDeviceAssets < ::Stripe::RequestParams
+        class AndroidApk < ::Stripe::RequestParams
+          # ID of the DeviceAsset for the app that launches automatically when the device starts
+          sig { returns(T.nilable(String)) }
+          def default_launch_app; end
+          sig { params(_default_launch_app: T.nilable(String)).returns(T.nilable(String)) }
+          def default_launch_app=(_default_launch_app); end
+          sig { params(default_launch_app: T.nilable(String)).void }
+          def initialize(default_launch_app: nil); end
+        end
+        # Preferred Android APK device assets
+        sig {
+          returns(::Stripe::Terminal::DeployPlanCreateParams::PreferredDeviceAssets::AndroidApk)
+         }
+        def android_apk; end
+        sig {
+          params(_android_apk: ::Stripe::Terminal::DeployPlanCreateParams::PreferredDeviceAssets::AndroidApk).returns(::Stripe::Terminal::DeployPlanCreateParams::PreferredDeviceAssets::AndroidApk)
+         }
+        def android_apk=(_android_apk); end
+        sig {
+          params(android_apk: ::Stripe::Terminal::DeployPlanCreateParams::PreferredDeviceAssets::AndroidApk).void
+         }
+        def initialize(android_apk: nil); end
+      end
+      # Detailed explanation about changes introduced in the deploy plan
+      sig { returns(T.nilable(String)) }
+      def description; end
+      sig { params(_description: T.nilable(String)).returns(T.nilable(String)) }
+      def description=(_description); end
+      # A list of IDs of DeviceAssetVersion objects to install.
+      sig { returns(T.nilable(T::Array[String])) }
+      def device_asset_versions_to_install; end
+      sig {
+        params(_device_asset_versions_to_install: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String]))
+       }
+      def device_asset_versions_to_install=(_device_asset_versions_to_install); end
+      # A list of IDs of DeviceAsset objects to uninstall. Any version of this asset will be uninstalled.
+      sig { returns(T.nilable(T::Array[String])) }
+      def device_assets_to_uninstall; end
+      sig {
+        params(_device_assets_to_uninstall: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String]))
+       }
+      def device_assets_to_uninstall=(_device_assets_to_uninstall); end
+      # The ID of DeviceDeployGroup to deploy asset versions to
+      sig { returns(String) }
+      def device_deploy_group; end
+      sig { params(_device_deploy_group: String).returns(String) }
+      def device_deploy_group=(_device_deploy_group); end
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      # An object representing when updates should be enforced. Set `type` to `immediate`, `deferred`, or `never`.
+      sig { returns(::Stripe::Terminal::DeployPlanCreateParams::MandatoryUpdateConfiguration) }
+      def mandatory_update_configuration; end
+      sig {
+        params(_mandatory_update_configuration: ::Stripe::Terminal::DeployPlanCreateParams::MandatoryUpdateConfiguration).returns(::Stripe::Terminal::DeployPlanCreateParams::MandatoryUpdateConfiguration)
+       }
+      def mandatory_update_configuration=(_mandatory_update_configuration); end
+      # Brief explanation about changes introduced in the deploy plan
+      sig { returns(T.nilable(String)) }
+      def name; end
+      sig { params(_name: T.nilable(String)).returns(T.nilable(String)) }
+      def name=(_name); end
+      # Preferred device assets to use for the deployment
+      sig { returns(T.nilable(::Stripe::Terminal::DeployPlanCreateParams::PreferredDeviceAssets)) }
+      def preferred_device_assets; end
+      sig {
+        params(_preferred_device_assets: T.nilable(::Stripe::Terminal::DeployPlanCreateParams::PreferredDeviceAssets)).returns(T.nilable(::Stripe::Terminal::DeployPlanCreateParams::PreferredDeviceAssets))
+       }
+      def preferred_device_assets=(_preferred_device_assets); end
+      # Percentages that deploy plan should go through during rollout
+      sig { returns(T.nilable(T::Array[Integer])) }
+      def rollout_percentages; end
+      sig {
+        params(_rollout_percentages: T.nilable(T::Array[Integer])).returns(T.nilable(T::Array[Integer]))
+       }
+      def rollout_percentages=(_rollout_percentages); end
+      sig {
+        params(description: T.nilable(String), device_asset_versions_to_install: T.nilable(T::Array[String]), device_assets_to_uninstall: T.nilable(T::Array[String]), device_deploy_group: String, expand: T.nilable(T::Array[String]), mandatory_update_configuration: ::Stripe::Terminal::DeployPlanCreateParams::MandatoryUpdateConfiguration, name: T.nilable(String), preferred_device_assets: T.nilable(::Stripe::Terminal::DeployPlanCreateParams::PreferredDeviceAssets), rollout_percentages: T.nilable(T::Array[Integer])).void
+       }
+      def initialize(
+        description: nil,
+        device_asset_versions_to_install: nil,
+        device_assets_to_uninstall: nil,
+        device_deploy_group: nil,
+        expand: nil,
+        mandatory_update_configuration: nil,
+        name: nil,
+        preferred_device_assets: nil,
+        rollout_percentages: nil
+      ); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeployPlanActivateParams < ::Stripe::RequestParams
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      sig { params(expand: T.nilable(T::Array[String])).void }
+      def initialize(expand: nil); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeployPlanAdvanceParams < ::Stripe::RequestParams
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      # Rollout percentage to which the deploy plan should advance.
+      sig { returns(Integer) }
+      def target_rollout_percentage; end
+      sig { params(_target_rollout_percentage: Integer).returns(Integer) }
+      def target_rollout_percentage=(_target_rollout_percentage); end
+      sig { params(expand: T.nilable(T::Array[String]), target_rollout_percentage: Integer).void }
+      def initialize(expand: nil, target_rollout_percentage: nil); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeployPlanPauseParams < ::Stripe::RequestParams
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      sig { params(expand: T.nilable(T::Array[String])).void }
+      def initialize(expand: nil); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceAssetVersionListParams < ::Stripe::RequestParams
+      # ID of this object's DeviceAsset
+      sig { returns(String) }
+      def device_asset; end
+      sig { params(_device_asset: String).returns(String) }
+      def device_asset=(_device_asset); end
+      # A cursor for use in pagination. `ending_before` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with `obj_bar`, your subsequent call can include `ending_before=obj_bar` in order to fetch the previous page of the list.
+      sig { returns(T.nilable(String)) }
+      def ending_before; end
+      sig { params(_ending_before: T.nilable(String)).returns(T.nilable(String)) }
+      def ending_before=(_ending_before); end
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      # A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 10.
+      sig { returns(T.nilable(Integer)) }
+      def limit; end
+      sig { params(_limit: T.nilable(Integer)).returns(T.nilable(Integer)) }
+      def limit=(_limit); end
+      # A cursor for use in pagination. `starting_after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with `obj_foo`, your subsequent call can include `starting_after=obj_foo` in order to fetch the next page of the list.
+      sig { returns(T.nilable(String)) }
+      def starting_after; end
+      sig { params(_starting_after: T.nilable(String)).returns(T.nilable(String)) }
+      def starting_after=(_starting_after); end
+      sig {
+        params(device_asset: String, ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), starting_after: T.nilable(String)).void
+       }
+      def initialize(
+        device_asset: nil,
+        ending_before: nil,
+        expand: nil,
+        limit: nil,
+        starting_after: nil
+      ); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceAssetVersionCreateParams < ::Stripe::RequestParams
+      class AppReview < ::Stripe::RequestParams
+        # Optional instructions and test credentials for the app reviewer to complete review
+        sig { returns(T.nilable(String)) }
+        def instructions; end
+        sig { params(_instructions: T.nilable(String)).returns(T.nilable(String)) }
+        def instructions=(_instructions); end
+        sig { params(instructions: T.nilable(String)).void }
+        def initialize(instructions: nil); end
+      end
+      # Field that contains app review related data
+      sig { returns(T.nilable(::Stripe::Terminal::DeviceAssetVersionCreateParams::AppReview)) }
+      def app_review; end
+      sig {
+        params(_app_review: T.nilable(::Stripe::Terminal::DeviceAssetVersionCreateParams::AppReview)).returns(T.nilable(::Stripe::Terminal::DeviceAssetVersionCreateParams::AppReview))
+       }
+      def app_review=(_app_review); end
+      # List of compatible device types for this object
+      sig { returns(T::Array[String]) }
+      def compatible_device_types; end
+      sig { params(_compatible_device_types: T::Array[String]).returns(T::Array[String]) }
+      def compatible_device_types=(_compatible_device_types); end
+      # ID of this object's DeviceAsset
+      sig { returns(String) }
+      def device_asset; end
+      sig { params(_device_asset: String).returns(String) }
+      def device_asset=(_device_asset); end
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      # ID of File object used to create this object
+      sig { returns(String) }
+      def file; end
+      sig { params(_file: String).returns(String) }
+      def file=(_file); end
+      sig {
+        params(app_review: T.nilable(::Stripe::Terminal::DeviceAssetVersionCreateParams::AppReview), compatible_device_types: T::Array[String], device_asset: String, expand: T.nilable(T::Array[String]), file: String).void
+       }
+      def initialize(
+        app_review: nil,
+        compatible_device_types: nil,
+        device_asset: nil,
+        expand: nil,
+        file: nil
+      ); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceAssetVersionUpdateParams < ::Stripe::RequestParams
+      class AppReview < ::Stripe::RequestParams
+        # Optional instructions and test credentials for the app reviewer to complete review
+        sig { returns(T.nilable(String)) }
+        def instructions; end
+        sig { params(_instructions: T.nilable(String)).returns(T.nilable(String)) }
+        def instructions=(_instructions); end
+        sig { params(instructions: T.nilable(String)).void }
+        def initialize(instructions: nil); end
+      end
+      # Field that contains app review related data
+      sig { returns(T.nilable(::Stripe::Terminal::DeviceAssetVersionUpdateParams::AppReview)) }
+      def app_review; end
+      sig {
+        params(_app_review: T.nilable(::Stripe::Terminal::DeviceAssetVersionUpdateParams::AppReview)).returns(T.nilable(::Stripe::Terminal::DeviceAssetVersionUpdateParams::AppReview))
+       }
+      def app_review=(_app_review); end
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      sig {
+        params(app_review: T.nilable(::Stripe::Terminal::DeviceAssetVersionUpdateParams::AppReview), expand: T.nilable(T::Array[String])).void
+       }
+      def initialize(app_review: nil, expand: nil); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceAssetVersionArchiveParams < ::Stripe::RequestParams
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      sig { params(expand: T.nilable(T::Array[String])).void }
+      def initialize(expand: nil); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceAssetVersionUnarchiveParams < ::Stripe::RequestParams
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      sig { params(expand: T.nilable(T::Array[String])).void }
+      def initialize(expand: nil); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceAssetListParams < ::Stripe::RequestParams
+      # A cursor for use in pagination. `ending_before` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with `obj_bar`, your subsequent call can include `ending_before=obj_bar` in order to fetch the previous page of the list.
+      sig { returns(T.nilable(String)) }
+      def ending_before; end
+      sig { params(_ending_before: T.nilable(String)).returns(T.nilable(String)) }
+      def ending_before=(_ending_before); end
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      # A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 10.
+      sig { returns(T.nilable(Integer)) }
+      def limit; end
+      sig { params(_limit: T.nilable(Integer)).returns(T.nilable(Integer)) }
+      def limit=(_limit); end
+      # A cursor for use in pagination. `starting_after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with `obj_foo`, your subsequent call can include `starting_after=obj_foo` in order to fetch the next page of the list.
+      sig { returns(T.nilable(String)) }
+      def starting_after; end
+      sig { params(_starting_after: T.nilable(String)).returns(T.nilable(String)) }
+      def starting_after=(_starting_after); end
+      # The type of DeviceAssets to list
+      sig { returns(T.nilable(String)) }
+      def type; end
+      sig { params(_type: T.nilable(String)).returns(T.nilable(String)) }
+      def type=(_type); end
+      sig {
+        params(ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), starting_after: T.nilable(String), type: T.nilable(String)).void
+       }
+      def initialize(
+        ending_before: nil,
+        expand: nil,
+        limit: nil,
+        starting_after: nil,
+        type: nil
+      ); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceAssetCreateParams < ::Stripe::RequestParams
+      class AndroidApk < ::Stripe::RequestParams
+        # The app's Android application ID. Must contain at least two dot-separated segments, each starting with an ASCII letter and containing only ASCII letters, digits, or underscores. Must be 95 characters or fewer.
+        sig { returns(String) }
+        def package_name; end
+        sig { params(_package_name: String).returns(String) }
+        def package_name=(_package_name); end
+        sig { params(package_name: String).void }
+        def initialize(package_name: nil); end
+      end
+      # Metadata about the DeviceAsset if the type is android_apk
+      sig { returns(T.nilable(::Stripe::Terminal::DeviceAssetCreateParams::AndroidApk)) }
+      def android_apk; end
+      sig {
+        params(_android_apk: T.nilable(::Stripe::Terminal::DeviceAssetCreateParams::AndroidApk)).returns(T.nilable(::Stripe::Terminal::DeviceAssetCreateParams::AndroidApk))
+       }
+      def android_apk=(_android_apk); end
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      # Name of this DeviceAsset
+      sig { returns(String) }
+      def name; end
+      sig { params(_name: String).returns(String) }
+      def name=(_name); end
+      # Type of this DeviceAsset
+      sig { returns(String) }
+      def type; end
+      sig { params(_type: String).returns(String) }
+      def type=(_type); end
+      sig {
+        params(android_apk: T.nilable(::Stripe::Terminal::DeviceAssetCreateParams::AndroidApk), expand: T.nilable(T::Array[String]), name: String, type: String).void
+       }
+      def initialize(android_apk: nil, expand: nil, name: nil, type: nil); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceAssetArchiveParams < ::Stripe::RequestParams
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      sig { params(expand: T.nilable(T::Array[String])).void }
+      def initialize(expand: nil); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceAssetUnarchiveParams < ::Stripe::RequestParams
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      sig { params(expand: T.nilable(T::Array[String])).void }
+      def initialize(expand: nil); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceDeployGroupDeleteParams < ::Stripe::RequestParams; end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceDeployGroupUpdateParams < ::Stripe::RequestParams
+      # List of compatible device types for this device deploy group.
+      sig { returns(T.nilable(T::Array[String])) }
+      def compatible_device_types; end
+      sig {
+        params(_compatible_device_types: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String]))
+       }
+      def compatible_device_types=(_compatible_device_types); end
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      # Name of the device deploy group.
+      sig { returns(T.nilable(String)) }
+      def name; end
+      sig { params(_name: T.nilable(String)).returns(T.nilable(String)) }
+      def name=(_name); end
+      sig {
+        params(compatible_device_types: T.nilable(T::Array[String]), expand: T.nilable(T::Array[String]), name: T.nilable(String)).void
+       }
+      def initialize(compatible_device_types: nil, expand: nil, name: nil); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceDeployGroupListParams < ::Stripe::RequestParams
+      # Device type that maps to a deploy group
+      sig { returns(T.nilable(String)) }
+      def device_type; end
+      sig { params(_device_type: T.nilable(String)).returns(T.nilable(String)) }
+      def device_type=(_device_type); end
+      # A cursor for use in pagination. `ending_before` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with `obj_bar`, your subsequent call can include `ending_before=obj_bar` in order to fetch the previous page of the list.
+      sig { returns(T.nilable(String)) }
+      def ending_before; end
+      sig { params(_ending_before: T.nilable(String)).returns(T.nilable(String)) }
+      def ending_before=(_ending_before); end
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      # Whether or not to return default device deploy groups
+      sig { returns(T.nilable(T::Boolean)) }
+      def is_default; end
+      sig { params(_is_default: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
+      def is_default=(_is_default); end
+      # A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 10.
+      sig { returns(T.nilable(Integer)) }
+      def limit; end
+      sig { params(_limit: T.nilable(Integer)).returns(T.nilable(Integer)) }
+      def limit=(_limit); end
+      # A cursor for use in pagination. `starting_after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with `obj_foo`, your subsequent call can include `starting_after=obj_foo` in order to fetch the next page of the list.
+      sig { returns(T.nilable(String)) }
+      def starting_after; end
+      sig { params(_starting_after: T.nilable(String)).returns(T.nilable(String)) }
+      def starting_after=(_starting_after); end
+      sig {
+        params(device_type: T.nilable(String), ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), is_default: T.nilable(T::Boolean), limit: T.nilable(Integer), starting_after: T.nilable(String)).void
+       }
+      def initialize(
+        device_type: nil,
+        ending_before: nil,
+        expand: nil,
+        is_default: nil,
+        limit: nil,
+        starting_after: nil
+      ); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceDeployGroupCreateParams < ::Stripe::RequestParams
+      # List of compatible device types for this device deploy group.
+      sig { returns(T::Array[String]) }
+      def compatible_device_types; end
+      sig { params(_compatible_device_types: T::Array[String]).returns(T::Array[String]) }
+      def compatible_device_types=(_compatible_device_types); end
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      # Whether or not this is the default device deploy group.
+      sig { returns(T.nilable(T::Boolean)) }
+      def is_default; end
+      sig { params(_is_default: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
+      def is_default=(_is_default); end
+      # Name of the device deploy group.
+      sig { returns(String) }
+      def name; end
+      sig { params(_name: String).returns(String) }
+      def name=(_name); end
+      sig {
+        params(compatible_device_types: T::Array[String], expand: T.nilable(T::Array[String]), is_default: T.nilable(T::Boolean), name: String).void
+       }
+      def initialize(compatible_device_types: nil, expand: nil, is_default: nil, name: nil); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
     class LocationDeleteParams < ::Stripe::RequestParams; end
   end
 end
@@ -160224,6 +163914,13 @@ module Stripe
       def configuration_overrides; end
       sig { params(_configuration_overrides: T.nilable(String)).returns(T.nilable(String)) }
       def configuration_overrides=(_configuration_overrides); end
+      # An array of device deploy groups.
+      sig { returns(T.nilable(T.any(String, T::Array[String]))) }
+      def device_deploy_groups; end
+      sig {
+        params(_device_deploy_groups: T.nilable(T.any(String, T::Array[String]))).returns(T.nilable(T.any(String, T::Array[String])))
+       }
+      def device_deploy_groups=(_device_deploy_groups); end
       # A name for the location.
       sig { returns(T.nilable(String)) }
       def display_name; end
@@ -160257,13 +163954,14 @@ module Stripe
       sig { params(_phone: T.nilable(String)).returns(T.nilable(String)) }
       def phone=(_phone); end
       sig {
-        params(address: T.nilable(::Stripe::Terminal::LocationUpdateParams::Address), address_kana: T.nilable(::Stripe::Terminal::LocationUpdateParams::AddressKana), address_kanji: T.nilable(::Stripe::Terminal::LocationUpdateParams::AddressKanji), configuration_overrides: T.nilable(String), display_name: T.nilable(String), display_name_kana: T.nilable(String), display_name_kanji: T.nilable(String), expand: T.nilable(T::Array[String]), metadata: T.nilable(T.any(String, T::Hash[String, String])), phone: T.nilable(String)).void
+        params(address: T.nilable(::Stripe::Terminal::LocationUpdateParams::Address), address_kana: T.nilable(::Stripe::Terminal::LocationUpdateParams::AddressKana), address_kanji: T.nilable(::Stripe::Terminal::LocationUpdateParams::AddressKanji), configuration_overrides: T.nilable(String), device_deploy_groups: T.nilable(T.any(String, T::Array[String])), display_name: T.nilable(String), display_name_kana: T.nilable(String), display_name_kanji: T.nilable(String), expand: T.nilable(T::Array[String]), metadata: T.nilable(T.any(String, T::Hash[String, String])), phone: T.nilable(String)).void
        }
       def initialize(
         address: nil,
         address_kana: nil,
         address_kanji: nil,
         configuration_overrides: nil,
+        device_deploy_groups: nil,
         display_name: nil,
         display_name_kana: nil,
         display_name_kanji: nil,
@@ -160278,6 +163976,11 @@ end
 module Stripe
   module Terminal
     class LocationListParams < ::Stripe::RequestParams
+      # If present, filter locations by DeviceDeployGroup ID.
+      sig { returns(T.nilable(String)) }
+      def device_deploy_group; end
+      sig { params(_device_deploy_group: T.nilable(String)).returns(T.nilable(String)) }
+      def device_deploy_group=(_device_deploy_group); end
       # A cursor for use in pagination. `ending_before` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with `obj_bar`, your subsequent call can include `ending_before=obj_bar` in order to fetch the previous page of the list.
       sig { returns(T.nilable(String)) }
       def ending_before; end
@@ -160299,9 +164002,15 @@ module Stripe
       sig { params(_starting_after: T.nilable(String)).returns(T.nilable(String)) }
       def starting_after=(_starting_after); end
       sig {
-        params(ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), starting_after: T.nilable(String)).void
+        params(device_deploy_group: T.nilable(String), ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), starting_after: T.nilable(String)).void
        }
-      def initialize(ending_before: nil, expand: nil, limit: nil, starting_after: nil); end
+      def initialize(
+        device_deploy_group: nil,
+        ending_before: nil,
+        expand: nil,
+        limit: nil,
+        starting_after: nil
+      ); end
     end
   end
 end
@@ -160626,6 +164335,27 @@ end
 module Stripe
   module Terminal
     class ReaderListParams < ::Stripe::RequestParams
+      class DeploymentDetails < ::Stripe::RequestParams
+        # Filters readers by deployment completion status
+        sig { returns(T::Array[String]) }
+        def completion_statuses; end
+        sig { params(_completion_statuses: T::Array[String]).returns(T::Array[String]) }
+        def completion_statuses=(_completion_statuses); end
+        sig { params(completion_statuses: T::Array[String]).void }
+        def initialize(completion_statuses: nil); end
+      end
+      # Filters readers by deployment details
+      sig { returns(T.nilable(::Stripe::Terminal::ReaderListParams::DeploymentDetails)) }
+      def deployment_details; end
+      sig {
+        params(_deployment_details: T.nilable(::Stripe::Terminal::ReaderListParams::DeploymentDetails)).returns(T.nilable(::Stripe::Terminal::ReaderListParams::DeploymentDetails))
+       }
+      def deployment_details=(_deployment_details); end
+      # Filters readers by device deploy group
+      sig { returns(T.nilable(String)) }
+      def device_deploy_group; end
+      sig { params(_device_deploy_group: T.nilable(String)).returns(T.nilable(String)) }
+      def device_deploy_group=(_device_deploy_group); end
       # Filters readers by device type
       sig { returns(T.nilable(String)) }
       def device_type; end
@@ -160667,9 +164397,11 @@ module Stripe
       sig { params(_status: T.nilable(String)).returns(T.nilable(String)) }
       def status=(_status); end
       sig {
-        params(device_type: T.nilable(String), ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), location: T.nilable(String), serial_number: T.nilable(String), starting_after: T.nilable(String), status: T.nilable(String)).void
+        params(deployment_details: T.nilable(::Stripe::Terminal::ReaderListParams::DeploymentDetails), device_deploy_group: T.nilable(String), device_type: T.nilable(String), ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), location: T.nilable(String), serial_number: T.nilable(String), starting_after: T.nilable(String), status: T.nilable(String)).void
        }
       def initialize(
+        deployment_details: nil,
+        device_deploy_group: nil,
         device_type: nil,
         ending_before: nil,
         expand: nil,
@@ -161499,7 +165231,7 @@ module Stripe
       def expand; end
       sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
       def expand=(_expand); end
-      # The time to advance the test clock. Must be after the test clock's current frozen time. Cannot be more than two intervals in the future from the shortest subscription in this test clock. If there are no subscriptions in this test clock, it cannot be more than two years in the future.
+      # The time to advance the test clock. Must be after the test clock's current frozen time. Cannot be more than two intervals in the future from the shortest subscription in this test clock. If the test clock has no subscriptions, subscription schedules or other objects that bill on a recurring interval, it cannot be more than six years (72 months) in the future.
       sig { returns(Integer) }
       def frozen_time; end
       sig { params(_frozen_time: Integer).returns(Integer) }
@@ -166377,15 +170109,21 @@ module Stripe
           def routing_number; end
           sig { params(_routing_number: T.nilable(String)).returns(T.nilable(String)) }
           def routing_number=(_routing_number); end
+          # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+          sig { returns(T.nilable(String)) }
+          def token; end
+          sig { params(_token: T.nilable(String)).returns(T.nilable(String)) }
+          def token=(_token); end
           sig {
-            params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String)).void
+            params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String), token: T.nilable(String)).void
            }
           def initialize(
             account_holder_type: nil,
             account_number: nil,
             account_type: nil,
             financial_connections_account: nil,
-            routing_number: nil
+            routing_number: nil,
+            token: nil
           ); end
         end
         # Billing information associated with the PaymentMethod that may be used or required by particular types of payment methods.
@@ -172475,6 +176213,62 @@ end
 # typed: true
 module Stripe
   module Terminal
+    class DeployPlanRetrieveParams < ::Stripe::RequestParams
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      sig { params(expand: T.nilable(T::Array[String])).void }
+      def initialize(expand: nil); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceAssetRetrieveParams < ::Stripe::RequestParams
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      sig { params(expand: T.nilable(T::Array[String])).void }
+      def initialize(expand: nil); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceAssetVersionRetrieveParams < ::Stripe::RequestParams
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      sig { params(expand: T.nilable(T::Array[String])).void }
+      def initialize(expand: nil); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
+    class DeviceDeployGroupRetrieveParams < ::Stripe::RequestParams
+      # Specifies which fields in the response should be expanded.
+      sig { returns(T.nilable(T::Array[String])) }
+      def expand; end
+      sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+      def expand=(_expand); end
+      sig { params(expand: T.nilable(T::Array[String])).void }
+      def initialize(expand: nil); end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module Terminal
     class LocationRetrieveParams < ::Stripe::RequestParams
       # Specifies which fields in the response should be expanded.
       sig { returns(T.nilable(T::Array[String])) }
@@ -172923,18 +176717,26 @@ module Stripe
           def routing_number; end
           sig { params(_routing_number: T.nilable(String)).returns(T.nilable(String)) }
           def routing_number=(_routing_number); end
+          # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+          sig { returns(T.nilable(String)) }
+          def token; end
+          sig { params(_token: T.nilable(String)).returns(T.nilable(String)) }
+          def token=(_token); end
           sig {
-            params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String)).void
+            params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), financial_connections_account: T.nilable(String), routing_number: T.nilable(String), token: T.nilable(String)).void
            }
           def initialize(
             account_holder_type: nil,
             account_number: nil,
             account_type: nil,
             financial_connections_account: nil,
-            routing_number: nil
+            routing_number: nil,
+            token: nil
           ); end
         end
+        class Vipps < ::Stripe::RequestParams; end
         class WechatPay < ::Stripe::RequestParams; end
+        class Wero < ::Stripe::RequestParams; end
         class Zip < ::Stripe::RequestParams; end
         # If this is an `acss_debit` PaymentMethod, this hash contains details about the ACSS Debit payment method.
         sig {
@@ -173457,6 +177259,15 @@ module Stripe
           params(_us_bank_account: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::UsBankAccount)).returns(T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::UsBankAccount))
          }
         def us_bank_account=(_us_bank_account); end
+        # If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+        sig {
+          returns(T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Vipps))
+         }
+        def vipps; end
+        sig {
+          params(_vipps: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Vipps)).returns(T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Vipps))
+         }
+        def vipps=(_vipps); end
         # If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
         sig {
           returns(T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::WechatPay))
@@ -173466,6 +177277,15 @@ module Stripe
           params(_wechat_pay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::WechatPay)).returns(T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::WechatPay))
          }
         def wechat_pay=(_wechat_pay); end
+        # If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+        sig {
+          returns(T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Wero))
+         }
+        def wero; end
+        sig {
+          params(_wero: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Wero)).returns(T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Wero))
+         }
+        def wero=(_wero); end
         # If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
         sig {
           returns(T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Zip))
@@ -173476,7 +177296,7 @@ module Stripe
          }
         def zip=(_zip); end
         sig {
-          params(acss_debit: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::AcssDebit), affirm: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Affirm), afterpay_clearpay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::AfterpayClearpay), alipay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Alma), amazon_pay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::AmazonPay), au_becs_debit: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::AuBecsDebit), bacs_debit: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::BacsDebit), bancontact: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Bancontact), billie: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Billie), billing_details: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::BillingDetails), bizum: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Bizum), blik: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Blik), boleto: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Boleto), cashapp: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Cashapp), crypto: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Crypto), customer_balance: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::CustomerBalance), eps: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Eps), fpx: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Fpx), giropay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Giropay), grabpay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Grabpay), ideal: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Ideal), interac_present: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::InteracPresent), kakao_pay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::KakaoPay), klarna: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Klarna), konbini: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Konbini), kr_card: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::KrCard), link: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Link), mb_way: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Mobilepay), multibanco: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Multibanco), naver_pay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::NaverPay), nz_bank_account: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::NzBankAccount), oxxo: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Oxxo), p24: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::P24), pay_by_bank: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::PayByBank), payco: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Payco), paynow: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Paynow), paypal: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Paypal), paypay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Paypay), payto: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Payto), pix: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Pix), promptpay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Promptpay), radar_options: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::RadarOptions), revolut_pay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::RevolutPay), samsung_pay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::SamsungPay), satispay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Satispay), scalapay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Scalapay), sepa_debit: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::SepaDebit), sequra: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Sequra), sofort: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Sofort), sunbit: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Sunbit), swish: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Swish), twint: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Twint), type: String, upi: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Upi), us_bank_account: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::UsBankAccount), wechat_pay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::WechatPay), zip: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Zip)).void
+          params(acss_debit: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::AcssDebit), affirm: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Affirm), afterpay_clearpay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::AfterpayClearpay), alipay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Alma), amazon_pay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::AmazonPay), au_becs_debit: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::AuBecsDebit), bacs_debit: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::BacsDebit), bancontact: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Bancontact), billie: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Billie), billing_details: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::BillingDetails), bizum: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Bizum), blik: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Blik), boleto: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Boleto), cashapp: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Cashapp), crypto: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Crypto), customer_balance: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::CustomerBalance), eps: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Eps), fpx: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Fpx), giropay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Giropay), grabpay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Grabpay), ideal: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Ideal), interac_present: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::InteracPresent), kakao_pay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::KakaoPay), klarna: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Klarna), konbini: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Konbini), kr_card: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::KrCard), link: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Link), mb_way: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Mobilepay), multibanco: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Multibanco), naver_pay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::NaverPay), nz_bank_account: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::NzBankAccount), oxxo: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Oxxo), p24: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::P24), pay_by_bank: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::PayByBank), payco: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Payco), paynow: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Paynow), paypal: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Paypal), paypay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Paypay), payto: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Payto), pix: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Pix), promptpay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Promptpay), radar_options: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::RadarOptions), revolut_pay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::RevolutPay), samsung_pay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::SamsungPay), satispay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Satispay), scalapay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Scalapay), sepa_debit: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::SepaDebit), sequra: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Sequra), sofort: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Sofort), sunbit: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Sunbit), swish: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Swish), twint: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Twint), type: String, upi: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Upi), us_bank_account: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::UsBankAccount), vipps: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Vipps), wechat_pay: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::WechatPay), wero: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Wero), zip: T.nilable(::Stripe::TestHelpers::ConfirmationTokenCreateParams::PaymentMethodData::Zip)).void
          }
         def initialize(
           acss_debit: nil,
@@ -173538,7 +177358,9 @@ module Stripe
           type: nil,
           upi: nil,
           us_bank_account: nil,
+          vipps: nil,
           wechat_pay: nil,
+          wero: nil,
           zip: nil
         ); end
       end
@@ -174318,7 +178140,7 @@ module Stripe
           params(_fuel: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::Fuel)).returns(T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::Fuel))
          }
         def fuel=(_fuel); end
-        # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+        # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
         sig { returns(T.nilable(T::Boolean)) }
         def is_amount_controllable; end
         sig {
@@ -174335,7 +178157,7 @@ module Stripe
         def merchant_currency; end
         sig { params(_merchant_currency: T.nilable(String)).returns(T.nilable(String)) }
         def merchant_currency=(_merchant_currency); end
-        # Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened.
+        # Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened. Provide `merchant_data.state` and `merchant_data.postal_code` only if `merchant_data.country` is `US` or `CA`, or they will be ignored.
         sig {
           returns(T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::MerchantData))
          }
@@ -175324,7 +179146,7 @@ module Stripe
         def increment_amount; end
         sig { params(_increment_amount: Integer).returns(Integer) }
         def increment_amount=(_increment_amount); end
-        # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+        # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
         sig { returns(T.nilable(T::Boolean)) }
         def is_amount_controllable; end
         sig {
@@ -178209,7 +182031,7 @@ module Stripe
         # `customer_mapping.event_payload_key` (default is `stripe_customer_id`) and
         # `value_settings.event_payload_key` (default is `value`). Read more about
         # the
-        # [payload](https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage#payload-key-overrides).
+        # [payload](https://docs.stripe.com/billing/subscriptions/usage-based/meters/configure#meter-configuration-attributes).
         sig { returns(T::Hash[String, String]) }
         def payload; end
         sig { params(_payload: T::Hash[String, String]).returns(T::Hash[String, String]) }
@@ -178297,7 +182119,7 @@ module Stripe
           # `customer_mapping.event_payload_key` (default is `stripe_customer_id`) and
           # `value_settings.event_payload_key` (default is `value`). Read more about
           # the
-          # [payload](https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage#payload-key-overrides).
+          # [payload](https://docs.stripe.com/billing/subscriptions/usage-based/meters/configure#meter-configuration-attributes).
           sig { returns(T::Hash[String, String]) }
           def payload; end
           sig { params(_payload: T::Hash[String, String]).returns(T::Hash[String, String]) }
@@ -178409,16 +182231,20 @@ module Stripe
           sig { params(_feed_type: String).returns(String) }
           def feed_type=(_feed_type); end
           # Additional information about the import in a structured format.
-          sig { returns(T::Hash[String, String]) }
+          sig { returns(T.nilable(T::Hash[String, String])) }
           def metadata; end
-          sig { params(_metadata: T::Hash[String, String]).returns(T::Hash[String, String]) }
+          sig {
+            params(_metadata: T.nilable(T::Hash[String, String])).returns(T.nilable(T::Hash[String, String]))
+           }
           def metadata=(_metadata); end
           # The strategy for handling existing catalog data during import.
           sig { returns(String) }
           def mode; end
           sig { params(_mode: String).returns(String) }
           def mode=(_mode); end
-          sig { params(feed_type: String, metadata: T::Hash[String, String], mode: String).void }
+          sig {
+            params(feed_type: String, metadata: T.nilable(T::Hash[String, String]), mode: String).void
+           }
           def initialize(feed_type: nil, metadata: nil, mode: nil); end
         end
       end
@@ -179225,6 +183051,15 @@ module Stripe
                 sig { params(requested: T::Boolean).void }
                 def initialize(requested: nil); end
               end
+              class WeroPayments < ::Stripe::RequestParams
+                # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                sig { returns(T::Boolean) }
+                def requested; end
+                sig { params(_requested: T::Boolean).returns(T::Boolean) }
+                def requested=(_requested); end
+                sig { params(requested: T::Boolean).void }
+                def initialize(requested: nil); end
+              end
               class ZipPayments < ::Stripe::RequestParams
                 # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                 sig { returns(T::Boolean) }
@@ -179702,6 +183537,15 @@ module Stripe
                 params(_us_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::UsBankTransferPayments)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::UsBankTransferPayments))
                }
               def us_bank_transfer_payments=(_us_bank_transfer_payments); end
+              # Allow the merchant to process Wero payments.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::WeroPayments))
+               }
+              def wero_payments; end
+              sig {
+                params(_wero_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::WeroPayments)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::WeroPayments))
+               }
+              def wero_payments=(_wero_payments); end
               # Allow the merchant to process Zip payments.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::ZipPayments))
@@ -179712,7 +183556,7 @@ module Stripe
                }
               def zip_payments=(_zip_payments); end
               sig {
-                params(ach_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AchDebitPayments), acss_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AcssDebitPayments), affirm_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AffirmPayments), afterpay_clearpay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AfterpayClearpayPayments), alma_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AlmaPayments), amazon_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AmazonPayPayments), au_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AuBecsDebitPayments), bacs_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BacsDebitPayments), bancontact_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BancontactPayments), billie_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BilliePayments), blik_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BlikPayments), blik_recurring_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BlikRecurringPayments), boleto_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BoletoPayments), card_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::CardPayments), cartes_bancaires_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::CartesBancairesPayments), cashapp_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::CashappPayments), eps_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::EpsPayments), fpx_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::FpxPayments), gb_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::GbBankTransferPayments), grabpay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::GrabpayPayments), ideal_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::IdealPayments), jcb_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::JcbPayments), jp_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::JpBankTransferPayments), kakao_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::KakaoPayPayments), klarna_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::KlarnaPayments), konbini_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::KonbiniPayments), kr_card_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::KrCardPayments), link_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::LinkPayments), mb_way_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::MbWayPayments), mobilepay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::MobilepayPayments), multibanco_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::MultibancoPayments), mx_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::MxBankTransferPayments), naver_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::NaverPayPayments), nz_bank_account_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::NzBankAccountBecsDebitPayments), oxxo_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::OxxoPayments), p24_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::P24Payments), pay_by_bank_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PayByBankPayments), payco_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PaycoPayments), paynow_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PaynowPayments), paypay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PaypayPayments), pix_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PixPayments), promptpay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PromptpayPayments), revolut_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::RevolutPayPayments), samsung_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SamsungPayPayments), satispay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SatispayPayments), sepa_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SepaBankTransferPayments), sepa_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SepaDebitPayments), sequra_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SequraPayments), sunbit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SunbitPayments), swish_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SwishPayments), twint_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::TwintPayments), us_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::UsBankTransferPayments), zip_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::ZipPayments)).void
+                params(ach_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AchDebitPayments), acss_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AcssDebitPayments), affirm_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AffirmPayments), afterpay_clearpay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AfterpayClearpayPayments), alma_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AlmaPayments), amazon_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AmazonPayPayments), au_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AuBecsDebitPayments), bacs_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BacsDebitPayments), bancontact_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BancontactPayments), billie_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BilliePayments), blik_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BlikPayments), blik_recurring_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BlikRecurringPayments), boleto_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BoletoPayments), card_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::CardPayments), cartes_bancaires_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::CartesBancairesPayments), cashapp_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::CashappPayments), eps_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::EpsPayments), fpx_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::FpxPayments), gb_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::GbBankTransferPayments), grabpay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::GrabpayPayments), ideal_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::IdealPayments), jcb_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::JcbPayments), jp_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::JpBankTransferPayments), kakao_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::KakaoPayPayments), klarna_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::KlarnaPayments), konbini_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::KonbiniPayments), kr_card_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::KrCardPayments), link_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::LinkPayments), mb_way_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::MbWayPayments), mobilepay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::MobilepayPayments), multibanco_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::MultibancoPayments), mx_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::MxBankTransferPayments), naver_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::NaverPayPayments), nz_bank_account_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::NzBankAccountBecsDebitPayments), oxxo_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::OxxoPayments), p24_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::P24Payments), pay_by_bank_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PayByBankPayments), payco_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PaycoPayments), paynow_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PaynowPayments), paypay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PaypayPayments), pix_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PixPayments), promptpay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PromptpayPayments), revolut_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::RevolutPayPayments), samsung_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SamsungPayPayments), satispay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SatispayPayments), sepa_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SepaBankTransferPayments), sepa_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SepaDebitPayments), sequra_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SequraPayments), sunbit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SunbitPayments), swish_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SwishPayments), twint_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::TwintPayments), us_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::UsBankTransferPayments), wero_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::WeroPayments), zip_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::ZipPayments)).void
                }
               def initialize(
                 ach_debit_payments: nil,
@@ -179767,6 +183611,7 @@ module Stripe
                 swish_payments: nil,
                 twint_payments: nil,
                 us_bank_transfer_payments: nil,
+                wero_payments: nil,
                 zip_payments: nil
               ); end
             end
@@ -180049,9 +183894,9 @@ module Stripe
                 sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
                 def city=(_city); end
                 # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-                sig { returns(String) }
+                sig { returns(T.nilable(String)) }
                 def country; end
-                sig { params(_country: String).returns(String) }
+                sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
                 def country=(_country); end
                 # Address line 1 (e.g., street, PO Box, or company name).
                 sig { returns(T.nilable(String)) }
@@ -180079,7 +183924,7 @@ module Stripe
                 sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
                 def town=(_town); end
                 sig {
-                  params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                  params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                  }
                 def initialize(
                   city: nil,
@@ -180289,6 +184134,15 @@ module Stripe
                   sig { params(requested: T::Boolean).void }
                   def initialize(requested: nil); end
                 end
+                class SepaInstant < ::Stripe::RequestParams
+                  # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                  sig { returns(T::Boolean) }
+                  def requested; end
+                  sig { params(_requested: T::Boolean).returns(T::Boolean) }
+                  def requested=(_requested); end
+                  sig { params(requested: T::Boolean).void }
+                  def initialize(requested: nil); end
+                end
                 class Swift < ::Stripe::RequestParams
                   # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                   sig { returns(T::Boolean) }
@@ -180352,6 +184206,15 @@ module Stripe
                   params(_sepa: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Sepa)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Sepa))
                  }
                 def sepa=(_sepa); end
+                # Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+                sig {
+                  returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::SepaInstant))
+                 }
+                def sepa_instant; end
+                sig {
+                  params(_sepa_instant: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::SepaInstant)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::SepaInstant))
+                 }
+                def sepa_instant=(_sepa_instant); end
                 # Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
                 sig {
                   returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Swift))
@@ -180362,7 +184225,7 @@ module Stripe
                  }
                 def swift=(_swift); end
                 sig {
-                  params(ach: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Ach), fedwire: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Fedwire), fps: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Fps), local: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Local), rtp: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Rtp), sepa: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Sepa), swift: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Swift)).void
+                  params(ach: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Ach), fedwire: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Fedwire), fps: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Fps), local: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Local), rtp: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Rtp), sepa: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Sepa), sepa_instant: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::SepaInstant), swift: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::BankAccounts::Swift)).void
                  }
                 def initialize(
                   ach: nil,
@@ -180371,6 +184234,7 @@ module Stripe
                   local: nil,
                   rtp: nil,
                   sepa: nil,
+                  sepa_instant: nil,
                   swift: nil
                 ); end
               end
@@ -180393,7 +184257,7 @@ module Stripe
                   sig { params(requested: T::Boolean).void }
                   def initialize(requested: nil); end
                 end
-                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
                 sig {
                   returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::StripeBalance::StripeTransfers))
                  }
@@ -180471,7 +184335,7 @@ module Stripe
             params(_merchant: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant))
            }
           def merchant=(_merchant); end
-          # The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+          # The Recipient Configuration allows the Account to receive funds from you.
           sig {
             returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient))
            }
@@ -180597,17 +184461,17 @@ module Stripe
               def initialize(date: nil, ip: nil, user_agent: nil); end
             end
             class PersonsProvided < ::Stripe::RequestParams
-              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def directors; end
               sig { params(_directors: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
               def directors=(_directors); end
-              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def executives; end
               sig { params(_executives: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
               def executives=(_executives); end
-              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def owners; end
               sig { params(_owners: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
@@ -180803,9 +184667,9 @@ module Stripe
               sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
               def city=(_city); end
               # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-              sig { returns(String) }
+              sig { returns(T.nilable(String)) }
               def country; end
-              sig { params(_country: String).returns(String) }
+              sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
               def country=(_country); end
               # Address line 1 (e.g., street, PO Box, or company name).
               sig { returns(T.nilable(String)) }
@@ -180833,7 +184697,7 @@ module Stripe
               sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
               def town=(_town); end
               sig {
-                params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                }
               def initialize(
                 city: nil,
@@ -181229,9 +185093,9 @@ module Stripe
                 sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
                 def city=(_city); end
                 # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-                sig { returns(String) }
+                sig { returns(T.nilable(String)) }
                 def country; end
-                sig { params(_country: String).returns(String) }
+                sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
                 def country=(_country); end
                 # Address line 1 (e.g., street, PO Box, or company name).
                 sig { returns(T.nilable(String)) }
@@ -181259,7 +185123,7 @@ module Stripe
                 sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
                 def town=(_town); end
                 sig {
-                  params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                  params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                  }
                 def initialize(
                   city: nil,
@@ -181278,9 +185142,9 @@ module Stripe
                 sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
                 def city=(_city); end
                 # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-                sig { returns(String) }
+                sig { returns(T.nilable(String)) }
                 def country; end
-                sig { params(_country: String).returns(String) }
+                sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
                 def country=(_country); end
                 # Address line 1 (e.g., street, PO Box, or company name).
                 sig { returns(T.nilable(String)) }
@@ -181308,7 +185172,7 @@ module Stripe
                 sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
                 def town=(_town); end
                 sig {
-                  params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                  params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                  }
                 def initialize(
                   city: nil,
@@ -181344,6 +185208,15 @@ module Stripe
               def initialize(kana: nil, kanji: nil); end
             end
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # Registered name of the business.
+                sig { returns(T.nilable(String)) }
+                def registered_name; end
+                sig { params(_registered_name: T.nilable(String)).returns(T.nilable(String)) }
+                def registered_name=(_registered_name); end
+                sig { params(registered_name: T.nilable(String)).void }
+                def initialize(registered_name: nil); end
+              end
               class Kana < ::Stripe::RequestParams
                 # Registered name of the business.
                 sig { returns(T.nilable(String)) }
@@ -181362,6 +185235,15 @@ module Stripe
                 sig { params(registered_name: T.nilable(String)).void }
                 def initialize(registered_name: nil); end
               end
+              # Chinese name. The registered name can't exceed 32 characters.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Chinese))
+               }
+              def chinese; end
+              sig {
+                params(_chinese: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Chinese))
+               }
+              def chinese=(_chinese); end
               # Kana name.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Kana))
@@ -181381,9 +185263,9 @@ module Stripe
                }
               def kanji=(_kanji); end
               sig {
-                params(kana: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Kanji)).void
+                params(chinese: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Kanji)).void
                }
-              def initialize(kana: nil, kanji: nil); end
+              def initialize(chinese: nil, kana: nil, kanji: nil); end
             end
             # Additional addresses associated with the business.
             sig {
@@ -181513,9 +185395,9 @@ module Stripe
               sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
               def city=(_city); end
               # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-              sig { returns(String) }
+              sig { returns(T.nilable(String)) }
               def country; end
-              sig { params(_country: String).returns(String) }
+              sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
               def country=(_country); end
               # Address line 1 (e.g., street, PO Box, or company name).
               sig { returns(T.nilable(String)) }
@@ -181548,7 +185430,7 @@ module Stripe
               sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
               def town=(_town); end
               sig {
-                params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), purpose: String, state: T.nilable(String), town: T.nilable(String)).void
+                params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), purpose: String, state: T.nilable(String), town: T.nilable(String)).void
                }
               def initialize(
                 city: nil,
@@ -181594,9 +185476,9 @@ module Stripe
               sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
               def city=(_city); end
               # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-              sig { returns(String) }
+              sig { returns(T.nilable(String)) }
               def country; end
-              sig { params(_country: String).returns(String) }
+              sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
               def country=(_country); end
               # Address line 1 (e.g., street, PO Box, or company name).
               sig { returns(T.nilable(String)) }
@@ -181624,7 +185506,7 @@ module Stripe
               sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
               def town=(_town); end
               sig {
-                params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                }
               def initialize(
                 city: nil,
@@ -181886,9 +185768,9 @@ module Stripe
                 sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
                 def city=(_city); end
                 # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-                sig { returns(String) }
+                sig { returns(T.nilable(String)) }
                 def country; end
-                sig { params(_country: String).returns(String) }
+                sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
                 def country=(_country); end
                 # Address line 1 (e.g., street, PO Box, or company name).
                 sig { returns(T.nilable(String)) }
@@ -181916,7 +185798,7 @@ module Stripe
                 sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
                 def town=(_town); end
                 sig {
-                  params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                  params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                  }
                 def initialize(
                   city: nil,
@@ -181935,9 +185817,9 @@ module Stripe
                 sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
                 def city=(_city); end
                 # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-                sig { returns(String) }
+                sig { returns(T.nilable(String)) }
                 def country; end
-                sig { params(_country: String).returns(String) }
+                sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
                 def country=(_country); end
                 # Address line 1 (e.g., street, PO Box, or company name).
                 sig { returns(T.nilable(String)) }
@@ -181965,7 +185847,7 @@ module Stripe
                 sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
                 def town=(_town); end
                 sig {
-                  params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                  params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                  }
                 def initialize(
                   city: nil,
@@ -182001,6 +185883,20 @@ module Stripe
               def initialize(kana: nil, kanji: nil); end
             end
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # The person's first or given name.
+                sig { returns(T.nilable(String)) }
+                def given_name; end
+                sig { params(_given_name: T.nilable(String)).returns(T.nilable(String)) }
+                def given_name=(_given_name); end
+                # The person's last or family name.
+                sig { returns(T.nilable(String)) }
+                def surname; end
+                sig { params(_surname: T.nilable(String)).returns(T.nilable(String)) }
+                def surname=(_surname); end
+                sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
+                def initialize(given_name: nil, surname: nil); end
+              end
               class Kana < ::Stripe::RequestParams
                 # The person's first or given name.
                 sig { returns(T.nilable(String)) }
@@ -182029,6 +185925,15 @@ module Stripe
                 sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
                 def initialize(given_name: nil, surname: nil); end
               end
+              # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Chinese))
+               }
+              def chinese; end
+              sig {
+                params(_chinese: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Chinese))
+               }
+              def chinese=(_chinese); end
               # Persons name in kana script.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Kana))
@@ -182048,9 +185953,9 @@ module Stripe
                }
               def kanji=(_kanji); end
               sig {
-                params(kana: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Kanji)).void
+                params(chinese: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Kanji)).void
                }
-              def initialize(kana: nil, kanji: nil); end
+              def initialize(chinese: nil, kana: nil, kanji: nil); end
             end
             # Additional addresses associated with the individual.
             sig {
@@ -183147,6 +187052,15 @@ module Stripe
                 sig { params(requested: T.nilable(T::Boolean)).void }
                 def initialize(requested: nil); end
               end
+              class WeroPayments < ::Stripe::RequestParams
+                # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                sig { returns(T.nilable(T::Boolean)) }
+                def requested; end
+                sig { params(_requested: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
+                def requested=(_requested); end
+                sig { params(requested: T.nilable(T::Boolean)).void }
+                def initialize(requested: nil); end
+              end
               class ZipPayments < ::Stripe::RequestParams
                 # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                 sig { returns(T.nilable(T::Boolean)) }
@@ -183624,6 +187538,15 @@ module Stripe
                 params(_us_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::UsBankTransferPayments)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::UsBankTransferPayments))
                }
               def us_bank_transfer_payments=(_us_bank_transfer_payments); end
+              # Allow the merchant to process Wero payments.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::WeroPayments))
+               }
+              def wero_payments; end
+              sig {
+                params(_wero_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::WeroPayments)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::WeroPayments))
+               }
+              def wero_payments=(_wero_payments); end
               # Allow the merchant to process Zip payments.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::ZipPayments))
@@ -183634,7 +187557,7 @@ module Stripe
                }
               def zip_payments=(_zip_payments); end
               sig {
-                params(ach_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AchDebitPayments), acss_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AcssDebitPayments), affirm_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AffirmPayments), afterpay_clearpay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AfterpayClearpayPayments), alma_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AlmaPayments), amazon_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AmazonPayPayments), au_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AuBecsDebitPayments), bacs_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BacsDebitPayments), bancontact_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BancontactPayments), billie_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BilliePayments), blik_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BlikPayments), blik_recurring_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BlikRecurringPayments), boleto_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BoletoPayments), card_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::CardPayments), cartes_bancaires_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::CartesBancairesPayments), cashapp_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::CashappPayments), eps_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::EpsPayments), fpx_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::FpxPayments), gb_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::GbBankTransferPayments), grabpay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::GrabpayPayments), ideal_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::IdealPayments), jcb_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::JcbPayments), jp_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::JpBankTransferPayments), kakao_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::KakaoPayPayments), klarna_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::KlarnaPayments), konbini_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::KonbiniPayments), kr_card_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::KrCardPayments), link_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::LinkPayments), mb_way_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::MbWayPayments), mobilepay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::MobilepayPayments), multibanco_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::MultibancoPayments), mx_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::MxBankTransferPayments), naver_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::NaverPayPayments), nz_bank_account_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::NzBankAccountBecsDebitPayments), oxxo_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::OxxoPayments), p24_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::P24Payments), pay_by_bank_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PayByBankPayments), payco_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PaycoPayments), paynow_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PaynowPayments), paypay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PaypayPayments), pix_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PixPayments), promptpay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PromptpayPayments), revolut_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::RevolutPayPayments), samsung_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SamsungPayPayments), satispay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SatispayPayments), sepa_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SepaBankTransferPayments), sepa_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SepaDebitPayments), sequra_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SequraPayments), sunbit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SunbitPayments), swish_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SwishPayments), twint_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::TwintPayments), us_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::UsBankTransferPayments), zip_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::ZipPayments)).void
+                params(ach_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AchDebitPayments), acss_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AcssDebitPayments), affirm_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AffirmPayments), afterpay_clearpay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AfterpayClearpayPayments), alma_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AlmaPayments), amazon_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AmazonPayPayments), au_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AuBecsDebitPayments), bacs_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BacsDebitPayments), bancontact_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BancontactPayments), billie_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BilliePayments), blik_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BlikPayments), blik_recurring_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BlikRecurringPayments), boleto_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BoletoPayments), card_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::CardPayments), cartes_bancaires_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::CartesBancairesPayments), cashapp_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::CashappPayments), eps_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::EpsPayments), fpx_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::FpxPayments), gb_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::GbBankTransferPayments), grabpay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::GrabpayPayments), ideal_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::IdealPayments), jcb_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::JcbPayments), jp_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::JpBankTransferPayments), kakao_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::KakaoPayPayments), klarna_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::KlarnaPayments), konbini_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::KonbiniPayments), kr_card_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::KrCardPayments), link_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::LinkPayments), mb_way_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::MbWayPayments), mobilepay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::MobilepayPayments), multibanco_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::MultibancoPayments), mx_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::MxBankTransferPayments), naver_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::NaverPayPayments), nz_bank_account_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::NzBankAccountBecsDebitPayments), oxxo_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::OxxoPayments), p24_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::P24Payments), pay_by_bank_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PayByBankPayments), payco_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PaycoPayments), paynow_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PaynowPayments), paypay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PaypayPayments), pix_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PixPayments), promptpay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PromptpayPayments), revolut_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::RevolutPayPayments), samsung_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SamsungPayPayments), satispay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SatispayPayments), sepa_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SepaBankTransferPayments), sepa_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SepaDebitPayments), sequra_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SequraPayments), sunbit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SunbitPayments), swish_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SwishPayments), twint_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::TwintPayments), us_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::UsBankTransferPayments), wero_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::WeroPayments), zip_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::ZipPayments)).void
                }
               def initialize(
                 ach_debit_payments: nil,
@@ -183689,6 +187612,7 @@ module Stripe
                 swish_payments: nil,
                 twint_payments: nil,
                 us_bank_transfer_payments: nil,
+                wero_payments: nil,
                 zip_payments: nil
               ); end
             end
@@ -184219,6 +188143,15 @@ module Stripe
                   sig { params(requested: T.nilable(T::Boolean)).void }
                   def initialize(requested: nil); end
                 end
+                class SepaInstant < ::Stripe::RequestParams
+                  # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                  sig { returns(T.nilable(T::Boolean)) }
+                  def requested; end
+                  sig { params(_requested: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
+                  def requested=(_requested); end
+                  sig { params(requested: T.nilable(T::Boolean)).void }
+                  def initialize(requested: nil); end
+                end
                 class Swift < ::Stripe::RequestParams
                   # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                   sig { returns(T.nilable(T::Boolean)) }
@@ -184282,6 +188215,15 @@ module Stripe
                   params(_sepa: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Sepa)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Sepa))
                  }
                 def sepa=(_sepa); end
+                # Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+                sig {
+                  returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::SepaInstant))
+                 }
+                def sepa_instant; end
+                sig {
+                  params(_sepa_instant: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::SepaInstant)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::SepaInstant))
+                 }
+                def sepa_instant=(_sepa_instant); end
                 # Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
                 sig {
                   returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Swift))
@@ -184292,7 +188234,7 @@ module Stripe
                  }
                 def swift=(_swift); end
                 sig {
-                  params(ach: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Ach), fedwire: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Fedwire), fps: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Fps), local: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Local), rtp: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Rtp), sepa: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Sepa), swift: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Swift)).void
+                  params(ach: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Ach), fedwire: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Fedwire), fps: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Fps), local: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Local), rtp: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Rtp), sepa: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Sepa), sepa_instant: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::SepaInstant), swift: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::BankAccounts::Swift)).void
                  }
                 def initialize(
                   ach: nil,
@@ -184301,6 +188243,7 @@ module Stripe
                   local: nil,
                   rtp: nil,
                   sepa: nil,
+                  sepa_instant: nil,
                   swift: nil
                 ); end
               end
@@ -184323,7 +188266,7 @@ module Stripe
                   sig { params(requested: T.nilable(T::Boolean)).void }
                   def initialize(requested: nil); end
                 end
-                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
                 sig {
                   returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::StripeBalance::StripeTransfers))
                  }
@@ -184406,7 +188349,7 @@ module Stripe
             params(_merchant: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant))
            }
           def merchant=(_merchant); end
-          # The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+          # The Recipient Configuration allows the Account to receive funds from you.
           sig {
             returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient))
            }
@@ -184545,17 +188488,17 @@ module Stripe
               def initialize(date: nil, ip: nil, user_agent: nil); end
             end
             class PersonsProvided < ::Stripe::RequestParams
-              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def directors; end
               sig { params(_directors: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
               def directors=(_directors); end
-              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def executives; end
               sig { params(_executives: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
               def executives=(_executives); end
-              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def owners; end
               sig { params(_owners: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
@@ -184641,6 +188584,27 @@ module Stripe
                  }
                 def initialize(date: nil, ip: nil, user_agent: nil); end
               end
+              class CryptoTransfersZerohashRecipient < ::Stripe::RequestParams
+                # The time when the Account's representative accepted the terms of service. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+                sig { returns(T.nilable(String)) }
+                def date; end
+                sig { params(_date: T.nilable(String)).returns(T.nilable(String)) }
+                def date=(_date); end
+                # The IP address from which the Account's representative accepted the terms of service.
+                sig { returns(T.nilable(String)) }
+                def ip; end
+                sig { params(_ip: T.nilable(String)).returns(T.nilable(String)) }
+                def ip=(_ip); end
+                # The user agent of the browser from which the Account's representative accepted the terms of service.
+                sig { returns(T.nilable(String)) }
+                def user_agent; end
+                sig { params(_user_agent: T.nilable(String)).returns(T.nilable(String)) }
+                def user_agent=(_user_agent); end
+                sig {
+                  params(date: T.nilable(String), ip: T.nilable(String), user_agent: T.nilable(String)).void
+                 }
+                def initialize(date: nil, ip: nil, user_agent: nil); end
+              end
               class MoneyManager < ::Stripe::RequestParams
                 # The time when the Account's representative accepted the terms of service. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
                 sig { returns(T.nilable(String)) }
@@ -184680,6 +188644,15 @@ module Stripe
                 params(_crypto_money_manager: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::CryptoMoneyManager)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::CryptoMoneyManager))
                }
               def crypto_money_manager=(_crypto_money_manager); end
+              # Details on the Account's acceptance of ZeroHash recipient-specific terms of service.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::CryptoTransfersZerohashRecipient))
+               }
+              def crypto_transfers_zerohash_recipient; end
+              sig {
+                params(_crypto_transfers_zerohash_recipient: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::CryptoTransfersZerohashRecipient)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::CryptoTransfersZerohashRecipient))
+               }
+              def crypto_transfers_zerohash_recipient=(_crypto_transfers_zerohash_recipient); end
               # Details on the Account's acceptance of Treasury-specific terms of service.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::MoneyManager))
@@ -184690,9 +188663,14 @@ module Stripe
                }
               def money_manager=(_money_manager); end
               sig {
-                params(account: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::Account), crypto_money_manager: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::CryptoMoneyManager), money_manager: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::MoneyManager)).void
+                params(account: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::Account), crypto_money_manager: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::CryptoMoneyManager), crypto_transfers_zerohash_recipient: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::CryptoTransfersZerohashRecipient), money_manager: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::MoneyManager)).void
                }
-              def initialize(account: nil, crypto_money_manager: nil, money_manager: nil); end
+              def initialize(
+                account: nil,
+                crypto_money_manager: nil,
+                crypto_transfers_zerohash_recipient: nil,
+                money_manager: nil
+              ); end
             end
             # This hash is used to attest that the directors information provided to Stripe is both current and correct.
             sig {
@@ -185354,6 +189332,15 @@ module Stripe
               def initialize(kana: nil, kanji: nil); end
             end
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # Registered name of the business.
+                sig { returns(T.nilable(String)) }
+                def registered_name; end
+                sig { params(_registered_name: T.nilable(String)).returns(T.nilable(String)) }
+                def registered_name=(_registered_name); end
+                sig { params(registered_name: T.nilable(String)).void }
+                def initialize(registered_name: nil); end
+              end
               class Kana < ::Stripe::RequestParams
                 # Registered name of the business.
                 sig { returns(T.nilable(String)) }
@@ -185372,6 +189359,15 @@ module Stripe
                 sig { params(registered_name: T.nilable(String)).void }
                 def initialize(registered_name: nil); end
               end
+              # Chinese name. The registered name can't exceed 32 characters.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Chinese))
+               }
+              def chinese; end
+              sig {
+                params(_chinese: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Chinese))
+               }
+              def chinese=(_chinese); end
               # Kana name.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Kana))
@@ -185391,9 +189387,9 @@ module Stripe
                }
               def kanji=(_kanji); end
               sig {
-                params(kana: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Kanji)).void
+                params(chinese: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Kanji)).void
                }
-              def initialize(kana: nil, kanji: nil); end
+              def initialize(chinese: nil, kana: nil, kanji: nil); end
             end
             # Additional addresses associated with the business.
             sig {
@@ -186011,6 +190007,20 @@ module Stripe
               def initialize(kana: nil, kanji: nil); end
             end
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # The person's first or given name.
+                sig { returns(T.nilable(String)) }
+                def given_name; end
+                sig { params(_given_name: T.nilable(String)).returns(T.nilable(String)) }
+                def given_name=(_given_name); end
+                # The person's last or family name.
+                sig { returns(T.nilable(String)) }
+                def surname; end
+                sig { params(_surname: T.nilable(String)).returns(T.nilable(String)) }
+                def surname=(_surname); end
+                sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
+                def initialize(given_name: nil, surname: nil); end
+              end
               class Kana < ::Stripe::RequestParams
                 # The person's first or given name.
                 sig { returns(T.nilable(String)) }
@@ -186039,6 +190049,15 @@ module Stripe
                 sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
                 def initialize(given_name: nil, surname: nil); end
               end
+              # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Chinese))
+               }
+              def chinese; end
+              sig {
+                params(_chinese: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Chinese))
+               }
+              def chinese=(_chinese); end
               # Persons name in kana script.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Kana))
@@ -186058,9 +190077,9 @@ module Stripe
                }
               def kanji=(_kanji); end
               sig {
-                params(kana: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Kanji)).void
+                params(chinese: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Kanji)).void
                }
-              def initialize(kana: nil, kanji: nil); end
+              def initialize(chinese: nil, kana: nil, kanji: nil); end
             end
             # Additional addresses associated with the individual.
             sig {
@@ -186145,7 +190164,10 @@ module Stripe
               params(_nationalities: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String]))
              }
             def nationalities=(_nationalities); end
-            # The individual's phone number.
+            # The individual's phone number. You can include a country calling code prefixed with `+`,
+            # for example `+12025550123`, or omit it, for example `2025550123`. Spaces, hyphens, periods,
+            # and parentheses are optional and accepted. Numbers beginning with `+` are checked against
+            # the numbering rules for their country calling code, including valid prefixes and number lengths.
             sig { returns(T.nilable(String)) }
             def phone; end
             sig { params(_phone: T.nilable(String)).returns(T.nilable(String)) }
@@ -186385,6 +190407,52 @@ end
 module Stripe
   module V2
     module Core
+      class AccountRejectParams < ::Stripe::RequestParams
+        # Additional fields to include in the response.
+        sig { returns(T.nilable(T::Array[String])) }
+        def include; end
+        sig { params(_include: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+        def include=(_include); end
+        # Operations that remain unaffected by the rejection. Repeated requests replace the previous set; omitting this field clears any preserved operations.
+        sig { returns(T.nilable(T::Array[String])) }
+        def preserve_operations; end
+        sig {
+          params(_preserve_operations: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String]))
+         }
+        def preserve_operations=(_preserve_operations); end
+        # The reason for rejecting the Account. Repeated requests replace the previously recorded reason.
+        sig { returns(String) }
+        def reason; end
+        sig { params(_reason: String).returns(String) }
+        def reason=(_reason); end
+        sig {
+          params(include: T.nilable(T::Array[String]), preserve_operations: T.nilable(T::Array[String]), reason: String).void
+         }
+        def initialize(include: nil, preserve_operations: nil, reason: nil); end
+      end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    module Core
+      class AccountUnrejectParams < ::Stripe::RequestParams
+        # Additional fields to include in the response.
+        sig { returns(T.nilable(T::Array[String])) }
+        def include; end
+        sig { params(_include: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+        def include=(_include); end
+        sig { params(include: T.nilable(T::Array[String])).void }
+        def initialize(include: nil); end
+      end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    module Core
       module Accounts
         class PersonListParams < ::Stripe::RequestParams
           # The maximum number of items returned by the list request.
@@ -186412,9 +190480,9 @@ module Stripe
             sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
             def city=(_city); end
             # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-            sig { returns(String) }
+            sig { returns(T.nilable(String)) }
             def country; end
-            sig { params(_country: String).returns(String) }
+            sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
             def country=(_country); end
             # Address line 1 (e.g., street, PO Box, or company name).
             sig { returns(T.nilable(String)) }
@@ -186447,7 +190515,7 @@ module Stripe
             sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
             def town=(_town); end
             sig {
-              params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), purpose: String, state: T.nilable(String), town: T.nilable(String)).void
+              params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), purpose: String, state: T.nilable(String), town: T.nilable(String)).void
              }
             def initialize(
               city: nil,
@@ -186527,9 +190595,9 @@ module Stripe
             sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
             def city=(_city); end
             # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-            sig { returns(String) }
+            sig { returns(T.nilable(String)) }
             def country; end
-            sig { params(_country: String).returns(String) }
+            sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
             def country=(_country); end
             # Address line 1 (e.g., street, PO Box, or company name).
             sig { returns(T.nilable(String)) }
@@ -186557,7 +190625,7 @@ module Stripe
             sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
             def town=(_town); end
             sig {
-              params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+              params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
              }
             def initialize(
               city: nil,
@@ -186835,9 +190903,9 @@ module Stripe
               sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
               def city=(_city); end
               # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-              sig { returns(String) }
+              sig { returns(T.nilable(String)) }
               def country; end
-              sig { params(_country: String).returns(String) }
+              sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
               def country=(_country); end
               # Address line 1 (e.g., street, PO Box, or company name).
               sig { returns(T.nilable(String)) }
@@ -186865,7 +190933,7 @@ module Stripe
               sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
               def town=(_town); end
               sig {
-                params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                }
               def initialize(
                 city: nil,
@@ -186884,9 +190952,9 @@ module Stripe
               sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
               def city=(_city); end
               # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-              sig { returns(String) }
+              sig { returns(T.nilable(String)) }
               def country; end
-              sig { params(_country: String).returns(String) }
+              sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
               def country=(_country); end
               # Address line 1 (e.g., street, PO Box, or company name).
               sig { returns(T.nilable(String)) }
@@ -186914,7 +190982,7 @@ module Stripe
               sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
               def town=(_town); end
               sig {
-                params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                }
               def initialize(
                 city: nil,
@@ -186950,6 +191018,20 @@ module Stripe
             def initialize(kana: nil, kanji: nil); end
           end
           class ScriptNames < ::Stripe::RequestParams
+            class Chinese < ::Stripe::RequestParams
+              # The person's first or given name.
+              sig { returns(T.nilable(String)) }
+              def given_name; end
+              sig { params(_given_name: T.nilable(String)).returns(T.nilable(String)) }
+              def given_name=(_given_name); end
+              # The person's last or family name.
+              sig { returns(T.nilable(String)) }
+              def surname; end
+              sig { params(_surname: T.nilable(String)).returns(T.nilable(String)) }
+              def surname=(_surname); end
+              sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
+              def initialize(given_name: nil, surname: nil); end
+            end
             class Kana < ::Stripe::RequestParams
               # The person's first or given name.
               sig { returns(T.nilable(String)) }
@@ -186978,6 +191060,15 @@ module Stripe
               sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
               def initialize(given_name: nil, surname: nil); end
             end
+            # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+            sig {
+              returns(T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Chinese))
+             }
+            def chinese; end
+            sig {
+              params(_chinese: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Chinese))
+             }
+            def chinese=(_chinese); end
             # Persons name in kana script.
             sig {
               returns(T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Kana))
@@ -186997,9 +191088,9 @@ module Stripe
              }
             def kanji=(_kanji); end
             sig {
-              params(kana: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Kanji)).void
+              params(chinese: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Kanji)).void
              }
-            def initialize(kana: nil, kanji: nil); end
+            def initialize(chinese: nil, kana: nil, kanji: nil); end
           end
           # Additional addresses associated with the person.
           sig {
@@ -187737,6 +191828,20 @@ module Stripe
             def initialize(kana: nil, kanji: nil); end
           end
           class ScriptNames < ::Stripe::RequestParams
+            class Chinese < ::Stripe::RequestParams
+              # The person's first or given name.
+              sig { returns(T.nilable(String)) }
+              def given_name; end
+              sig { params(_given_name: T.nilable(String)).returns(T.nilable(String)) }
+              def given_name=(_given_name); end
+              # The person's last or family name.
+              sig { returns(T.nilable(String)) }
+              def surname; end
+              sig { params(_surname: T.nilable(String)).returns(T.nilable(String)) }
+              def surname=(_surname); end
+              sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
+              def initialize(given_name: nil, surname: nil); end
+            end
             class Kana < ::Stripe::RequestParams
               # The person's first or given name.
               sig { returns(T.nilable(String)) }
@@ -187765,6 +191870,15 @@ module Stripe
               sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
               def initialize(given_name: nil, surname: nil); end
             end
+            # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+            sig {
+              returns(T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Chinese))
+             }
+            def chinese; end
+            sig {
+              params(_chinese: T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Chinese))
+             }
+            def chinese=(_chinese); end
             # Persons name in kana script.
             sig {
               returns(T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Kana))
@@ -187784,9 +191898,9 @@ module Stripe
              }
             def kanji=(_kanji); end
             sig {
-              params(kana: T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Kanji)).void
+              params(chinese: T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Kanji)).void
              }
-            def initialize(kana: nil, kanji: nil); end
+            def initialize(chinese: nil, kana: nil, kanji: nil); end
           end
           # Additional addresses associated with the person.
           sig {
@@ -188494,6 +192608,20 @@ module Stripe
             def initialize(kana: nil, kanji: nil); end
           end
           class ScriptNames < ::Stripe::RequestParams
+            class Chinese < ::Stripe::RequestParams
+              # The person's first or given name.
+              sig { returns(T.nilable(String)) }
+              def given_name; end
+              sig { params(_given_name: T.nilable(String)).returns(T.nilable(String)) }
+              def given_name=(_given_name); end
+              # The person's last or family name.
+              sig { returns(T.nilable(String)) }
+              def surname; end
+              sig { params(_surname: T.nilable(String)).returns(T.nilable(String)) }
+              def surname=(_surname); end
+              sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
+              def initialize(given_name: nil, surname: nil); end
+            end
             class Kana < ::Stripe::RequestParams
               # The person's first or given name.
               sig { returns(T.nilable(String)) }
@@ -188522,6 +192650,15 @@ module Stripe
               sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
               def initialize(given_name: nil, surname: nil); end
             end
+            # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+            sig {
+              returns(T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Chinese))
+             }
+            def chinese; end
+            sig {
+              params(_chinese: T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Chinese))
+             }
+            def chinese=(_chinese); end
             # Persons name in kana script.
             sig {
               returns(T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Kana))
@@ -188541,9 +192678,9 @@ module Stripe
              }
             def kanji=(_kanji); end
             sig {
-              params(kana: T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Kanji)).void
+              params(chinese: T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Kanji)).void
              }
-            def initialize(kana: nil, kanji: nil); end
+            def initialize(chinese: nil, kana: nil, kanji: nil); end
           end
           # Additional addresses associated with the person.
           sig {
@@ -188904,17 +193041,17 @@ module Stripe
               def initialize(attested: nil); end
             end
             class PersonsProvided < ::Stripe::RequestParams
-              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def directors; end
               sig { params(_directors: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
               def directors=(_directors); end
-              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def executives; end
               sig { params(_executives: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
               def executives=(_executives); end
-              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def owners; end
               sig { params(_owners: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
@@ -189631,6 +193768,15 @@ module Stripe
               def initialize(kana: nil, kanji: nil); end
             end
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # Registered name of the business.
+                sig { returns(T.nilable(String)) }
+                def registered_name; end
+                sig { params(_registered_name: T.nilable(String)).returns(T.nilable(String)) }
+                def registered_name=(_registered_name); end
+                sig { params(registered_name: T.nilable(String)).void }
+                def initialize(registered_name: nil); end
+              end
               class Kana < ::Stripe::RequestParams
                 # Registered name of the business.
                 sig { returns(T.nilable(String)) }
@@ -189649,6 +193795,15 @@ module Stripe
                 sig { params(registered_name: T.nilable(String)).void }
                 def initialize(registered_name: nil); end
               end
+              # Chinese name. The registered name can't exceed 32 characters.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Chinese))
+               }
+              def chinese; end
+              sig {
+                params(_chinese: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Chinese))
+               }
+              def chinese=(_chinese); end
               # Kana name.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Kana))
@@ -189668,9 +193823,9 @@ module Stripe
                }
               def kanji=(_kanji); end
               sig {
-                params(kana: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Kanji)).void
+                params(chinese: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Kanji)).void
                }
-              def initialize(kana: nil, kanji: nil); end
+              def initialize(chinese: nil, kana: nil, kanji: nil); end
             end
             # Additional addresses associated with the business.
             sig {
@@ -190288,6 +194443,20 @@ module Stripe
               def initialize(kana: nil, kanji: nil); end
             end
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # The person's first or given name.
+                sig { returns(T.nilable(String)) }
+                def given_name; end
+                sig { params(_given_name: T.nilable(String)).returns(T.nilable(String)) }
+                def given_name=(_given_name); end
+                # The person's last or family name.
+                sig { returns(T.nilable(String)) }
+                def surname; end
+                sig { params(_surname: T.nilable(String)).returns(T.nilable(String)) }
+                def surname=(_surname); end
+                sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
+                def initialize(given_name: nil, surname: nil); end
+              end
               class Kana < ::Stripe::RequestParams
                 # The person's first or given name.
                 sig { returns(T.nilable(String)) }
@@ -190316,6 +194485,15 @@ module Stripe
                 sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
                 def initialize(given_name: nil, surname: nil); end
               end
+              # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Chinese))
+               }
+              def chinese; end
+              sig {
+                params(_chinese: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Chinese))
+               }
+              def chinese=(_chinese); end
               # Persons name in kana script.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Kana))
@@ -190335,9 +194513,9 @@ module Stripe
                }
               def kanji=(_kanji); end
               sig {
-                params(kana: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Kanji)).void
+                params(chinese: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Kanji)).void
                }
-              def initialize(kana: nil, kanji: nil); end
+              def initialize(chinese: nil, kana: nil, kanji: nil); end
             end
             # Additional addresses associated with the individual.
             sig {
@@ -190422,7 +194600,10 @@ module Stripe
               params(_nationalities: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String]))
              }
             def nationalities=(_nationalities); end
-            # The individual's phone number.
+            # The individual's phone number. You can include a country calling code prefixed with `+`,
+            # for example `+12025550123`, or omit it, for example `2025550123`. Spaces, hyphens, periods,
+            # and parentheses are optional and accepted. Numbers beginning with `+` are checked against
+            # the numbering rules for their country calling code, including valid prefixes and number lengths.
             sig { returns(T.nilable(String)) }
             def phone; end
             sig { params(_phone: T.nilable(String)).returns(T.nilable(String)) }
@@ -190948,6 +195129,13 @@ module Stripe
         def snapshot_api_version; end
         sig { params(_snapshot_api_version: T.nilable(String)).returns(T.nilable(String)) }
         def snapshot_api_version=(_snapshot_api_version); end
+        # The initial status of the destination. Defaults to `enabled`. A destination created as
+        # `disabled` receives no delivery attempts until it is enabled. After creation, use the enable
+        # and disable actions to change the status.
+        sig { returns(T.nilable(String)) }
+        def status; end
+        sig { params(_status: T.nilable(String)).returns(T.nilable(String)) }
+        def status=(_status); end
         # The delivery transport. Chosen when the destination is created and cannot be changed by update.
         sig { returns(String) }
         def type; end
@@ -190963,7 +195151,7 @@ module Stripe
          }
         def webhook_endpoint=(_webhook_endpoint); end
         sig {
-          params(amazon_eventbridge: T.nilable(::Stripe::V2::Core::EventDestinationCreateParams::AmazonEventbridge), azure_event_grid: T.nilable(::Stripe::V2::Core::EventDestinationCreateParams::AzureEventGrid), description: T.nilable(String), enabled_events: T::Array[String], event_payload: String, events_from: T.nilable(T::Array[String]), include: T.nilable(T::Array[String]), metadata: T.nilable(T::Hash[String, String]), name: String, snapshot_api_version: T.nilable(String), type: String, webhook_endpoint: T.nilable(::Stripe::V2::Core::EventDestinationCreateParams::WebhookEndpoint)).void
+          params(amazon_eventbridge: T.nilable(::Stripe::V2::Core::EventDestinationCreateParams::AmazonEventbridge), azure_event_grid: T.nilable(::Stripe::V2::Core::EventDestinationCreateParams::AzureEventGrid), description: T.nilable(String), enabled_events: T::Array[String], event_payload: String, events_from: T.nilable(T::Array[String]), include: T.nilable(T::Array[String]), metadata: T.nilable(T::Hash[String, String]), name: String, snapshot_api_version: T.nilable(String), status: T.nilable(String), type: String, webhook_endpoint: T.nilable(::Stripe::V2::Core::EventDestinationCreateParams::WebhookEndpoint)).void
          }
         def initialize(
           amazon_eventbridge: nil,
@@ -190976,6 +195164,7 @@ module Stripe
           metadata: nil,
           name: nil,
           snapshot_api_version: nil,
+          status: nil,
           type: nil,
           webhook_endpoint: nil
         ); end
@@ -191547,7 +195736,7 @@ module Stripe
         def financial_account; end
         sig { params(_financial_account: String).returns(String) }
         def financial_account=(_financial_account); end
-        # The type of FinancialAddress to create. Must agree with which branch of financial_address_type_properties is set.
+        # The type of FinancialAddress to create: bank_account or crypto_wallet. Must agree with which branch of financial_address_type_properties is set. Cash FinancialAddresses are managed by FundingIntents and cannot be created through this endpoint.
         sig { returns(String) }
         def type; end
         sig { params(_type: String).returns(String) }
@@ -191676,6 +195865,13 @@ module Stripe
           params(_from: ::Stripe::V2::MoneyManagement::InboundTransferCreateParams::From).returns(::Stripe::V2::MoneyManagement::InboundTransferCreateParams::From)
          }
         def from=(_from); end
+        # Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+        sig { returns(T.nilable(T::Hash[String, String])) }
+        def metadata; end
+        sig {
+          params(_metadata: T.nilable(T::Hash[String, String])).returns(T.nilable(T::Hash[String, String]))
+         }
+        def metadata=(_metadata); end
         # The FinancialAccount and currency to credit with the transferred funds.
         sig { returns(::Stripe::V2::MoneyManagement::InboundTransferCreateParams::To) }
         def to; end
@@ -191684,9 +195880,9 @@ module Stripe
          }
         def to=(_to); end
         sig {
-          params(amount: ::Stripe::V2::Amount, description: T.nilable(String), from: ::Stripe::V2::MoneyManagement::InboundTransferCreateParams::From, to: ::Stripe::V2::MoneyManagement::InboundTransferCreateParams::To).void
+          params(amount: ::Stripe::V2::Amount, description: T.nilable(String), from: ::Stripe::V2::MoneyManagement::InboundTransferCreateParams::From, metadata: T.nilable(T::Hash[String, String]), to: ::Stripe::V2::MoneyManagement::InboundTransferCreateParams::To).void
          }
-        def initialize(amount: nil, description: nil, from: nil, to: nil); end
+        def initialize(amount: nil, description: nil, from: nil, metadata: nil, to: nil); end
       end
     end
   end
@@ -191865,11 +196061,11 @@ module Stripe
             def initialize(bank_account: nil); end
           end
           # Describes the currency to send to the recipient.
-          # If included, this currency must match a currency supported by the destination.
+          # If included, this currency must match a currency supported by the payout method.
           # Can be omitted in the following cases:
-          # - destination only supports one currency
-          # - destination supports multiple currencies and one matches `from.currency`
-          # - destination supports multiple currencies and one matches `amount.currency`
+          # - payout method only supports one currency
+          # - payout method supports multiple currencies and one matches `from.currency`
+          # - payout method supports multiple currencies and one matches `amount.currency`
           # When both `from.currency` and `amount.currency` are supported, Stripe selects `from.currency` to minimize currency conversion.
           sig { returns(T.nilable(String)) }
           def currency; end
@@ -191909,7 +196105,7 @@ module Stripe
         def amount; end
         sig { params(_amount: ::Stripe::V2::Amount).returns(::Stripe::V2::Amount) }
         def amount=(_amount); end
-        # An arbitrary string attached to the OutboundPayment. Often useful for displaying to users.
+        # An arbitrary string attached to the OutboundPayment. Often useful for displaying to users. The description can not be longer than 100 characters and can only contain basic Latin characters and spaces. The following special characters are not allowed: <>\'"* .
         sig { returns(T.nilable(String)) }
         def description; end
         sig { params(_description: T.nilable(String)).returns(T.nilable(String)) }
@@ -191942,7 +196138,7 @@ module Stripe
         def recipient_verification; end
         sig { params(_recipient_verification: T.nilable(String)).returns(T.nilable(String)) }
         def recipient_verification=(_recipient_verification); end
-        # The description that appears on the receiving end for an OutboundPayment (for example, on a bank statement). Must be between 3 and 22 characters long for most destinations (500 for FinancialAccount destinations), and not contain profanity.
+        # The description that appears on the receiving end for an OutboundPayment (for example, on a bank statement). Must be between 3 and 22 characters long for most payout methods (500 for FinancialAccount payout methods), and not contain profanity.
         sig { returns(T.nilable(String)) }
         def statement_descriptor; end
         sig { params(_statement_descriptor: T.nilable(String)).returns(T.nilable(String)) }
@@ -192015,7 +196211,7 @@ module Stripe
             def account_number; end
             sig { params(_account_number: String).returns(String) }
             def account_number=(_account_number); end
-            # Closed Enum. The type of the bank account (checking or savings).
+            # Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
             sig { returns(T.nilable(String)) }
             def bank_account_type; end
             sig { params(_bank_account_type: T.nilable(String)).returns(T.nilable(String)) }
@@ -192058,6 +196254,32 @@ module Stripe
               swift_code: nil
             ); end
           end
+          class Card < ::Stripe::RequestParams
+            # The currency of the card.
+            sig { returns(String) }
+            def currency; end
+            sig { params(_currency: String).returns(String) }
+            def currency=(_currency); end
+            # The expiration month of the card.
+            sig { returns(String) }
+            def exp_month; end
+            sig { params(_exp_month: String).returns(String) }
+            def exp_month=(_exp_month); end
+            # The expiration year of the card.
+            sig { returns(String) }
+            def exp_year; end
+            sig { params(_exp_year: String).returns(String) }
+            def exp_year=(_exp_year); end
+            # The card number.
+            sig { returns(String) }
+            def number; end
+            sig { params(_number: String).returns(String) }
+            def number=(_number); end
+            sig {
+              params(currency: String, exp_month: String, exp_year: String, number: String).void
+             }
+            def initialize(currency: nil, exp_month: nil, exp_year: nil, number: nil); end
+          end
           # The type specific details of the bank account payout method.
           sig {
             returns(T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::BankAccount))
@@ -192067,15 +196289,24 @@ module Stripe
             params(_bank_account: T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::BankAccount)).returns(T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::BankAccount))
            }
           def bank_account=(_bank_account); end
+          # The type specific details of the card payout method.
+          sig {
+            returns(T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::Card))
+           }
+          def card; end
+          sig {
+            params(_card: T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::Card)).returns(T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::Card))
+           }
+          def card=(_card); end
           # Open Enum. The type of payout method to be created.
           sig { returns(String) }
           def type; end
           sig { params(_type: String).returns(String) }
           def type=(_type); end
           sig {
-            params(bank_account: T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::BankAccount), type: String).void
+            params(bank_account: T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::BankAccount), card: T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::Card), type: String).void
            }
-          def initialize(bank_account: nil, type: nil); end
+          def initialize(bank_account: nil, card: nil, type: nil); end
         end
         # If provided, the existing payout method resource to link to this setup intent.
         # Any payout_method_data provided is used to update information on this linked payout method resource.
@@ -192127,7 +196358,7 @@ module Stripe
             def account_number; end
             sig { params(_account_number: String).returns(String) }
             def account_number=(_account_number); end
-            # Closed Enum. The type of the bank account (checking or savings).
+            # Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
             sig { returns(T.nilable(String)) }
             def bank_account_type; end
             sig { params(_bank_account_type: T.nilable(String)).returns(T.nilable(String)) }
@@ -192170,6 +196401,32 @@ module Stripe
               swift_code: nil
             ); end
           end
+          class Card < ::Stripe::RequestParams
+            # The currency of the card.
+            sig { returns(T.nilable(String)) }
+            def currency; end
+            sig { params(_currency: T.nilable(String)).returns(T.nilable(String)) }
+            def currency=(_currency); end
+            # The expiration month of the card.
+            sig { returns(T.nilable(String)) }
+            def exp_month; end
+            sig { params(_exp_month: T.nilable(String)).returns(T.nilable(String)) }
+            def exp_month=(_exp_month); end
+            # The expiration year of the card.
+            sig { returns(T.nilable(String)) }
+            def exp_year; end
+            sig { params(_exp_year: T.nilable(String)).returns(T.nilable(String)) }
+            def exp_year=(_exp_year); end
+            # The card number. This can only be passed when creating a new credential on an outbound setup intent in the requires_payout_method state.
+            sig { returns(T.nilable(String)) }
+            def number; end
+            sig { params(_number: T.nilable(String)).returns(T.nilable(String)) }
+            def number=(_number); end
+            sig {
+              params(currency: T.nilable(String), exp_month: T.nilable(String), exp_year: T.nilable(String), number: T.nilable(String)).void
+             }
+            def initialize(currency: nil, exp_month: nil, exp_year: nil, number: nil); end
+          end
           # The type specific details of the bank account payout method.
           sig {
             returns(T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentUpdateParams::PayoutMethodData::BankAccount))
@@ -192179,15 +196436,24 @@ module Stripe
             params(_bank_account: T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentUpdateParams::PayoutMethodData::BankAccount)).returns(T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentUpdateParams::PayoutMethodData::BankAccount))
            }
           def bank_account=(_bank_account); end
+          # The type specific details of the card payout method.
+          sig {
+            returns(T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentUpdateParams::PayoutMethodData::Card))
+           }
+          def card; end
+          sig {
+            params(_card: T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentUpdateParams::PayoutMethodData::Card)).returns(T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentUpdateParams::PayoutMethodData::Card))
+           }
+          def card=(_card); end
           # Open Enum. The type of payout method to be created/updated.
           sig { returns(String) }
           def type; end
           sig { params(_type: String).returns(String) }
           def type=(_type); end
           sig {
-            params(bank_account: T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentUpdateParams::PayoutMethodData::BankAccount), type: String).void
+            params(bank_account: T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentUpdateParams::PayoutMethodData::BankAccount), card: T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentUpdateParams::PayoutMethodData::Card), type: String).void
            }
-          def initialize(bank_account: nil, type: nil); end
+          def initialize(bank_account: nil, card: nil, type: nil); end
         end
         # If provided, the existing payout method resource to link to this outbound setup intent.
         sig { returns(T.nilable(String)) }
@@ -193066,6 +197332,750 @@ module Stripe
   module V2
     module MoneyManagement
       class TransactionEntryRetrieveParams < ::Stripe::RequestParams; end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    module Signals
+      class AccountActivityCreateParams < ::Stripe::RequestParams
+        class AccountDetails < ::Stripe::RequestParams
+          class Data < ::Stripe::RequestParams
+            class Defaults < ::Stripe::RequestParams
+              class Profile < ::Stripe::RequestParams
+                # The business URL.
+                sig { returns(String) }
+                def business_url; end
+                sig { params(_business_url: String).returns(String) }
+                def business_url=(_business_url); end
+                # Doing business as (DBA) name.
+                sig { returns(T.nilable(String)) }
+                def doing_business_as; end
+                sig { params(_doing_business_as: T.nilable(String)).returns(T.nilable(String)) }
+                def doing_business_as=(_doing_business_as); end
+                # Description of the account's product or service.
+                sig { returns(T.nilable(String)) }
+                def product_description; end
+                sig { params(_product_description: T.nilable(String)).returns(T.nilable(String)) }
+                def product_description=(_product_description); end
+                sig {
+                  params(business_url: String, doing_business_as: T.nilable(String), product_description: T.nilable(String)).void
+                 }
+                def initialize(
+                  business_url: nil,
+                  doing_business_as: nil,
+                  product_description: nil
+                ); end
+              end
+              # Account profile data.
+              sig {
+                returns(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Defaults::Profile)
+               }
+              def profile; end
+              sig {
+                params(_profile: ::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Defaults::Profile).returns(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Defaults::Profile)
+               }
+              def profile=(_profile); end
+              sig {
+                params(profile: ::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Defaults::Profile).void
+               }
+              def initialize(profile: nil); end
+            end
+            # The account's contact email.
+            sig { returns(T.nilable(String)) }
+            def contact_email; end
+            sig { params(_contact_email: T.nilable(String)).returns(T.nilable(String)) }
+            def contact_email=(_contact_email); end
+            # Default account settings.
+            sig {
+              returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Defaults))
+             }
+            def defaults; end
+            sig {
+              params(_defaults: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Defaults)).returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Defaults))
+             }
+            def defaults=(_defaults); end
+            sig {
+              params(contact_email: T.nilable(String), defaults: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Defaults)).void
+             }
+            def initialize(contact_email: nil, defaults: nil); end
+          end
+          # The v2 account ID of the account.
+          sig { returns(T.nilable(String)) }
+          def account; end
+          sig { params(_account: T.nilable(String)).returns(T.nilable(String)) }
+          def account=(_account); end
+          # The v1 customer ID of the account, for users not yet migrated to v2 accounts.
+          sig { returns(T.nilable(String)) }
+          def customer; end
+          sig { params(_customer: T.nilable(String)).returns(T.nilable(String)) }
+          def customer=(_customer); end
+          # Inline account data for the activity.
+          sig {
+            returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data))
+           }
+          def data; end
+          sig {
+            params(_data: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data)).returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data))
+           }
+          def data=(_data); end
+          sig {
+            params(account: T.nilable(String), customer: T.nilable(String), data: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data)).void
+           }
+          def initialize(account: nil, customer: nil, data: nil); end
+        end
+        class LoginAttempt < ::Stripe::RequestParams
+          class ClientDetails < ::Stripe::RequestParams
+            class Data < ::Stripe::RequestParams
+              # The IP address associated with the activity.
+              sig { returns(String) }
+              def ip; end
+              sig { params(_ip: String).returns(String) }
+              def ip=(_ip); end
+              # The referrer associated with the activity.
+              sig { returns(T.nilable(String)) }
+              def referrer; end
+              sig { params(_referrer: T.nilable(String)).returns(T.nilable(String)) }
+              def referrer=(_referrer); end
+              # The user agent associated with the activity.
+              sig { returns(T.nilable(String)) }
+              def user_agent; end
+              sig { params(_user_agent: T.nilable(String)).returns(T.nilable(String)) }
+              def user_agent=(_user_agent); end
+              sig {
+                params(ip: String, referrer: T.nilable(String), user_agent: T.nilable(String)).void
+               }
+              def initialize(ip: nil, referrer: nil, user_agent: nil); end
+            end
+            # Raw client details for the activity, when a Radar session is not available.
+            sig {
+              returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::LoginAttempt::ClientDetails::Data))
+             }
+            def data; end
+            sig {
+              params(_data: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::LoginAttempt::ClientDetails::Data)).returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::LoginAttempt::ClientDetails::Data))
+             }
+            def data=(_data); end
+            # The Radar session ID capturing client details for the activity.
+            sig { returns(T.nilable(String)) }
+            def radar_session; end
+            sig { params(_radar_session: T.nilable(String)).returns(T.nilable(String)) }
+            def radar_session=(_radar_session); end
+            sig {
+              params(data: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::LoginAttempt::ClientDetails::Data), radar_session: T.nilable(String)).void
+             }
+            def initialize(data: nil, radar_session: nil); end
+          end
+          # Client details captured for the attempt.
+          sig {
+            returns(::Stripe::V2::Signals::AccountActivityCreateParams::LoginAttempt::ClientDetails)
+           }
+          def client_details; end
+          sig {
+            params(_client_details: ::Stripe::V2::Signals::AccountActivityCreateParams::LoginAttempt::ClientDetails).returns(::Stripe::V2::Signals::AccountActivityCreateParams::LoginAttempt::ClientDetails)
+           }
+          def client_details=(_client_details); end
+          sig {
+            params(client_details: ::Stripe::V2::Signals::AccountActivityCreateParams::LoginAttempt::ClientDetails).void
+           }
+          def initialize(client_details: nil); end
+        end
+        class LoginDecision < ::Stripe::RequestParams
+          # The action the merchant took following the evaluation.
+          sig { returns(String) }
+          def status; end
+          sig { params(_status: String).returns(String) }
+          def status=(_status); end
+          sig { params(status: String).void }
+          def initialize(status: nil); end
+        end
+        class RegistrationAttempt < ::Stripe::RequestParams
+          class ClientDetails < ::Stripe::RequestParams
+            class Data < ::Stripe::RequestParams
+              # The IP address associated with the activity.
+              sig { returns(String) }
+              def ip; end
+              sig { params(_ip: String).returns(String) }
+              def ip=(_ip); end
+              # The referrer associated with the activity.
+              sig { returns(T.nilable(String)) }
+              def referrer; end
+              sig { params(_referrer: T.nilable(String)).returns(T.nilable(String)) }
+              def referrer=(_referrer); end
+              # The user agent associated with the activity.
+              sig { returns(T.nilable(String)) }
+              def user_agent; end
+              sig { params(_user_agent: T.nilable(String)).returns(T.nilable(String)) }
+              def user_agent=(_user_agent); end
+              sig {
+                params(ip: String, referrer: T.nilable(String), user_agent: T.nilable(String)).void
+               }
+              def initialize(ip: nil, referrer: nil, user_agent: nil); end
+            end
+            # Raw client details for the activity, when a Radar session is not available.
+            sig {
+              returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::RegistrationAttempt::ClientDetails::Data))
+             }
+            def data; end
+            sig {
+              params(_data: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::RegistrationAttempt::ClientDetails::Data)).returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::RegistrationAttempt::ClientDetails::Data))
+             }
+            def data=(_data); end
+            # The Radar session ID capturing client details for the activity.
+            sig { returns(T.nilable(String)) }
+            def radar_session; end
+            sig { params(_radar_session: T.nilable(String)).returns(T.nilable(String)) }
+            def radar_session=(_radar_session); end
+            sig {
+              params(data: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::RegistrationAttempt::ClientDetails::Data), radar_session: T.nilable(String)).void
+             }
+            def initialize(data: nil, radar_session: nil); end
+          end
+          # Client details captured for the attempt.
+          sig {
+            returns(::Stripe::V2::Signals::AccountActivityCreateParams::RegistrationAttempt::ClientDetails)
+           }
+          def client_details; end
+          sig {
+            params(_client_details: ::Stripe::V2::Signals::AccountActivityCreateParams::RegistrationAttempt::ClientDetails).returns(::Stripe::V2::Signals::AccountActivityCreateParams::RegistrationAttempt::ClientDetails)
+           }
+          def client_details=(_client_details); end
+          sig {
+            params(client_details: ::Stripe::V2::Signals::AccountActivityCreateParams::RegistrationAttempt::ClientDetails).void
+           }
+          def initialize(client_details: nil); end
+        end
+        class RegistrationDecision < ::Stripe::RequestParams
+          # The action the merchant took following the evaluation.
+          sig { returns(String) }
+          def status; end
+          sig { params(_status: String).returns(String) }
+          def status=(_status); end
+          sig { params(status: String).void }
+          def initialize(status: nil); end
+        end
+        # The account, customer, or inline account data associated with the activity.
+        sig {
+          returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails))
+         }
+        def account_details; end
+        sig {
+          params(_account_details: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails)).returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails))
+         }
+        def account_details=(_account_details); end
+        # The account evaluation this activity is associated with, when applicable.
+        sig { returns(T.nilable(String)) }
+        def account_evaluation; end
+        sig { params(_account_evaluation: T.nilable(String)).returns(T.nilable(String)) }
+        def account_evaluation=(_account_evaluation); end
+        # Details for the login attempt. Provide only when type is login_attempt.
+        sig { returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::LoginAttempt)) }
+        def login_attempt; end
+        sig {
+          params(_login_attempt: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::LoginAttempt)).returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::LoginAttempt))
+         }
+        def login_attempt=(_login_attempt); end
+        # Details for the login decision. Provide only when type is login_decision.
+        sig {
+          returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::LoginDecision))
+         }
+        def login_decision; end
+        sig {
+          params(_login_decision: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::LoginDecision)).returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::LoginDecision))
+         }
+        def login_decision=(_login_decision); end
+        # Timestamp at which the activity occurred. Defaults to the created time if not provided.
+        sig { returns(T.nilable(String)) }
+        def occurred_at; end
+        sig { params(_occurred_at: T.nilable(String)).returns(T.nilable(String)) }
+        def occurred_at=(_occurred_at); end
+        # Details for the registration attempt. Provide only when type is registration_attempt.
+        sig {
+          returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::RegistrationAttempt))
+         }
+        def registration_attempt; end
+        sig {
+          params(_registration_attempt: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::RegistrationAttempt)).returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::RegistrationAttempt))
+         }
+        def registration_attempt=(_registration_attempt); end
+        # Details for the registration decision. Provide only when type is registration_decision.
+        sig {
+          returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::RegistrationDecision))
+         }
+        def registration_decision; end
+        sig {
+          params(_registration_decision: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::RegistrationDecision)).returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::RegistrationDecision))
+         }
+        def registration_decision=(_registration_decision); end
+        # The type of activity.
+        sig { returns(String) }
+        def type; end
+        sig { params(_type: String).returns(String) }
+        def type=(_type); end
+        sig {
+          params(account_details: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails), account_evaluation: T.nilable(String), login_attempt: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::LoginAttempt), login_decision: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::LoginDecision), occurred_at: T.nilable(String), registration_attempt: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::RegistrationAttempt), registration_decision: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::RegistrationDecision), type: String).void
+         }
+        def initialize(
+          account_details: nil,
+          account_evaluation: nil,
+          login_attempt: nil,
+          login_decision: nil,
+          occurred_at: nil,
+          registration_attempt: nil,
+          registration_decision: nil,
+          type: nil
+        ); end
+      end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    module Signals
+      class AccountActivityDeleteParams < ::Stripe::RequestParams; end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    module Signals
+      class AccountActivityRetrieveParams < ::Stripe::RequestParams; end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    module Signals
+      class AccountEvaluationCreateParams < ::Stripe::RequestParams
+        class AccountActivityDetails < ::Stripe::RequestParams
+          class Data < ::Stripe::RequestParams
+            class LoginAttempt < ::Stripe::RequestParams
+              class ClientDetails < ::Stripe::RequestParams
+                class Data < ::Stripe::RequestParams
+                  # The IP address associated with the activity.
+                  sig { returns(String) }
+                  def ip; end
+                  sig { params(_ip: String).returns(String) }
+                  def ip=(_ip); end
+                  # The referrer associated with the activity.
+                  sig { returns(T.nilable(String)) }
+                  def referrer; end
+                  sig { params(_referrer: T.nilable(String)).returns(T.nilable(String)) }
+                  def referrer=(_referrer); end
+                  # The user agent associated with the activity.
+                  sig { returns(T.nilable(String)) }
+                  def user_agent; end
+                  sig { params(_user_agent: T.nilable(String)).returns(T.nilable(String)) }
+                  def user_agent=(_user_agent); end
+                  sig {
+                    params(ip: String, referrer: T.nilable(String), user_agent: T.nilable(String)).void
+                   }
+                  def initialize(ip: nil, referrer: nil, user_agent: nil); end
+                end
+                # Raw client details for the activity, when a Radar session is not available.
+                sig {
+                  returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::LoginAttempt::ClientDetails::Data))
+                 }
+                def data; end
+                sig {
+                  params(_data: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::LoginAttempt::ClientDetails::Data)).returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::LoginAttempt::ClientDetails::Data))
+                 }
+                def data=(_data); end
+                # The Radar session ID capturing client details for the activity.
+                sig { returns(T.nilable(String)) }
+                def radar_session; end
+                sig { params(_radar_session: T.nilable(String)).returns(T.nilable(String)) }
+                def radar_session=(_radar_session); end
+                sig {
+                  params(data: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::LoginAttempt::ClientDetails::Data), radar_session: T.nilable(String)).void
+                 }
+                def initialize(data: nil, radar_session: nil); end
+              end
+              # Client details captured for the attempt.
+              sig {
+                returns(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::LoginAttempt::ClientDetails)
+               }
+              def client_details; end
+              sig {
+                params(_client_details: ::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::LoginAttempt::ClientDetails).returns(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::LoginAttempt::ClientDetails)
+               }
+              def client_details=(_client_details); end
+              sig {
+                params(client_details: ::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::LoginAttempt::ClientDetails).void
+               }
+              def initialize(client_details: nil); end
+            end
+            class RegistrationAttempt < ::Stripe::RequestParams
+              class ClientDetails < ::Stripe::RequestParams
+                class Data < ::Stripe::RequestParams
+                  # The IP address associated with the activity.
+                  sig { returns(String) }
+                  def ip; end
+                  sig { params(_ip: String).returns(String) }
+                  def ip=(_ip); end
+                  # The referrer associated with the activity.
+                  sig { returns(T.nilable(String)) }
+                  def referrer; end
+                  sig { params(_referrer: T.nilable(String)).returns(T.nilable(String)) }
+                  def referrer=(_referrer); end
+                  # The user agent associated with the activity.
+                  sig { returns(T.nilable(String)) }
+                  def user_agent; end
+                  sig { params(_user_agent: T.nilable(String)).returns(T.nilable(String)) }
+                  def user_agent=(_user_agent); end
+                  sig {
+                    params(ip: String, referrer: T.nilable(String), user_agent: T.nilable(String)).void
+                   }
+                  def initialize(ip: nil, referrer: nil, user_agent: nil); end
+                end
+                # Raw client details for the activity, when a Radar session is not available.
+                sig {
+                  returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::RegistrationAttempt::ClientDetails::Data))
+                 }
+                def data; end
+                sig {
+                  params(_data: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::RegistrationAttempt::ClientDetails::Data)).returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::RegistrationAttempt::ClientDetails::Data))
+                 }
+                def data=(_data); end
+                # The Radar session ID capturing client details for the activity.
+                sig { returns(T.nilable(String)) }
+                def radar_session; end
+                sig { params(_radar_session: T.nilable(String)).returns(T.nilable(String)) }
+                def radar_session=(_radar_session); end
+                sig {
+                  params(data: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::RegistrationAttempt::ClientDetails::Data), radar_session: T.nilable(String)).void
+                 }
+                def initialize(data: nil, radar_session: nil); end
+              end
+              # Client details captured for the attempt.
+              sig {
+                returns(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::RegistrationAttempt::ClientDetails)
+               }
+              def client_details; end
+              sig {
+                params(_client_details: ::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::RegistrationAttempt::ClientDetails).returns(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::RegistrationAttempt::ClientDetails)
+               }
+              def client_details=(_client_details); end
+              sig {
+                params(client_details: ::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::RegistrationAttempt::ClientDetails).void
+               }
+              def initialize(client_details: nil); end
+            end
+            # Details for the login attempt. Provide only when type is login_attempt.
+            sig {
+              returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::LoginAttempt))
+             }
+            def login_attempt; end
+            sig {
+              params(_login_attempt: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::LoginAttempt)).returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::LoginAttempt))
+             }
+            def login_attempt=(_login_attempt); end
+            # Timestamp at which the activity occurred. Defaults to the created time if not provided.
+            sig { returns(T.nilable(String)) }
+            def occurred_at; end
+            sig { params(_occurred_at: T.nilable(String)).returns(T.nilable(String)) }
+            def occurred_at=(_occurred_at); end
+            # Details for the registration attempt. Provide only when type is registration_attempt.
+            sig {
+              returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::RegistrationAttempt))
+             }
+            def registration_attempt; end
+            sig {
+              params(_registration_attempt: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::RegistrationAttempt)).returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::RegistrationAttempt))
+             }
+            def registration_attempt=(_registration_attempt); end
+            # The type of activity reported inline.
+            sig { returns(String) }
+            def type; end
+            sig { params(_type: String).returns(String) }
+            def type=(_type); end
+            sig {
+              params(login_attempt: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::LoginAttempt), occurred_at: T.nilable(String), registration_attempt: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::RegistrationAttempt), type: String).void
+             }
+            def initialize(
+              login_attempt: nil,
+              occurred_at: nil,
+              registration_attempt: nil,
+              type: nil
+            ); end
+          end
+          # The ID of an existing account activity to associate with the evaluation.
+          sig { returns(T.nilable(String)) }
+          def account_activity; end
+          sig { params(_account_activity: T.nilable(String)).returns(T.nilable(String)) }
+          def account_activity=(_account_activity); end
+          # Inline activity data used to create a new account activity for the evaluation.
+          sig {
+            returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data))
+           }
+          def data; end
+          sig {
+            params(_data: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data)).returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data))
+           }
+          def data=(_data); end
+          sig {
+            params(account_activity: T.nilable(String), data: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data)).void
+           }
+          def initialize(account_activity: nil, data: nil); end
+        end
+        class AccountDetails < ::Stripe::RequestParams
+          class Data < ::Stripe::RequestParams
+            class Defaults < ::Stripe::RequestParams
+              class Profile < ::Stripe::RequestParams
+                # The business URL.
+                sig { returns(String) }
+                def business_url; end
+                sig { params(_business_url: String).returns(String) }
+                def business_url=(_business_url); end
+                # Doing business as (DBA) name.
+                sig { returns(T.nilable(String)) }
+                def doing_business_as; end
+                sig { params(_doing_business_as: T.nilable(String)).returns(T.nilable(String)) }
+                def doing_business_as=(_doing_business_as); end
+                # Description of the account's product or service.
+                sig { returns(T.nilable(String)) }
+                def product_description; end
+                sig { params(_product_description: T.nilable(String)).returns(T.nilable(String)) }
+                def product_description=(_product_description); end
+                sig {
+                  params(business_url: String, doing_business_as: T.nilable(String), product_description: T.nilable(String)).void
+                 }
+                def initialize(
+                  business_url: nil,
+                  doing_business_as: nil,
+                  product_description: nil
+                ); end
+              end
+              # Account profile data.
+              sig {
+                returns(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data::Defaults::Profile)
+               }
+              def profile; end
+              sig {
+                params(_profile: ::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data::Defaults::Profile).returns(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data::Defaults::Profile)
+               }
+              def profile=(_profile); end
+              sig {
+                params(profile: ::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data::Defaults::Profile).void
+               }
+              def initialize(profile: nil); end
+            end
+            class Identity < ::Stripe::RequestParams
+              class BusinessDetails < ::Stripe::RequestParams
+                # Registered business name.
+                sig { returns(T.nilable(String)) }
+                def registered_name; end
+                sig { params(_registered_name: T.nilable(String)).returns(T.nilable(String)) }
+                def registered_name=(_registered_name); end
+                sig { params(registered_name: T.nilable(String)).void }
+                def initialize(registered_name: nil); end
+              end
+              # Business details for identity data.
+              sig {
+                returns(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data::Identity::BusinessDetails)
+               }
+              def business_details; end
+              sig {
+                params(_business_details: ::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data::Identity::BusinessDetails).returns(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data::Identity::BusinessDetails)
+               }
+              def business_details=(_business_details); end
+              sig {
+                params(business_details: ::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data::Identity::BusinessDetails).void
+               }
+              def initialize(business_details: nil); end
+            end
+            # The account's contact email.
+            sig { returns(T.nilable(String)) }
+            def contact_email; end
+            sig { params(_contact_email: T.nilable(String)).returns(T.nilable(String)) }
+            def contact_email=(_contact_email); end
+            # Default account settings.
+            sig {
+              returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data::Defaults))
+             }
+            def defaults; end
+            sig {
+              params(_defaults: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data::Defaults)).returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data::Defaults))
+             }
+            def defaults=(_defaults); end
+            # Identity data.
+            sig {
+              returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data::Identity))
+             }
+            def identity; end
+            sig {
+              params(_identity: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data::Identity)).returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data::Identity))
+             }
+            def identity=(_identity); end
+            sig {
+              params(contact_email: T.nilable(String), defaults: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data::Defaults), identity: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data::Identity)).void
+             }
+            def initialize(contact_email: nil, defaults: nil, identity: nil); end
+          end
+          # The v2 account ID of the account.
+          sig { returns(T.nilable(String)) }
+          def account; end
+          sig { params(_account: T.nilable(String)).returns(T.nilable(String)) }
+          def account=(_account); end
+          # The v1 customer ID of the account, for users not yet migrated to v2 accounts.
+          sig { returns(T.nilable(String)) }
+          def customer; end
+          sig { params(_customer: T.nilable(String)).returns(T.nilable(String)) }
+          def customer=(_customer); end
+          # Inline account data to evaluate without creating a v2 account.
+          sig {
+            returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data))
+           }
+          def data; end
+          sig {
+            params(_data: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data)).returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data))
+           }
+          def data=(_data); end
+          sig {
+            params(account: T.nilable(String), customer: T.nilable(String), data: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails::Data)).void
+           }
+          def initialize(account: nil, customer: nil, data: nil); end
+        end
+        # Account activity to record alongside this evaluation.
+        sig {
+          returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails))
+         }
+        def account_activity_details; end
+        sig {
+          params(_account_activity_details: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails)).returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails))
+         }
+        def account_activity_details=(_account_activity_details); end
+        # The account, customer, or inline account data to evaluate.
+        sig { returns(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails) }
+        def account_details; end
+        sig {
+          params(_account_details: ::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails).returns(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails)
+         }
+        def account_details=(_account_details); end
+        # List of signals to evaluate.
+        sig { returns(T::Array[String]) }
+        def requested_signals; end
+        sig { params(_requested_signals: T::Array[String]).returns(T::Array[String]) }
+        def requested_signals=(_requested_signals); end
+        sig {
+          params(account_activity_details: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails), account_details: ::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountDetails, requested_signals: T::Array[String]).void
+         }
+        def initialize(
+          account_activity_details: nil,
+          account_details: nil,
+          requested_signals: nil
+        ); end
+      end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    module Signals
+      class AccountEvaluationRetrieveParams < ::Stripe::RequestParams; end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    module Signals
+      class AccountSignalListParams < ::Stripe::RequestParams
+        class AccountDetails < ::Stripe::RequestParams
+          # The v2 account ID of the account.
+          sig { returns(T.nilable(String)) }
+          def account; end
+          sig { params(_account: T.nilable(String)).returns(T.nilable(String)) }
+          def account=(_account); end
+          # The v1 customer ID of the account, for users not yet migrated to v2/accounts.
+          sig { returns(T.nilable(String)) }
+          def customer; end
+          sig { params(_customer: T.nilable(String)).returns(T.nilable(String)) }
+          def customer=(_customer); end
+          sig { params(account: T.nilable(String), customer: T.nilable(String)).void }
+          def initialize(account: nil, customer: nil); end
+        end
+        class Created < ::Stripe::RequestParams
+          # Only return signals created after this RFC 3339 timestamp.
+          sig { returns(T.nilable(String)) }
+          def gt; end
+          sig { params(_gt: T.nilable(String)).returns(T.nilable(String)) }
+          def gt=(_gt); end
+          # Only return signals created at or after this RFC 3339 timestamp.
+          sig { returns(T.nilable(String)) }
+          def gte; end
+          sig { params(_gte: T.nilable(String)).returns(T.nilable(String)) }
+          def gte=(_gte); end
+          # Only return signals created before this RFC 3339 timestamp.
+          sig { returns(T.nilable(String)) }
+          def lt; end
+          sig { params(_lt: T.nilable(String)).returns(T.nilable(String)) }
+          def lt=(_lt); end
+          # Only return signals created at or before this RFC 3339 timestamp.
+          sig { returns(T.nilable(String)) }
+          def lte; end
+          sig { params(_lte: T.nilable(String)).returns(T.nilable(String)) }
+          def lte=(_lte); end
+          sig {
+            params(gt: T.nilable(String), gte: T.nilable(String), lt: T.nilable(String), lte: T.nilable(String)).void
+           }
+          def initialize(gt: nil, gte: nil, lt: nil, lte: nil); end
+        end
+        # The account or customer to list signals for. Exactly one of account_details.account or
+        # account_details.customer must be provided.
+        sig { returns(::Stripe::V2::Signals::AccountSignalListParams::AccountDetails) }
+        def account_details; end
+        sig {
+          params(_account_details: ::Stripe::V2::Signals::AccountSignalListParams::AccountDetails).returns(::Stripe::V2::Signals::AccountSignalListParams::AccountDetails)
+         }
+        def account_details=(_account_details); end
+        # Filter signals by their creation timestamp before latest-per-type selection and pagination.
+        sig { returns(T.nilable(::Stripe::V2::Signals::AccountSignalListParams::Created)) }
+        def created; end
+        sig {
+          params(_created: T.nilable(::Stripe::V2::Signals::AccountSignalListParams::Created)).returns(T.nilable(::Stripe::V2::Signals::AccountSignalListParams::Created))
+         }
+        def created=(_created); end
+        # Whether to return only the latest matching signal for each requested type. Defaults to true.
+        # Set to false to include matching historical signals.
+        sig { returns(T.nilable(T::Boolean)) }
+        def latest_per_type; end
+        sig { params(_latest_per_type: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
+        def latest_per_type=(_latest_per_type); end
+        # Maximum number of results to return per page. Defaults to 10.
+        sig { returns(T.nilable(Integer)) }
+        def limit; end
+        sig { params(_limit: T.nilable(Integer)).returns(T.nilable(Integer)) }
+        def limit=(_limit); end
+        # Signal types to filter by.
+        sig { returns(T::Array[String]) }
+        def type; end
+        sig { params(_type: T::Array[String]).returns(T::Array[String]) }
+        def type=(_type); end
+        sig {
+          params(account_details: ::Stripe::V2::Signals::AccountSignalListParams::AccountDetails, created: T.nilable(::Stripe::V2::Signals::AccountSignalListParams::Created), latest_per_type: T.nilable(T::Boolean), limit: T.nilable(Integer), type: T::Array[String]).void
+         }
+        def initialize(
+          account_details: nil,
+          created: nil,
+          latest_per_type: nil,
+          limit: nil,
+          type: nil
+        ); end
+      end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    module Signals
+      class AccountSignalRetrieveParams < ::Stripe::RequestParams; end
     end
   end
 end

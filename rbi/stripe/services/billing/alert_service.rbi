@@ -11,7 +11,7 @@ module Stripe
        }
       def activate(id, params = {}, opts = {}); end
 
-      # Archives this alert, removing it from the list view and APIs. This is non-reversible.
+      # Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
       sig {
         params(id: String, params: T.any(::Stripe::Billing::AlertArchiveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Billing::Alert)
        }

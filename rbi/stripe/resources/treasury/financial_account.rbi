@@ -31,7 +31,7 @@ module Stripe
           # The name of the person or business that owns the bank account.
           sig { returns(String) }
           def account_holder_name; end
-          # The account number.
+          # The account number. If your request doesn't have permission to read full FinancialAccount credentials, we will redact the account number on read requests.
           sig { returns(T.nilable(String)) }
           def account_number; end
           # The last four characters of the account number.
@@ -40,7 +40,7 @@ module Stripe
           # Name of the bank.
           sig { returns(String) }
           def bank_name; end
-          # Routing number for the account.
+          # The routing number for the account. If your request doesn't have permission to read full FinancialAccount credentials, we will redact the routing number on read requests.
           sig { returns(String) }
           def routing_number; end
           def self.inner_class_types
@@ -127,7 +127,7 @@ module Stripe
       # Attribute for field is_default
       sig { returns(T.nilable(T::Boolean)) }
       def is_default; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.

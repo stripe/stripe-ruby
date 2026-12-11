@@ -126,15 +126,46 @@ module Stripe
     autoload :V1AccountApplicationDeauthorizedEvent, "stripe/events/v1_account_application_deauthorized_event"
     autoload :V1AccountApplicationDeauthorizedEventNotification,
              "stripe/events/v1_account_application_deauthorized_event"
+    autoload :V1AccountBusinessTypeChangedEvent, "stripe/events/v1_account_business_type_changed_event"
+    autoload :V1AccountBusinessTypeChangedEventNotification, "stripe/events/v1_account_business_type_changed_event"
+    autoload :V1AccountDetailsSubmittedEvent, "stripe/events/v1_account_details_submitted_event"
+    autoload :V1AccountDetailsSubmittedEventNotification, "stripe/events/v1_account_details_submitted_event"
     autoload :V1AccountExternalAccountCreatedEvent, "stripe/events/v1_account_external_account_created_event"
     autoload :V1AccountExternalAccountCreatedEventNotification,
              "stripe/events/v1_account_external_account_created_event"
+    autoload :V1AccountExternalAccountDefaultForCurrencyChangedEvent,
+             "stripe/events/v1_account_external_account_default_for_currency_changed_event"
+    autoload :V1AccountExternalAccountDefaultForCurrencyChangedEventNotification,
+             "stripe/events/v1_account_external_account_default_for_currency_changed_event"
     autoload :V1AccountExternalAccountDeletedEvent, "stripe/events/v1_account_external_account_deleted_event"
     autoload :V1AccountExternalAccountDeletedEventNotification,
              "stripe/events/v1_account_external_account_deleted_event"
+    autoload :V1AccountExternalAccountErroredEvent, "stripe/events/v1_account_external_account_errored_event"
+    autoload :V1AccountExternalAccountErroredEventNotification,
+             "stripe/events/v1_account_external_account_errored_event"
+    autoload :V1AccountExternalAccountPayoutMethodAddedEvent,
+             "stripe/events/v1_account_external_account_payout_method_added_event"
+    autoload :V1AccountExternalAccountPayoutMethodAddedEventNotification,
+             "stripe/events/v1_account_external_account_payout_method_added_event"
+    autoload :V1AccountExternalAccountPayoutMethodRemovedEvent,
+             "stripe/events/v1_account_external_account_payout_method_removed_event"
+    autoload :V1AccountExternalAccountPayoutMethodRemovedEventNotification,
+             "stripe/events/v1_account_external_account_payout_method_removed_event"
+    autoload :V1AccountExternalAccountTokenizedAccountNumberDeactivatedEvent,
+             "stripe/events/v1_account_external_account_tokenized_account_number_deactivated_event"
+    autoload :V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification,
+             "stripe/events/v1_account_external_account_tokenized_account_number_deactivated_event"
     autoload :V1AccountExternalAccountUpdatedEvent, "stripe/events/v1_account_external_account_updated_event"
     autoload :V1AccountExternalAccountUpdatedEventNotification,
              "stripe/events/v1_account_external_account_updated_event"
+    autoload :V1AccountExternalAccountVerificationFailedEvent,
+             "stripe/events/v1_account_external_account_verification_failed_event"
+    autoload :V1AccountExternalAccountVerificationFailedEventNotification,
+             "stripe/events/v1_account_external_account_verification_failed_event"
+    autoload :V1AccountRequirementsChangedEvent, "stripe/events/v1_account_requirements_changed_event"
+    autoload :V1AccountRequirementsChangedEventNotification, "stripe/events/v1_account_requirements_changed_event"
+    autoload :V1AccountTosAcceptanceChangedEvent, "stripe/events/v1_account_tos_acceptance_changed_event"
+    autoload :V1AccountTosAcceptanceChangedEventNotification, "stripe/events/v1_account_tos_acceptance_changed_event"
     autoload :V1AccountUpdatedEvent, "stripe/events/v1_account_updated_event"
     autoload :V1AccountUpdatedEventNotification, "stripe/events/v1_account_updated_event"
     autoload :V1ApplicationFeeCreatedEvent, "stripe/events/v1_application_fee_created_event"
@@ -143,6 +174,12 @@ module Stripe
     autoload :V1ApplicationFeeRefundedEventNotification, "stripe/events/v1_application_fee_refunded_event"
     autoload :V1ApplicationFeeRefundUpdatedEvent, "stripe/events/v1_application_fee_refund_updated_event"
     autoload :V1ApplicationFeeRefundUpdatedEventNotification, "stripe/events/v1_application_fee_refund_updated_event"
+    autoload :V1AppsInstallCreatedEvent, "stripe/events/v1_apps_install_created_event"
+    autoload :V1AppsInstallCreatedEventNotification, "stripe/events/v1_apps_install_created_event"
+    autoload :V1AppsInstallDeletedEvent, "stripe/events/v1_apps_install_deleted_event"
+    autoload :V1AppsInstallDeletedEventNotification, "stripe/events/v1_apps_install_deleted_event"
+    autoload :V1AppsInstallUpdatedEvent, "stripe/events/v1_apps_install_updated_event"
+    autoload :V1AppsInstallUpdatedEventNotification, "stripe/events/v1_apps_install_updated_event"
     autoload :V1BalanceAvailableEvent, "stripe/events/v1_balance_available_event"
     autoload :V1BalanceAvailableEventNotification, "stripe/events/v1_balance_available_event"
     autoload :V1BalanceSettingsUpdatedEvent, "stripe/events/v1_balance_settings_updated_event"
@@ -155,8 +192,14 @@ module Stripe
              "stripe/events/v1_billing_credit_balance_transaction_created_event"
     autoload :V1BillingCreditGrantCreatedEvent, "stripe/events/v1_billing_credit_grant_created_event"
     autoload :V1BillingCreditGrantCreatedEventNotification, "stripe/events/v1_billing_credit_grant_created_event"
+    autoload :V1BillingCreditGrantExpiresAtChangedEvent,
+             "stripe/events/v1_billing_credit_grant_expires_at_changed_event"
+    autoload :V1BillingCreditGrantExpiresAtChangedEventNotification,
+             "stripe/events/v1_billing_credit_grant_expires_at_changed_event"
     autoload :V1BillingCreditGrantUpdatedEvent, "stripe/events/v1_billing_credit_grant_updated_event"
     autoload :V1BillingCreditGrantUpdatedEventNotification, "stripe/events/v1_billing_credit_grant_updated_event"
+    autoload :V1BillingCreditGrantVoidedEvent, "stripe/events/v1_billing_credit_grant_voided_event"
+    autoload :V1BillingCreditGrantVoidedEventNotification, "stripe/events/v1_billing_credit_grant_voided_event"
     autoload :V1BillingMeterCreatedEvent, "stripe/events/v1_billing_meter_created_event"
     autoload :V1BillingMeterCreatedEventNotification, "stripe/events/v1_billing_meter_created_event"
     autoload :V1BillingMeterDeactivatedEvent, "stripe/events/v1_billing_meter_deactivated_event"
@@ -173,33 +216,108 @@ module Stripe
     autoload :V1BillingPortalConfigurationCreatedEvent, "stripe/events/v1_billing_portal_configuration_created_event"
     autoload :V1BillingPortalConfigurationCreatedEventNotification,
              "stripe/events/v1_billing_portal_configuration_created_event"
+    autoload :V1BillingPortalConfigurationDeactivatedEvent,
+             "stripe/events/v1_billing_portal_configuration_deactivated_event"
+    autoload :V1BillingPortalConfigurationDeactivatedEventNotification,
+             "stripe/events/v1_billing_portal_configuration_deactivated_event"
+    autoload :V1BillingPortalConfigurationFeaturesChangedEvent,
+             "stripe/events/v1_billing_portal_configuration_features_changed_event"
+    autoload :V1BillingPortalConfigurationFeaturesChangedEventNotification,
+             "stripe/events/v1_billing_portal_configuration_features_changed_event"
+    autoload :V1BillingPortalConfigurationReactivatedEvent,
+             "stripe/events/v1_billing_portal_configuration_reactivated_event"
+    autoload :V1BillingPortalConfigurationReactivatedEventNotification,
+             "stripe/events/v1_billing_portal_configuration_reactivated_event"
     autoload :V1BillingPortalConfigurationUpdatedEvent, "stripe/events/v1_billing_portal_configuration_updated_event"
     autoload :V1BillingPortalConfigurationUpdatedEventNotification,
              "stripe/events/v1_billing_portal_configuration_updated_event"
     autoload :V1BillingPortalSessionCreatedEvent, "stripe/events/v1_billing_portal_session_created_event"
     autoload :V1BillingPortalSessionCreatedEventNotification, "stripe/events/v1_billing_portal_session_created_event"
+    autoload :V1CapabilityActiveEvent, "stripe/events/v1_capability_active_event"
+    autoload :V1CapabilityActiveEventNotification, "stripe/events/v1_capability_active_event"
+    autoload :V1CapabilityInactiveEvent, "stripe/events/v1_capability_inactive_event"
+    autoload :V1CapabilityInactiveEventNotification, "stripe/events/v1_capability_inactive_event"
+    autoload :V1CapabilityRequirementsChangedEvent, "stripe/events/v1_capability_requirements_changed_event"
+    autoload :V1CapabilityRequirementsChangedEventNotification, "stripe/events/v1_capability_requirements_changed_event"
+    autoload :V1CapabilityUnrequestedEvent, "stripe/events/v1_capability_unrequested_event"
+    autoload :V1CapabilityUnrequestedEventNotification, "stripe/events/v1_capability_unrequested_event"
     autoload :V1CapabilityUpdatedEvent, "stripe/events/v1_capability_updated_event"
     autoload :V1CapabilityUpdatedEventNotification, "stripe/events/v1_capability_updated_event"
     autoload :V1CashBalanceFundsAvailableEvent, "stripe/events/v1_cash_balance_funds_available_event"
     autoload :V1CashBalanceFundsAvailableEventNotification, "stripe/events/v1_cash_balance_funds_available_event"
+    autoload :V1ChargeBalanceTransactionCreatedEvent, "stripe/events/v1_charge_balance_transaction_created_event"
+    autoload :V1ChargeBalanceTransactionCreatedEventNotification,
+             "stripe/events/v1_charge_balance_transaction_created_event"
     autoload :V1ChargeCapturedEvent, "stripe/events/v1_charge_captured_event"
     autoload :V1ChargeCapturedEventNotification, "stripe/events/v1_charge_captured_event"
+    autoload :V1ChargeDisputeAppealNeedsResponseEvent, "stripe/events/v1_charge_dispute_appeal_needs_response_event"
+    autoload :V1ChargeDisputeAppealNeedsResponseEventNotification,
+             "stripe/events/v1_charge_dispute_appeal_needs_response_event"
+    autoload :V1ChargeDisputeAppealUnderReviewEvent, "stripe/events/v1_charge_dispute_appeal_under_review_event"
+    autoload :V1ChargeDisputeAppealUnderReviewEventNotification,
+             "stripe/events/v1_charge_dispute_appeal_under_review_event"
     autoload :V1ChargeDisputeClosedEvent, "stripe/events/v1_charge_dispute_closed_event"
     autoload :V1ChargeDisputeClosedEventNotification, "stripe/events/v1_charge_dispute_closed_event"
     autoload :V1ChargeDisputeCreatedEvent, "stripe/events/v1_charge_dispute_created_event"
     autoload :V1ChargeDisputeCreatedEventNotification, "stripe/events/v1_charge_dispute_created_event"
+    autoload :V1ChargeDisputedEvent, "stripe/events/v1_charge_disputed_event"
+    autoload :V1ChargeDisputedEventNotification, "stripe/events/v1_charge_disputed_event"
+    autoload :V1ChargeDisputeEnhancedEligibilityChangedEvent,
+             "stripe/events/v1_charge_dispute_enhanced_eligibility_changed_event"
+    autoload :V1ChargeDisputeEnhancedEligibilityChangedEventNotification,
+             "stripe/events/v1_charge_dispute_enhanced_eligibility_changed_event"
+    autoload :V1ChargeDisputeEvidenceDueByChangedEvent, "stripe/events/v1_charge_dispute_evidence_due_by_changed_event"
+    autoload :V1ChargeDisputeEvidenceDueByChangedEventNotification,
+             "stripe/events/v1_charge_dispute_evidence_due_by_changed_event"
     autoload :V1ChargeDisputeFundsReinstatedEvent, "stripe/events/v1_charge_dispute_funds_reinstated_event"
     autoload :V1ChargeDisputeFundsReinstatedEventNotification, "stripe/events/v1_charge_dispute_funds_reinstated_event"
     autoload :V1ChargeDisputeFundsWithdrawnEvent, "stripe/events/v1_charge_dispute_funds_withdrawn_event"
     autoload :V1ChargeDisputeFundsWithdrawnEventNotification, "stripe/events/v1_charge_dispute_funds_withdrawn_event"
+    autoload :V1ChargeDisputeLostEvent, "stripe/events/v1_charge_dispute_lost_event"
+    autoload :V1ChargeDisputeLostEventNotification, "stripe/events/v1_charge_dispute_lost_event"
+    autoload :V1ChargeDisputeNeedsResponseEvent, "stripe/events/v1_charge_dispute_needs_response_event"
+    autoload :V1ChargeDisputeNeedsResponseEventNotification, "stripe/events/v1_charge_dispute_needs_response_event"
+    autoload :V1ChargeDisputePreventedEvent, "stripe/events/v1_charge_dispute_prevented_event"
+    autoload :V1ChargeDisputePreventedEventNotification, "stripe/events/v1_charge_dispute_prevented_event"
+    autoload :V1ChargeDisputeSmartDisputesAvailableEvent,
+             "stripe/events/v1_charge_dispute_smart_disputes_available_event"
+    autoload :V1ChargeDisputeSmartDisputesAvailableEventNotification,
+             "stripe/events/v1_charge_dispute_smart_disputes_available_event"
+    autoload :V1ChargeDisputeSmartDisputesRequiresEvidenceEvent,
+             "stripe/events/v1_charge_dispute_smart_disputes_requires_evidence_event"
+    autoload :V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification,
+             "stripe/events/v1_charge_dispute_smart_disputes_requires_evidence_event"
+    autoload :V1ChargeDisputeSmartDisputesUnavailableEvent,
+             "stripe/events/v1_charge_dispute_smart_disputes_unavailable_event"
+    autoload :V1ChargeDisputeSmartDisputesUnavailableEventNotification,
+             "stripe/events/v1_charge_dispute_smart_disputes_unavailable_event"
+    autoload :V1ChargeDisputeUnderReviewEvent, "stripe/events/v1_charge_dispute_under_review_event"
+    autoload :V1ChargeDisputeUnderReviewEventNotification, "stripe/events/v1_charge_dispute_under_review_event"
     autoload :V1ChargeDisputeUpdatedEvent, "stripe/events/v1_charge_dispute_updated_event"
     autoload :V1ChargeDisputeUpdatedEventNotification, "stripe/events/v1_charge_dispute_updated_event"
+    autoload :V1ChargeDisputeWarningClosedEvent, "stripe/events/v1_charge_dispute_warning_closed_event"
+    autoload :V1ChargeDisputeWarningClosedEventNotification, "stripe/events/v1_charge_dispute_warning_closed_event"
+    autoload :V1ChargeDisputeWarningNeedsResponseEvent, "stripe/events/v1_charge_dispute_warning_needs_response_event"
+    autoload :V1ChargeDisputeWarningNeedsResponseEventNotification,
+             "stripe/events/v1_charge_dispute_warning_needs_response_event"
+    autoload :V1ChargeDisputeWarningUnderReviewEvent, "stripe/events/v1_charge_dispute_warning_under_review_event"
+    autoload :V1ChargeDisputeWarningUnderReviewEventNotification,
+             "stripe/events/v1_charge_dispute_warning_under_review_event"
+    autoload :V1ChargeDisputeWonEvent, "stripe/events/v1_charge_dispute_won_event"
+    autoload :V1ChargeDisputeWonEventNotification, "stripe/events/v1_charge_dispute_won_event"
     autoload :V1ChargeExpiredEvent, "stripe/events/v1_charge_expired_event"
     autoload :V1ChargeExpiredEventNotification, "stripe/events/v1_charge_expired_event"
     autoload :V1ChargeFailedEvent, "stripe/events/v1_charge_failed_event"
     autoload :V1ChargeFailedEventNotification, "stripe/events/v1_charge_failed_event"
+    autoload :V1ChargeFraudDetailsUpdatedEvent, "stripe/events/v1_charge_fraud_details_updated_event"
+    autoload :V1ChargeFraudDetailsUpdatedEventNotification, "stripe/events/v1_charge_fraud_details_updated_event"
     autoload :V1ChargePendingEvent, "stripe/events/v1_charge_pending_event"
     autoload :V1ChargePendingEventNotification, "stripe/events/v1_charge_pending_event"
+    autoload :V1ChargeReauthorizationFailedEvent, "stripe/events/v1_charge_reauthorization_failed_event"
+    autoload :V1ChargeReauthorizationFailedEventNotification, "stripe/events/v1_charge_reauthorization_failed_event"
+    autoload :V1ChargeReauthorizationSucceededEvent, "stripe/events/v1_charge_reauthorization_succeeded_event"
+    autoload :V1ChargeReauthorizationSucceededEventNotification,
+             "stripe/events/v1_charge_reauthorization_succeeded_event"
     autoload :V1ChargeRefundedEvent, "stripe/events/v1_charge_refunded_event"
     autoload :V1ChargeRefundedEventNotification, "stripe/events/v1_charge_refunded_event"
     autoload :V1ChargeRefundUpdatedEvent, "stripe/events/v1_charge_refund_updated_event"
@@ -217,6 +335,8 @@ module Stripe
              "stripe/events/v1_checkout_session_async_payment_succeeded_event"
     autoload :V1CheckoutSessionCompletedEvent, "stripe/events/v1_checkout_session_completed_event"
     autoload :V1CheckoutSessionCompletedEventNotification, "stripe/events/v1_checkout_session_completed_event"
+    autoload :V1CheckoutSessionCreatedEvent, "stripe/events/v1_checkout_session_created_event"
+    autoload :V1CheckoutSessionCreatedEventNotification, "stripe/events/v1_checkout_session_created_event"
     autoload :V1CheckoutSessionExpiredEvent, "stripe/events/v1_checkout_session_expired_event"
     autoload :V1CheckoutSessionExpiredEventNotification, "stripe/events/v1_checkout_session_expired_event"
     autoload :V1ClimateOrderCanceledEvent, "stripe/events/v1_climate_order_canceled_event"
@@ -246,14 +366,20 @@ module Stripe
     autoload :V1CreditNoteUpdatedEventNotification, "stripe/events/v1_credit_note_updated_event"
     autoload :V1CreditNoteVoidedEvent, "stripe/events/v1_credit_note_voided_event"
     autoload :V1CreditNoteVoidedEventNotification, "stripe/events/v1_credit_note_voided_event"
+    autoload :V1CustomerAddressChangedEvent, "stripe/events/v1_customer_address_changed_event"
+    autoload :V1CustomerAddressChangedEventNotification, "stripe/events/v1_customer_address_changed_event"
     autoload :V1CustomerCashBalanceTransactionCreatedEvent,
              "stripe/events/v1_customer_cash_balance_transaction_created_event"
     autoload :V1CustomerCashBalanceTransactionCreatedEventNotification,
              "stripe/events/v1_customer_cash_balance_transaction_created_event"
     autoload :V1CustomerCreatedEvent, "stripe/events/v1_customer_created_event"
     autoload :V1CustomerCreatedEventNotification, "stripe/events/v1_customer_created_event"
+    autoload :V1CustomerDefaultSourceChangedEvent, "stripe/events/v1_customer_default_source_changed_event"
+    autoload :V1CustomerDefaultSourceChangedEventNotification, "stripe/events/v1_customer_default_source_changed_event"
     autoload :V1CustomerDeletedEvent, "stripe/events/v1_customer_deleted_event"
     autoload :V1CustomerDeletedEventNotification, "stripe/events/v1_customer_deleted_event"
+    autoload :V1CustomerDelinquentEvent, "stripe/events/v1_customer_delinquent_event"
+    autoload :V1CustomerDelinquentEventNotification, "stripe/events/v1_customer_delinquent_event"
     autoload :V1CustomerDiscountCreatedEvent, "stripe/events/v1_customer_discount_created_event"
     autoload :V1CustomerDiscountCreatedEventNotification, "stripe/events/v1_customer_discount_created_event"
     autoload :V1CustomerDiscountDeletedEvent, "stripe/events/v1_customer_discount_deleted_event"
@@ -263,6 +389,29 @@ module Stripe
              "stripe/events/v1_customer_discount_source_changed_event"
     autoload :V1CustomerDiscountUpdatedEvent, "stripe/events/v1_customer_discount_updated_event"
     autoload :V1CustomerDiscountUpdatedEventNotification, "stripe/events/v1_customer_discount_updated_event"
+    autoload :V1CustomerInvoiceSettingsChangedEvent, "stripe/events/v1_customer_invoice_settings_changed_event"
+    autoload :V1CustomerInvoiceSettingsChangedEventNotification,
+             "stripe/events/v1_customer_invoice_settings_changed_event"
+    autoload :V1CustomerNoLongerDelinquentEvent, "stripe/events/v1_customer_no_longer_delinquent_event"
+    autoload :V1CustomerNoLongerDelinquentEventNotification, "stripe/events/v1_customer_no_longer_delinquent_event"
+    autoload :V1CustomerNoLongerTaxExemptEvent, "stripe/events/v1_customer_no_longer_tax_exempt_event"
+    autoload :V1CustomerNoLongerTaxExemptEventNotification, "stripe/events/v1_customer_no_longer_tax_exempt_event"
+    autoload :V1CustomerSourceErroredEvent, "stripe/events/v1_customer_source_errored_event"
+    autoload :V1CustomerSourceErroredEventNotification, "stripe/events/v1_customer_source_errored_event"
+    autoload :V1CustomerSourceExpirationChangedEvent, "stripe/events/v1_customer_source_expiration_changed_event"
+    autoload :V1CustomerSourceExpirationChangedEventNotification,
+             "stripe/events/v1_customer_source_expiration_changed_event"
+    autoload :V1CustomerSourceTokenizedAccountNumberDeactivatedEvent,
+             "stripe/events/v1_customer_source_tokenized_account_number_deactivated_event"
+    autoload :V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification,
+             "stripe/events/v1_customer_source_tokenized_account_number_deactivated_event"
+    autoload :V1CustomerSourceValidatedEvent, "stripe/events/v1_customer_source_validated_event"
+    autoload :V1CustomerSourceValidatedEventNotification, "stripe/events/v1_customer_source_validated_event"
+    autoload :V1CustomerSourceVerificationFailedEvent, "stripe/events/v1_customer_source_verification_failed_event"
+    autoload :V1CustomerSourceVerificationFailedEventNotification,
+             "stripe/events/v1_customer_source_verification_failed_event"
+    autoload :V1CustomerSourceVerifiedEvent, "stripe/events/v1_customer_source_verified_event"
+    autoload :V1CustomerSourceVerifiedEventNotification, "stripe/events/v1_customer_source_verified_event"
     autoload :V1CustomerSubscriptionActiveEvent, "stripe/events/v1_customer_subscription_active_event"
     autoload :V1CustomerSubscriptionActiveEventNotification, "stripe/events/v1_customer_subscription_active_event"
     autoload :V1CustomerSubscriptionCancelAtChangedEvent,
@@ -316,6 +465,10 @@ module Stripe
              "stripe/events/v1_customer_subscription_pending_update_expired_event"
     autoload :V1CustomerSubscriptionResumedEvent, "stripe/events/v1_customer_subscription_resumed_event"
     autoload :V1CustomerSubscriptionResumedEventNotification, "stripe/events/v1_customer_subscription_resumed_event"
+    autoload :V1CustomerSubscriptionTrialEndChangedEvent,
+             "stripe/events/v1_customer_subscription_trial_end_changed_event"
+    autoload :V1CustomerSubscriptionTrialEndChangedEventNotification,
+             "stripe/events/v1_customer_subscription_trial_end_changed_event"
     autoload :V1CustomerSubscriptionTrialingEvent, "stripe/events/v1_customer_subscription_trialing_event"
     autoload :V1CustomerSubscriptionTrialingEventNotification, "stripe/events/v1_customer_subscription_trialing_event"
     autoload :V1CustomerSubscriptionTrialWillEndEvent, "stripe/events/v1_customer_subscription_trial_will_end_event"
@@ -325,12 +478,22 @@ module Stripe
     autoload :V1CustomerSubscriptionUnpaidEventNotification, "stripe/events/v1_customer_subscription_unpaid_event"
     autoload :V1CustomerSubscriptionUpdatedEvent, "stripe/events/v1_customer_subscription_updated_event"
     autoload :V1CustomerSubscriptionUpdatedEventNotification, "stripe/events/v1_customer_subscription_updated_event"
+    autoload :V1CustomerTaxExemptEvent, "stripe/events/v1_customer_tax_exempt_event"
+    autoload :V1CustomerTaxExemptEventNotification, "stripe/events/v1_customer_tax_exempt_event"
+    autoload :V1CustomerTaxExemptReverseEvent, "stripe/events/v1_customer_tax_exempt_reverse_event"
+    autoload :V1CustomerTaxExemptReverseEventNotification, "stripe/events/v1_customer_tax_exempt_reverse_event"
     autoload :V1CustomerTaxIdCreatedEvent, "stripe/events/v1_customer_tax_id_created_event"
     autoload :V1CustomerTaxIdCreatedEventNotification, "stripe/events/v1_customer_tax_id_created_event"
     autoload :V1CustomerTaxIdDeletedEvent, "stripe/events/v1_customer_tax_id_deleted_event"
     autoload :V1CustomerTaxIdDeletedEventNotification, "stripe/events/v1_customer_tax_id_deleted_event"
+    autoload :V1CustomerTaxIdUnavailableEvent, "stripe/events/v1_customer_tax_id_unavailable_event"
+    autoload :V1CustomerTaxIdUnavailableEventNotification, "stripe/events/v1_customer_tax_id_unavailable_event"
+    autoload :V1CustomerTaxIdUnverifiedEvent, "stripe/events/v1_customer_tax_id_unverified_event"
+    autoload :V1CustomerTaxIdUnverifiedEventNotification, "stripe/events/v1_customer_tax_id_unverified_event"
     autoload :V1CustomerTaxIdUpdatedEvent, "stripe/events/v1_customer_tax_id_updated_event"
     autoload :V1CustomerTaxIdUpdatedEventNotification, "stripe/events/v1_customer_tax_id_updated_event"
+    autoload :V1CustomerTaxIdVerifiedEvent, "stripe/events/v1_customer_tax_id_verified_event"
+    autoload :V1CustomerTaxIdVerifiedEventNotification, "stripe/events/v1_customer_tax_id_verified_event"
     autoload :V1CustomerUpdatedEvent, "stripe/events/v1_customer_updated_event"
     autoload :V1CustomerUpdatedEventNotification, "stripe/events/v1_customer_updated_event"
     autoload :V1EntitlementsActiveEntitlementSummaryEntitlementAddedEvent,
@@ -522,37 +685,97 @@ module Stripe
     autoload :V1InvoiceVoidedEventNotification, "stripe/events/v1_invoice_voided_event"
     autoload :V1InvoiceWillBeDueEvent, "stripe/events/v1_invoice_will_be_due_event"
     autoload :V1InvoiceWillBeDueEventNotification, "stripe/events/v1_invoice_will_be_due_event"
+    autoload :V1IssuingAuthorizationClosedEvent, "stripe/events/v1_issuing_authorization_closed_event"
+    autoload :V1IssuingAuthorizationClosedEventNotification, "stripe/events/v1_issuing_authorization_closed_event"
     autoload :V1IssuingAuthorizationCreatedEvent, "stripe/events/v1_issuing_authorization_created_event"
     autoload :V1IssuingAuthorizationCreatedEventNotification, "stripe/events/v1_issuing_authorization_created_event"
-    autoload :V1IssuingAuthorizationRequestEvent, "stripe/events/v1_issuing_authorization_request_event"
-    autoload :V1IssuingAuthorizationRequestEventNotification, "stripe/events/v1_issuing_authorization_request_event"
+    autoload :V1IssuingAuthorizationExpiredEvent, "stripe/events/v1_issuing_authorization_expired_event"
+    autoload :V1IssuingAuthorizationExpiredEventNotification, "stripe/events/v1_issuing_authorization_expired_event"
+    autoload :V1IssuingAuthorizationReversedEvent, "stripe/events/v1_issuing_authorization_reversed_event"
+    autoload :V1IssuingAuthorizationReversedEventNotification, "stripe/events/v1_issuing_authorization_reversed_event"
     autoload :V1IssuingAuthorizationUpdatedEvent, "stripe/events/v1_issuing_authorization_updated_event"
     autoload :V1IssuingAuthorizationUpdatedEventNotification, "stripe/events/v1_issuing_authorization_updated_event"
+    autoload :V1IssuingCardActivatedEvent, "stripe/events/v1_issuing_card_activated_event"
+    autoload :V1IssuingCardActivatedEventNotification, "stripe/events/v1_issuing_card_activated_event"
+    autoload :V1IssuingCardCanceledEvent, "stripe/events/v1_issuing_card_canceled_event"
+    autoload :V1IssuingCardCanceledEventNotification, "stripe/events/v1_issuing_card_canceled_event"
+    autoload :V1IssuingCardCardDeliveredEvent, "stripe/events/v1_issuing_card_card_delivered_event"
+    autoload :V1IssuingCardCardDeliveredEventNotification, "stripe/events/v1_issuing_card_card_delivered_event"
+    autoload :V1IssuingCardCardDeliveryFailedEvent, "stripe/events/v1_issuing_card_card_delivery_failed_event"
+    autoload :V1IssuingCardCardDeliveryFailedEventNotification,
+             "stripe/events/v1_issuing_card_card_delivery_failed_event"
+    autoload :V1IssuingCardCardReturnedEvent, "stripe/events/v1_issuing_card_card_returned_event"
+    autoload :V1IssuingCardCardReturnedEventNotification, "stripe/events/v1_issuing_card_card_returned_event"
+    autoload :V1IssuingCardCardShippedEvent, "stripe/events/v1_issuing_card_card_shipped_event"
+    autoload :V1IssuingCardCardShippedEventNotification, "stripe/events/v1_issuing_card_card_shipped_event"
     autoload :V1IssuingCardCreatedEvent, "stripe/events/v1_issuing_card_created_event"
     autoload :V1IssuingCardCreatedEventNotification, "stripe/events/v1_issuing_card_created_event"
+    autoload :V1IssuingCardDeactivatedEvent, "stripe/events/v1_issuing_card_deactivated_event"
+    autoload :V1IssuingCardDeactivatedEventNotification, "stripe/events/v1_issuing_card_deactivated_event"
+    autoload :V1IssuingCardholderActivatedEvent, "stripe/events/v1_issuing_cardholder_activated_event"
+    autoload :V1IssuingCardholderActivatedEventNotification, "stripe/events/v1_issuing_cardholder_activated_event"
+    autoload :V1IssuingCardholderBillingAddressChangedEvent,
+             "stripe/events/v1_issuing_cardholder_billing_address_changed_event"
+    autoload :V1IssuingCardholderBillingAddressChangedEventNotification,
+             "stripe/events/v1_issuing_cardholder_billing_address_changed_event"
+    autoload :V1IssuingCardholderBlockedEvent, "stripe/events/v1_issuing_cardholder_blocked_event"
+    autoload :V1IssuingCardholderBlockedEventNotification, "stripe/events/v1_issuing_cardholder_blocked_event"
     autoload :V1IssuingCardholderCreatedEvent, "stripe/events/v1_issuing_cardholder_created_event"
     autoload :V1IssuingCardholderCreatedEventNotification, "stripe/events/v1_issuing_cardholder_created_event"
+    autoload :V1IssuingCardholderDeactivatedEvent, "stripe/events/v1_issuing_cardholder_deactivated_event"
+    autoload :V1IssuingCardholderDeactivatedEventNotification, "stripe/events/v1_issuing_cardholder_deactivated_event"
+    autoload :V1IssuingCardholderRequirementsChangedEvent,
+             "stripe/events/v1_issuing_cardholder_requirements_changed_event"
+    autoload :V1IssuingCardholderRequirementsChangedEventNotification,
+             "stripe/events/v1_issuing_cardholder_requirements_changed_event"
+    autoload :V1IssuingCardholderSpendingControlsChangedEvent,
+             "stripe/events/v1_issuing_cardholder_spending_controls_changed_event"
+    autoload :V1IssuingCardholderSpendingControlsChangedEventNotification,
+             "stripe/events/v1_issuing_cardholder_spending_controls_changed_event"
     autoload :V1IssuingCardholderUpdatedEvent, "stripe/events/v1_issuing_cardholder_updated_event"
     autoload :V1IssuingCardholderUpdatedEventNotification, "stripe/events/v1_issuing_cardholder_updated_event"
+    autoload :V1IssuingCardOfflinePinActiveEvent, "stripe/events/v1_issuing_card_offline_pin_active_event"
+    autoload :V1IssuingCardOfflinePinActiveEventNotification, "stripe/events/v1_issuing_card_offline_pin_active_event"
+    autoload :V1IssuingCardOfflinePinBlockedEvent, "stripe/events/v1_issuing_card_offline_pin_blocked_event"
+    autoload :V1IssuingCardOfflinePinBlockedEventNotification, "stripe/events/v1_issuing_card_offline_pin_blocked_event"
+    autoload :V1IssuingCardOfflinePinUpdatingEvent, "stripe/events/v1_issuing_card_offline_pin_updating_event"
+    autoload :V1IssuingCardOfflinePinUpdatingEventNotification,
+             "stripe/events/v1_issuing_card_offline_pin_updating_event"
+    autoload :V1IssuingCardOnlinePinActiveEvent, "stripe/events/v1_issuing_card_online_pin_active_event"
+    autoload :V1IssuingCardOnlinePinActiveEventNotification, "stripe/events/v1_issuing_card_online_pin_active_event"
+    autoload :V1IssuingCardOnlinePinBlockedEvent, "stripe/events/v1_issuing_card_online_pin_blocked_event"
+    autoload :V1IssuingCardOnlinePinBlockedEventNotification, "stripe/events/v1_issuing_card_online_pin_blocked_event"
+    autoload :V1IssuingCardReplacedEvent, "stripe/events/v1_issuing_card_replaced_event"
+    autoload :V1IssuingCardReplacedEventNotification, "stripe/events/v1_issuing_card_replaced_event"
     autoload :V1IssuingCardUpdatedEvent, "stripe/events/v1_issuing_card_updated_event"
     autoload :V1IssuingCardUpdatedEventNotification, "stripe/events/v1_issuing_card_updated_event"
     autoload :V1IssuingDisputeClosedEvent, "stripe/events/v1_issuing_dispute_closed_event"
     autoload :V1IssuingDisputeClosedEventNotification, "stripe/events/v1_issuing_dispute_closed_event"
     autoload :V1IssuingDisputeCreatedEvent, "stripe/events/v1_issuing_dispute_created_event"
     autoload :V1IssuingDisputeCreatedEventNotification, "stripe/events/v1_issuing_dispute_created_event"
+    autoload :V1IssuingDisputeExpiredEvent, "stripe/events/v1_issuing_dispute_expired_event"
+    autoload :V1IssuingDisputeExpiredEventNotification, "stripe/events/v1_issuing_dispute_expired_event"
     autoload :V1IssuingDisputeFundsReinstatedEvent, "stripe/events/v1_issuing_dispute_funds_reinstated_event"
     autoload :V1IssuingDisputeFundsReinstatedEventNotification,
              "stripe/events/v1_issuing_dispute_funds_reinstated_event"
     autoload :V1IssuingDisputeFundsRescindedEvent, "stripe/events/v1_issuing_dispute_funds_rescinded_event"
     autoload :V1IssuingDisputeFundsRescindedEventNotification, "stripe/events/v1_issuing_dispute_funds_rescinded_event"
+    autoload :V1IssuingDisputeLostEvent, "stripe/events/v1_issuing_dispute_lost_event"
+    autoload :V1IssuingDisputeLostEventNotification, "stripe/events/v1_issuing_dispute_lost_event"
     autoload :V1IssuingDisputeSubmittedEvent, "stripe/events/v1_issuing_dispute_submitted_event"
     autoload :V1IssuingDisputeSubmittedEventNotification, "stripe/events/v1_issuing_dispute_submitted_event"
     autoload :V1IssuingDisputeUpdatedEvent, "stripe/events/v1_issuing_dispute_updated_event"
     autoload :V1IssuingDisputeUpdatedEventNotification, "stripe/events/v1_issuing_dispute_updated_event"
+    autoload :V1IssuingDisputeWonEvent, "stripe/events/v1_issuing_dispute_won_event"
+    autoload :V1IssuingDisputeWonEventNotification, "stripe/events/v1_issuing_dispute_won_event"
     autoload :V1IssuingPersonalizationDesignActivatedEvent,
              "stripe/events/v1_issuing_personalization_design_activated_event"
     autoload :V1IssuingPersonalizationDesignActivatedEventNotification,
              "stripe/events/v1_issuing_personalization_design_activated_event"
+    autoload :V1IssuingPersonalizationDesignCreatedEvent,
+             "stripe/events/v1_issuing_personalization_design_created_event"
+    autoload :V1IssuingPersonalizationDesignCreatedEventNotification,
+             "stripe/events/v1_issuing_personalization_design_created_event"
     autoload :V1IssuingPersonalizationDesignDeactivatedEvent,
              "stripe/events/v1_issuing_personalization_design_deactivated_event"
     autoload :V1IssuingPersonalizationDesignDeactivatedEventNotification,
@@ -565,20 +788,81 @@ module Stripe
              "stripe/events/v1_issuing_personalization_design_updated_event"
     autoload :V1IssuingPersonalizationDesignUpdatedEventNotification,
              "stripe/events/v1_issuing_personalization_design_updated_event"
+    autoload :V1IssuingTokenActivatedEvent, "stripe/events/v1_issuing_token_activated_event"
+    autoload :V1IssuingTokenActivatedEventNotification, "stripe/events/v1_issuing_token_activated_event"
     autoload :V1IssuingTokenCreatedEvent, "stripe/events/v1_issuing_token_created_event"
     autoload :V1IssuingTokenCreatedEventNotification, "stripe/events/v1_issuing_token_created_event"
+    autoload :V1IssuingTokenDeletedEvent, "stripe/events/v1_issuing_token_deleted_event"
+    autoload :V1IssuingTokenDeletedEventNotification, "stripe/events/v1_issuing_token_deleted_event"
+    autoload :V1IssuingTokenMigratedEvent, "stripe/events/v1_issuing_token_migrated_event"
+    autoload :V1IssuingTokenMigratedEventNotification, "stripe/events/v1_issuing_token_migrated_event"
+    autoload :V1IssuingTokenSuspendedEvent, "stripe/events/v1_issuing_token_suspended_event"
+    autoload :V1IssuingTokenSuspendedEventNotification, "stripe/events/v1_issuing_token_suspended_event"
     autoload :V1IssuingTokenUpdatedEvent, "stripe/events/v1_issuing_token_updated_event"
     autoload :V1IssuingTokenUpdatedEventNotification, "stripe/events/v1_issuing_token_updated_event"
     autoload :V1IssuingTransactionCreatedEvent, "stripe/events/v1_issuing_transaction_created_event"
     autoload :V1IssuingTransactionCreatedEventNotification, "stripe/events/v1_issuing_transaction_created_event"
+    autoload :V1IssuingTransactionDisputeLinkedEvent, "stripe/events/v1_issuing_transaction_dispute_linked_event"
+    autoload :V1IssuingTransactionDisputeLinkedEventNotification,
+             "stripe/events/v1_issuing_transaction_dispute_linked_event"
     autoload :V1IssuingTransactionPurchaseDetailsReceiptUpdatedEvent,
              "stripe/events/v1_issuing_transaction_purchase_details_receipt_updated_event"
     autoload :V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification,
              "stripe/events/v1_issuing_transaction_purchase_details_receipt_updated_event"
     autoload :V1IssuingTransactionUpdatedEvent, "stripe/events/v1_issuing_transaction_updated_event"
     autoload :V1IssuingTransactionUpdatedEventNotification, "stripe/events/v1_issuing_transaction_updated_event"
+    autoload :V1MandateActiveEvent, "stripe/events/v1_mandate_active_event"
+    autoload :V1MandateActiveEventNotification, "stripe/events/v1_mandate_active_event"
+    autoload :V1MandateInactiveEvent, "stripe/events/v1_mandate_inactive_event"
+    autoload :V1MandateInactiveEventNotification, "stripe/events/v1_mandate_inactive_event"
+    autoload :V1MandatePendingEvent, "stripe/events/v1_mandate_pending_event"
+    autoload :V1MandatePendingEventNotification, "stripe/events/v1_mandate_pending_event"
     autoload :V1MandateUpdatedEvent, "stripe/events/v1_mandate_updated_event"
     autoload :V1MandateUpdatedEventNotification, "stripe/events/v1_mandate_updated_event"
+    autoload :V1PaymentAttemptRecordEntryAnomalousGuaranteedEvent,
+             "stripe/events/v1_payment_attempt_record_entry_anomalous_guaranteed_event"
+    autoload :V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification,
+             "stripe/events/v1_payment_attempt_record_entry_anomalous_guaranteed_event"
+    autoload :V1PaymentAttemptRecordEntryAuthenticatedEvent,
+             "stripe/events/v1_payment_attempt_record_entry_authenticated_event"
+    autoload :V1PaymentAttemptRecordEntryAuthenticatedEventNotification,
+             "stripe/events/v1_payment_attempt_record_entry_authenticated_event"
+    autoload :V1PaymentAttemptRecordEntryAuthorizedEvent,
+             "stripe/events/v1_payment_attempt_record_entry_authorized_event"
+    autoload :V1PaymentAttemptRecordEntryAuthorizedEventNotification,
+             "stripe/events/v1_payment_attempt_record_entry_authorized_event"
+    autoload :V1PaymentAttemptRecordEntryCanceledEvent, "stripe/events/v1_payment_attempt_record_entry_canceled_event"
+    autoload :V1PaymentAttemptRecordEntryCanceledEventNotification,
+             "stripe/events/v1_payment_attempt_record_entry_canceled_event"
+    autoload :V1PaymentAttemptRecordEntryCaptureInitiatedEvent,
+             "stripe/events/v1_payment_attempt_record_entry_capture_initiated_event"
+    autoload :V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification,
+             "stripe/events/v1_payment_attempt_record_entry_capture_initiated_event"
+    autoload :V1PaymentAttemptRecordEntryCaptureSettledEvent,
+             "stripe/events/v1_payment_attempt_record_entry_capture_settled_event"
+    autoload :V1PaymentAttemptRecordEntryCaptureSettledEventNotification,
+             "stripe/events/v1_payment_attempt_record_entry_capture_settled_event"
+    autoload :V1PaymentAttemptRecordEntryFailedEvent, "stripe/events/v1_payment_attempt_record_entry_failed_event"
+    autoload :V1PaymentAttemptRecordEntryFailedEventNotification,
+             "stripe/events/v1_payment_attempt_record_entry_failed_event"
+    autoload :V1PaymentAttemptRecordEntryGuaranteedEvent,
+             "stripe/events/v1_payment_attempt_record_entry_guaranteed_event"
+    autoload :V1PaymentAttemptRecordEntryGuaranteedEventNotification,
+             "stripe/events/v1_payment_attempt_record_entry_guaranteed_event"
+    autoload :V1PaymentAttemptRecordEntryInitiatedEvent, "stripe/events/v1_payment_attempt_record_entry_initiated_event"
+    autoload :V1PaymentAttemptRecordEntryInitiatedEventNotification,
+             "stripe/events/v1_payment_attempt_record_entry_initiated_event"
+    autoload :V1PaymentAttemptRecordEntryRefundedEvent, "stripe/events/v1_payment_attempt_record_entry_refunded_event"
+    autoload :V1PaymentAttemptRecordEntryRefundedEventNotification,
+             "stripe/events/v1_payment_attempt_record_entry_refunded_event"
+    autoload :V1PaymentAttemptRecordEntryRefundFailedEvent,
+             "stripe/events/v1_payment_attempt_record_entry_refund_failed_event"
+    autoload :V1PaymentAttemptRecordEntryRefundFailedEventNotification,
+             "stripe/events/v1_payment_attempt_record_entry_refund_failed_event"
+    autoload :V1PaymentAttemptRecordEntryRefundInitiatedEvent,
+             "stripe/events/v1_payment_attempt_record_entry_refund_initiated_event"
+    autoload :V1PaymentAttemptRecordEntryRefundInitiatedEventNotification,
+             "stripe/events/v1_payment_attempt_record_entry_refund_initiated_event"
     autoload :V1PaymentIntentAmountCapturableUpdatedEvent,
              "stripe/events/v1_payment_intent_amount_capturable_updated_event"
     autoload :V1PaymentIntentAmountCapturableUpdatedEventNotification,
@@ -595,17 +879,32 @@ module Stripe
     autoload :V1PaymentIntentProcessingEventNotification, "stripe/events/v1_payment_intent_processing_event"
     autoload :V1PaymentIntentRequiresActionEvent, "stripe/events/v1_payment_intent_requires_action_event"
     autoload :V1PaymentIntentRequiresActionEventNotification, "stripe/events/v1_payment_intent_requires_action_event"
+    autoload :V1PaymentIntentRequiresCaptureEvent, "stripe/events/v1_payment_intent_requires_capture_event"
+    autoload :V1PaymentIntentRequiresCaptureEventNotification, "stripe/events/v1_payment_intent_requires_capture_event"
+    autoload :V1PaymentIntentRequiresReauthorizationEvent,
+             "stripe/events/v1_payment_intent_requires_reauthorization_event"
+    autoload :V1PaymentIntentRequiresReauthorizationEventNotification,
+             "stripe/events/v1_payment_intent_requires_reauthorization_event"
     autoload :V1PaymentIntentSucceededEvent, "stripe/events/v1_payment_intent_succeeded_event"
     autoload :V1PaymentIntentSucceededEventNotification, "stripe/events/v1_payment_intent_succeeded_event"
+    autoload :V1PaymentLinkActivatedEvent, "stripe/events/v1_payment_link_activated_event"
+    autoload :V1PaymentLinkActivatedEventNotification, "stripe/events/v1_payment_link_activated_event"
     autoload :V1PaymentLinkCreatedEvent, "stripe/events/v1_payment_link_created_event"
     autoload :V1PaymentLinkCreatedEventNotification, "stripe/events/v1_payment_link_created_event"
+    autoload :V1PaymentLinkDeactivatedEvent, "stripe/events/v1_payment_link_deactivated_event"
+    autoload :V1PaymentLinkDeactivatedEventNotification, "stripe/events/v1_payment_link_deactivated_event"
     autoload :V1PaymentLinkUpdatedEvent, "stripe/events/v1_payment_link_updated_event"
     autoload :V1PaymentLinkUpdatedEventNotification, "stripe/events/v1_payment_link_updated_event"
+    autoload :V1PaymentMethodAllowRedisplayChangedEvent, "stripe/events/v1_payment_method_allow_redisplay_changed_event"
+    autoload :V1PaymentMethodAllowRedisplayChangedEventNotification,
+             "stripe/events/v1_payment_method_allow_redisplay_changed_event"
     autoload :V1PaymentMethodAttachedEvent, "stripe/events/v1_payment_method_attached_event"
     autoload :V1PaymentMethodAttachedEventNotification, "stripe/events/v1_payment_method_attached_event"
     autoload :V1PaymentMethodAutomaticallyUpdatedEvent, "stripe/events/v1_payment_method_automatically_updated_event"
     autoload :V1PaymentMethodAutomaticallyUpdatedEventNotification,
              "stripe/events/v1_payment_method_automatically_updated_event"
+    autoload :V1PaymentMethodCreatedEvent, "stripe/events/v1_payment_method_created_event"
+    autoload :V1PaymentMethodCreatedEventNotification, "stripe/events/v1_payment_method_created_event"
     autoload :V1PaymentMethodDetachedEvent, "stripe/events/v1_payment_method_detached_event"
     autoload :V1PaymentMethodDetachedEventNotification, "stripe/events/v1_payment_method_detached_event"
     autoload :V1PaymentMethodUpdatedEvent, "stripe/events/v1_payment_method_updated_event"
@@ -616,16 +915,26 @@ module Stripe
     autoload :V1PayoutCreatedEventNotification, "stripe/events/v1_payout_created_event"
     autoload :V1PayoutFailedEvent, "stripe/events/v1_payout_failed_event"
     autoload :V1PayoutFailedEventNotification, "stripe/events/v1_payout_failed_event"
+    autoload :V1PayoutInTransitEvent, "stripe/events/v1_payout_in_transit_event"
+    autoload :V1PayoutInTransitEventNotification, "stripe/events/v1_payout_in_transit_event"
     autoload :V1PayoutPaidEvent, "stripe/events/v1_payout_paid_event"
     autoload :V1PayoutPaidEventNotification, "stripe/events/v1_payout_paid_event"
     autoload :V1PayoutReconciliationCompletedEvent, "stripe/events/v1_payout_reconciliation_completed_event"
     autoload :V1PayoutReconciliationCompletedEventNotification, "stripe/events/v1_payout_reconciliation_completed_event"
     autoload :V1PayoutUpdatedEvent, "stripe/events/v1_payout_updated_event"
     autoload :V1PayoutUpdatedEventNotification, "stripe/events/v1_payout_updated_event"
+    autoload :V1PersonAddressChangedEvent, "stripe/events/v1_person_address_changed_event"
+    autoload :V1PersonAddressChangedEventNotification, "stripe/events/v1_person_address_changed_event"
     autoload :V1PersonCreatedEvent, "stripe/events/v1_person_created_event"
     autoload :V1PersonCreatedEventNotification, "stripe/events/v1_person_created_event"
     autoload :V1PersonDeletedEvent, "stripe/events/v1_person_deleted_event"
     autoload :V1PersonDeletedEventNotification, "stripe/events/v1_person_deleted_event"
+    autoload :V1PersonIdNumberChangedEvent, "stripe/events/v1_person_id_number_changed_event"
+    autoload :V1PersonIdNumberChangedEventNotification, "stripe/events/v1_person_id_number_changed_event"
+    autoload :V1PersonRelationshipChangedEvent, "stripe/events/v1_person_relationship_changed_event"
+    autoload :V1PersonRelationshipChangedEventNotification, "stripe/events/v1_person_relationship_changed_event"
+    autoload :V1PersonRequirementsChangedEvent, "stripe/events/v1_person_requirements_changed_event"
+    autoload :V1PersonRequirementsChangedEventNotification, "stripe/events/v1_person_requirements_changed_event"
     autoload :V1PersonUpdatedEvent, "stripe/events/v1_person_updated_event"
     autoload :V1PersonUpdatedEventNotification, "stripe/events/v1_person_updated_event"
     autoload :V1PlanCreatedEvent, "stripe/events/v1_plan_created_event"
@@ -676,18 +985,40 @@ module Stripe
     autoload :V1QuoteCreatedEventNotification, "stripe/events/v1_quote_created_event"
     autoload :V1QuoteFinalizedEvent, "stripe/events/v1_quote_finalized_event"
     autoload :V1QuoteFinalizedEventNotification, "stripe/events/v1_quote_finalized_event"
+    autoload :V1RadarEarlyFraudWarningActionableChangedEvent,
+             "stripe/events/v1_radar_early_fraud_warning_actionable_changed_event"
+    autoload :V1RadarEarlyFraudWarningActionableChangedEventNotification,
+             "stripe/events/v1_radar_early_fraud_warning_actionable_changed_event"
     autoload :V1RadarEarlyFraudWarningCreatedEvent, "stripe/events/v1_radar_early_fraud_warning_created_event"
     autoload :V1RadarEarlyFraudWarningCreatedEventNotification,
              "stripe/events/v1_radar_early_fraud_warning_created_event"
     autoload :V1RadarEarlyFraudWarningUpdatedEvent, "stripe/events/v1_radar_early_fraud_warning_updated_event"
     autoload :V1RadarEarlyFraudWarningUpdatedEventNotification,
              "stripe/events/v1_radar_early_fraud_warning_updated_event"
+    autoload :V1RefundCanceledEvent, "stripe/events/v1_refund_canceled_event"
+    autoload :V1RefundCanceledEventNotification, "stripe/events/v1_refund_canceled_event"
     autoload :V1RefundCreatedEvent, "stripe/events/v1_refund_created_event"
     autoload :V1RefundCreatedEventNotification, "stripe/events/v1_refund_created_event"
     autoload :V1RefundFailedEvent, "stripe/events/v1_refund_failed_event"
     autoload :V1RefundFailedEventNotification, "stripe/events/v1_refund_failed_event"
+    autoload :V1RefundPendingEvent, "stripe/events/v1_refund_pending_event"
+    autoload :V1RefundPendingEventNotification, "stripe/events/v1_refund_pending_event"
+    autoload :V1RefundRequiresActionEvent, "stripe/events/v1_refund_requires_action_event"
+    autoload :V1RefundRequiresActionEventNotification, "stripe/events/v1_refund_requires_action_event"
+    autoload :V1RefundSucceededEvent, "stripe/events/v1_refund_succeeded_event"
+    autoload :V1RefundSucceededEventNotification, "stripe/events/v1_refund_succeeded_event"
     autoload :V1RefundUpdatedEvent, "stripe/events/v1_refund_updated_event"
     autoload :V1RefundUpdatedEventNotification, "stripe/events/v1_refund_updated_event"
+    autoload :V1ReportingReportTypeDataAvailableEvent, "stripe/events/v1_reporting_report_type_data_available_event"
+    autoload :V1ReportingReportTypeDataAvailableEventNotification,
+             "stripe/events/v1_reporting_report_type_data_available_event"
+    autoload :V1ReserveHoldReleaseScheduleChangedEvent, "stripe/events/v1_reserve_hold_release_schedule_changed_event"
+    autoload :V1ReserveHoldReleaseScheduleChangedEventNotification,
+             "stripe/events/v1_reserve_hold_release_schedule_changed_event"
+    autoload :V1ReservePlanPercentChangedEvent, "stripe/events/v1_reserve_plan_percent_changed_event"
+    autoload :V1ReservePlanPercentChangedEventNotification, "stripe/events/v1_reserve_plan_percent_changed_event"
+    autoload :V1ReviewApprovedEvent, "stripe/events/v1_review_approved_event"
+    autoload :V1ReviewApprovedEventNotification, "stripe/events/v1_review_approved_event"
     autoload :V1ReviewClosedEvent, "stripe/events/v1_review_closed_event"
     autoload :V1ReviewClosedEventNotification, "stripe/events/v1_review_closed_event"
     autoload :V1ReviewOpenedEvent, "stripe/events/v1_review_opened_event"
@@ -696,8 +1027,16 @@ module Stripe
     autoload :V1SetupIntentCanceledEventNotification, "stripe/events/v1_setup_intent_canceled_event"
     autoload :V1SetupIntentCreatedEvent, "stripe/events/v1_setup_intent_created_event"
     autoload :V1SetupIntentCreatedEventNotification, "stripe/events/v1_setup_intent_created_event"
+    autoload :V1SetupIntentProcessingEvent, "stripe/events/v1_setup_intent_processing_event"
+    autoload :V1SetupIntentProcessingEventNotification, "stripe/events/v1_setup_intent_processing_event"
     autoload :V1SetupIntentRequiresActionEvent, "stripe/events/v1_setup_intent_requires_action_event"
     autoload :V1SetupIntentRequiresActionEventNotification, "stripe/events/v1_setup_intent_requires_action_event"
+    autoload :V1SetupIntentRequiresConfirmationEvent, "stripe/events/v1_setup_intent_requires_confirmation_event"
+    autoload :V1SetupIntentRequiresConfirmationEventNotification,
+             "stripe/events/v1_setup_intent_requires_confirmation_event"
+    autoload :V1SetupIntentRequiresPaymentMethodEvent, "stripe/events/v1_setup_intent_requires_payment_method_event"
+    autoload :V1SetupIntentRequiresPaymentMethodEventNotification,
+             "stripe/events/v1_setup_intent_requires_payment_method_event"
     autoload :V1SetupIntentSetupFailedEvent, "stripe/events/v1_setup_intent_setup_failed_event"
     autoload :V1SetupIntentSetupFailedEventNotification, "stripe/events/v1_setup_intent_setup_failed_event"
     autoload :V1SetupIntentSucceededEvent, "stripe/events/v1_setup_intent_succeeded_event"
@@ -709,11 +1048,29 @@ module Stripe
     autoload :V1SourceCanceledEventNotification, "stripe/events/v1_source_canceled_event"
     autoload :V1SourceChargeableEvent, "stripe/events/v1_source_chargeable_event"
     autoload :V1SourceChargeableEventNotification, "stripe/events/v1_source_chargeable_event"
+    autoload :V1SourceConsumedEvent, "stripe/events/v1_source_consumed_event"
+    autoload :V1SourceConsumedEventNotification, "stripe/events/v1_source_consumed_event"
     autoload :V1SourceFailedEvent, "stripe/events/v1_source_failed_event"
     autoload :V1SourceFailedEventNotification, "stripe/events/v1_source_failed_event"
+    autoload :V1SourceMandateNotificationPendingEvent, "stripe/events/v1_source_mandate_notification_pending_event"
+    autoload :V1SourceMandateNotificationPendingEventNotification,
+             "stripe/events/v1_source_mandate_notification_pending_event"
+    autoload :V1SourceMandateNotificationSubmittedEvent, "stripe/events/v1_source_mandate_notification_submitted_event"
+    autoload :V1SourceMandateNotificationSubmittedEventNotification,
+             "stripe/events/v1_source_mandate_notification_submitted_event"
+    autoload :V1SourceMandateRevokedEvent, "stripe/events/v1_source_mandate_revoked_event"
+    autoload :V1SourceMandateRevokedEventNotification, "stripe/events/v1_source_mandate_revoked_event"
+    autoload :V1SourcePendingEvent, "stripe/events/v1_source_pending_event"
+    autoload :V1SourcePendingEventNotification, "stripe/events/v1_source_pending_event"
     autoload :V1SourceRefundAttributesRequiredEvent, "stripe/events/v1_source_refund_attributes_required_event"
     autoload :V1SourceRefundAttributesRequiredEventNotification,
              "stripe/events/v1_source_refund_attributes_required_event"
+    autoload :V1SourceTransactionFailedEvent, "stripe/events/v1_source_transaction_failed_event"
+    autoload :V1SourceTransactionFailedEventNotification, "stripe/events/v1_source_transaction_failed_event"
+    autoload :V1SourceTransactionPendingEvent, "stripe/events/v1_source_transaction_pending_event"
+    autoload :V1SourceTransactionPendingEventNotification, "stripe/events/v1_source_transaction_pending_event"
+    autoload :V1SourceTransactionSucceededEvent, "stripe/events/v1_source_transaction_succeeded_event"
+    autoload :V1SourceTransactionSucceededEventNotification, "stripe/events/v1_source_transaction_succeeded_event"
     autoload :V1SubscriptionScheduleAbortedEvent, "stripe/events/v1_subscription_schedule_aborted_event"
     autoload :V1SubscriptionScheduleAbortedEventNotification, "stripe/events/v1_subscription_schedule_aborted_event"
     autoload :V1SubscriptionScheduleCanceledEvent, "stripe/events/v1_subscription_schedule_canceled_event"
@@ -738,6 +1095,9 @@ module Stripe
     autoload :V1SubscriptionSchedulePhaseRemovedEvent, "stripe/events/v1_subscription_schedule_phase_removed_event"
     autoload :V1SubscriptionSchedulePhaseRemovedEventNotification,
              "stripe/events/v1_subscription_schedule_phase_removed_event"
+    autoload :V1SubscriptionSchedulePhaseStartedEvent, "stripe/events/v1_subscription_schedule_phase_started_event"
+    autoload :V1SubscriptionSchedulePhaseStartedEventNotification,
+             "stripe/events/v1_subscription_schedule_phase_started_event"
     autoload :V1SubscriptionSchedulePhaseTrialEndChangedEvent,
              "stripe/events/v1_subscription_schedule_phase_trial_end_changed_event"
     autoload :V1SubscriptionSchedulePhaseTrialEndChangedEventNotification,
@@ -746,10 +1106,18 @@ module Stripe
     autoload :V1SubscriptionScheduleReleasedEventNotification, "stripe/events/v1_subscription_schedule_released_event"
     autoload :V1SubscriptionScheduleUpdatedEvent, "stripe/events/v1_subscription_schedule_updated_event"
     autoload :V1SubscriptionScheduleUpdatedEventNotification, "stripe/events/v1_subscription_schedule_updated_event"
+    autoload :V1TaxRateActivatedEvent, "stripe/events/v1_tax_rate_activated_event"
+    autoload :V1TaxRateActivatedEventNotification, "stripe/events/v1_tax_rate_activated_event"
     autoload :V1TaxRateCreatedEvent, "stripe/events/v1_tax_rate_created_event"
     autoload :V1TaxRateCreatedEventNotification, "stripe/events/v1_tax_rate_created_event"
+    autoload :V1TaxRateDeactivatedEvent, "stripe/events/v1_tax_rate_deactivated_event"
+    autoload :V1TaxRateDeactivatedEventNotification, "stripe/events/v1_tax_rate_deactivated_event"
     autoload :V1TaxRateUpdatedEvent, "stripe/events/v1_tax_rate_updated_event"
     autoload :V1TaxRateUpdatedEventNotification, "stripe/events/v1_tax_rate_updated_event"
+    autoload :V1TaxSettingsActiveEvent, "stripe/events/v1_tax_settings_active_event"
+    autoload :V1TaxSettingsActiveEventNotification, "stripe/events/v1_tax_settings_active_event"
+    autoload :V1TaxSettingsPendingEvent, "stripe/events/v1_tax_settings_pending_event"
+    autoload :V1TaxSettingsPendingEventNotification, "stripe/events/v1_tax_settings_pending_event"
     autoload :V1TaxSettingsUpdatedEvent, "stripe/events/v1_tax_settings_updated_event"
     autoload :V1TaxSettingsUpdatedEventNotification, "stripe/events/v1_tax_settings_updated_event"
     autoload :V1TerminalReaderActionFailedEvent, "stripe/events/v1_terminal_reader_action_failed_event"
@@ -788,6 +1156,11 @@ module Stripe
     autoload :V1TransferReversedEventNotification, "stripe/events/v1_transfer_reversed_event"
     autoload :V1TransferUpdatedEvent, "stripe/events/v1_transfer_updated_event"
     autoload :V1TransferUpdatedEventNotification, "stripe/events/v1_transfer_updated_event"
+    autoload :V1TreasuryReceivedDebitFailedEvent, "stripe/events/v1_treasury_received_debit_failed_event"
+    autoload :V1TreasuryReceivedDebitFailedEventNotification, "stripe/events/v1_treasury_received_debit_failed_event"
+    autoload :V1TreasuryReceivedDebitSucceededEvent, "stripe/events/v1_treasury_received_debit_succeeded_event"
+    autoload :V1TreasuryReceivedDebitSucceededEventNotification,
+             "stripe/events/v1_treasury_received_debit_succeeded_event"
     autoload :V2CommerceProductCatalogImportsFailedEvent,
              "stripe/events/v2_commerce_product_catalog_imports_failed_event"
     autoload :V2CommerceProductCatalogImportsFailedEventNotification,
@@ -806,8 +1179,12 @@ module Stripe
              "stripe/events/v2_commerce_product_catalog_imports_succeeded_with_errors_event"
     autoload :V2CoreAccountClosedEvent, "stripe/events/v2_core_account_closed_event"
     autoload :V2CoreAccountClosedEventNotification, "stripe/events/v2_core_account_closed_event"
+    autoload :V2CoreAccountConnectedEvent, "stripe/events/v2_core_account_connected_event"
+    autoload :V2CoreAccountConnectedEventNotification, "stripe/events/v2_core_account_connected_event"
     autoload :V2CoreAccountCreatedEvent, "stripe/events/v2_core_account_created_event"
     autoload :V2CoreAccountCreatedEventNotification, "stripe/events/v2_core_account_created_event"
+    autoload :V2CoreAccountDisconnectedEvent, "stripe/events/v2_core_account_disconnected_event"
+    autoload :V2CoreAccountDisconnectedEventNotification, "stripe/events/v2_core_account_disconnected_event"
     autoload :V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEvent,
              "stripe/events/v2_core_account_including_configuration_customer_capability_status_updated_event"
     autoload :V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEventNotification,
@@ -1001,6 +1378,17 @@ module Stripe
     autoload :V2MoneyManagementTransactionUpdatedEvent, "stripe/events/v2_money_management_transaction_updated_event"
     autoload :V2MoneyManagementTransactionUpdatedEventNotification,
              "stripe/events/v2_money_management_transaction_updated_event"
+    autoload :V2SignalsAccountEvaluationCompleteEvent, "stripe/events/v2_signals_account_evaluation_complete_event"
+    autoload :V2SignalsAccountEvaluationCompleteEventNotification,
+             "stripe/events/v2_signals_account_evaluation_complete_event"
+    autoload :V2SignalsAccountSignalFraudulentMerchantReadyEvent,
+             "stripe/events/v2_signals_account_signal_fraudulent_merchant_ready_event"
+    autoload :V2SignalsAccountSignalFraudulentMerchantReadyEventNotification,
+             "stripe/events/v2_signals_account_signal_fraudulent_merchant_ready_event"
+    autoload :V2SignalsAccountSignalFraudulentWebsiteReadyEvent,
+             "stripe/events/v2_signals_account_signal_fraudulent_website_ready_event"
+    autoload :V2SignalsAccountSignalFraudulentWebsiteReadyEventNotification,
+             "stripe/events/v2_signals_account_signal_fraudulent_website_ready_event"
   end
 
   module FinancialConnections
@@ -1072,6 +1460,10 @@ module Stripe
   module Terminal
     autoload :Configuration, "stripe/resources/terminal/configuration"
     autoload :ConnectionToken, "stripe/resources/terminal/connection_token"
+    autoload :DeployPlan, "stripe/resources/terminal/deploy_plan"
+    autoload :DeviceAsset, "stripe/resources/terminal/device_asset"
+    autoload :DeviceAssetVersion, "stripe/resources/terminal/device_asset_version"
+    autoload :DeviceDeployGroup, "stripe/resources/terminal/device_deploy_group"
     autoload :Location, "stripe/resources/terminal/location"
     autoload :OnboardingLink, "stripe/resources/terminal/onboarding_link"
     autoload :Reader, "stripe/resources/terminal/reader"
@@ -1150,6 +1542,12 @@ module Stripe
       autoload :RecipientVerification, "stripe/resources/v2/money_management/recipient_verification"
       autoload :Transaction, "stripe/resources/v2/money_management/transaction"
       autoload :TransactionEntry, "stripe/resources/v2/money_management/transaction_entry"
+    end
+
+    module Signals
+      autoload :AccountActivity, "stripe/resources/v2/signals/account_activity"
+      autoload :AccountEvaluation, "stripe/resources/v2/signals/account_evaluation"
+      autoload :AccountSignal, "stripe/resources/v2/signals/account_signal"
     end
   end
 end
@@ -1291,6 +1689,10 @@ module Stripe
     stripe/resources/tax_rate
     stripe/resources/terminal/configuration
     stripe/resources/terminal/connection_token
+    stripe/resources/terminal/deploy_plan
+    stripe/resources/terminal/device_asset
+    stripe/resources/terminal/device_asset_version
+    stripe/resources/terminal/device_deploy_group
     stripe/resources/terminal/location
     stripe/resources/terminal/onboarding_link
     stripe/resources/terminal/reader
@@ -1340,22 +1742,40 @@ module Stripe
     stripe/resources/v2/money_management/recipient_verification
     stripe/resources/v2/money_management/transaction
     stripe/resources/v2/money_management/transaction_entry
+    stripe/resources/v2/signals/account_activity
+    stripe/resources/v2/signals/account_evaluation
+    stripe/resources/v2/signals/account_signal
     stripe/resources/webhook_endpoint
     stripe/events/v1_account_application_authorized_event
     stripe/events/v1_account_application_deauthorized_event
+    stripe/events/v1_account_business_type_changed_event
+    stripe/events/v1_account_details_submitted_event
     stripe/events/v1_account_external_account_created_event
+    stripe/events/v1_account_external_account_default_for_currency_changed_event
     stripe/events/v1_account_external_account_deleted_event
+    stripe/events/v1_account_external_account_errored_event
+    stripe/events/v1_account_external_account_payout_method_added_event
+    stripe/events/v1_account_external_account_payout_method_removed_event
+    stripe/events/v1_account_external_account_tokenized_account_number_deactivated_event
     stripe/events/v1_account_external_account_updated_event
+    stripe/events/v1_account_external_account_verification_failed_event
+    stripe/events/v1_account_requirements_changed_event
+    stripe/events/v1_account_tos_acceptance_changed_event
     stripe/events/v1_account_updated_event
     stripe/events/v1_application_fee_created_event
     stripe/events/v1_application_fee_refund_updated_event
     stripe/events/v1_application_fee_refunded_event
+    stripe/events/v1_apps_install_created_event
+    stripe/events/v1_apps_install_deleted_event
+    stripe/events/v1_apps_install_updated_event
     stripe/events/v1_balance_available_event
     stripe/events/v1_balance_settings_updated_event
     stripe/events/v1_billing_alert_triggered_event
     stripe/events/v1_billing_credit_balance_transaction_created_event
     stripe/events/v1_billing_credit_grant_created_event
+    stripe/events/v1_billing_credit_grant_expires_at_changed_event
     stripe/events/v1_billing_credit_grant_updated_event
+    stripe/events/v1_billing_credit_grant_voided_event
     stripe/events/v1_billing_meter_created_event
     stripe/events/v1_billing_meter_deactivated_event
     stripe/events/v1_billing_meter_error_report_triggered_event
@@ -1363,19 +1783,46 @@ module Stripe
     stripe/events/v1_billing_meter_reactivated_event
     stripe/events/v1_billing_meter_updated_event
     stripe/events/v1_billing_portal_configuration_created_event
+    stripe/events/v1_billing_portal_configuration_deactivated_event
+    stripe/events/v1_billing_portal_configuration_features_changed_event
+    stripe/events/v1_billing_portal_configuration_reactivated_event
     stripe/events/v1_billing_portal_configuration_updated_event
     stripe/events/v1_billing_portal_session_created_event
+    stripe/events/v1_capability_active_event
+    stripe/events/v1_capability_inactive_event
+    stripe/events/v1_capability_requirements_changed_event
+    stripe/events/v1_capability_unrequested_event
     stripe/events/v1_capability_updated_event
     stripe/events/v1_cash_balance_funds_available_event
+    stripe/events/v1_charge_balance_transaction_created_event
     stripe/events/v1_charge_captured_event
+    stripe/events/v1_charge_dispute_appeal_needs_response_event
+    stripe/events/v1_charge_dispute_appeal_under_review_event
     stripe/events/v1_charge_dispute_closed_event
     stripe/events/v1_charge_dispute_created_event
+    stripe/events/v1_charge_dispute_enhanced_eligibility_changed_event
+    stripe/events/v1_charge_dispute_evidence_due_by_changed_event
     stripe/events/v1_charge_dispute_funds_reinstated_event
     stripe/events/v1_charge_dispute_funds_withdrawn_event
+    stripe/events/v1_charge_dispute_lost_event
+    stripe/events/v1_charge_dispute_needs_response_event
+    stripe/events/v1_charge_dispute_prevented_event
+    stripe/events/v1_charge_dispute_smart_disputes_available_event
+    stripe/events/v1_charge_dispute_smart_disputes_requires_evidence_event
+    stripe/events/v1_charge_dispute_smart_disputes_unavailable_event
+    stripe/events/v1_charge_dispute_under_review_event
     stripe/events/v1_charge_dispute_updated_event
+    stripe/events/v1_charge_dispute_warning_closed_event
+    stripe/events/v1_charge_dispute_warning_needs_response_event
+    stripe/events/v1_charge_dispute_warning_under_review_event
+    stripe/events/v1_charge_dispute_won_event
+    stripe/events/v1_charge_disputed_event
     stripe/events/v1_charge_expired_event
     stripe/events/v1_charge_failed_event
+    stripe/events/v1_charge_fraud_details_updated_event
     stripe/events/v1_charge_pending_event
+    stripe/events/v1_charge_reauthorization_failed_event
+    stripe/events/v1_charge_reauthorization_succeeded_event
     stripe/events/v1_charge_refund_updated_event
     stripe/events/v1_charge_refunded_event
     stripe/events/v1_charge_succeeded_event
@@ -1383,6 +1830,7 @@ module Stripe
     stripe/events/v1_checkout_session_async_payment_failed_event
     stripe/events/v1_checkout_session_async_payment_succeeded_event
     stripe/events/v1_checkout_session_completed_event
+    stripe/events/v1_checkout_session_created_event
     stripe/events/v1_checkout_session_expired_event
     stripe/events/v1_climate_order_canceled_event
     stripe/events/v1_climate_order_created_event
@@ -1397,13 +1845,25 @@ module Stripe
     stripe/events/v1_credit_note_created_event
     stripe/events/v1_credit_note_updated_event
     stripe/events/v1_credit_note_voided_event
+    stripe/events/v1_customer_address_changed_event
     stripe/events/v1_customer_cash_balance_transaction_created_event
     stripe/events/v1_customer_created_event
+    stripe/events/v1_customer_default_source_changed_event
     stripe/events/v1_customer_deleted_event
+    stripe/events/v1_customer_delinquent_event
     stripe/events/v1_customer_discount_created_event
     stripe/events/v1_customer_discount_deleted_event
     stripe/events/v1_customer_discount_source_changed_event
     stripe/events/v1_customer_discount_updated_event
+    stripe/events/v1_customer_invoice_settings_changed_event
+    stripe/events/v1_customer_no_longer_delinquent_event
+    stripe/events/v1_customer_no_longer_tax_exempt_event
+    stripe/events/v1_customer_source_errored_event
+    stripe/events/v1_customer_source_expiration_changed_event
+    stripe/events/v1_customer_source_tokenized_account_number_deactivated_event
+    stripe/events/v1_customer_source_validated_event
+    stripe/events/v1_customer_source_verification_failed_event
+    stripe/events/v1_customer_source_verified_event
     stripe/events/v1_customer_subscription_active_event
     stripe/events/v1_customer_subscription_cancel_at_changed_event
     stripe/events/v1_customer_subscription_created_event
@@ -1421,13 +1881,19 @@ module Stripe
     stripe/events/v1_customer_subscription_pending_update_applied_event
     stripe/events/v1_customer_subscription_pending_update_expired_event
     stripe/events/v1_customer_subscription_resumed_event
+    stripe/events/v1_customer_subscription_trial_end_changed_event
     stripe/events/v1_customer_subscription_trial_will_end_event
     stripe/events/v1_customer_subscription_trialing_event
     stripe/events/v1_customer_subscription_unpaid_event
     stripe/events/v1_customer_subscription_updated_event
+    stripe/events/v1_customer_tax_exempt_event
+    stripe/events/v1_customer_tax_exempt_reverse_event
     stripe/events/v1_customer_tax_id_created_event
     stripe/events/v1_customer_tax_id_deleted_event
+    stripe/events/v1_customer_tax_id_unavailable_event
+    stripe/events/v1_customer_tax_id_unverified_event
     stripe/events/v1_customer_tax_id_updated_event
+    stripe/events/v1_customer_tax_id_verified_event
     stripe/events/v1_customer_updated_event
     stripe/events/v1_entitlements_active_entitlement_summary_entitlement_added_event
     stripe/events/v1_entitlements_active_entitlement_summary_entitlement_removed_event
@@ -1492,29 +1958,74 @@ module Stripe
     stripe/events/v1_invoiceitem_deleted_event
     stripe/events/v1_invoiceitem_discount_added_event
     stripe/events/v1_invoiceitem_discount_removed_event
+    stripe/events/v1_issuing_authorization_closed_event
     stripe/events/v1_issuing_authorization_created_event
-    stripe/events/v1_issuing_authorization_request_event
+    stripe/events/v1_issuing_authorization_expired_event
+    stripe/events/v1_issuing_authorization_reversed_event
     stripe/events/v1_issuing_authorization_updated_event
+    stripe/events/v1_issuing_card_activated_event
+    stripe/events/v1_issuing_card_canceled_event
+    stripe/events/v1_issuing_card_card_delivered_event
+    stripe/events/v1_issuing_card_card_delivery_failed_event
+    stripe/events/v1_issuing_card_card_returned_event
+    stripe/events/v1_issuing_card_card_shipped_event
     stripe/events/v1_issuing_card_created_event
+    stripe/events/v1_issuing_card_deactivated_event
+    stripe/events/v1_issuing_card_offline_pin_active_event
+    stripe/events/v1_issuing_card_offline_pin_blocked_event
+    stripe/events/v1_issuing_card_offline_pin_updating_event
+    stripe/events/v1_issuing_card_online_pin_active_event
+    stripe/events/v1_issuing_card_online_pin_blocked_event
+    stripe/events/v1_issuing_card_replaced_event
     stripe/events/v1_issuing_card_updated_event
+    stripe/events/v1_issuing_cardholder_activated_event
+    stripe/events/v1_issuing_cardholder_billing_address_changed_event
+    stripe/events/v1_issuing_cardholder_blocked_event
     stripe/events/v1_issuing_cardholder_created_event
+    stripe/events/v1_issuing_cardholder_deactivated_event
+    stripe/events/v1_issuing_cardholder_requirements_changed_event
+    stripe/events/v1_issuing_cardholder_spending_controls_changed_event
     stripe/events/v1_issuing_cardholder_updated_event
     stripe/events/v1_issuing_dispute_closed_event
     stripe/events/v1_issuing_dispute_created_event
+    stripe/events/v1_issuing_dispute_expired_event
     stripe/events/v1_issuing_dispute_funds_reinstated_event
     stripe/events/v1_issuing_dispute_funds_rescinded_event
+    stripe/events/v1_issuing_dispute_lost_event
     stripe/events/v1_issuing_dispute_submitted_event
     stripe/events/v1_issuing_dispute_updated_event
+    stripe/events/v1_issuing_dispute_won_event
     stripe/events/v1_issuing_personalization_design_activated_event
+    stripe/events/v1_issuing_personalization_design_created_event
     stripe/events/v1_issuing_personalization_design_deactivated_event
     stripe/events/v1_issuing_personalization_design_rejected_event
     stripe/events/v1_issuing_personalization_design_updated_event
+    stripe/events/v1_issuing_token_activated_event
     stripe/events/v1_issuing_token_created_event
+    stripe/events/v1_issuing_token_deleted_event
+    stripe/events/v1_issuing_token_migrated_event
+    stripe/events/v1_issuing_token_suspended_event
     stripe/events/v1_issuing_token_updated_event
     stripe/events/v1_issuing_transaction_created_event
+    stripe/events/v1_issuing_transaction_dispute_linked_event
     stripe/events/v1_issuing_transaction_purchase_details_receipt_updated_event
     stripe/events/v1_issuing_transaction_updated_event
+    stripe/events/v1_mandate_active_event
+    stripe/events/v1_mandate_inactive_event
+    stripe/events/v1_mandate_pending_event
     stripe/events/v1_mandate_updated_event
+    stripe/events/v1_payment_attempt_record_entry_anomalous_guaranteed_event
+    stripe/events/v1_payment_attempt_record_entry_authenticated_event
+    stripe/events/v1_payment_attempt_record_entry_authorized_event
+    stripe/events/v1_payment_attempt_record_entry_canceled_event
+    stripe/events/v1_payment_attempt_record_entry_capture_initiated_event
+    stripe/events/v1_payment_attempt_record_entry_capture_settled_event
+    stripe/events/v1_payment_attempt_record_entry_failed_event
+    stripe/events/v1_payment_attempt_record_entry_guaranteed_event
+    stripe/events/v1_payment_attempt_record_entry_initiated_event
+    stripe/events/v1_payment_attempt_record_entry_refund_failed_event
+    stripe/events/v1_payment_attempt_record_entry_refund_initiated_event
+    stripe/events/v1_payment_attempt_record_entry_refunded_event
     stripe/events/v1_payment_intent_amount_capturable_updated_event
     stripe/events/v1_payment_intent_canceled_event
     stripe/events/v1_payment_intent_created_event
@@ -1522,21 +2033,32 @@ module Stripe
     stripe/events/v1_payment_intent_payment_failed_event
     stripe/events/v1_payment_intent_processing_event
     stripe/events/v1_payment_intent_requires_action_event
+    stripe/events/v1_payment_intent_requires_capture_event
+    stripe/events/v1_payment_intent_requires_reauthorization_event
     stripe/events/v1_payment_intent_succeeded_event
+    stripe/events/v1_payment_link_activated_event
     stripe/events/v1_payment_link_created_event
+    stripe/events/v1_payment_link_deactivated_event
     stripe/events/v1_payment_link_updated_event
+    stripe/events/v1_payment_method_allow_redisplay_changed_event
     stripe/events/v1_payment_method_attached_event
     stripe/events/v1_payment_method_automatically_updated_event
+    stripe/events/v1_payment_method_created_event
     stripe/events/v1_payment_method_detached_event
     stripe/events/v1_payment_method_updated_event
     stripe/events/v1_payout_canceled_event
     stripe/events/v1_payout_created_event
     stripe/events/v1_payout_failed_event
+    stripe/events/v1_payout_in_transit_event
     stripe/events/v1_payout_paid_event
     stripe/events/v1_payout_reconciliation_completed_event
     stripe/events/v1_payout_updated_event
+    stripe/events/v1_person_address_changed_event
     stripe/events/v1_person_created_event
     stripe/events/v1_person_deleted_event
+    stripe/events/v1_person_id_number_changed_event
+    stripe/events/v1_person_relationship_changed_event
+    stripe/events/v1_person_requirements_changed_event
     stripe/events/v1_person_updated_event
     stripe/events/v1_plan_created_event
     stripe/events/v1_plan_deleted_event
@@ -1562,23 +2084,43 @@ module Stripe
     stripe/events/v1_quote_canceled_event
     stripe/events/v1_quote_created_event
     stripe/events/v1_quote_finalized_event
+    stripe/events/v1_radar_early_fraud_warning_actionable_changed_event
     stripe/events/v1_radar_early_fraud_warning_created_event
     stripe/events/v1_radar_early_fraud_warning_updated_event
+    stripe/events/v1_refund_canceled_event
     stripe/events/v1_refund_created_event
     stripe/events/v1_refund_failed_event
+    stripe/events/v1_refund_pending_event
+    stripe/events/v1_refund_requires_action_event
+    stripe/events/v1_refund_succeeded_event
     stripe/events/v1_refund_updated_event
+    stripe/events/v1_reporting_report_type_data_available_event
+    stripe/events/v1_reserve_hold_release_schedule_changed_event
+    stripe/events/v1_reserve_plan_percent_changed_event
+    stripe/events/v1_review_approved_event
     stripe/events/v1_review_closed_event
     stripe/events/v1_review_opened_event
     stripe/events/v1_setup_intent_canceled_event
     stripe/events/v1_setup_intent_created_event
+    stripe/events/v1_setup_intent_processing_event
     stripe/events/v1_setup_intent_requires_action_event
+    stripe/events/v1_setup_intent_requires_confirmation_event
+    stripe/events/v1_setup_intent_requires_payment_method_event
     stripe/events/v1_setup_intent_setup_failed_event
     stripe/events/v1_setup_intent_succeeded_event
     stripe/events/v1_sigma_scheduled_query_run_created_event
     stripe/events/v1_source_canceled_event
     stripe/events/v1_source_chargeable_event
+    stripe/events/v1_source_consumed_event
     stripe/events/v1_source_failed_event
+    stripe/events/v1_source_mandate_notification_pending_event
+    stripe/events/v1_source_mandate_notification_submitted_event
+    stripe/events/v1_source_mandate_revoked_event
+    stripe/events/v1_source_pending_event
     stripe/events/v1_source_refund_attributes_required_event
+    stripe/events/v1_source_transaction_failed_event
+    stripe/events/v1_source_transaction_pending_event
+    stripe/events/v1_source_transaction_succeeded_event
     stripe/events/v1_subscription_schedule_aborted_event
     stripe/events/v1_subscription_schedule_canceled_event
     stripe/events/v1_subscription_schedule_completed_event
@@ -1588,11 +2130,16 @@ module Stripe
     stripe/events/v1_subscription_schedule_phase_default_tax_rates_changed_event
     stripe/events/v1_subscription_schedule_phase_end_date_changed_event
     stripe/events/v1_subscription_schedule_phase_removed_event
+    stripe/events/v1_subscription_schedule_phase_started_event
     stripe/events/v1_subscription_schedule_phase_trial_end_changed_event
     stripe/events/v1_subscription_schedule_released_event
     stripe/events/v1_subscription_schedule_updated_event
+    stripe/events/v1_tax_rate_activated_event
     stripe/events/v1_tax_rate_created_event
+    stripe/events/v1_tax_rate_deactivated_event
     stripe/events/v1_tax_rate_updated_event
+    stripe/events/v1_tax_settings_active_event
+    stripe/events/v1_tax_settings_pending_event
     stripe/events/v1_tax_settings_updated_event
     stripe/events/v1_terminal_reader_action_failed_event
     stripe/events/v1_terminal_reader_action_succeeded_event
@@ -1610,12 +2157,16 @@ module Stripe
     stripe/events/v1_transfer_created_event
     stripe/events/v1_transfer_reversed_event
     stripe/events/v1_transfer_updated_event
+    stripe/events/v1_treasury_received_debit_failed_event
+    stripe/events/v1_treasury_received_debit_succeeded_event
     stripe/events/v2_commerce_product_catalog_imports_failed_event
     stripe/events/v2_commerce_product_catalog_imports_processing_event
     stripe/events/v2_commerce_product_catalog_imports_succeeded_event
     stripe/events/v2_commerce_product_catalog_imports_succeeded_with_errors_event
     stripe/events/v2_core_account_closed_event
+    stripe/events/v2_core_account_connected_event
     stripe/events/v2_core_account_created_event
+    stripe/events/v2_core_account_disconnected_event
     stripe/events/v2_core_account_including_configuration_customer_capability_status_updated_event
     stripe/events/v2_core_account_including_configuration_customer_updated_event
     stripe/events/v2_core_account_including_configuration_merchant_capability_status_updated_event
@@ -1672,6 +2223,9 @@ module Stripe
     stripe/events/v2_money_management_recipient_verification_updated_event
     stripe/events/v2_money_management_transaction_created_event
     stripe/events/v2_money_management_transaction_updated_event
+    stripe/events/v2_signals_account_evaluation_complete_event
+    stripe/events/v2_signals_account_signal_fraudulent_merchant_ready_event
+    stripe/events/v2_signals_account_signal_fraudulent_website_ready_event
   ].freeze
   # rubocop:enable Metrics/CollectionLiteralLength
 end

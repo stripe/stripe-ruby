@@ -200,6 +200,10 @@ module Stripe
   module Terminal
     autoload :ConfigurationService, "stripe/services/terminal/configuration_service"
     autoload :ConnectionTokenService, "stripe/services/terminal/connection_token_service"
+    autoload :DeployPlanService, "stripe/services/terminal/deploy_plan_service"
+    autoload :DeviceAssetService, "stripe/services/terminal/device_asset_service"
+    autoload :DeviceAssetVersionService, "stripe/services/terminal/device_asset_version_service"
+    autoload :DeviceDeployGroupService, "stripe/services/terminal/device_deploy_group_service"
     autoload :LocationService, "stripe/services/terminal/location_service"
     autoload :OnboardingLinkService, "stripe/services/terminal/onboarding_link_service"
     autoload :ReaderService, "stripe/services/terminal/reader_service"
@@ -257,6 +261,7 @@ module Stripe
     autoload :CommerceService, "stripe/services/v2/commerce_service"
     autoload :CoreService, "stripe/services/v2/core_service"
     autoload :MoneyManagementService, "stripe/services/v2/money_management_service"
+    autoload :SignalsService, "stripe/services/v2/signals_service"
     autoload :TestHelperService, "stripe/services/v2/test_helper_service"
 
     module Billing
@@ -314,6 +319,12 @@ module Stripe
       module TestHelpers
         autoload :FinancialAddressService, "stripe/services/v2/money_management/test_helpers/financial_address_service"
       end
+    end
+
+    module Signals
+      autoload :AccountActivityService, "stripe/services/v2/signals/account_activity_service"
+      autoload :AccountEvaluationService, "stripe/services/v2/signals/account_evaluation_service"
+      autoload :AccountSignalService, "stripe/services/v2/signals/account_signal_service"
     end
 
     module TestHelpers
@@ -464,6 +475,10 @@ module Stripe
     stripe/services/tax_service
     stripe/services/terminal/configuration_service
     stripe/services/terminal/connection_token_service
+    stripe/services/terminal/deploy_plan_service
+    stripe/services/terminal/device_asset_service
+    stripe/services/terminal/device_asset_version_service
+    stripe/services/terminal/device_deploy_group_service
     stripe/services/terminal/location_service
     stripe/services/terminal/onboarding_link_service
     stripe/services/terminal/reader_service
@@ -541,6 +556,10 @@ module Stripe
     stripe/services/v2/money_management/transaction_entry_service
     stripe/services/v2/money_management/transaction_service
     stripe/services/v2/money_management_service
+    stripe/services/v2/signals/account_activity_service
+    stripe/services/v2/signals/account_evaluation_service
+    stripe/services/v2/signals/account_signal_service
+    stripe/services/v2/signals_service
     stripe/services/v2/test_helper_service
     stripe/services/v2/test_helpers/money_management_service
     stripe/services/v2_services

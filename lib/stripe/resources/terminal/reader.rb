@@ -603,10 +603,44 @@ module Stripe
           @field_remappings = {}
         end
       end
+
+      class DeploymentDetails < ::Stripe::StripeObject
+        # The result of the update
+        attr_reader :completion_status
+        # The DeployPlan this reader most recently checked for updates against
+        attr_reader :latest_deploy_plan
+
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
+      class Software < ::Stripe::StripeObject
+        # list of installed android apks on this reader
+        attr_reader :device_asset_versions
+        # A description of software versions on this reader
+        attr_reader :version
+
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       # The most recent action performed by the reader.
       attr_reader :action
       # Always true for a deleted object
       attr_reader :deleted
+      # Details about the last deployment for this Reader.
+      attr_reader :deployment_details
+      # The DeviceDeployGroup which this reader belongs to.
+      attr_reader :device_deploy_group
       # The current software version of the reader.
       attr_reader :device_sw_version
       # Device type of the reader.
@@ -617,9 +651,11 @@ module Stripe
       attr_reader :ip_address
       # Custom label given to the reader for easier identification.
       attr_reader :label
+      # The last time this reader reported to Stripe backend. Measured in seconds since the Unix epoch.
+      attr_reader :last_reported_at
       # The last time this reader reported to Stripe backend. Timestamp is measured in milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use seconds, this field uses milliseconds.
       attr_reader :last_seen_at
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # The location identifier of the reader.
       attr_reader :location
@@ -629,6 +665,8 @@ module Stripe
       attr_reader :object
       # Serial number of the reader.
       attr_reader :serial_number
+      # A description of software versions on this reader.
+      attr_reader :software
       # The networking status of the reader. This value is `null` for mobile readers. We do not recommend using this field in flows that may block taking payments.
       attr_reader :status
 
@@ -914,7 +952,11 @@ module Stripe
       end
 
       def self.inner_class_types
-        @inner_class_types = { action: Action }
+        @inner_class_types = {
+          action: Action,
+          deployment_details: DeploymentDetails,
+          software: Software,
+        }
       end
 
       def self.field_remappings

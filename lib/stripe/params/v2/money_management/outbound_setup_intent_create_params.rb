@@ -9,7 +9,7 @@ module Stripe
           class BankAccount < ::Stripe::RequestParams
             # The account number or IBAN of the bank account.
             attr_accessor :account_number
-            # Closed Enum. The type of the bank account (checking or savings).
+            # Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
             attr_accessor :bank_account_type
             # The branch number of the bank account, if present.
             attr_accessor :branch_number
@@ -40,13 +40,34 @@ module Stripe
               @swift_code = swift_code
             end
           end
+
+          class Card < ::Stripe::RequestParams
+            # The currency of the card.
+            attr_accessor :currency
+            # The expiration month of the card.
+            attr_accessor :exp_month
+            # The expiration year of the card.
+            attr_accessor :exp_year
+            # The card number.
+            attr_accessor :number
+
+            def initialize(currency: nil, exp_month: nil, exp_year: nil, number: nil)
+              @currency = currency
+              @exp_month = exp_month
+              @exp_year = exp_year
+              @number = number
+            end
+          end
           # The type specific details of the bank account payout method.
           attr_accessor :bank_account
+          # The type specific details of the card payout method.
+          attr_accessor :card
           # Open Enum. The type of payout method to be created.
           attr_accessor :type
 
-          def initialize(bank_account: nil, type: nil)
+          def initialize(bank_account: nil, card: nil, type: nil)
             @bank_account = bank_account
+            @card = card
             @type = type
           end
         end

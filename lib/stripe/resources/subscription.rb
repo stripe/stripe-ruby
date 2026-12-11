@@ -195,6 +195,47 @@ module Stripe
       end
     end
 
+    class CollectionDetails < ::Stripe::StripeObject
+      class RequiresAttention < ::Stripe::StripeObject
+        class FailedInvoiceFinalization < ::Stripe::StripeObject
+          # Unix timestamp in seconds when the invoice failed finalization.
+          attr_reader :failed_at
+          # ID of the invoice that failed finalization.
+          attr_reader :invoice
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # The invoice whose finalization failed and when it failed.
+        attr_reader :failed_invoice_finalization
+        # Reason collection requires attention.
+        attr_reader :reason
+
+        def self.inner_class_types
+          @inner_class_types = { failed_invoice_finalization: FailedInvoiceFinalization }
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      # Information about a collection issue requiring attention, if any.
+      attr_reader :requires_attention
+
+      def self.inner_class_types
+        @inner_class_types = { requires_attention: RequiresAttention }
+      end
+
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
+
     class InvoiceSettings < ::Stripe::StripeObject
       class CustomField < ::Stripe::StripeObject
         # The name of the custom field.
@@ -849,6 +890,8 @@ module Stripe
     attr_reader :canceled_at
     # Details about why this subscription was cancelled
     attr_reader :cancellation_details
+    # Details about collection issues that require attention on this subscription.
+    attr_reader :collection_details
     # Either `charge_automatically`, or `send_invoice`. When charging automatically, Stripe will attempt to pay this subscription at the end of the cycle using the default source attached to the customer. When sending an invoice, Stripe will email your customer an invoice with payment instructions and mark the subscription as `active`.
     attr_reader :collection_method
     # Time at which the object was created. Measured in seconds since the Unix epoch.
@@ -881,7 +924,7 @@ module Stripe
     attr_reader :items
     # The most recent invoice this subscription has generated over its lifecycle (for example, when it cycles or is updated).
     attr_reader :latest_invoice
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Settings for Managed Payments for this Subscription and resulting [Invoices](/api/invoices/object) and [PaymentIntents](/api/payment_intents/object).
     attr_reader :managed_payments
@@ -1111,6 +1154,7 @@ module Stripe
         billing_schedules: BillingSchedule,
         billing_thresholds: BillingThresholds,
         cancellation_details: CancellationDetails,
+        collection_details: CollectionDetails,
         invoice_settings: InvoiceSettings,
         managed_payments: ManagedPayments,
         pause_collection: PauseCollection,

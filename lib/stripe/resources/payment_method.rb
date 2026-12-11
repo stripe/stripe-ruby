@@ -1461,7 +1461,27 @@ module Stripe
       end
     end
 
+    class Vipps < ::Stripe::StripeObject
+      def self.inner_class_types
+        @inner_class_types = {}
+      end
+
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
+
     class WechatPay < ::Stripe::StripeObject
+      def self.inner_class_types
+        @inner_class_types = {}
+      end
+
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
+
+    class Wero < ::Stripe::StripeObject
       def self.inner_class_types
         @inner_class_types = {}
       end
@@ -1552,7 +1572,7 @@ module Stripe
     attr_reader :kr_card
     # Attribute for field link
     attr_reader :link
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Attribute for field mb_way
     attr_reader :mb_way
@@ -1616,8 +1636,12 @@ module Stripe
     attr_reader :upi
     # Attribute for field us_bank_account
     attr_reader :us_bank_account
+    # Attribute for field vipps
+    attr_reader :vipps
     # Attribute for field wechat_pay
     attr_reader :wechat_pay
+    # Attribute for field wero
+    attr_reader :wero
     # Attribute for field zip
     attr_reader :zip
 
@@ -1768,7 +1792,9 @@ module Stripe
         twint: Twint,
         upi: Upi,
         us_bank_account: UsBankAccount,
+        vipps: Vipps,
         wechat_pay: WechatPay,
+        wero: Wero,
         zip: Zip,
       }
     end

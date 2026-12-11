@@ -172,6 +172,13 @@ module Stripe
       def configuration_overrides; end
       sig { params(_configuration_overrides: T.nilable(String)).returns(T.nilable(String)) }
       def configuration_overrides=(_configuration_overrides); end
+      # An array of device deploy groups.
+      sig { returns(T.nilable(T.any(String, T::Array[String]))) }
+      def device_deploy_groups; end
+      sig {
+        params(_device_deploy_groups: T.nilable(T.any(String, T::Array[String]))).returns(T.nilable(T.any(String, T::Array[String])))
+       }
+      def device_deploy_groups=(_device_deploy_groups); end
       # A name for the location.
       sig { returns(T.nilable(String)) }
       def display_name; end
@@ -205,13 +212,14 @@ module Stripe
       sig { params(_phone: T.nilable(String)).returns(T.nilable(String)) }
       def phone=(_phone); end
       sig {
-        params(address: T.nilable(::Stripe::Terminal::LocationUpdateParams::Address), address_kana: T.nilable(::Stripe::Terminal::LocationUpdateParams::AddressKana), address_kanji: T.nilable(::Stripe::Terminal::LocationUpdateParams::AddressKanji), configuration_overrides: T.nilable(String), display_name: T.nilable(String), display_name_kana: T.nilable(String), display_name_kanji: T.nilable(String), expand: T.nilable(T::Array[String]), metadata: T.nilable(T.any(String, T::Hash[String, String])), phone: T.nilable(String)).void
+        params(address: T.nilable(::Stripe::Terminal::LocationUpdateParams::Address), address_kana: T.nilable(::Stripe::Terminal::LocationUpdateParams::AddressKana), address_kanji: T.nilable(::Stripe::Terminal::LocationUpdateParams::AddressKanji), configuration_overrides: T.nilable(String), device_deploy_groups: T.nilable(T.any(String, T::Array[String])), display_name: T.nilable(String), display_name_kana: T.nilable(String), display_name_kanji: T.nilable(String), expand: T.nilable(T::Array[String]), metadata: T.nilable(T.any(String, T::Hash[String, String])), phone: T.nilable(String)).void
        }
       def initialize(
         address: nil,
         address_kana: nil,
         address_kanji: nil,
         configuration_overrides: nil,
+        device_deploy_groups: nil,
         display_name: nil,
         display_name_kana: nil,
         display_name_kanji: nil,

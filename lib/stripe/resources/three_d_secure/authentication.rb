@@ -290,7 +290,7 @@ module Stripe
         attr_reader :network_details
         # The 3DS protocol version used for this 3DS Authentication.
         attr_reader :protocol_version
-        # The indicator provided to the issuer by Stripe in the AReq that indicates whether a challenge is requested for this Authentication. This indicator should match the flow_preference you specified but may be overridden (for compliance reasons for example).
+        # The indicator provided to the issuer by Stripe in the AReq that indicates whether a challenge is requested for this Authentication. This indicator should match the flow_preference you specified but may be overridden (for compliance reasons or protocol version supportability for example).
         attr_reader :requestor_challenge_indicator
         # The Results Request Message (RReq) communicates the results of the authentication or verification.
         attr_reader :rreq
@@ -352,7 +352,7 @@ module Stripe
       attr_reader :future_usage
       # Unique identifier for the object.
       attr_reader :id
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # Indicates whether this 3DS Authentication is being performed for a payment or non-payment use case.
       attr_reader :message_category

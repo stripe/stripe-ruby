@@ -12,6 +12,31 @@ module Stripe
         "radar.payment_evaluation"
       end
 
+      class AdditionalDetails < ::Stripe::StripeObject
+        class NameVerification < ::Stripe::StripeObject
+          # The name verification result.
+          attr_reader :outcome
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Attribute for field name_verification
+        attr_reader :name_verification
+
+        def self.inner_class_types
+          @inner_class_types = { name_verification: NameVerification }
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class ClientDeviceMetadataDetails < ::Stripe::StripeObject
         # ID for the Radar Session associated with the payment evaluation. A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
         attr_reader :radar_session
@@ -416,6 +441,40 @@ module Stripe
       end
 
       class Signals < ::Stripe::StripeObject
+        class Bot < ::Stripe::StripeObject
+          # The time when this signal was evaluated.
+          attr_reader :evaluated_at
+          # Risk level of this signal, based on the score.
+          attr_reader :risk_level
+          # Numeric score for this signal, returned with two decimal places. Possible values for evaluated payments are between 0 and 100, where higher scores indicate a higher likelihood of the signal being true.
+          attr_reader :score
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
+        class CardTesting < ::Stripe::StripeObject
+          # The time when this signal was evaluated.
+          attr_reader :evaluated_at
+          # Risk level of this signal, based on the score.
+          attr_reader :risk_level
+          # Numeric score for this signal, returned with two decimal places. Possible values for evaluated payments are between 0 and 100, where higher scores indicate a higher likelihood of the signal being true.
+          attr_reader :score
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
         class EarlyFraudWarning < ::Stripe::StripeObject
           # The time when this signal was evaluated.
           attr_reader :evaluated_at
@@ -466,6 +525,10 @@ module Stripe
             @field_remappings = {}
           end
         end
+        # The likelihood that a bot, agent, or automated process is responsible for this `PaymentEvaluation`.
+        attr_reader :bot
+        # The likelihood that this `PaymentEvaluation` is part of a card testing attack.
+        attr_reader :card_testing
         # The likelihood that this `PaymentEvaluation` results in an early fraud warning.
         attr_reader :early_fraud_warning
         # The likelihood that this `PaymentEvaluation` results in a dispute with reason code `fraudulent`.
@@ -475,6 +538,8 @@ module Stripe
 
         def self.inner_class_types
           @inner_class_types = {
+            bot: Bot,
+            card_testing: CardTesting,
             early_fraud_warning: EarlyFraudWarning,
             fraudulent_dispute: FraudulentDispute,
             fraudulent_payment: FraudulentPayment,
@@ -485,6 +550,8 @@ module Stripe
           @field_remappings = {}
         end
       end
+      # Attribute for field additional_details
+      attr_reader :additional_details
       # Client device metadata attached to this payment evaluation.
       attr_reader :client_device_metadata_details
       # Time at which the object was created. Measured in seconds since the Unix epoch.
@@ -495,7 +562,7 @@ module Stripe
       attr_reader :events
       # Unique identifier for the object.
       attr_reader :id
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
       attr_reader :metadata
@@ -522,6 +589,7 @@ module Stripe
 
       def self.inner_class_types
         @inner_class_types = {
+          additional_details: AdditionalDetails,
           client_device_metadata_details: ClientDeviceMetadataDetails,
           customer_details: CustomerDetails,
           events: Event,

@@ -13,7 +13,7 @@ module Stripe
             def account_number; end
             sig { params(_account_number: String).returns(String) }
             def account_number=(_account_number); end
-            # Closed Enum. The type of the bank account (checking or savings).
+            # Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
             sig { returns(T.nilable(String)) }
             def bank_account_type; end
             sig { params(_bank_account_type: T.nilable(String)).returns(T.nilable(String)) }
@@ -56,6 +56,32 @@ module Stripe
               swift_code: nil
             ); end
           end
+          class Card < ::Stripe::RequestParams
+            # The currency of the card.
+            sig { returns(String) }
+            def currency; end
+            sig { params(_currency: String).returns(String) }
+            def currency=(_currency); end
+            # The expiration month of the card.
+            sig { returns(String) }
+            def exp_month; end
+            sig { params(_exp_month: String).returns(String) }
+            def exp_month=(_exp_month); end
+            # The expiration year of the card.
+            sig { returns(String) }
+            def exp_year; end
+            sig { params(_exp_year: String).returns(String) }
+            def exp_year=(_exp_year); end
+            # The card number.
+            sig { returns(String) }
+            def number; end
+            sig { params(_number: String).returns(String) }
+            def number=(_number); end
+            sig {
+              params(currency: String, exp_month: String, exp_year: String, number: String).void
+             }
+            def initialize(currency: nil, exp_month: nil, exp_year: nil, number: nil); end
+          end
           # The type specific details of the bank account payout method.
           sig {
             returns(T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::BankAccount))
@@ -65,15 +91,24 @@ module Stripe
             params(_bank_account: T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::BankAccount)).returns(T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::BankAccount))
            }
           def bank_account=(_bank_account); end
+          # The type specific details of the card payout method.
+          sig {
+            returns(T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::Card))
+           }
+          def card; end
+          sig {
+            params(_card: T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::Card)).returns(T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::Card))
+           }
+          def card=(_card); end
           # Open Enum. The type of payout method to be created.
           sig { returns(String) }
           def type; end
           sig { params(_type: String).returns(String) }
           def type=(_type); end
           sig {
-            params(bank_account: T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::BankAccount), type: String).void
+            params(bank_account: T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::BankAccount), card: T.nilable(::Stripe::V2::MoneyManagement::OutboundSetupIntentCreateParams::PayoutMethodData::Card), type: String).void
            }
-          def initialize(bank_account: nil, type: nil); end
+          def initialize(bank_account: nil, card: nil, type: nil); end
         end
         # If provided, the existing payout method resource to link to this setup intent.
         # Any payout_method_data provided is used to update information on this linked payout method resource.

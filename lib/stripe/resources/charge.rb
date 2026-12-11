@@ -2222,6 +2222,41 @@ module Stripe
         end
       end
 
+      class Vipps < ::Stripe::StripeObject
+        class Card < ::Stripe::StripeObject
+          # Brand of the card used in the transaction
+          attr_reader :brand
+          # Two-letter ISO code representing the country of the card
+          attr_reader :country
+          # Two digit number representing the card's expiration month
+          attr_reader :exp_month
+          # Two digit number representing the card's expiration year
+          attr_reader :exp_year
+          # The last 4 digits of the card
+          attr_reader :last4
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Internal card details
+        attr_reader :card
+        # The order reference that will be displayed to customers in the Vipps application
+        attr_reader :reference
+
+        def self.inner_class_types
+          @inner_class_types = { card: Card }
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class Wechat < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
@@ -2242,6 +2277,16 @@ module Stripe
         # Transaction ID of this particular WeChat Pay transaction.
         attr_reader :transaction_id
 
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
+      class Wero < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -2384,10 +2429,14 @@ module Stripe
       attr_reader :upi
       # Attribute for field us_bank_account
       attr_reader :us_bank_account
+      # Attribute for field vipps
+      attr_reader :vipps
       # Attribute for field wechat
       attr_reader :wechat
       # Attribute for field wechat_pay
       attr_reader :wechat_pay
+      # Attribute for field wero
+      attr_reader :wero
       # Attribute for field zip
       attr_reader :zip
 
@@ -2453,8 +2502,10 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat: Wechat,
           wechat_pay: WechatPay,
+          wero: Wero,
           zip: Zip,
         }
       end
@@ -2593,7 +2644,7 @@ module Stripe
     attr_reader :id
     # Attribute for field level3
     attr_reader :level3
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
     attr_reader :metadata

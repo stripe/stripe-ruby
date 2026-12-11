@@ -2372,6 +2372,43 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class Vipps < ::Stripe::StripeObject
+        class Card < ::Stripe::StripeObject
+          # Brand of the card used in the transaction
+          sig { returns(T.nilable(String)) }
+          def brand; end
+          # Two-letter ISO code representing the country of the card
+          sig { returns(T.nilable(String)) }
+          def country; end
+          # Two digit number representing the card's expiration month
+          sig { returns(T.nilable(Integer)) }
+          def exp_month; end
+          # Two digit number representing the card's expiration year
+          sig { returns(T.nilable(Integer)) }
+          def exp_year; end
+          # The last 4 digits of the card
+          sig { returns(T.nilable(String)) }
+          def last4; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Internal card details
+        sig { returns(T.nilable(Card)) }
+        def card; end
+        # The order reference that will be displayed to customers in the Vipps application
+        sig { returns(T.nilable(String)) }
+        def reference; end
+        def self.inner_class_types
+          @inner_class_types = {card: Card}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class Wechat < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
@@ -2393,6 +2430,14 @@ module Stripe
         # Transaction ID of this particular WeChat Pay transaction.
         sig { returns(T.nilable(String)) }
         def transaction_id; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class Wero < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -2593,12 +2638,18 @@ module Stripe
       # Attribute for field us_bank_account
       sig { returns(T.nilable(UsBankAccount)) }
       def us_bank_account; end
+      # Attribute for field vipps
+      sig { returns(T.nilable(Vipps)) }
+      def vipps; end
       # Attribute for field wechat
       sig { returns(T.nilable(Wechat)) }
       def wechat; end
       # Attribute for field wechat_pay
       sig { returns(T.nilable(WechatPay)) }
       def wechat_pay; end
+      # Attribute for field wero
+      sig { returns(T.nilable(Wero)) }
+      def wero; end
       # Attribute for field zip
       sig { returns(T.nilable(Zip)) }
       def zip; end
@@ -2664,8 +2715,10 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat: Wechat,
           wechat_pay: WechatPay,
+          wero: Wero,
           zip: Zip,
         }
       end
@@ -2827,7 +2880,7 @@ module Stripe
     # Attribute for field level3
     sig { returns(T.nilable(Level3)) }
     def level3; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.

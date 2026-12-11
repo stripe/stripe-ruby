@@ -111,16 +111,56 @@ module Stripe
       register("v1.account.application.deauthorized", &callback)
     end
 
+    def on_v1_account_business_type_changed(&callback)
+      register("v1.account.business_type_changed", &callback)
+    end
+
+    def on_v1_account_details_submitted(&callback)
+      register("v1.account.details_submitted", &callback)
+    end
+
     def on_v1_account_external_account_created(&callback)
       register("v1.account.external_account.created", &callback)
+    end
+
+    def on_v1_account_external_account_default_for_currency_changed(&callback)
+      register("v1.account.external_account.default_for_currency_changed", &callback)
     end
 
     def on_v1_account_external_account_deleted(&callback)
       register("v1.account.external_account.deleted", &callback)
     end
 
+    def on_v1_account_external_account_errored(&callback)
+      register("v1.account.external_account.errored", &callback)
+    end
+
+    def on_v1_account_external_account_payout_method_added(&callback)
+      register("v1.account.external_account.payout_method_added", &callback)
+    end
+
+    def on_v1_account_external_account_payout_method_removed(&callback)
+      register("v1.account.external_account.payout_method_removed", &callback)
+    end
+
+    def on_v1_account_external_account_tokenized_account_number_deactivated(&callback)
+      register("v1.account.external_account.tokenized_account_number_deactivated", &callback)
+    end
+
     def on_v1_account_external_account_updated(&callback)
       register("v1.account.external_account.updated", &callback)
+    end
+
+    def on_v1_account_external_account_verification_failed(&callback)
+      register("v1.account.external_account.verification_failed", &callback)
+    end
+
+    def on_v1_account_requirements_changed(&callback)
+      register("v1.account.requirements_changed", &callback)
+    end
+
+    def on_v1_account_tos_acceptance_changed(&callback)
+      register("v1.account.tos_acceptance_changed", &callback)
     end
 
     def on_v1_account_updated(&callback)
@@ -137,6 +177,18 @@ module Stripe
 
     def on_v1_application_fee_refunded(&callback)
       register("v1.application_fee.refunded", &callback)
+    end
+
+    def on_v1_apps_install_created(&callback)
+      register("v1.apps.install.created", &callback)
+    end
+
+    def on_v1_apps_install_deleted(&callback)
+      register("v1.apps.install.deleted", &callback)
+    end
+
+    def on_v1_apps_install_updated(&callback)
+      register("v1.apps.install.updated", &callback)
     end
 
     def on_v1_balance_available(&callback)
@@ -159,8 +211,16 @@ module Stripe
       register("v1.billing.credit_grant.created", &callback)
     end
 
+    def on_v1_billing_credit_grant_expires_at_changed(&callback)
+      register("v1.billing.credit_grant.expires_at_changed", &callback)
+    end
+
     def on_v1_billing_credit_grant_updated(&callback)
       register("v1.billing.credit_grant.updated", &callback)
+    end
+
+    def on_v1_billing_credit_grant_voided(&callback)
+      register("v1.billing.credit_grant.voided", &callback)
     end
 
     def on_v1_billing_meter_created(&callback)
@@ -191,12 +251,40 @@ module Stripe
       register("v1.billing_portal.configuration.created", &callback)
     end
 
+    def on_v1_billing_portal_configuration_deactivated(&callback)
+      register("v1.billing_portal.configuration.deactivated", &callback)
+    end
+
+    def on_v1_billing_portal_configuration_features_changed(&callback)
+      register("v1.billing_portal.configuration.features_changed", &callback)
+    end
+
+    def on_v1_billing_portal_configuration_reactivated(&callback)
+      register("v1.billing_portal.configuration.reactivated", &callback)
+    end
+
     def on_v1_billing_portal_configuration_updated(&callback)
       register("v1.billing_portal.configuration.updated", &callback)
     end
 
     def on_v1_billing_portal_session_created(&callback)
       register("v1.billing_portal.session.created", &callback)
+    end
+
+    def on_v1_capability_active(&callback)
+      register("v1.capability.active", &callback)
+    end
+
+    def on_v1_capability_inactive(&callback)
+      register("v1.capability.inactive", &callback)
+    end
+
+    def on_v1_capability_requirements_changed(&callback)
+      register("v1.capability.requirements_changed", &callback)
+    end
+
+    def on_v1_capability_unrequested(&callback)
+      register("v1.capability.unrequested", &callback)
     end
 
     def on_v1_capability_updated(&callback)
@@ -207,8 +295,20 @@ module Stripe
       register("v1.cash_balance.funds_available", &callback)
     end
 
+    def on_v1_charge_balance_transaction_created(&callback)
+      register("v1.charge.balance_transaction_created", &callback)
+    end
+
     def on_v1_charge_captured(&callback)
       register("v1.charge.captured", &callback)
+    end
+
+    def on_v1_charge_dispute_appeal_needs_response(&callback)
+      register("v1.charge.dispute.appeal_needs_response", &callback)
+    end
+
+    def on_v1_charge_dispute_appeal_under_review(&callback)
+      register("v1.charge.dispute.appeal_under_review", &callback)
     end
 
     def on_v1_charge_dispute_closed(&callback)
@@ -219,6 +319,14 @@ module Stripe
       register("v1.charge.dispute.created", &callback)
     end
 
+    def on_v1_charge_dispute_enhanced_eligibility_changed(&callback)
+      register("v1.charge.dispute.enhanced_eligibility_changed", &callback)
+    end
+
+    def on_v1_charge_dispute_evidence_due_by_changed(&callback)
+      register("v1.charge.dispute.evidence_due_by_changed", &callback)
+    end
+
     def on_v1_charge_dispute_funds_reinstated(&callback)
       register("v1.charge.dispute.funds_reinstated", &callback)
     end
@@ -227,8 +335,56 @@ module Stripe
       register("v1.charge.dispute.funds_withdrawn", &callback)
     end
 
+    def on_v1_charge_dispute_lost(&callback)
+      register("v1.charge.dispute.lost", &callback)
+    end
+
+    def on_v1_charge_dispute_needs_response(&callback)
+      register("v1.charge.dispute.needs_response", &callback)
+    end
+
+    def on_v1_charge_dispute_prevented(&callback)
+      register("v1.charge.dispute.prevented", &callback)
+    end
+
+    def on_v1_charge_dispute_smart_disputes_available(&callback)
+      register("v1.charge.dispute.smart_disputes_available", &callback)
+    end
+
+    def on_v1_charge_dispute_smart_disputes_requires_evidence(&callback)
+      register("v1.charge.dispute.smart_disputes_requires_evidence", &callback)
+    end
+
+    def on_v1_charge_dispute_smart_disputes_unavailable(&callback)
+      register("v1.charge.dispute.smart_disputes_unavailable", &callback)
+    end
+
+    def on_v1_charge_dispute_under_review(&callback)
+      register("v1.charge.dispute.under_review", &callback)
+    end
+
     def on_v1_charge_dispute_updated(&callback)
       register("v1.charge.dispute.updated", &callback)
+    end
+
+    def on_v1_charge_dispute_warning_closed(&callback)
+      register("v1.charge.dispute.warning_closed", &callback)
+    end
+
+    def on_v1_charge_dispute_warning_needs_response(&callback)
+      register("v1.charge.dispute.warning_needs_response", &callback)
+    end
+
+    def on_v1_charge_dispute_warning_under_review(&callback)
+      register("v1.charge.dispute.warning_under_review", &callback)
+    end
+
+    def on_v1_charge_dispute_won(&callback)
+      register("v1.charge.dispute.won", &callback)
+    end
+
+    def on_v1_charge_disputed(&callback)
+      register("v1.charge.disputed", &callback)
     end
 
     def on_v1_charge_expired(&callback)
@@ -239,8 +395,20 @@ module Stripe
       register("v1.charge.failed", &callback)
     end
 
+    def on_v1_charge_fraud_details_updated(&callback)
+      register("v1.charge.fraud_details_updated", &callback)
+    end
+
     def on_v1_charge_pending(&callback)
       register("v1.charge.pending", &callback)
+    end
+
+    def on_v1_charge_reauthorization_failed(&callback)
+      register("v1.charge.reauthorization_failed", &callback)
+    end
+
+    def on_v1_charge_reauthorization_succeeded(&callback)
+      register("v1.charge.reauthorization_succeeded", &callback)
     end
 
     def on_v1_charge_refund_updated(&callback)
@@ -269,6 +437,10 @@ module Stripe
 
     def on_v1_checkout_session_completed(&callback)
       register("v1.checkout.session.completed", &callback)
+    end
+
+    def on_v1_checkout_session_created(&callback)
+      register("v1.checkout.session.created", &callback)
     end
 
     def on_v1_checkout_session_expired(&callback)
@@ -327,12 +499,24 @@ module Stripe
       register("v1.credit_note.voided", &callback)
     end
 
+    def on_v1_customer_address_changed(&callback)
+      register("v1.customer.address_changed", &callback)
+    end
+
     def on_v1_customer_created(&callback)
       register("v1.customer.created", &callback)
     end
 
+    def on_v1_customer_default_source_changed(&callback)
+      register("v1.customer.default_source_changed", &callback)
+    end
+
     def on_v1_customer_deleted(&callback)
       register("v1.customer.deleted", &callback)
+    end
+
+    def on_v1_customer_delinquent(&callback)
+      register("v1.customer.delinquent", &callback)
     end
 
     def on_v1_customer_discount_created(&callback)
@@ -349,6 +533,42 @@ module Stripe
 
     def on_v1_customer_discount_updated(&callback)
       register("v1.customer.discount.updated", &callback)
+    end
+
+    def on_v1_customer_invoice_settings_changed(&callback)
+      register("v1.customer.invoice_settings_changed", &callback)
+    end
+
+    def on_v1_customer_no_longer_delinquent(&callback)
+      register("v1.customer.no_longer_delinquent", &callback)
+    end
+
+    def on_v1_customer_no_longer_tax_exempt(&callback)
+      register("v1.customer.no_longer_tax_exempt", &callback)
+    end
+
+    def on_v1_customer_source_errored(&callback)
+      register("v1.customer.source.errored", &callback)
+    end
+
+    def on_v1_customer_source_expiration_changed(&callback)
+      register("v1.customer.source.expiration_changed", &callback)
+    end
+
+    def on_v1_customer_source_tokenized_account_number_deactivated(&callback)
+      register("v1.customer.source.tokenized_account_number_deactivated", &callback)
+    end
+
+    def on_v1_customer_source_validated(&callback)
+      register("v1.customer.source.validated", &callback)
+    end
+
+    def on_v1_customer_source_verification_failed(&callback)
+      register("v1.customer.source.verification_failed", &callback)
+    end
+
+    def on_v1_customer_source_verified(&callback)
+      register("v1.customer.source.verified", &callback)
     end
 
     def on_v1_customer_subscription_active(&callback)
@@ -419,6 +639,10 @@ module Stripe
       register("v1.customer.subscription.resumed", &callback)
     end
 
+    def on_v1_customer_subscription_trial_end_changed(&callback)
+      register("v1.customer.subscription.trial_end_changed", &callback)
+    end
+
     def on_v1_customer_subscription_trial_will_end(&callback)
       register("v1.customer.subscription.trial_will_end", &callback)
     end
@@ -435,6 +659,14 @@ module Stripe
       register("v1.customer.subscription.updated", &callback)
     end
 
+    def on_v1_customer_tax_exempt(&callback)
+      register("v1.customer.tax_exempt", &callback)
+    end
+
+    def on_v1_customer_tax_exempt_reverse(&callback)
+      register("v1.customer.tax_exempt_reverse", &callback)
+    end
+
     def on_v1_customer_tax_id_created(&callback)
       register("v1.customer.tax_id.created", &callback)
     end
@@ -443,8 +675,20 @@ module Stripe
       register("v1.customer.tax_id.deleted", &callback)
     end
 
+    def on_v1_customer_tax_id_unavailable(&callback)
+      register("v1.customer.tax_id.unavailable", &callback)
+    end
+
+    def on_v1_customer_tax_id_unverified(&callback)
+      register("v1.customer.tax_id.unverified", &callback)
+    end
+
     def on_v1_customer_tax_id_updated(&callback)
       register("v1.customer.tax_id.updated", &callback)
+    end
+
+    def on_v1_customer_tax_id_verified(&callback)
+      register("v1.customer.tax_id.verified", &callback)
     end
 
     def on_v1_customer_updated(&callback)
@@ -707,28 +951,112 @@ module Stripe
       register("v1.invoiceitem.discount_removed", &callback)
     end
 
+    def on_v1_issuing_authorization_closed(&callback)
+      register("v1.issuing_authorization.closed", &callback)
+    end
+
     def on_v1_issuing_authorization_created(&callback)
       register("v1.issuing_authorization.created", &callback)
     end
 
-    def on_v1_issuing_authorization_request(&callback)
-      register("v1.issuing_authorization.request", &callback)
+    def on_v1_issuing_authorization_expired(&callback)
+      register("v1.issuing_authorization.expired", &callback)
+    end
+
+    def on_v1_issuing_authorization_reversed(&callback)
+      register("v1.issuing_authorization.reversed", &callback)
     end
 
     def on_v1_issuing_authorization_updated(&callback)
       register("v1.issuing_authorization.updated", &callback)
     end
 
+    def on_v1_issuing_card_activated(&callback)
+      register("v1.issuing_card.activated", &callback)
+    end
+
+    def on_v1_issuing_card_canceled(&callback)
+      register("v1.issuing_card.canceled", &callback)
+    end
+
+    def on_v1_issuing_card_card_delivered(&callback)
+      register("v1.issuing_card.card_delivered", &callback)
+    end
+
+    def on_v1_issuing_card_card_delivery_failed(&callback)
+      register("v1.issuing_card.card_delivery_failed", &callback)
+    end
+
+    def on_v1_issuing_card_card_returned(&callback)
+      register("v1.issuing_card.card_returned", &callback)
+    end
+
+    def on_v1_issuing_card_card_shipped(&callback)
+      register("v1.issuing_card.card_shipped", &callback)
+    end
+
     def on_v1_issuing_card_created(&callback)
       register("v1.issuing_card.created", &callback)
+    end
+
+    def on_v1_issuing_card_deactivated(&callback)
+      register("v1.issuing_card.deactivated", &callback)
+    end
+
+    def on_v1_issuing_card_offline_pin_active(&callback)
+      register("v1.issuing_card.offline_pin_active", &callback)
+    end
+
+    def on_v1_issuing_card_offline_pin_blocked(&callback)
+      register("v1.issuing_card.offline_pin_blocked", &callback)
+    end
+
+    def on_v1_issuing_card_offline_pin_updating(&callback)
+      register("v1.issuing_card.offline_pin_updating", &callback)
+    end
+
+    def on_v1_issuing_card_online_pin_active(&callback)
+      register("v1.issuing_card.online_pin_active", &callback)
+    end
+
+    def on_v1_issuing_card_online_pin_blocked(&callback)
+      register("v1.issuing_card.online_pin_blocked", &callback)
+    end
+
+    def on_v1_issuing_card_replaced(&callback)
+      register("v1.issuing_card.replaced", &callback)
     end
 
     def on_v1_issuing_card_updated(&callback)
       register("v1.issuing_card.updated", &callback)
     end
 
+    def on_v1_issuing_cardholder_activated(&callback)
+      register("v1.issuing_cardholder.activated", &callback)
+    end
+
+    def on_v1_issuing_cardholder_billing_address_changed(&callback)
+      register("v1.issuing_cardholder.billing_address_changed", &callback)
+    end
+
+    def on_v1_issuing_cardholder_blocked(&callback)
+      register("v1.issuing_cardholder.blocked", &callback)
+    end
+
     def on_v1_issuing_cardholder_created(&callback)
       register("v1.issuing_cardholder.created", &callback)
+    end
+
+    def on_v1_issuing_cardholder_deactivated(&callback)
+      register("v1.issuing_cardholder.deactivated", &callback)
+    end
+
+    def on_v1_issuing_cardholder_requirements_changed(&callback)
+      register("v1.issuing_cardholder.requirements_changed", &callback)
+    end
+
+    def on_v1_issuing_cardholder_spending_controls_changed(&callback)
+      register("v1.issuing_cardholder.spending_controls_changed", &callback)
     end
 
     def on_v1_issuing_cardholder_updated(&callback)
@@ -743,12 +1071,20 @@ module Stripe
       register("v1.issuing_dispute.created", &callback)
     end
 
+    def on_v1_issuing_dispute_expired(&callback)
+      register("v1.issuing_dispute.expired", &callback)
+    end
+
     def on_v1_issuing_dispute_funds_reinstated(&callback)
       register("v1.issuing_dispute.funds_reinstated", &callback)
     end
 
     def on_v1_issuing_dispute_funds_rescinded(&callback)
       register("v1.issuing_dispute.funds_rescinded", &callback)
+    end
+
+    def on_v1_issuing_dispute_lost(&callback)
+      register("v1.issuing_dispute.lost", &callback)
     end
 
     def on_v1_issuing_dispute_submitted(&callback)
@@ -759,8 +1095,16 @@ module Stripe
       register("v1.issuing_dispute.updated", &callback)
     end
 
+    def on_v1_issuing_dispute_won(&callback)
+      register("v1.issuing_dispute.won", &callback)
+    end
+
     def on_v1_issuing_personalization_design_activated(&callback)
       register("v1.issuing_personalization_design.activated", &callback)
+    end
+
+    def on_v1_issuing_personalization_design_created(&callback)
+      register("v1.issuing_personalization_design.created", &callback)
     end
 
     def on_v1_issuing_personalization_design_deactivated(&callback)
@@ -775,8 +1119,24 @@ module Stripe
       register("v1.issuing_personalization_design.updated", &callback)
     end
 
+    def on_v1_issuing_token_activated(&callback)
+      register("v1.issuing_token.activated", &callback)
+    end
+
     def on_v1_issuing_token_created(&callback)
       register("v1.issuing_token.created", &callback)
+    end
+
+    def on_v1_issuing_token_deleted(&callback)
+      register("v1.issuing_token.deleted", &callback)
+    end
+
+    def on_v1_issuing_token_migrated(&callback)
+      register("v1.issuing_token.migrated", &callback)
+    end
+
+    def on_v1_issuing_token_suspended(&callback)
+      register("v1.issuing_token.suspended", &callback)
     end
 
     def on_v1_issuing_token_updated(&callback)
@@ -787,6 +1147,10 @@ module Stripe
       register("v1.issuing_transaction.created", &callback)
     end
 
+    def on_v1_issuing_transaction_dispute_linked(&callback)
+      register("v1.issuing_transaction.dispute_linked", &callback)
+    end
+
     def on_v1_issuing_transaction_purchase_details_receipt_updated(&callback)
       register("v1.issuing_transaction.purchase_details_receipt_updated", &callback)
     end
@@ -795,8 +1159,68 @@ module Stripe
       register("v1.issuing_transaction.updated", &callback)
     end
 
+    def on_v1_mandate_active(&callback)
+      register("v1.mandate.active", &callback)
+    end
+
+    def on_v1_mandate_inactive(&callback)
+      register("v1.mandate.inactive", &callback)
+    end
+
+    def on_v1_mandate_pending(&callback)
+      register("v1.mandate.pending", &callback)
+    end
+
     def on_v1_mandate_updated(&callback)
       register("v1.mandate.updated", &callback)
+    end
+
+    def on_v1_payment_attempt_record_entry_anomalous_guaranteed(&callback)
+      register("v1.payment_attempt_record_entry.anomalous_guaranteed", &callback)
+    end
+
+    def on_v1_payment_attempt_record_entry_authenticated(&callback)
+      register("v1.payment_attempt_record_entry.authenticated", &callback)
+    end
+
+    def on_v1_payment_attempt_record_entry_authorized(&callback)
+      register("v1.payment_attempt_record_entry.authorized", &callback)
+    end
+
+    def on_v1_payment_attempt_record_entry_canceled(&callback)
+      register("v1.payment_attempt_record_entry.canceled", &callback)
+    end
+
+    def on_v1_payment_attempt_record_entry_capture_initiated(&callback)
+      register("v1.payment_attempt_record_entry.capture_initiated", &callback)
+    end
+
+    def on_v1_payment_attempt_record_entry_capture_settled(&callback)
+      register("v1.payment_attempt_record_entry.capture_settled", &callback)
+    end
+
+    def on_v1_payment_attempt_record_entry_failed(&callback)
+      register("v1.payment_attempt_record_entry.failed", &callback)
+    end
+
+    def on_v1_payment_attempt_record_entry_guaranteed(&callback)
+      register("v1.payment_attempt_record_entry.guaranteed", &callback)
+    end
+
+    def on_v1_payment_attempt_record_entry_initiated(&callback)
+      register("v1.payment_attempt_record_entry.initiated", &callback)
+    end
+
+    def on_v1_payment_attempt_record_entry_refund_failed(&callback)
+      register("v1.payment_attempt_record_entry.refund_failed", &callback)
+    end
+
+    def on_v1_payment_attempt_record_entry_refund_initiated(&callback)
+      register("v1.payment_attempt_record_entry.refund_initiated", &callback)
+    end
+
+    def on_v1_payment_attempt_record_entry_refunded(&callback)
+      register("v1.payment_attempt_record_entry.refunded", &callback)
     end
 
     def on_v1_payment_intent_amount_capturable_updated(&callback)
@@ -827,16 +1251,36 @@ module Stripe
       register("v1.payment_intent.requires_action", &callback)
     end
 
+    def on_v1_payment_intent_requires_capture(&callback)
+      register("v1.payment_intent.requires_capture", &callback)
+    end
+
+    def on_v1_payment_intent_requires_reauthorization(&callback)
+      register("v1.payment_intent.requires_reauthorization", &callback)
+    end
+
     def on_v1_payment_intent_succeeded(&callback)
       register("v1.payment_intent.succeeded", &callback)
+    end
+
+    def on_v1_payment_link_activated(&callback)
+      register("v1.payment_link.activated", &callback)
     end
 
     def on_v1_payment_link_created(&callback)
       register("v1.payment_link.created", &callback)
     end
 
+    def on_v1_payment_link_deactivated(&callback)
+      register("v1.payment_link.deactivated", &callback)
+    end
+
     def on_v1_payment_link_updated(&callback)
       register("v1.payment_link.updated", &callback)
+    end
+
+    def on_v1_payment_method_allow_redisplay_changed(&callback)
+      register("v1.payment_method.allow_redisplay_changed", &callback)
     end
 
     def on_v1_payment_method_attached(&callback)
@@ -845,6 +1289,10 @@ module Stripe
 
     def on_v1_payment_method_automatically_updated(&callback)
       register("v1.payment_method.automatically_updated", &callback)
+    end
+
+    def on_v1_payment_method_created(&callback)
+      register("v1.payment_method.created", &callback)
     end
 
     def on_v1_payment_method_detached(&callback)
@@ -867,6 +1315,10 @@ module Stripe
       register("v1.payout.failed", &callback)
     end
 
+    def on_v1_payout_in_transit(&callback)
+      register("v1.payout.in_transit", &callback)
+    end
+
     def on_v1_payout_paid(&callback)
       register("v1.payout.paid", &callback)
     end
@@ -879,12 +1331,28 @@ module Stripe
       register("v1.payout.updated", &callback)
     end
 
+    def on_v1_person_address_changed(&callback)
+      register("v1.person.address_changed", &callback)
+    end
+
     def on_v1_person_created(&callback)
       register("v1.person.created", &callback)
     end
 
     def on_v1_person_deleted(&callback)
       register("v1.person.deleted", &callback)
+    end
+
+    def on_v1_person_id_number_changed(&callback)
+      register("v1.person.id_number_changed", &callback)
+    end
+
+    def on_v1_person_relationship_changed(&callback)
+      register("v1.person.relationship_changed", &callback)
+    end
+
+    def on_v1_person_requirements_changed(&callback)
+      register("v1.person.requirements_changed", &callback)
     end
 
     def on_v1_person_updated(&callback)
@@ -987,12 +1455,20 @@ module Stripe
       register("v1.quote.finalized", &callback)
     end
 
+    def on_v1_radar_early_fraud_warning_actionable_changed(&callback)
+      register("v1.radar.early_fraud_warning.actionable_changed", &callback)
+    end
+
     def on_v1_radar_early_fraud_warning_created(&callback)
       register("v1.radar.early_fraud_warning.created", &callback)
     end
 
     def on_v1_radar_early_fraud_warning_updated(&callback)
       register("v1.radar.early_fraud_warning.updated", &callback)
+    end
+
+    def on_v1_refund_canceled(&callback)
+      register("v1.refund.canceled", &callback)
     end
 
     def on_v1_refund_created(&callback)
@@ -1003,8 +1479,36 @@ module Stripe
       register("v1.refund.failed", &callback)
     end
 
+    def on_v1_refund_pending(&callback)
+      register("v1.refund.pending", &callback)
+    end
+
+    def on_v1_refund_requires_action(&callback)
+      register("v1.refund.requires_action", &callback)
+    end
+
+    def on_v1_refund_succeeded(&callback)
+      register("v1.refund.succeeded", &callback)
+    end
+
     def on_v1_refund_updated(&callback)
       register("v1.refund.updated", &callback)
+    end
+
+    def on_v1_reporting_report_type_data_available(&callback)
+      register("v1.reporting.report_type.data_available", &callback)
+    end
+
+    def on_v1_reserve_hold_release_schedule_changed(&callback)
+      register("v1.reserve.hold.release_schedule_changed", &callback)
+    end
+
+    def on_v1_reserve_plan_percent_changed(&callback)
+      register("v1.reserve.plan.percent_changed", &callback)
+    end
+
+    def on_v1_review_approved(&callback)
+      register("v1.review.approved", &callback)
     end
 
     def on_v1_review_closed(&callback)
@@ -1023,8 +1527,20 @@ module Stripe
       register("v1.setup_intent.created", &callback)
     end
 
+    def on_v1_setup_intent_processing(&callback)
+      register("v1.setup_intent.processing", &callback)
+    end
+
     def on_v1_setup_intent_requires_action(&callback)
       register("v1.setup_intent.requires_action", &callback)
+    end
+
+    def on_v1_setup_intent_requires_confirmation(&callback)
+      register("v1.setup_intent.requires_confirmation", &callback)
+    end
+
+    def on_v1_setup_intent_requires_payment_method(&callback)
+      register("v1.setup_intent.requires_payment_method", &callback)
     end
 
     def on_v1_setup_intent_setup_failed(&callback)
@@ -1047,12 +1563,44 @@ module Stripe
       register("v1.source.chargeable", &callback)
     end
 
+    def on_v1_source_consumed(&callback)
+      register("v1.source.consumed", &callback)
+    end
+
     def on_v1_source_failed(&callback)
       register("v1.source.failed", &callback)
     end
 
+    def on_v1_source_mandate_notification_pending(&callback)
+      register("v1.source.mandate_notification.pending", &callback)
+    end
+
+    def on_v1_source_mandate_notification_submitted(&callback)
+      register("v1.source.mandate_notification.submitted", &callback)
+    end
+
+    def on_v1_source_mandate_revoked(&callback)
+      register("v1.source.mandate_revoked", &callback)
+    end
+
+    def on_v1_source_pending(&callback)
+      register("v1.source.pending", &callback)
+    end
+
     def on_v1_source_refund_attributes_required(&callback)
       register("v1.source.refund_attributes_required", &callback)
+    end
+
+    def on_v1_source_transaction_failed(&callback)
+      register("v1.source.transaction.failed", &callback)
+    end
+
+    def on_v1_source_transaction_pending(&callback)
+      register("v1.source.transaction.pending", &callback)
+    end
+
+    def on_v1_source_transaction_succeeded(&callback)
+      register("v1.source.transaction.succeeded", &callback)
     end
 
     def on_v1_subscription_schedule_aborted(&callback)
@@ -1091,6 +1639,10 @@ module Stripe
       register("v1.subscription_schedule.phase_removed", &callback)
     end
 
+    def on_v1_subscription_schedule_phase_started(&callback)
+      register("v1.subscription_schedule.phase_started", &callback)
+    end
+
     def on_v1_subscription_schedule_phase_trial_end_changed(&callback)
       register("v1.subscription_schedule.phase_trial_end_changed", &callback)
     end
@@ -1103,12 +1655,28 @@ module Stripe
       register("v1.subscription_schedule.updated", &callback)
     end
 
+    def on_v1_tax_settings_active(&callback)
+      register("v1.tax.settings.active", &callback)
+    end
+
+    def on_v1_tax_settings_pending(&callback)
+      register("v1.tax.settings.pending", &callback)
+    end
+
     def on_v1_tax_settings_updated(&callback)
       register("v1.tax.settings.updated", &callback)
     end
 
+    def on_v1_tax_rate_activated(&callback)
+      register("v1.tax_rate.activated", &callback)
+    end
+
     def on_v1_tax_rate_created(&callback)
       register("v1.tax_rate.created", &callback)
+    end
+
+    def on_v1_tax_rate_deactivated(&callback)
+      register("v1.tax_rate.deactivated", &callback)
     end
 
     def on_v1_tax_rate_updated(&callback)
@@ -1179,6 +1747,14 @@ module Stripe
       register("v1.transfer.updated", &callback)
     end
 
+    def on_v1_treasury_received_debit_failed(&callback)
+      register("v1.treasury.received_debit.failed", &callback)
+    end
+
+    def on_v1_treasury_received_debit_succeeded(&callback)
+      register("v1.treasury.received_debit.succeeded", &callback)
+    end
+
     def on_v2_commerce_product_catalog_imports_failed(&callback)
       register("v2.commerce.product_catalog.imports.failed", &callback)
     end
@@ -1199,8 +1775,16 @@ module Stripe
       register("v2.core.account.closed", &callback)
     end
 
+    def on_v2_core_account_connected(&callback)
+      register("v2.core.account.connected", &callback)
+    end
+
     def on_v2_core_account_created(&callback)
       register("v2.core.account.created", &callback)
+    end
+
+    def on_v2_core_account_disconnected(&callback)
+      register("v2.core.account.disconnected", &callback)
     end
 
     def on_v2_core_account_updated(&callback)
@@ -1425,6 +2009,18 @@ module Stripe
 
     def on_v2_money_management_transaction_updated(&callback)
       register("v2.money_management.transaction.updated", &callback)
+    end
+
+    def on_v2_signals_account_evaluation_complete(&callback)
+      register("v2.signals.account_evaluation.complete", &callback)
+    end
+
+    def on_v2_signals_account_signal_fraudulent_merchant_ready(&callback)
+      register("v2.signals.account_signal.fraudulent_merchant_ready", &callback)
+    end
+
+    def on_v2_signals_account_signal_fraudulent_website_ready(&callback)
+      register("v2.signals.account_signal.fraudulent_website_ready", &callback)
     end
     # event-handler-methods: The end of the section generated from our OpenAPI spec
   end

@@ -1655,6 +1655,26 @@ module Stripe
         end
       end
 
+      class ProofOfRegistration < ::Stripe::RequestParams
+        class Signer < ::Stripe::RequestParams
+          # The token of the person signing the document, if applicable.
+          attr_accessor :person
+
+          def initialize(person: nil)
+            @person = person
+          end
+        end
+        # One or more document ids returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `account_requirement`.
+        attr_accessor :files
+        # Information regarding the person signing the document if applicable.
+        attr_accessor :signer
+
+        def initialize(files: nil, signer: nil)
+          @files = files
+          @signer = signer
+        end
+      end
+
       class ProofOfUltimateBeneficialOwnership < ::Stripe::RequestParams
         class Signer < ::Stripe::RequestParams
           # The token of the person signing the document, if applicable.
@@ -1690,6 +1710,8 @@ module Stripe
       attr_accessor :proof_of_address
       # One or more documents that demonstrate proof of business presence.
       attr_accessor :proof_of_business_presence
+      # One or more documents showing the company’s proof of registration with the national business registry.
+      attr_accessor :proof_of_registration
       # One or more documents that demonstrate proof of ultimate beneficial ownership.
       attr_accessor :proof_of_ultimate_beneficial_ownership
 
@@ -1702,6 +1724,7 @@ module Stripe
         company_tax_id_verification: nil,
         proof_of_address: nil,
         proof_of_business_presence: nil,
+        proof_of_registration: nil,
         proof_of_ultimate_beneficial_ownership: nil
       )
         @bank_account_ownership_verification = bank_account_ownership_verification
@@ -1712,6 +1735,7 @@ module Stripe
         @company_tax_id_verification = company_tax_id_verification
         @proof_of_address = proof_of_address
         @proof_of_business_presence = proof_of_business_presence
+        @proof_of_registration = proof_of_registration
         @proof_of_ultimate_beneficial_ownership = proof_of_ultimate_beneficial_ownership
       end
     end
@@ -2151,13 +2175,13 @@ module Stripe
           attr_accessor :delay_days
           # How frequently available funds are paid out. One of: `daily`, `manual`, `weekly`, or `monthly`. Default is `daily`.
           attr_accessor :interval
-          # The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly`.
+          # The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_payout_days` is not set.
           attr_accessor :monthly_anchor
           # The days of the month when available funds are paid out, specified as an array of numbers between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_anchor` is not set.
           attr_accessor :monthly_payout_days
-          # The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly`.
+          # The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly` and `weekly_payout_days` is not set.
           attr_accessor :weekly_anchor
-          # The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly`.
+          # The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly` and `weekly_anchor` is not set.
           attr_accessor :weekly_payout_days
 
           def initialize(
@@ -2178,7 +2202,7 @@ module Stripe
         end
         # A Boolean indicating whether Stripe should try to reclaim negative balances from an attached bank account. For details, see [Understanding Connect Account Balances](/connect/account-balances).
         attr_accessor :debit_negative_balances
-        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](/connect/bank-transfers#payout-information) documentation.
+        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](/connect/manage-payout-schedule).
         attr_accessor :schedule
         # The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard.
         attr_accessor :statement_descriptor

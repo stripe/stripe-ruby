@@ -7,6 +7,8 @@ module Stripe
   # to your server for confirming a PaymentIntent or SetupIntent. If the confirmation
   # is successful, values present on the ConfirmationToken are written onto the Intent.
   #
+  # If unused, the ConfirmationToken expires 12 hours after creation.
+  #
   # To learn more about how to use ConfirmationToken, visit the related guides:
   # - [Finalize payments on the server](https://docs.stripe.com/payments/finalize-payments-on-the-server)
   # - [Build two-step confirmation](https://docs.stripe.com/payments/build-a-two-step-confirmation).
@@ -1516,7 +1518,23 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class Vipps < ::Stripe::StripeObject
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class WechatPay < ::Stripe::StripeObject
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class Wero < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -1715,9 +1733,15 @@ module Stripe
       # Attribute for field us_bank_account
       sig { returns(T.nilable(UsBankAccount)) }
       def us_bank_account; end
+      # Attribute for field vipps
+      sig { returns(T.nilable(Vipps)) }
+      def vipps; end
       # Attribute for field wechat_pay
       sig { returns(T.nilable(WechatPay)) }
       def wechat_pay; end
+      # Attribute for field wero
+      sig { returns(T.nilable(Wero)) }
+      def wero; end
       # Attribute for field zip
       sig { returns(T.nilable(Zip)) }
       def zip; end
@@ -1780,7 +1804,9 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat_pay: WechatPay,
+          wero: Wero,
           zip: Zip,
         }
       end
@@ -1834,13 +1860,13 @@ module Stripe
     # Time at which the object was created. Measured in seconds since the Unix epoch.
     sig { returns(Integer) }
     def created; end
-    # Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent.
+    # Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent. If unused, the ConfirmationToken expires 12 hours after creation.
     sig { returns(T.nilable(Integer)) }
     def expires_at; end
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Data used for generating a Mandate.

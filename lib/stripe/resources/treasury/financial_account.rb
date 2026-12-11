@@ -38,13 +38,13 @@ module Stripe
         class Aba < ::Stripe::StripeObject
           # The name of the person or business that owns the bank account.
           attr_reader :account_holder_name
-          # The account number.
+          # The account number. If your request doesn't have permission to read full FinancialAccount credentials, we will redact the account number on read requests.
           attr_reader :account_number
           # The last four characters of the account number.
           attr_reader :account_number_last4
           # Name of the bank.
           attr_reader :bank_name
-          # Routing number for the account.
+          # The routing number for the account. If your request doesn't have permission to read full FinancialAccount credentials, we will redact the routing number on read requests.
           attr_reader :routing_number
 
           def self.inner_class_types
@@ -127,7 +127,7 @@ module Stripe
       attr_reader :id
       # Attribute for field is_default
       attr_reader :is_default
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
       attr_reader :metadata

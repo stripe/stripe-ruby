@@ -28,7 +28,7 @@ module Stripe
       attr_reader :cancel
       # The name of the meter event. Corresponds with the `event_name` field on a meter.
       attr_reader :event_name
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # String representing the object's type. Objects of the same type share the same value.
       attr_reader :object

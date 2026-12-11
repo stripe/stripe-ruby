@@ -388,23 +388,29 @@ module Stripe
         attr_accessor :financial_connections_account
         # Routing number of the bank account.
         attr_accessor :routing_number
+        # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+        attr_accessor :token
 
         def initialize(
           account_holder_type: nil,
           account_number: nil,
           account_type: nil,
           financial_connections_account: nil,
-          routing_number: nil
+          routing_number: nil,
+          token: nil
         )
           @account_holder_type = account_holder_type
           @account_number = account_number
           @account_type = account_type
           @financial_connections_account = financial_connections_account
           @routing_number = routing_number
+          @token = token
         end
       end
 
+      class Vipps < ::Stripe::RequestParams; end
       class WechatPay < ::Stripe::RequestParams; end
+      class Wero < ::Stripe::RequestParams; end
       class Zip < ::Stripe::RequestParams; end
       # If this is an `acss_debit` PaymentMethod, this hash contains details about the ACSS Debit payment method.
       attr_accessor :acss_debit
@@ -524,8 +530,12 @@ module Stripe
       attr_accessor :upi
       # If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
       attr_accessor :us_bank_account
+      # If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+      attr_accessor :vipps
       # If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
       attr_accessor :wechat_pay
+      # If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+      attr_accessor :wero
       # If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
       attr_accessor :zip
 
@@ -589,7 +599,9 @@ module Stripe
         type: nil,
         upi: nil,
         us_bank_account: nil,
+        vipps: nil,
         wechat_pay: nil,
+        wero: nil,
         zip: nil
       )
         @acss_debit = acss_debit
@@ -651,7 +663,9 @@ module Stripe
         @type = type
         @upi = upi
         @us_bank_account = us_bank_account
+        @vipps = vipps
         @wechat_pay = wechat_pay
+        @wero = wero
         @zip = zip
       end
     end
@@ -1261,6 +1275,15 @@ module Stripe
       end
     end
 
+    class RadarOptions < ::Stripe::RequestParams
+      # Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+      attr_accessor :is_free_trial
+
+      def initialize(is_free_trial: nil)
+        @is_free_trial = is_free_trial
+      end
+    end
+
     class SingleUse < ::Stripe::RequestParams
       # Amount the customer is granting permission to collect later. A positive integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (e.g., 100 cents to charge $1.00 or 100 to charge ¥100, a zero-decimal currency). The minimum amount is $0.50 US or [equivalent in charge currency](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts). The amount value supports up to eight digits (e.g., a value of 99999999 for a USD charge of $999,999.99).
       attr_accessor :amount
@@ -1319,6 +1342,8 @@ module Stripe
     attr_accessor :payment_method_data
     # Payment method-specific configuration for this SetupIntent.
     attr_accessor :payment_method_options
+    # Options to configure Radar.
+    attr_accessor :radar_options
     # The URL to redirect your customer back to after they authenticate or cancel their payment on the payment method's app or site. To redirect to a mobile application, you can alternatively supply an application URI scheme. This parameter can only be used with [`confirm=true`](https://docs.stripe.com/api/setup_intents/create#create_setup_intent-confirm).
     attr_accessor :return_url
     # If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion.
@@ -1349,6 +1374,7 @@ module Stripe
       payment_method_configuration: nil,
       payment_method_data: nil,
       payment_method_options: nil,
+      radar_options: nil,
       return_url: nil,
       single_use: nil,
       usage: nil,
@@ -1372,6 +1398,7 @@ module Stripe
       @payment_method_configuration = payment_method_configuration
       @payment_method_data = payment_method_data
       @payment_method_options = payment_method_options
+      @radar_options = radar_options
       @return_url = return_url
       @single_use = single_use
       @usage = usage

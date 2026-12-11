@@ -171,7 +171,7 @@ module Stripe
               @field_remappings = {}
             end
           end
-          # The monetary amount being credited to the destination.
+          # The monetary amount being credited to the payout method.
           attr_reader :credited
           # The payout method which the OutboundPayment uses to send payout.
           attr_reader :payout_method

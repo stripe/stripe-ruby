@@ -3,7 +3,7 @@
 
 module Stripe
   module TestHelpers
-    # A test clock enables deterministic control over objects in testmode. With a test clock, you can create
+    # A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create
     # objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances,
     # you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time.
     class TestClock < APIResource
@@ -50,7 +50,7 @@ module Stripe
       attr_reader :frozen_time
       # Unique identifier for the object.
       attr_reader :id
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # The custom name supplied at creation.
       attr_reader :name
@@ -61,7 +61,7 @@ module Stripe
       # Attribute for field status_details
       attr_reader :status_details
 
-      # Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+      # Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
       def advance(params = {}, opts = {})
         request_stripe_object(
           method: :post,
@@ -71,7 +71,7 @@ module Stripe
         )
       end
 
-      # Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+      # Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
       def self.advance(test_clock, params = {}, opts = {})
         request_stripe_object(
           method: :post,

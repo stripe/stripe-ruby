@@ -74,7 +74,7 @@ module Stripe
                     @field_remappings = {}
                   end
                 end
-                # The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty string to remove previously-defined fields.
+                # The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty array to remove previously-defined fields.
                 sig { returns(T::Array[CustomField]) }
                 def custom_fields; end
                 # Default invoice footer.
@@ -1752,6 +1752,34 @@ module Stripe
                   @field_remappings = {}
                 end
               end
+              class WeroPayments < ::Stripe::StripeObject
+                class StatusDetail < ::Stripe::StripeObject
+                  # Machine-readable code explaining the reason for the Capability to be in its current status.
+                  sig { returns(String) }
+                  def code; end
+                  # Machine-readable code explaining how to make the Capability active.
+                  sig { returns(String) }
+                  def resolution; end
+                  def self.inner_class_types
+                    @inner_class_types = {}
+                  end
+                  def self.field_remappings
+                    @field_remappings = {}
+                  end
+                end
+                # The status of the Capability.
+                sig { returns(String) }
+                def status; end
+                # Additional details about the capability's status. This value is empty when `status` is `active`.
+                sig { returns(T::Array[StatusDetail]) }
+                def status_details; end
+                def self.inner_class_types
+                  @inner_class_types = {status_details: StatusDetail}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
               class ZipPayments < ::Stripe::StripeObject
                 class StatusDetail < ::Stripe::StripeObject
                   # Machine-readable code explaining the reason for the Capability to be in its current status.
@@ -1939,6 +1967,9 @@ module Stripe
               # Allow the merchant to process US bank transfer payments.
               sig { returns(T.nilable(UsBankTransferPayments)) }
               def us_bank_transfer_payments; end
+              # Allow the merchant to process Wero payments.
+              sig { returns(T.nilable(WeroPayments)) }
+              def wero_payments; end
               # Allow the merchant to process Zip payments.
               sig { returns(T.nilable(ZipPayments)) }
               def zip_payments; end
@@ -1997,6 +2028,7 @@ module Stripe
                   swish_payments: SwishPayments,
                   twint_payments: TwintPayments,
                   us_bank_transfer_payments: UsBankTransferPayments,
+                  wero_payments: WeroPayments,
                   zip_payments: ZipPayments,
                 }
               end
@@ -2492,6 +2524,34 @@ module Stripe
                     @field_remappings = {}
                   end
                 end
+                class SepaInstant < ::Stripe::StripeObject
+                  class StatusDetail < ::Stripe::StripeObject
+                    # Machine-readable code explaining the reason for the Capability to be in its current status.
+                    sig { returns(String) }
+                    def code; end
+                    # Machine-readable code explaining how to make the Capability active.
+                    sig { returns(String) }
+                    def resolution; end
+                    def self.inner_class_types
+                      @inner_class_types = {}
+                    end
+                    def self.field_remappings
+                      @field_remappings = {}
+                    end
+                  end
+                  # The status of the Capability.
+                  sig { returns(String) }
+                  def status; end
+                  # Additional details about the capability's status. This value is empty when `status` is `active`.
+                  sig { returns(T::Array[StatusDetail]) }
+                  def status_details; end
+                  def self.inner_class_types
+                    @inner_class_types = {status_details: StatusDetail}
+                  end
+                  def self.field_remappings
+                    @field_remappings = {}
+                  end
+                end
                 class Swift < ::Stripe::StripeObject
                   class StatusDetail < ::Stripe::StripeObject
                     # Machine-readable code explaining the reason for the Capability to be in its current status.
@@ -2538,6 +2598,9 @@ module Stripe
                 # Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails.
                 sig { returns(T.nilable(Sepa)) }
                 def sepa; end
+                # Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+                sig { returns(T.nilable(SepaInstant)) }
+                def sepa_instant; end
                 # Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
                 sig { returns(T.nilable(Swift)) }
                 def swift; end
@@ -2549,6 +2612,7 @@ module Stripe
                     local: Local,
                     rtp: Rtp,
                     sepa: Sepa,
+                    sepa_instant: SepaInstant,
                     swift: Swift,
                   }
                 end
@@ -2644,7 +2708,7 @@ module Stripe
                 # Enables this Account to complete payouts from their Stripe Balance (/v1/balance).
                 sig { returns(T.nilable(Payouts)) }
                 def payouts; end
-                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
                 sig { returns(T.nilable(StripeTransfers)) }
                 def stripe_transfers; end
                 def self.inner_class_types
@@ -2693,7 +2757,7 @@ module Stripe
           # Enables the Account to act as a connected account and collect payments facilitated by a Connect platform. You must onboard your platform to Connect before you can add this configuration to your connected accounts. Utilize this configuration when the Account will be the Merchant of Record, like with Direct charges or Destination Charges with on_behalf_of set.
           sig { returns(T.nilable(Merchant)) }
           def merchant; end
-          # The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+          # The Recipient Configuration allows the Account to receive funds from you.
           sig { returns(T.nilable(Recipient)) }
           def recipient; end
           def self.inner_class_types
@@ -2722,6 +2786,9 @@ module Stripe
             end
           end
           class Responsibilities < ::Stripe::StripeObject
+            # The application that controls this account, relative to the caller. Null when no application controls the account.
+            sig { returns(T.nilable(String)) }
+            def application_controller; end
             # Controls who pays Stripe fees for direct charges and other pricing-control-eligible Stripe products. For new integrations, setting `losses_collector=application` requires `fees_collector=application`; legacy Custom and Express accounts can also use `application_custom` or `application_express`. For destination charges and separate charges and transfers, Stripe bills the platform regardless of this setting. Learn more about [fee behavior on connected accounts](https://docs.stripe.com/connect/direct-charges-fee-payer-behavior), including application fees and pricing considerations.
             sig { returns(T.nilable(String)) }
             def fees_collector; end
@@ -2782,7 +2849,7 @@ module Stripe
                   # If `inquiry` is the type, the inquiry token.
                   sig { returns(T.nilable(String)) }
                   def inquiry; end
-                  # If `resource` is the type, the resource token.
+                  # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                   sig { returns(T.nilable(String)) }
                   def resource; end
                   # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -2830,7 +2897,7 @@ module Stripe
                 # If `inquiry` is the type, the inquiry token.
                 sig { returns(T.nilable(String)) }
                 def inquiry; end
-                # If `resource` is the type, the resource token.
+                # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                 sig { returns(T.nilable(String)) }
                 def resource; end
                 # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -2939,7 +3006,7 @@ module Stripe
               # If `inquiry` is the type, the inquiry token.
               sig { returns(T.nilable(String)) }
               def inquiry; end
-              # If `resource` is the type, the resource token.
+              # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
               sig { returns(T.nilable(String)) }
               def resource; end
               # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -3013,7 +3080,7 @@ module Stripe
                 @field_remappings = {}
               end
             end
-            # The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
+            # The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.
             sig { returns(T.nilable(MinimumDeadline)) }
             def minimum_deadline; end
             def self.inner_class_types
@@ -3079,13 +3146,13 @@ module Stripe
               end
             end
             class PersonsProvided < ::Stripe::StripeObject
-              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def directors; end
-              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def executives; end
-              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def owners; end
               # Reason for why the company is exempt from providing ownership information.
@@ -3485,6 +3552,9 @@ module Stripe
               # Open Enum. The ID number type of a business entity.
               sig { returns(String) }
               def type; end
+              # The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+              sig { returns(T.nilable(String)) }
+              def value; end
               def self.inner_class_types
                 @inner_class_types = {}
               end
@@ -3593,6 +3663,17 @@ module Stripe
               end
             end
             class ScriptNames < ::Stripe::StripeObject
+              class Chinese < ::Stripe::StripeObject
+                # Registered name of the business.
+                sig { returns(T.nilable(String)) }
+                def registered_name; end
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
               class Kana < ::Stripe::StripeObject
                 # Registered name of the business.
                 sig { returns(T.nilable(String)) }
@@ -3615,6 +3696,9 @@ module Stripe
                   @field_remappings = {}
                 end
               end
+              # Chinese name. The registered name can't exceed 32 characters.
+              sig { returns(T.nilable(Chinese)) }
+              def chinese; end
               # Kana name.
               sig { returns(T.nilable(Kana)) }
               def kana; end
@@ -3622,7 +3706,7 @@ module Stripe
               sig { returns(T.nilable(Kanji)) }
               def kanji; end
               def self.inner_class_types
-                @inner_class_types = {kana: Kana, kanji: Kanji}
+                @inner_class_types = {chinese: Chinese, kana: Kana, kanji: Kanji}
               end
               def self.field_remappings
                 @field_remappings = {}
@@ -3942,6 +4026,9 @@ module Stripe
               # The ID number type of an individual.
               sig { returns(String) }
               def type; end
+              # The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+              sig { returns(T.nilable(String)) }
+              def value; end
               def self.inner_class_types
                 @inner_class_types = {}
               end
@@ -4057,6 +4144,20 @@ module Stripe
               end
             end
             class ScriptNames < ::Stripe::StripeObject
+              class Chinese < ::Stripe::StripeObject
+                # The person's first or given name.
+                sig { returns(T.nilable(String)) }
+                def given_name; end
+                # The person's last or family name.
+                sig { returns(T.nilable(String)) }
+                def surname; end
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
               class Kana < ::Stripe::StripeObject
                 # The person's first or given name.
                 sig { returns(T.nilable(String)) }
@@ -4085,6 +4186,9 @@ module Stripe
                   @field_remappings = {}
                 end
               end
+              # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+              sig { returns(T.nilable(Chinese)) }
+              def chinese; end
               # Persons name in kana script.
               sig { returns(T.nilable(Kana)) }
               def kana; end
@@ -4092,7 +4196,7 @@ module Stripe
               sig { returns(T.nilable(Kanji)) }
               def kanji; end
               def self.inner_class_types
-                @inner_class_types = {kana: Kana, kanji: Kanji}
+                @inner_class_types = {chinese: Chinese, kana: Kana, kanji: Kanji}
               end
               def self.field_remappings
                 @field_remappings = {}
@@ -4226,6 +4330,28 @@ module Stripe
             }
           end
         end
+        class Rejection < ::Stripe::StripeObject
+          class PlatformRejection < ::Stripe::StripeObject
+            # The reason the platform rejected the Account.
+            sig { returns(String) }
+            def reason; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Details about the platform's rejection of the Account. Null if the platform hasn't rejected the Account.
+          sig { returns(T.nilable(PlatformRejection)) }
+          def platform_rejection; end
+          def self.inner_class_types
+            @inner_class_types = {platform_rejection: PlatformRejection}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class Requirements < ::Stripe::StripeObject
           class Alternative < ::Stripe::StripeObject
             class Option < ::Stripe::StripeObject
@@ -4248,7 +4374,7 @@ module Stripe
                   # If `inquiry` is the type, the inquiry token.
                   sig { returns(T.nilable(String)) }
                   def inquiry; end
-                  # If `resource` is the type, the resource token.
+                  # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                   sig { returns(T.nilable(String)) }
                   def resource; end
                   # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -4296,7 +4422,7 @@ module Stripe
                 # If `inquiry` is the type, the inquiry token.
                 sig { returns(T.nilable(String)) }
                 def inquiry; end
-                # If `resource` is the type, the resource token.
+                # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                 sig { returns(T.nilable(String)) }
                 def resource; end
                 # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -4405,7 +4531,7 @@ module Stripe
               # If `inquiry` is the type, the inquiry token.
               sig { returns(T.nilable(String)) }
               def inquiry; end
-              # If `resource` is the type, the resource token.
+              # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
               sig { returns(T.nilable(String)) }
               def resource; end
               # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -4479,7 +4605,7 @@ module Stripe
                 @field_remappings = {}
               end
             end
-            # The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
+            # The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.
             sig { returns(T.nilable(MinimumDeadline)) }
             def minimum_deadline; end
             def self.inner_class_types
@@ -4550,6 +4676,9 @@ module Stripe
         # String representing the object's type. Objects of the same type share the same value of the object field.
         sig { returns(String) }
         def object; end
+        # Information about the rejection of the Account. Null if the platform has not rejected the Account.
+        sig { returns(T.nilable(Rejection)) }
+        def rejection; end
         # Information about the active requirements for the Account, including what information needs to be collected, and by when.
         sig { returns(T.nilable(Requirements)) }
         def requirements; end

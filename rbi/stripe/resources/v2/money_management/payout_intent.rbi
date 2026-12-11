@@ -162,6 +162,9 @@ module Stripe
             end
           end
           class HandleFailure < ::Stripe::StripeObject
+            # A human-readable message with more detail about the failure, such as the limit that was exceeded and how to resolve it.
+            sig { returns(T.nilable(String)) }
+            def failure_message; end
             # Open Enum. The reason for the failure.
             sig { returns(String) }
             def failure_reason; end

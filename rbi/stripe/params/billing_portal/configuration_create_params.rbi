@@ -27,6 +27,15 @@ module Stripe
         def initialize(headline: nil, privacy_policy_url: nil, terms_of_service_url: nil); end
       end
       class Features < ::Stripe::RequestParams
+        class BrowserBinding < ::Stripe::RequestParams
+          # Whether the feature is enabled.
+          sig { returns(T::Boolean) }
+          def enabled; end
+          sig { params(_enabled: T::Boolean).returns(T::Boolean) }
+          def enabled=(_enabled); end
+          sig { params(enabled: T::Boolean).void }
+          def initialize(enabled: nil); end
+        end
         class CustomerUpdate < ::Stripe::RequestParams
           # The types of customer updates that are supported. When empty, customers are not updateable.
           sig { returns(T.nilable(T.any(String, T::Array[String]))) }
@@ -187,7 +196,7 @@ module Stripe
         class SubscriptionUpdate < ::Stripe::RequestParams
           class Product < ::Stripe::RequestParams
             class AdjustableQuantity < ::Stripe::RequestParams
-              # Set to true if the quantity can be adjusted to any non-negative integer.
+              # Set to true if the quantity can be adjusted within the `minimum` and `maximum` bounds.
               sig { returns(T::Boolean) }
               def enabled; end
               sig { params(_enabled: T::Boolean).returns(T::Boolean) }
@@ -313,6 +322,15 @@ module Stripe
             trial_update_behavior: nil
           ); end
         end
+        # Information about binding new portal sessions to their first browser.
+        sig {
+          returns(T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::BrowserBinding))
+         }
+        def browser_binding; end
+        sig {
+          params(_browser_binding: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::BrowserBinding)).returns(T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::BrowserBinding))
+         }
+        def browser_binding=(_browser_binding); end
         # Information about updating the customer details in the portal.
         sig {
           returns(T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::CustomerUpdate))
@@ -368,9 +386,10 @@ module Stripe
          }
         def subscription_update=(_subscription_update); end
         sig {
-          params(customer_update: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::CustomerUpdate), invoice_history: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::InvoiceHistory), payment_method_update: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::PaymentMethodUpdate), subscription_cancel: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::SubscriptionCancel), subscription_pause: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::SubscriptionPause), subscription_update: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::SubscriptionUpdate)).void
+          params(browser_binding: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::BrowserBinding), customer_update: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::CustomerUpdate), invoice_history: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::InvoiceHistory), payment_method_update: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::PaymentMethodUpdate), subscription_cancel: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::SubscriptionCancel), subscription_pause: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::SubscriptionPause), subscription_update: T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::Features::SubscriptionUpdate)).void
          }
         def initialize(
+          browser_binding: nil,
           customer_update: nil,
           invoice_history: nil,
           payment_method_update: nil,
@@ -414,7 +433,7 @@ module Stripe
         params(_features: ::Stripe::BillingPortal::ConfigurationCreateParams::Features).returns(::Stripe::BillingPortal::ConfigurationCreateParams::Features)
        }
       def features=(_features); end
-      # The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).
+      # The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).
       sig { returns(T.nilable(::Stripe::BillingPortal::ConfigurationCreateParams::LoginPage)) }
       def login_page; end
       sig {

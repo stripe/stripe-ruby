@@ -899,7 +899,14 @@ module Stripe
       when "blocked_by_stripe"
         BlockedByStripeError.new(error_data[:message], **opts)
       when "cannot_proceed"
-        CannotProceedError.new(error_data[:message], **opts, reason: error_data[:reason])
+
+        CannotProceedError.new(
+          error_data[:message],
+          **opts,
+          reason: error_data[:reason],
+          test_clock: error_data[:test_clock]
+        )
+
       when "capability_not_enabled"
         CapabilityNotEnabledError.new(error_data[:message], **opts)
       when "controlled_by_alternate_resource"
@@ -908,8 +915,12 @@ module Stripe
         FeatureNotEnabledError.new(error_data[:message], **opts)
       when "financial_account_not_open"
         FinancialAccountNotOpenError.new(error_data[:message], **opts)
+      when "fx_quote_expired"
+        FxQuoteExpiredError.new(error_data[:message], **opts)
       when "fx_quote_needs_refresh"
         FxQuoteNeedsRefreshError.new(error_data[:message], **opts)
+      when "inactive_api_operation_confirmation_required"
+        InactiveApiOperationConfirmationRequiredError.new(error_data[:message], **opts)
       when "insufficient_funds"
         InsufficientFundsError.new(error_data[:message], **opts)
       when "invalid_payment_method"

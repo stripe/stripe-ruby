@@ -180,10 +180,13 @@ module Stripe
     end
 
     class BillingCycleAnchor < ::Stripe::RequestParams
+      # A Unix timestamp within one price interval of the current time. For subscriptions with multiple items, Stripe considers the smallest interval among recurring prices. Only valid when `type` is `timestamp`.
+      attr_accessor :timestamp
       # Determines how the billing cycle anchor changes when the subscription is updated.
       attr_accessor :type
 
-      def initialize(type: nil)
+      def initialize(timestamp: nil, type: nil)
+        @timestamp = timestamp
         @type = type
       end
     end
@@ -968,7 +971,7 @@ module Stripe
     end
     # A list of prices and quantities that will generate invoice items appended to the next invoice for this subscription. You may pass up to 20 items.
     attr_accessor :add_invoice_items
-    # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+    # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
     attr_accessor :application_fee_percent
     # Automatic tax settings for this subscription. We recommend you only include this parameter when the existing value is being changed.
     attr_accessor :automatic_tax

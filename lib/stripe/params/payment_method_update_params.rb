@@ -55,6 +55,18 @@ module Stripe
     end
 
     class Card < ::Stripe::RequestParams
+      class NetworkToken < ::Stripe::RequestParams
+        # Two-digit number representing the card's expiration month.
+        attr_accessor :exp_month
+        # Four-digit number representing the card's expiration year.
+        attr_accessor :exp_year
+
+        def initialize(exp_month: nil, exp_year: nil)
+          @exp_month = exp_month
+          @exp_year = exp_year
+        end
+      end
+
       class Networks < ::Stripe::RequestParams
         # The customer's preferred card network for co-branded cards. Supports `cartes_bancaires`, `mastercard`, or `visa`. Selection of a network that does not apply to the card will be stored as `invalid_preference` on the card.
         attr_accessor :preferred
@@ -67,12 +79,15 @@ module Stripe
       attr_accessor :exp_month
       # Four-digit number representing the card's expiration year.
       attr_accessor :exp_year
+      # Updates the network token's expiration. The network token number can't be updated; create a new PaymentMethod instead.
+      attr_accessor :network_token
       # Contains information about card networks used to process the payment.
       attr_accessor :networks
 
-      def initialize(exp_month: nil, exp_year: nil, networks: nil)
+      def initialize(exp_month: nil, exp_year: nil, network_token: nil, networks: nil)
         @exp_month = exp_month
         @exp_year = exp_year
+        @network_token = network_token
         @networks = networks
       end
     end

@@ -46,10 +46,11 @@ module Stripe
       attr_reader :object
       # Stripe account ID to generate the link for.
       attr_reader :on_behalf_of
-      # The link passed back to the user for their onboarding.
+      # The link passed back to the user for their onboarding. This URL expires 30 minutes after creation. If it expires, create a new onboarding link.
       attr_reader :redirect_url
 
       # Creates a new OnboardingLink object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone.
+      # The returned URL expires 30 minutes after creation.
       def self.create(params = {}, opts = {})
         request_stripe_object(
           method: :post,

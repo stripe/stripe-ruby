@@ -150,6 +150,37 @@ module Stripe
       def initialize(tax_id: nil); end
     end
     class Card < ::Stripe::RequestParams
+      class NetworkToken < ::Stripe::RequestParams
+        # Two-digit number representing the card's expiration month.
+        sig { returns(T.nilable(Integer)) }
+        def exp_month; end
+        sig { params(_exp_month: T.nilable(Integer)).returns(T.nilable(Integer)) }
+        def exp_month=(_exp_month); end
+        # Four-digit number representing the card's expiration year.
+        sig { returns(T.nilable(Integer)) }
+        def exp_year; end
+        sig { params(_exp_year: T.nilable(Integer)).returns(T.nilable(Integer)) }
+        def exp_year=(_exp_year); end
+        # The card number, as a string without any separators.
+        sig { returns(T.nilable(String)) }
+        def number; end
+        sig { params(_number: T.nilable(String)).returns(T.nilable(String)) }
+        def number=(_number); end
+        # Payment Account Reference
+        sig { returns(T.nilable(String)) }
+        def payment_account_reference; end
+        sig { params(_payment_account_reference: T.nilable(String)).returns(T.nilable(String)) }
+        def payment_account_reference=(_payment_account_reference); end
+        sig {
+          params(exp_month: T.nilable(Integer), exp_year: T.nilable(Integer), number: T.nilable(String), payment_account_reference: T.nilable(String)).void
+         }
+        def initialize(
+          exp_month: nil,
+          exp_year: nil,
+          number: nil,
+          payment_account_reference: nil
+        ); end
+      end
       class Networks < ::Stripe::RequestParams
         # The customer's preferred card network for co-branded cards. Supports `cartes_bancaires`, `mastercard`, or `visa`. Selection of a network that does not apply to the card will be stored as `invalid_preference` on the card.
         sig { returns(T.nilable(String)) }
@@ -174,6 +205,18 @@ module Stripe
       def exp_year; end
       sig { params(_exp_year: T.nilable(Integer)).returns(T.nilable(Integer)) }
       def exp_year=(_exp_year); end
+      # The last 4 digits of the underlying card. Required if `number` is not provided, since Stripe can't derive the last 4 digits from a network token alone.
+      sig { returns(T.nilable(String)) }
+      def last4; end
+      sig { params(_last4: T.nilable(String)).returns(T.nilable(String)) }
+      def last4=(_last4); end
+      # Contains the network token credentials for this card. If provided without `number`, this card is network token-only. If provided alongside `number`, Stripe can use the underlying card number, including as a fallback.
+      sig { returns(T.nilable(::Stripe::PaymentMethodCreateParams::Card::NetworkToken)) }
+      def network_token; end
+      sig {
+        params(_network_token: T.nilable(::Stripe::PaymentMethodCreateParams::Card::NetworkToken)).returns(T.nilable(::Stripe::PaymentMethodCreateParams::Card::NetworkToken))
+       }
+      def network_token=(_network_token); end
       # Contains information about card networks used to process the payment.
       sig { returns(T.nilable(::Stripe::PaymentMethodCreateParams::Card::Networks)) }
       def networks; end
@@ -192,12 +235,14 @@ module Stripe
       sig { params(_token: T.nilable(String)).returns(T.nilable(String)) }
       def token=(_token); end
       sig {
-        params(cvc: T.nilable(String), exp_month: T.nilable(Integer), exp_year: T.nilable(Integer), networks: T.nilable(::Stripe::PaymentMethodCreateParams::Card::Networks), number: T.nilable(String), token: T.nilable(String)).void
+        params(cvc: T.nilable(String), exp_month: T.nilable(Integer), exp_year: T.nilable(Integer), last4: T.nilable(String), network_token: T.nilable(::Stripe::PaymentMethodCreateParams::Card::NetworkToken), networks: T.nilable(::Stripe::PaymentMethodCreateParams::Card::Networks), number: T.nilable(String), token: T.nilable(String)).void
        }
       def initialize(
         cvc: nil,
         exp_month: nil,
         exp_year: nil,
+        last4: nil,
+        network_token: nil,
         networks: nil,
         number: nil,
         token: nil
@@ -549,8 +594,13 @@ module Stripe
       def routing_number; end
       sig { params(_routing_number: T.nilable(String)).returns(T.nilable(String)) }
       def routing_number=(_routing_number); end
+      # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+      sig { returns(T.nilable(String)) }
+      def token; end
+      sig { params(_token: T.nilable(String)).returns(T.nilable(String)) }
+      def token=(_token); end
       sig {
-        params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), external_token: T.nilable(::Stripe::PaymentMethodCreateParams::UsBankAccount::ExternalToken), financial_connections_account: T.nilable(String), routing_number: T.nilable(String)).void
+        params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), external_token: T.nilable(::Stripe::PaymentMethodCreateParams::UsBankAccount::ExternalToken), financial_connections_account: T.nilable(String), routing_number: T.nilable(String), token: T.nilable(String)).void
        }
       def initialize(
         account_holder_type: nil,
@@ -558,9 +608,11 @@ module Stripe
         account_type: nil,
         external_token: nil,
         financial_connections_account: nil,
-        routing_number: nil
+        routing_number: nil,
+        token: nil
       ); end
     end
+    class Vipps < ::Stripe::RequestParams; end
     class WechatPay < ::Stripe::RequestParams; end
     class Wero < ::Stripe::RequestParams; end
     class Zip < ::Stripe::RequestParams; end
@@ -1044,6 +1096,13 @@ module Stripe
       params(_us_bank_account: T.nilable(::Stripe::PaymentMethodCreateParams::UsBankAccount)).returns(T.nilable(::Stripe::PaymentMethodCreateParams::UsBankAccount))
      }
     def us_bank_account=(_us_bank_account); end
+    # If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+    sig { returns(T.nilable(::Stripe::PaymentMethodCreateParams::Vipps)) }
+    def vipps; end
+    sig {
+      params(_vipps: T.nilable(::Stripe::PaymentMethodCreateParams::Vipps)).returns(T.nilable(::Stripe::PaymentMethodCreateParams::Vipps))
+     }
+    def vipps=(_vipps); end
     # If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
     sig { returns(T.nilable(::Stripe::PaymentMethodCreateParams::WechatPay)) }
     def wechat_pay; end
@@ -1066,7 +1125,7 @@ module Stripe
      }
     def zip=(_zip); end
     sig {
-      params(acss_debit: T.nilable(::Stripe::PaymentMethodCreateParams::AcssDebit), affirm: T.nilable(::Stripe::PaymentMethodCreateParams::Affirm), afterpay_clearpay: T.nilable(::Stripe::PaymentMethodCreateParams::AfterpayClearpay), alipay: T.nilable(::Stripe::PaymentMethodCreateParams::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::PaymentMethodCreateParams::Alma), amazon_pay: T.nilable(::Stripe::PaymentMethodCreateParams::AmazonPay), au_becs_debit: T.nilable(::Stripe::PaymentMethodCreateParams::AuBecsDebit), bacs_debit: T.nilable(::Stripe::PaymentMethodCreateParams::BacsDebit), bancontact: T.nilable(::Stripe::PaymentMethodCreateParams::Bancontact), billie: T.nilable(::Stripe::PaymentMethodCreateParams::Billie), billing_details: T.nilable(::Stripe::PaymentMethodCreateParams::BillingDetails), bizum: T.nilable(::Stripe::PaymentMethodCreateParams::Bizum), blik: T.nilable(::Stripe::PaymentMethodCreateParams::Blik), boleto: T.nilable(::Stripe::PaymentMethodCreateParams::Boleto), card: T.nilable(::Stripe::PaymentMethodCreateParams::Card), cashapp: T.nilable(::Stripe::PaymentMethodCreateParams::Cashapp), crypto: T.nilable(::Stripe::PaymentMethodCreateParams::Crypto), custom: T.nilable(::Stripe::PaymentMethodCreateParams::Custom), customer: T.nilable(String), customer_balance: T.nilable(::Stripe::PaymentMethodCreateParams::CustomerBalance), eps: T.nilable(::Stripe::PaymentMethodCreateParams::Eps), expand: T.nilable(T::Array[String]), fpx: T.nilable(::Stripe::PaymentMethodCreateParams::Fpx), giropay: T.nilable(::Stripe::PaymentMethodCreateParams::Giropay), gopay: T.nilable(::Stripe::PaymentMethodCreateParams::Gopay), grabpay: T.nilable(::Stripe::PaymentMethodCreateParams::Grabpay), id_bank_transfer: T.nilable(::Stripe::PaymentMethodCreateParams::IdBankTransfer), ideal: T.nilable(::Stripe::PaymentMethodCreateParams::Ideal), interac_present: T.nilable(::Stripe::PaymentMethodCreateParams::InteracPresent), kakao_pay: T.nilable(::Stripe::PaymentMethodCreateParams::KakaoPay), klarna: T.nilable(::Stripe::PaymentMethodCreateParams::Klarna), konbini: T.nilable(::Stripe::PaymentMethodCreateParams::Konbini), kr_card: T.nilable(::Stripe::PaymentMethodCreateParams::KrCard), link: T.nilable(::Stripe::PaymentMethodCreateParams::Link), mb_way: T.nilable(::Stripe::PaymentMethodCreateParams::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::PaymentMethodCreateParams::Mobilepay), multibanco: T.nilable(::Stripe::PaymentMethodCreateParams::Multibanco), naver_pay: T.nilable(::Stripe::PaymentMethodCreateParams::NaverPay), nz_bank_account: T.nilable(::Stripe::PaymentMethodCreateParams::NzBankAccount), oxxo: T.nilable(::Stripe::PaymentMethodCreateParams::Oxxo), p24: T.nilable(::Stripe::PaymentMethodCreateParams::P24), pay_by_bank: T.nilable(::Stripe::PaymentMethodCreateParams::PayByBank), payco: T.nilable(::Stripe::PaymentMethodCreateParams::Payco), payment_method: T.nilable(String), paynow: T.nilable(::Stripe::PaymentMethodCreateParams::Paynow), paypal: T.nilable(::Stripe::PaymentMethodCreateParams::Paypal), paypay: T.nilable(::Stripe::PaymentMethodCreateParams::Paypay), payto: T.nilable(::Stripe::PaymentMethodCreateParams::Payto), pix: T.nilable(::Stripe::PaymentMethodCreateParams::Pix), promptpay: T.nilable(::Stripe::PaymentMethodCreateParams::Promptpay), qris: T.nilable(::Stripe::PaymentMethodCreateParams::Qris), radar_options: T.nilable(::Stripe::PaymentMethodCreateParams::RadarOptions), rechnung: T.nilable(::Stripe::PaymentMethodCreateParams::Rechnung), revolut_pay: T.nilable(::Stripe::PaymentMethodCreateParams::RevolutPay), samsung_pay: T.nilable(::Stripe::PaymentMethodCreateParams::SamsungPay), satispay: T.nilable(::Stripe::PaymentMethodCreateParams::Satispay), scalapay: T.nilable(::Stripe::PaymentMethodCreateParams::Scalapay), sepa_debit: T.nilable(::Stripe::PaymentMethodCreateParams::SepaDebit), sequra: T.nilable(::Stripe::PaymentMethodCreateParams::Sequra), shopeepay: T.nilable(::Stripe::PaymentMethodCreateParams::Shopeepay), sofort: T.nilable(::Stripe::PaymentMethodCreateParams::Sofort), stripe_balance: T.nilable(::Stripe::PaymentMethodCreateParams::StripeBalance), sunbit: T.nilable(::Stripe::PaymentMethodCreateParams::Sunbit), swish: T.nilable(::Stripe::PaymentMethodCreateParams::Swish), twint: T.nilable(::Stripe::PaymentMethodCreateParams::Twint), type: T.nilable(String), upi: T.nilable(::Stripe::PaymentMethodCreateParams::Upi), us_bank_account: T.nilable(::Stripe::PaymentMethodCreateParams::UsBankAccount), wechat_pay: T.nilable(::Stripe::PaymentMethodCreateParams::WechatPay), wero: T.nilable(::Stripe::PaymentMethodCreateParams::Wero), zip: T.nilable(::Stripe::PaymentMethodCreateParams::Zip)).void
+      params(acss_debit: T.nilable(::Stripe::PaymentMethodCreateParams::AcssDebit), affirm: T.nilable(::Stripe::PaymentMethodCreateParams::Affirm), afterpay_clearpay: T.nilable(::Stripe::PaymentMethodCreateParams::AfterpayClearpay), alipay: T.nilable(::Stripe::PaymentMethodCreateParams::Alipay), allow_redisplay: T.nilable(String), alma: T.nilable(::Stripe::PaymentMethodCreateParams::Alma), amazon_pay: T.nilable(::Stripe::PaymentMethodCreateParams::AmazonPay), au_becs_debit: T.nilable(::Stripe::PaymentMethodCreateParams::AuBecsDebit), bacs_debit: T.nilable(::Stripe::PaymentMethodCreateParams::BacsDebit), bancontact: T.nilable(::Stripe::PaymentMethodCreateParams::Bancontact), billie: T.nilable(::Stripe::PaymentMethodCreateParams::Billie), billing_details: T.nilable(::Stripe::PaymentMethodCreateParams::BillingDetails), bizum: T.nilable(::Stripe::PaymentMethodCreateParams::Bizum), blik: T.nilable(::Stripe::PaymentMethodCreateParams::Blik), boleto: T.nilable(::Stripe::PaymentMethodCreateParams::Boleto), card: T.nilable(::Stripe::PaymentMethodCreateParams::Card), cashapp: T.nilable(::Stripe::PaymentMethodCreateParams::Cashapp), crypto: T.nilable(::Stripe::PaymentMethodCreateParams::Crypto), custom: T.nilable(::Stripe::PaymentMethodCreateParams::Custom), customer: T.nilable(String), customer_balance: T.nilable(::Stripe::PaymentMethodCreateParams::CustomerBalance), eps: T.nilable(::Stripe::PaymentMethodCreateParams::Eps), expand: T.nilable(T::Array[String]), fpx: T.nilable(::Stripe::PaymentMethodCreateParams::Fpx), giropay: T.nilable(::Stripe::PaymentMethodCreateParams::Giropay), gopay: T.nilable(::Stripe::PaymentMethodCreateParams::Gopay), grabpay: T.nilable(::Stripe::PaymentMethodCreateParams::Grabpay), id_bank_transfer: T.nilable(::Stripe::PaymentMethodCreateParams::IdBankTransfer), ideal: T.nilable(::Stripe::PaymentMethodCreateParams::Ideal), interac_present: T.nilable(::Stripe::PaymentMethodCreateParams::InteracPresent), kakao_pay: T.nilable(::Stripe::PaymentMethodCreateParams::KakaoPay), klarna: T.nilable(::Stripe::PaymentMethodCreateParams::Klarna), konbini: T.nilable(::Stripe::PaymentMethodCreateParams::Konbini), kr_card: T.nilable(::Stripe::PaymentMethodCreateParams::KrCard), link: T.nilable(::Stripe::PaymentMethodCreateParams::Link), mb_way: T.nilable(::Stripe::PaymentMethodCreateParams::MbWay), metadata: T.nilable(T::Hash[String, String]), mobilepay: T.nilable(::Stripe::PaymentMethodCreateParams::Mobilepay), multibanco: T.nilable(::Stripe::PaymentMethodCreateParams::Multibanco), naver_pay: T.nilable(::Stripe::PaymentMethodCreateParams::NaverPay), nz_bank_account: T.nilable(::Stripe::PaymentMethodCreateParams::NzBankAccount), oxxo: T.nilable(::Stripe::PaymentMethodCreateParams::Oxxo), p24: T.nilable(::Stripe::PaymentMethodCreateParams::P24), pay_by_bank: T.nilable(::Stripe::PaymentMethodCreateParams::PayByBank), payco: T.nilable(::Stripe::PaymentMethodCreateParams::Payco), payment_method: T.nilable(String), paynow: T.nilable(::Stripe::PaymentMethodCreateParams::Paynow), paypal: T.nilable(::Stripe::PaymentMethodCreateParams::Paypal), paypay: T.nilable(::Stripe::PaymentMethodCreateParams::Paypay), payto: T.nilable(::Stripe::PaymentMethodCreateParams::Payto), pix: T.nilable(::Stripe::PaymentMethodCreateParams::Pix), promptpay: T.nilable(::Stripe::PaymentMethodCreateParams::Promptpay), qris: T.nilable(::Stripe::PaymentMethodCreateParams::Qris), radar_options: T.nilable(::Stripe::PaymentMethodCreateParams::RadarOptions), rechnung: T.nilable(::Stripe::PaymentMethodCreateParams::Rechnung), revolut_pay: T.nilable(::Stripe::PaymentMethodCreateParams::RevolutPay), samsung_pay: T.nilable(::Stripe::PaymentMethodCreateParams::SamsungPay), satispay: T.nilable(::Stripe::PaymentMethodCreateParams::Satispay), scalapay: T.nilable(::Stripe::PaymentMethodCreateParams::Scalapay), sepa_debit: T.nilable(::Stripe::PaymentMethodCreateParams::SepaDebit), sequra: T.nilable(::Stripe::PaymentMethodCreateParams::Sequra), shopeepay: T.nilable(::Stripe::PaymentMethodCreateParams::Shopeepay), sofort: T.nilable(::Stripe::PaymentMethodCreateParams::Sofort), stripe_balance: T.nilable(::Stripe::PaymentMethodCreateParams::StripeBalance), sunbit: T.nilable(::Stripe::PaymentMethodCreateParams::Sunbit), swish: T.nilable(::Stripe::PaymentMethodCreateParams::Swish), twint: T.nilable(::Stripe::PaymentMethodCreateParams::Twint), type: T.nilable(String), upi: T.nilable(::Stripe::PaymentMethodCreateParams::Upi), us_bank_account: T.nilable(::Stripe::PaymentMethodCreateParams::UsBankAccount), vipps: T.nilable(::Stripe::PaymentMethodCreateParams::Vipps), wechat_pay: T.nilable(::Stripe::PaymentMethodCreateParams::WechatPay), wero: T.nilable(::Stripe::PaymentMethodCreateParams::Wero), zip: T.nilable(::Stripe::PaymentMethodCreateParams::Zip)).void
      }
     def initialize(
       acss_debit: nil,
@@ -1139,6 +1198,7 @@ module Stripe
       type: nil,
       upi: nil,
       us_bank_account: nil,
+      vipps: nil,
       wechat_pay: nil,
       wero: nil,
       zip: nil

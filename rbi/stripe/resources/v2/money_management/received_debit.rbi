@@ -69,6 +69,9 @@ module Stripe
           # Open Enum. The type of the payment method used to originate the debit.
           sig { returns(String) }
           def payment_method_type; end
+          # The ID of the SpendingMandate associated with this debit.
+          sig { returns(T.nilable(String)) }
+          def spending_mandate; end
           # The statement descriptor set by the originator of the debit.
           sig { returns(T.nilable(String)) }
           def statement_descriptor; end
@@ -155,9 +158,6 @@ module Stripe
         # String representing the object's type. Objects of the same type share the same value of the object field.
         sig { returns(String) }
         def object; end
-        # A link to the Stripe-hosted receipt for this ReceivedDebit.
-        sig { returns(T.nilable(String)) }
-        def receipt_url; end
         # Open Enum. The status of the ReceivedDebit.
         sig { returns(String) }
         def status; end

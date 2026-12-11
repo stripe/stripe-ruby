@@ -5,13 +5,18 @@
 module Stripe
   class SubscriptionResumeParams < ::Stripe::RequestParams
     class BillingCycleAnchor < ::Stripe::RequestParams
+      # A Unix timestamp within one price interval of the current time. For subscriptions with multiple items, Stripe considers the smallest interval among recurring prices. Only valid when `type` is `timestamp`.
+      sig { returns(T.nilable(Integer)) }
+      def timestamp; end
+      sig { params(_timestamp: T.nilable(Integer)).returns(T.nilable(Integer)) }
+      def timestamp=(_timestamp); end
       # Determines how the billing cycle anchor changes when the subscription resumes.
       sig { returns(String) }
       def type; end
       sig { params(_type: String).returns(String) }
       def type=(_type); end
-      sig { params(type: String).void }
-      def initialize(type: nil); end
+      sig { params(timestamp: T.nilable(Integer), type: String).void }
+      def initialize(timestamp: nil, type: nil); end
     end
     # The billing cycle anchor that applies when the subscription is resumed. Either `now` or `unchanged`. The default is `now`. For more information, see the billing cycle [documentation](https://docs.stripe.com/billing/subscriptions/billing-cycle).
     sig { returns(T.nilable(::Stripe::SubscriptionResumeParams::BillingCycleAnchor)) }

@@ -6,6 +6,28 @@ module Stripe
   module Radar
     # Payment Evaluations represent the risk lifecycle of an externally processed payment. It includes the Radar risk score from Stripe, payment outcome taken by the merchant or processor, and any post transaction events, such as refunds or disputes. See the [Radar API guide](https://docs.stripe.com/radar/multiprocessor) for integration steps.
     class PaymentEvaluation < APIResource
+      class AdditionalDetails < ::Stripe::StripeObject
+        class NameVerification < ::Stripe::StripeObject
+          # The name verification result.
+          sig { returns(String) }
+          def outcome; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Attribute for field name_verification
+        sig { returns(T.nilable(NameVerification)) }
+        def name_verification; end
+        def self.inner_class_types
+          @inner_class_types = {name_verification: NameVerification}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class ClientDeviceMetadataDetails < ::Stripe::StripeObject
         # ID for the Radar Session associated with the payment evaluation. A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
         sig { returns(T.nilable(String)) }
@@ -424,6 +446,40 @@ module Stripe
         end
       end
       class Signals < ::Stripe::StripeObject
+        class Bot < ::Stripe::StripeObject
+          # The time when this signal was evaluated.
+          sig { returns(Integer) }
+          def evaluated_at; end
+          # Risk level of this signal, based on the score.
+          sig { returns(String) }
+          def risk_level; end
+          # Numeric score for this signal, returned with two decimal places. Possible values for evaluated payments are between 0 and 100, where higher scores indicate a higher likelihood of the signal being true.
+          sig { returns(T.nilable(Float)) }
+          def score; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class CardTesting < ::Stripe::StripeObject
+          # The time when this signal was evaluated.
+          sig { returns(Integer) }
+          def evaluated_at; end
+          # Risk level of this signal, based on the score.
+          sig { returns(String) }
+          def risk_level; end
+          # Numeric score for this signal, returned with two decimal places. Possible values for evaluated payments are between 0 and 100, where higher scores indicate a higher likelihood of the signal being true.
+          sig { returns(T.nilable(Float)) }
+          def score; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class EarlyFraudWarning < ::Stripe::StripeObject
           # The time when this signal was evaluated.
           sig { returns(Integer) }
@@ -475,6 +531,12 @@ module Stripe
             @field_remappings = {}
           end
         end
+        # The likelihood that a bot, agent, or automated process is responsible for this `PaymentEvaluation`.
+        sig { returns(T.nilable(Bot)) }
+        def bot; end
+        # The likelihood that this `PaymentEvaluation` is part of a card testing attack.
+        sig { returns(T.nilable(CardTesting)) }
+        def card_testing; end
         # The likelihood that this `PaymentEvaluation` results in an early fraud warning.
         sig { returns(T.nilable(EarlyFraudWarning)) }
         def early_fraud_warning; end
@@ -486,6 +548,8 @@ module Stripe
         def fraudulent_payment; end
         def self.inner_class_types
           @inner_class_types = {
+            bot: Bot,
+            card_testing: CardTesting,
             early_fraud_warning: EarlyFraudWarning,
             fraudulent_dispute: FraudulentDispute,
             fraudulent_payment: FraudulentPayment,
@@ -495,6 +559,9 @@ module Stripe
           @field_remappings = {}
         end
       end
+      # Attribute for field additional_details
+      sig { returns(T.nilable(AdditionalDetails)) }
+      def additional_details; end
       # Client device metadata attached to this payment evaluation.
       sig { returns(T.nilable(ClientDeviceMetadataDetails)) }
       def client_device_metadata_details; end
@@ -510,7 +577,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.

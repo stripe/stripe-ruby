@@ -503,7 +503,7 @@ module Stripe
       class PriceData < ::Stripe::RequestParams
         class ProductData < ::Stripe::RequestParams
           class TaxDetails < ::Stripe::RequestParams
-            # A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+            # A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
             sig { returns(T.nilable(String)) }
             def performance_location; end
             sig { params(_performance_location: T.nilable(String)).returns(T.nilable(String)) }

@@ -740,7 +740,7 @@ module Stripe
             def month; end
             sig { params(_month: Integer).returns(Integer) }
             def month=(_month); end
-            # Year of birth (must be greater than 1900).
+            # Year of birth (1900 or later).
             sig { returns(Integer) }
             def year; end
             sig { params(_year: Integer).returns(Integer) }

@@ -2444,6 +2444,161 @@ module Stripe
         end
       end
 
+      class MoneyServices < ::Stripe::StripeObject
+        class AccountFunding < ::Stripe::StripeObject
+          class SenderDetails < ::Stripe::StripeObject
+            class Address < ::Stripe::StripeObject
+              # City, district, suburb, town, or village.
+              attr_reader :city
+              # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+              attr_reader :country
+              # Address line 1 (e.g., street, PO Box, or company name).
+              attr_reader :line1
+              # Address line 2 (e.g., apartment, suite, unit, or building).
+              attr_reader :line2
+              # ZIP or postal code.
+              attr_reader :postal_code
+              # State, county, province, or region.
+              attr_reader :state
+
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+
+            class DateOfBirth < ::Stripe::StripeObject
+              # Day of birth, between 1 and 31.
+              attr_reader :day
+              # Month of birth, between 1 and 12.
+              attr_reader :month
+              # Four-digit year of birth.
+              attr_reader :year
+
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # Attribute for field address
+            attr_reader :address
+            # Attribute for field date_of_birth
+            attr_reader :date_of_birth
+            # Email address.
+            attr_reader :email
+            # Given name (first name).
+            attr_reader :given_name
+            # Phone number.
+            attr_reader :phone
+            # Surname (last name).
+            attr_reader :surname
+
+            def self.inner_class_types
+              @inner_class_types = { address: Address, date_of_birth: DateOfBirth }
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field sender_details
+          attr_reader :sender_details
+
+          def self.inner_class_types
+            @inner_class_types = { sender_details: SenderDetails }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
+        class BeneficiaryDetails < ::Stripe::StripeObject
+          class Address < ::Stripe::StripeObject
+            # City, district, suburb, town, or village.
+            attr_reader :city
+            # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+            attr_reader :country
+            # Address line 1 (e.g., street, PO Box, or company name).
+            attr_reader :line1
+            # Address line 2 (e.g., apartment, suite, unit, or building).
+            attr_reader :line2
+            # ZIP or postal code.
+            attr_reader :postal_code
+            # State, county, province, or region.
+            attr_reader :state
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+
+          class DateOfBirth < ::Stripe::StripeObject
+            # Day of birth, between 1 and 31.
+            attr_reader :day
+            # Month of birth, between 1 and 12.
+            attr_reader :month
+            # Four-digit year of birth.
+            attr_reader :year
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field address
+          attr_reader :address
+          # Attribute for field date_of_birth
+          attr_reader :date_of_birth
+          # Email address.
+          attr_reader :email
+          # Given name (first name).
+          attr_reader :given_name
+          # Phone number.
+          attr_reader :phone
+          # Surname (last name).
+          attr_reader :surname
+
+          def self.inner_class_types
+            @inner_class_types = { address: Address, date_of_birth: DateOfBirth }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Attribute for field account_funding
+        attr_reader :account_funding
+        # Attribute for field beneficiary_details
+        attr_reader :beneficiary_details
+        # The type of money services transaction.
+        attr_reader :transaction_type
+
+        def self.inner_class_types
+          @inner_class_types = {
+            account_funding: AccountFunding,
+            beneficiary_details: BeneficiaryDetails,
+          }
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class Subscription < ::Stripe::StripeObject
         class Affiliate < ::Stripe::StripeObject
           # The name of the affiliate that originated the purchase.
@@ -2507,6 +2662,8 @@ module Stripe
       attr_reader :flight_data
       # Attribute for field lodging_data
       attr_reader :lodging_data
+      # Attribute for field money_services
+      attr_reader :money_services
       # A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.
       #
       # For Cards, this field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks. For Klarna, this field is truncated to 255 characters and is visible to customers when they view the order in the Klarna app.
@@ -2521,6 +2678,7 @@ module Stripe
           event_details: EventDetails,
           flight_data: FlightDatum,
           lodging_data: LodgingDatum,
+          money_services: MoneyServices,
           subscription: Subscription,
         }
       end
@@ -2973,6 +3131,43 @@ module Stripe
           end
         end
 
+        class PaymentDetails < ::Stripe::StripeObject
+          class MoneyServices < ::Stripe::StripeObject
+            class AccountFunding < ::Stripe::StripeObject
+              # The category of digital asset being acquired through this account funding transaction.
+              attr_reader :digital_asset_category
+
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # Attribute for field account_funding
+            attr_reader :account_funding
+
+            def self.inner_class_types
+              @inner_class_types = { account_funding: AccountFunding }
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field money_services
+          attr_reader :money_services
+
+          def self.inner_class_types
+            @inner_class_types = { money_services: MoneyServices }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
         class StatementDetails < ::Stripe::StripeObject
           class Address < ::Stripe::StripeObject
             # City, district, suburb, town, or village.
@@ -3017,8 +3212,10 @@ module Stripe
         attr_reader :installments
         # Configuration options for setting up an eMandate for cards issued in India.
         attr_reader :mandate_options
-        # Selected network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can be only set confirm-time.
+        # Requested network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can only be set at confirm-time. Adhered on a best-effort basis and doesn’t guarantee that the payment will process on the requested network.
         attr_reader :network
+        # Attribute for field payment_details
+        attr_reader :payment_details
         # Request ability to [decrement the authorization](https://docs.stripe.com/payments/decremental-authorization) for this PaymentIntent.
         attr_reader :request_decremental_authorization
         # Request ability to [capture beyond the standard authorization validity window](https://docs.stripe.com/payments/extended-authorization) for this PaymentIntent.
@@ -3058,6 +3255,7 @@ module Stripe
           @inner_class_types = {
             installments: Installments,
             mandate_options: MandateOptions,
+            payment_details: PaymentDetails,
             statement_details: StatementDetails,
           }
         end
@@ -3068,6 +3266,43 @@ module Stripe
       end
 
       class CardPresent < ::Stripe::StripeObject
+        class PaymentDetails < ::Stripe::StripeObject
+          class MoneyServices < ::Stripe::StripeObject
+            class AccountFunding < ::Stripe::StripeObject
+              # The category of digital asset being acquired through this account funding transaction.
+              attr_reader :digital_asset_category
+
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # Attribute for field account_funding
+            attr_reader :account_funding
+
+            def self.inner_class_types
+              @inner_class_types = { account_funding: AccountFunding }
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field money_services
+          attr_reader :money_services
+
+          def self.inner_class_types
+            @inner_class_types = { money_services: MoneyServices }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
         class Routing < ::Stripe::StripeObject
           # Requested routing priority
           attr_reader :requested_priority
@@ -3082,6 +3317,8 @@ module Stripe
         end
         # Controls when the funds will be captured from the customer's account.
         attr_reader :capture_method
+        # Attribute for field payment_details
+        attr_reader :payment_details
         # Request ability to capture this payment beyond the standard [authorization validity window](https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity)
         attr_reader :request_extended_authorization
         # Request ability to [increment](https://docs.stripe.com/terminal/features/incremental-authorizations) this PaymentIntent if the combination of MCC and card brand is eligible. Check [incremental_authorization_supported](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-incremental_authorization_supported) in the [Confirm](https://docs.stripe.com/api/payment_intents/confirm) response to verify support.
@@ -3090,7 +3327,7 @@ module Stripe
         attr_reader :routing
 
         def self.inner_class_types
-          @inner_class_types = { routing: Routing }
+          @inner_class_types = { payment_details: PaymentDetails, routing: Routing }
         end
 
         def self.field_remappings
@@ -4232,6 +4469,27 @@ module Stripe
         end
       end
 
+      class Vipps < ::Stripe::StripeObject
+        # Controls when the funds will be captured from the customer's account.
+        attr_reader :capture_method
+        # Indicates that you intend to make future payments with this PaymentIntent's payment method.
+        #
+        # If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+        #
+        # If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+        #
+        # When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
+        attr_reader :setup_future_usage
+
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class WechatPay < ::Stripe::StripeObject
         # The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
         attr_reader :app_id
@@ -4416,6 +4674,8 @@ module Stripe
       attr_reader :upi
       # Attribute for field us_bank_account
       attr_reader :us_bank_account
+      # Attribute for field vipps
+      attr_reader :vipps
       # Attribute for field wechat_pay
       attr_reader :wechat_pay
       # Attribute for field wero
@@ -4487,6 +4747,7 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat_pay: WechatPay,
           wero: Wero,
           zip: Zip,
@@ -4708,7 +4969,7 @@ module Stripe
     attr_reader :last_payment_error
     # ID of the latest [Charge object](https://docs.stripe.com/api/charges) created by this PaymentIntent. This property is `null` until PaymentIntent confirmation is attempted.
     attr_reader :latest_charge
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Settings for Managed Payments.
     attr_reader :managed_payments

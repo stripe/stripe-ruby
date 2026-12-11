@@ -4,7 +4,7 @@
 module Stripe
   module V2
     module Signals
-      # Account Activity resource for the Signals API.
+      # Account Activity resource for the Signals API. Account activities are available through the API for 180 days after creation.
       class AccountActivity < APIResource
         OBJECT_NAME = "v2.signals.account_activity"
         def self.object_name
@@ -41,40 +41,13 @@ module Stripe
                 @field_remappings = {}
               end
             end
-
-            class Identity < ::Stripe::StripeObject
-              class BusinessDetails < ::Stripe::StripeObject
-                # Registered business name.
-                attr_reader :registered_name
-
-                def self.inner_class_types
-                  @inner_class_types = {}
-                end
-
-                def self.field_remappings
-                  @field_remappings = {}
-                end
-              end
-              # Business details for identity data.
-              attr_reader :business_details
-
-              def self.inner_class_types
-                @inner_class_types = { business_details: BusinessDetails }
-              end
-
-              def self.field_remappings
-                @field_remappings = {}
-              end
-            end
             # The account's contact email.
             attr_reader :contact_email
             # Default account settings.
             attr_reader :defaults
-            # Identity data.
-            attr_reader :identity
 
             def self.inner_class_types
-              @inner_class_types = { defaults: Defaults, identity: Identity }
+              @inner_class_types = { defaults: Defaults }
             end
 
             def self.field_remappings
@@ -85,7 +58,7 @@ module Stripe
           attr_reader :account
           # The v1 customer ID of the account, for users not yet migrated to v2 accounts.
           attr_reader :customer
-          # Inline account data to evaluate without creating a v2 account.
+          # Inline account data for the activity.
           attr_reader :data
 
           def self.inner_class_types

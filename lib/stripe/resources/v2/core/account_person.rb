@@ -260,6 +260,8 @@ module Stripe
         class IdNumber < ::Stripe::StripeObject
           # The ID number type of an individual.
           attr_reader :type
+          # The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+          attr_reader :value
 
           def self.inner_class_types
             @inner_class_types = {}
@@ -366,6 +368,21 @@ module Stripe
         end
 
         class ScriptNames < ::Stripe::StripeObject
+          class Chinese < ::Stripe::StripeObject
+            # The person's first or given name.
+            attr_reader :given_name
+            # The person's last or family name.
+            attr_reader :surname
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+
           class Kana < ::Stripe::StripeObject
             # The person's first or given name.
             attr_reader :given_name
@@ -395,13 +412,15 @@ module Stripe
               @field_remappings = {}
             end
           end
+          # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+          attr_reader :chinese
           # Persons name in kana script.
           attr_reader :kana
           # Persons name in kanji script.
           attr_reader :kanji
 
           def self.inner_class_types
-            @inner_class_types = { kana: Kana, kanji: Kanji }
+            @inner_class_types = { chinese: Chinese, kana: Kana, kanji: Kanji }
           end
 
           def self.field_remappings

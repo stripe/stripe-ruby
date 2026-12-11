@@ -40,6 +40,8 @@ module Stripe
     end
     # The collection method of the invoice to retrieve. Either `charge_automatically` or `send_invoice`.
     attr_accessor :collection_method
+    # Only return invoices for the contract specified by this contract ID.
+    attr_accessor :contract
     # Only return invoices that were created during the given date interval.
     attr_accessor :created
     # Only return invoices for the customer specified by this customer ID.
@@ -63,6 +65,7 @@ module Stripe
 
     def initialize(
       collection_method: nil,
+      contract: nil,
       created: nil,
       customer: nil,
       customer_account: nil,
@@ -75,6 +78,7 @@ module Stripe
       subscription: nil
     )
       @collection_method = collection_method
+      @contract = contract
       @created = created
       @customer = customer
       @customer_account = customer_account

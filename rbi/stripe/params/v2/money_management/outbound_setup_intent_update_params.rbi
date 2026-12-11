@@ -13,7 +13,7 @@ module Stripe
             def account_number; end
             sig { params(_account_number: String).returns(String) }
             def account_number=(_account_number); end
-            # Closed Enum. The type of the bank account (checking or savings).
+            # Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
             sig { returns(T.nilable(String)) }
             def bank_account_type; end
             sig { params(_bank_account_type: T.nilable(String)).returns(T.nilable(String)) }

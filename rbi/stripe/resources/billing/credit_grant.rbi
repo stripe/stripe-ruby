@@ -4,7 +4,7 @@
 # typed: true
 module Stripe
   module Billing
-    # A credit grant is an API resource that documents the allocation of some billing credits to a customer.
+    # A credit grant is an API resource that documents the allocation of billing credits to a customer you invoice for a metered subscription.
     #
     # Related guide: [Billing credits](https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits)
     class CreditGrant < APIResource
@@ -13,7 +13,7 @@ module Stripe
           # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
           sig { returns(String) }
           def currency; end
-          # A positive integer representing the amount.
+          # A non-negative integer representing the amount.
           sig { returns(Integer) }
           def value; end
           def self.inner_class_types
@@ -99,7 +99,7 @@ module Stripe
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.

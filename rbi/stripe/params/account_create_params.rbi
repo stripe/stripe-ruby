@@ -2524,6 +2524,35 @@ module Stripe
         sig { params(files: T.nilable(T::Array[String])).void }
         def initialize(files: nil); end
       end
+      class ProofOfRegistration < ::Stripe::RequestParams
+        class Signer < ::Stripe::RequestParams
+          # The token of the person signing the document, if applicable.
+          sig { returns(T.nilable(String)) }
+          def person; end
+          sig { params(_person: T.nilable(String)).returns(T.nilable(String)) }
+          def person=(_person); end
+          sig { params(person: T.nilable(String)).void }
+          def initialize(person: nil); end
+        end
+        # One or more document ids returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `account_requirement`.
+        sig { returns(T.nilable(T::Array[String])) }
+        def files; end
+        sig { params(_files: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+        def files=(_files); end
+        # Information regarding the person signing the document if applicable.
+        sig {
+          returns(T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfRegistration::Signer))
+         }
+        def signer; end
+        sig {
+          params(_signer: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfRegistration::Signer)).returns(T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfRegistration::Signer))
+         }
+        def signer=(_signer); end
+        sig {
+          params(files: T.nilable(T::Array[String]), signer: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfRegistration::Signer)).void
+         }
+        def initialize(files: nil, signer: nil); end
+      end
       class ProofOfUltimateBeneficialOwnership < ::Stripe::RequestParams
         class Signer < ::Stripe::RequestParams
           # The token of the person signing the document, if applicable.
@@ -2615,6 +2644,13 @@ module Stripe
         params(_proof_of_business_presence: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfBusinessPresence)).returns(T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfBusinessPresence))
        }
       def proof_of_business_presence=(_proof_of_business_presence); end
+      # One or more documents showing the company’s proof of registration with the national business registry.
+      sig { returns(T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfRegistration)) }
+      def proof_of_registration; end
+      sig {
+        params(_proof_of_registration: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfRegistration)).returns(T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfRegistration))
+       }
+      def proof_of_registration=(_proof_of_registration); end
       # One or more documents that demonstrate proof of ultimate beneficial ownership.
       sig {
         returns(T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfUltimateBeneficialOwnership))
@@ -2625,7 +2661,7 @@ module Stripe
        }
       def proof_of_ultimate_beneficial_ownership=(_proof_of_ultimate_beneficial_ownership); end
       sig {
-        params(bank_account_ownership_verification: T.nilable(::Stripe::AccountCreateParams::Documents::BankAccountOwnershipVerification), company_license: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyLicense), company_memorandum_of_association: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyMemorandumOfAssociation), company_ministerial_decree: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyMinisterialDecree), company_registration_verification: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyRegistrationVerification), company_tax_id_verification: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyTaxIdVerification), proof_of_address: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfAddress), proof_of_business_presence: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfBusinessPresence), proof_of_ultimate_beneficial_ownership: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfUltimateBeneficialOwnership)).void
+        params(bank_account_ownership_verification: T.nilable(::Stripe::AccountCreateParams::Documents::BankAccountOwnershipVerification), company_license: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyLicense), company_memorandum_of_association: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyMemorandumOfAssociation), company_ministerial_decree: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyMinisterialDecree), company_registration_verification: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyRegistrationVerification), company_tax_id_verification: T.nilable(::Stripe::AccountCreateParams::Documents::CompanyTaxIdVerification), proof_of_address: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfAddress), proof_of_business_presence: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfBusinessPresence), proof_of_registration: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfRegistration), proof_of_ultimate_beneficial_ownership: T.nilable(::Stripe::AccountCreateParams::Documents::ProofOfUltimateBeneficialOwnership)).void
        }
       def initialize(
         bank_account_ownership_verification: nil,
@@ -2636,6 +2672,7 @@ module Stripe
         company_tax_id_verification: nil,
         proof_of_address: nil,
         proof_of_business_presence: nil,
+        proof_of_registration: nil,
         proof_of_ultimate_beneficial_ownership: nil
       ); end
     end
@@ -3362,7 +3399,7 @@ module Stripe
           def interval; end
           sig { params(_interval: T.nilable(String)).returns(T.nilable(String)) }
           def interval=(_interval); end
-          # The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly`.
+          # The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_payout_days` is not set.
           sig { returns(T.nilable(Integer)) }
           def monthly_anchor; end
           sig { params(_monthly_anchor: T.nilable(Integer)).returns(T.nilable(Integer)) }
@@ -3374,12 +3411,12 @@ module Stripe
             params(_monthly_payout_days: T.nilable(T::Array[Integer])).returns(T.nilable(T::Array[Integer]))
            }
           def monthly_payout_days=(_monthly_payout_days); end
-          # The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly`.
+          # The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly` and `weekly_payout_days` is not set.
           sig { returns(T.nilable(String)) }
           def weekly_anchor; end
           sig { params(_weekly_anchor: T.nilable(String)).returns(T.nilable(String)) }
           def weekly_anchor=(_weekly_anchor); end
-          # The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly`.
+          # The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly` and `weekly_anchor` is not set.
           sig { returns(T.nilable(T::Array[String])) }
           def weekly_payout_days; end
           sig {
@@ -3405,7 +3442,7 @@ module Stripe
           params(_debit_negative_balances: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean))
          }
         def debit_negative_balances=(_debit_negative_balances); end
-        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](/connect/bank-transfers#payout-information) documentation.
+        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](/connect/manage-payout-schedule).
         sig { returns(T.nilable(::Stripe::AccountCreateParams::Settings::Payouts::Schedule)) }
         def schedule; end
         sig {

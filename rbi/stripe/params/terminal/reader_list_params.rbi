@@ -5,6 +5,48 @@
 module Stripe
   module Terminal
     class ReaderListParams < ::Stripe::RequestParams
+      class DeploymentDetails < ::Stripe::RequestParams
+        # Filters readers by deployment completion status
+        sig { returns(T::Array[String]) }
+        def completion_statuses; end
+        sig { params(_completion_statuses: T::Array[String]).returns(T::Array[String]) }
+        def completion_statuses=(_completion_statuses); end
+        sig { params(completion_statuses: T::Array[String]).void }
+        def initialize(completion_statuses: nil); end
+      end
+      class DeviceHealthDetails < ::Stripe::RequestParams
+        # Filters readers by a device health condition type.
+        sig { returns(T.nilable(String)) }
+        def type; end
+        sig { params(_type: T.nilable(String)).returns(T.nilable(String)) }
+        def type=(_type); end
+        sig { params(type: T.nilable(String)).void }
+        def initialize(type: nil); end
+      end
+      # Filters readers by deployment details
+      sig { returns(T.nilable(::Stripe::Terminal::ReaderListParams::DeploymentDetails)) }
+      def deployment_details; end
+      sig {
+        params(_deployment_details: T.nilable(::Stripe::Terminal::ReaderListParams::DeploymentDetails)).returns(T.nilable(::Stripe::Terminal::ReaderListParams::DeploymentDetails))
+       }
+      def deployment_details=(_deployment_details); end
+      # Filters readers by device deploy group
+      sig { returns(T.nilable(String)) }
+      def device_deploy_group; end
+      sig { params(_device_deploy_group: T.nilable(String)).returns(T.nilable(String)) }
+      def device_deploy_group=(_device_deploy_group); end
+      # Filters readers by device health
+      sig { returns(T.nilable(String)) }
+      def device_health; end
+      sig { params(_device_health: T.nilable(String)).returns(T.nilable(String)) }
+      def device_health=(_device_health); end
+      # Filters readers by a device health condition type
+      sig { returns(T.nilable(::Stripe::Terminal::ReaderListParams::DeviceHealthDetails)) }
+      def device_health_details; end
+      sig {
+        params(_device_health_details: T.nilable(::Stripe::Terminal::ReaderListParams::DeviceHealthDetails)).returns(T.nilable(::Stripe::Terminal::ReaderListParams::DeviceHealthDetails))
+       }
+      def device_health_details=(_device_health_details); end
       # Filters readers by device type
       sig { returns(T.nilable(String)) }
       def device_type; end
@@ -46,9 +88,13 @@ module Stripe
       sig { params(_status: T.nilable(String)).returns(T.nilable(String)) }
       def status=(_status); end
       sig {
-        params(device_type: T.nilable(String), ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), location: T.nilable(String), serial_number: T.nilable(String), starting_after: T.nilable(String), status: T.nilable(String)).void
+        params(deployment_details: T.nilable(::Stripe::Terminal::ReaderListParams::DeploymentDetails), device_deploy_group: T.nilable(String), device_health: T.nilable(String), device_health_details: T.nilable(::Stripe::Terminal::ReaderListParams::DeviceHealthDetails), device_type: T.nilable(String), ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), location: T.nilable(String), serial_number: T.nilable(String), starting_after: T.nilable(String), status: T.nilable(String)).void
        }
       def initialize(
+        deployment_details: nil,
+        device_deploy_group: nil,
+        device_health: nil,
+        device_health_details: nil,
         device_type: nil,
         ending_before: nil,
         expand: nil,

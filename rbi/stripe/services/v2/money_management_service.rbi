@@ -6,6 +6,7 @@ module Stripe
   module V2
     class MoneyManagementService < StripeService
       attr_reader :adjustments
+      attr_reader :currency_conversions
       attr_reader :financial_accounts
       attr_reader :financial_addresses
       attr_reader :inbound_transfers
@@ -19,6 +20,7 @@ module Stripe
       attr_reader :received_credits
       attr_reader :received_debits
       attr_reader :recipient_verifications
+      attr_reader :spending_mandates
       attr_reader :test_helpers
       attr_reader :transactions
       attr_reader :transaction_entries

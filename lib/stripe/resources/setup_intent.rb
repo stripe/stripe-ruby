@@ -848,7 +848,7 @@ module Stripe
     attr_reader :last_setup_error
     # The most recent SetupAttempt for this SetupIntent.
     attr_reader :latest_attempt
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Attribute for field managed_payments
     attr_reader :managed_payments

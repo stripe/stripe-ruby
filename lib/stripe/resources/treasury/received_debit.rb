@@ -57,7 +57,7 @@ module Stripe
         class FinancialAccount < ::Stripe::StripeObject
           # The FinancialAccount ID.
           attr_reader :id
-          # The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
+          # The rails used to move the funds. A FinancialAccount can only move funds over `stripe`.
           attr_reader :network
 
           def self.inner_class_types
@@ -118,7 +118,7 @@ module Stripe
         attr_reader :inbound_transfer
         # Set if the ReceivedDebit was created due to an [Issuing Authorization](https://docs.stripe.com/api#issuing_authorizations) object.
         attr_reader :issuing_authorization
-        # Set if the ReceivedDebit is also viewable as an [Issuing Dispute](https://docs.stripe.com/api#issuing_disputes) object.
+        # Set if the ReceivedDebit is also viewable as an [Issuing Transaction](https://docs.stripe.com/api#issuing_transactions) object.
         attr_reader :issuing_transaction
         # Set if the ReceivedDebit was created due to a [Payout](https://docs.stripe.com/api#payouts) object.
         attr_reader :payout
@@ -197,7 +197,7 @@ module Stripe
       attr_reader :initiating_payment_method_details
       # Attribute for field linked_flows
       attr_reader :linked_flows
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # The network used for the ReceivedDebit.
       attr_reader :network

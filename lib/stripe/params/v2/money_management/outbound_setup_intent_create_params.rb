@@ -21,7 +21,7 @@ module Stripe
           class BankAccount < ::Stripe::RequestParams
             # The account number or IBAN of the bank account.
             attr_accessor :account_number
-            # Closed Enum. The type of the bank account (checking or savings).
+            # Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
             attr_accessor :bank_account_type
             # The branch number of the bank account, if present.
             attr_accessor :branch_number

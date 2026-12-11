@@ -651,6 +651,28 @@ module Stripe
     autoload :ConfigurationRetrieveParams, "stripe/params/terminal/configuration_retrieve_params"
     autoload :ConfigurationUpdateParams, "stripe/params/terminal/configuration_update_params"
     autoload :ConnectionTokenCreateParams, "stripe/params/terminal/connection_token_create_params"
+    autoload :DeployPlanActivateParams, "stripe/params/terminal/deploy_plan_activate_params"
+    autoload :DeployPlanAdvanceParams, "stripe/params/terminal/deploy_plan_advance_params"
+    autoload :DeployPlanCreateParams, "stripe/params/terminal/deploy_plan_create_params"
+    autoload :DeployPlanListParams, "stripe/params/terminal/deploy_plan_list_params"
+    autoload :DeployPlanPauseParams, "stripe/params/terminal/deploy_plan_pause_params"
+    autoload :DeployPlanRetrieveParams, "stripe/params/terminal/deploy_plan_retrieve_params"
+    autoload :DeviceAssetArchiveParams, "stripe/params/terminal/device_asset_archive_params"
+    autoload :DeviceAssetCreateParams, "stripe/params/terminal/device_asset_create_params"
+    autoload :DeviceAssetListParams, "stripe/params/terminal/device_asset_list_params"
+    autoload :DeviceAssetRetrieveParams, "stripe/params/terminal/device_asset_retrieve_params"
+    autoload :DeviceAssetUnarchiveParams, "stripe/params/terminal/device_asset_unarchive_params"
+    autoload :DeviceAssetVersionArchiveParams, "stripe/params/terminal/device_asset_version_archive_params"
+    autoload :DeviceAssetVersionCreateParams, "stripe/params/terminal/device_asset_version_create_params"
+    autoload :DeviceAssetVersionListParams, "stripe/params/terminal/device_asset_version_list_params"
+    autoload :DeviceAssetVersionRetrieveParams, "stripe/params/terminal/device_asset_version_retrieve_params"
+    autoload :DeviceAssetVersionUnarchiveParams, "stripe/params/terminal/device_asset_version_unarchive_params"
+    autoload :DeviceAssetVersionUpdateParams, "stripe/params/terminal/device_asset_version_update_params"
+    autoload :DeviceDeployGroupCreateParams, "stripe/params/terminal/device_deploy_group_create_params"
+    autoload :DeviceDeployGroupDeleteParams, "stripe/params/terminal/device_deploy_group_delete_params"
+    autoload :DeviceDeployGroupListParams, "stripe/params/terminal/device_deploy_group_list_params"
+    autoload :DeviceDeployGroupRetrieveParams, "stripe/params/terminal/device_deploy_group_retrieve_params"
+    autoload :DeviceDeployGroupUpdateParams, "stripe/params/terminal/device_deploy_group_update_params"
     autoload :LocationCreateParams, "stripe/params/terminal/location_create_params"
     autoload :LocationDeleteParams, "stripe/params/terminal/location_delete_params"
     autoload :LocationListParams, "stripe/params/terminal/location_list_params"
@@ -818,31 +840,28 @@ module Stripe
 
   module V2
     module Billing
-      autoload :BillSettingCreateParams, "stripe/params/v2/billing/bill_setting_create_params"
-      autoload :BillSettingListParams, "stripe/params/v2/billing/bill_setting_list_params"
-      autoload :BillSettingRetrieveParams, "stripe/params/v2/billing/bill_setting_retrieve_params"
-      autoload :BillSettingUpdateParams, "stripe/params/v2/billing/bill_setting_update_params"
-      autoload :CollectionSettingCreateParams, "stripe/params/v2/billing/collection_setting_create_params"
-      autoload :CollectionSettingListParams, "stripe/params/v2/billing/collection_setting_list_params"
-      autoload :CollectionSettingRetrieveParams, "stripe/params/v2/billing/collection_setting_retrieve_params"
-      autoload :CollectionSettingUpdateParams, "stripe/params/v2/billing/collection_setting_update_params"
+      autoload :ContractActivateParams, "stripe/params/v2/billing/contract_activate_params"
+      autoload :ContractCancelParams, "stripe/params/v2/billing/contract_cancel_params"
+      autoload :ContractCreateParams, "stripe/params/v2/billing/contract_create_params"
+      autoload :ContractDeleteParams, "stripe/params/v2/billing/contract_delete_params"
+      autoload :ContractListParams, "stripe/params/v2/billing/contract_list_params"
+      autoload :ContractRetrieveParams, "stripe/params/v2/billing/contract_retrieve_params"
+      autoload :ContractUpdateParams, "stripe/params/v2/billing/contract_update_params"
       autoload :MeterEventAdjustmentCreateParams, "stripe/params/v2/billing/meter_event_adjustment_create_params"
       autoload :MeterEventCreateParams, "stripe/params/v2/billing/meter_event_create_params"
       autoload :MeterEventSessionCreateParams, "stripe/params/v2/billing/meter_event_session_create_params"
       autoload :MeterEventStreamCreateParams, "stripe/params/v2/billing/meter_event_stream_create_params"
-      autoload :ProfileCreateParams, "stripe/params/v2/billing/profile_create_params"
-      autoload :ProfileListParams, "stripe/params/v2/billing/profile_list_params"
-      autoload :ProfileRetrieveParams, "stripe/params/v2/billing/profile_retrieve_params"
-      autoload :ProfileUpdateParams, "stripe/params/v2/billing/profile_update_params"
 
-      module BillSettings
-        autoload :VersionListParams, "stripe/params/v2/billing/bill_settings/version_list_params"
-        autoload :VersionRetrieveParams, "stripe/params/v2/billing/bill_settings/version_retrieve_params"
-      end
+      module Contracts
+        autoload :TermListContractTermsParams, "stripe/params/v2/billing/contracts/term_list_contract_terms_params"
+        autoload :TermRetrieveContractTermParams,
+                 "stripe/params/v2/billing/contracts/term_retrieve_contract_term_params"
 
-      module CollectionSettings
-        autoload :VersionListParams, "stripe/params/v2/billing/collection_settings/version_list_params"
-        autoload :VersionRetrieveParams, "stripe/params/v2/billing/collection_settings/version_retrieve_params"
+        module Terms
+          # rubocop:disable Layout/LineLength
+          autoload :QuantityChangeListContractTermQuantityChangesParams, "stripe/params/v2/billing/contracts/terms/quantity_change_list_contract_term_quantity_changes_params"
+          # rubocop:enable Layout/LineLength
+        end
       end
     end
 
@@ -859,9 +878,11 @@ module Stripe
       autoload :AccountCreateParams, "stripe/params/v2/core/account_create_params"
       autoload :AccountLinkCreateParams, "stripe/params/v2/core/account_link_create_params"
       autoload :AccountListParams, "stripe/params/v2/core/account_list_params"
+      autoload :AccountRejectParams, "stripe/params/v2/core/account_reject_params"
       autoload :AccountRetrieveParams, "stripe/params/v2/core/account_retrieve_params"
       autoload :AccountTokenCreateParams, "stripe/params/v2/core/account_token_create_params"
       autoload :AccountTokenRetrieveParams, "stripe/params/v2/core/account_token_retrieve_params"
+      autoload :AccountUnrejectParams, "stripe/params/v2/core/account_unreject_params"
       autoload :AccountUpdateParams, "stripe/params/v2/core/account_update_params"
       autoload :ApprovalRequestCancelParams, "stripe/params/v2/core/approval_request_cancel_params"
       autoload :ApprovalRequestListParams, "stripe/params/v2/core/approval_request_list_params"
@@ -916,10 +937,12 @@ module Stripe
 
     module Data
       autoload :QueryRunCreateParams, "stripe/params/v2/data/query_run_create_params"
+      autoload :QueryRunListParams, "stripe/params/v2/data/query_run_list_params"
       autoload :QueryRunRetrieveParams, "stripe/params/v2/data/query_run_retrieve_params"
       autoload :ReportListParams, "stripe/params/v2/data/report_list_params"
       autoload :ReportRetrieveParams, "stripe/params/v2/data/report_retrieve_params"
       autoload :ReportRunCreateParams, "stripe/params/v2/data/report_run_create_params"
+      autoload :ReportRunListParams, "stripe/params/v2/data/report_run_list_params"
       autoload :ReportRunRetrieveParams, "stripe/params/v2/data/report_run_retrieve_params"
       autoload :SchemaListParams, "stripe/params/v2/data/schema_list_params"
       autoload :SchemaRetrieveParams, "stripe/params/v2/data/schema_retrieve_params"
@@ -946,6 +969,10 @@ module Stripe
     module MoneyManagement
       autoload :AdjustmentListParams, "stripe/params/v2/money_management/adjustment_list_params"
       autoload :AdjustmentRetrieveParams, "stripe/params/v2/money_management/adjustment_retrieve_params"
+      autoload :CurrencyConversionCreateParams, "stripe/params/v2/money_management/currency_conversion_create_params"
+      autoload :CurrencyConversionListParams, "stripe/params/v2/money_management/currency_conversion_list_params"
+      autoload :CurrencyConversionRetrieveParams,
+               "stripe/params/v2/money_management/currency_conversion_retrieve_params"
       autoload :FinancialAccountCloseParams, "stripe/params/v2/money_management/financial_account_close_params"
       autoload :FinancialAccountCreateParams, "stripe/params/v2/money_management/financial_account_create_params"
       autoload :FinancialAccountListParams, "stripe/params/v2/money_management/financial_account_list_params"
@@ -966,6 +993,8 @@ module Stripe
                "stripe/params/v2/money_management/outbound_payment_quote_retrieve_params"
       autoload :OutboundPaymentRetrieveParams, "stripe/params/v2/money_management/outbound_payment_retrieve_params"
       autoload :OutboundSetupIntentCancelParams, "stripe/params/v2/money_management/outbound_setup_intent_cancel_params"
+      autoload :OutboundSetupIntentCreateFromFinancialConnectionsParams,
+               "stripe/params/v2/money_management/outbound_setup_intent_create_from_financial_connections_params"
       autoload :OutboundSetupIntentCreateParams, "stripe/params/v2/money_management/outbound_setup_intent_create_params"
       autoload :OutboundSetupIntentListParams, "stripe/params/v2/money_management/outbound_setup_intent_list_params"
       autoload :OutboundSetupIntentRetrieveParams,
@@ -1002,6 +1031,11 @@ module Stripe
                "stripe/params/v2/money_management/recipient_verification_create_params"
       autoload :RecipientVerificationRetrieveParams,
                "stripe/params/v2/money_management/recipient_verification_retrieve_params"
+      autoload :SpendingMandateCancelParams, "stripe/params/v2/money_management/spending_mandate_cancel_params"
+      autoload :SpendingMandateCreateParams, "stripe/params/v2/money_management/spending_mandate_create_params"
+      autoload :SpendingMandateListParams, "stripe/params/v2/money_management/spending_mandate_list_params"
+      autoload :SpendingMandateRetrieveParams, "stripe/params/v2/money_management/spending_mandate_retrieve_params"
+      autoload :SpendingMandateUpdateParams, "stripe/params/v2/money_management/spending_mandate_update_params"
       autoload :TransactionEntryListParams, "stripe/params/v2/money_management/transaction_entry_list_params"
       autoload :TransactionEntryRetrieveParams, "stripe/params/v2/money_management/transaction_entry_retrieve_params"
       autoload :TransactionListParams, "stripe/params/v2/money_management/transaction_list_params"
@@ -1013,6 +1047,8 @@ module Stripe
       module TestHelpers
         autoload :FinancialAddressCreditParams,
                  "stripe/params/v2/money_management/test_helpers/financial_address_credit_params"
+        autoload :FinancialAddressDebitParams,
+                 "stripe/params/v2/money_management/test_helpers/financial_address_debit_params"
         autoload :FinancialAddressGenerateMicrodepositsParams,
                  "stripe/params/v2/money_management/test_helpers/financial_address_generate_microdeposits_params"
       end
@@ -1029,6 +1065,16 @@ module Stripe
       autoload :AgreementListParams, "stripe/params/v2/orchestrated_commerce/agreement_list_params"
       autoload :AgreementRetrieveParams, "stripe/params/v2/orchestrated_commerce/agreement_retrieve_params"
       autoload :AgreementTerminateParams, "stripe/params/v2/orchestrated_commerce/agreement_terminate_params"
+    end
+
+    module Payments
+      autoload :OffSessionPaymentCancelParams, "stripe/params/v2/payments/off_session_payment_cancel_params"
+      autoload :OffSessionPaymentCreateParams, "stripe/params/v2/payments/off_session_payment_create_params"
+      autoload :OffSessionPaymentListParams, "stripe/params/v2/payments/off_session_payment_list_params"
+      autoload :OffSessionPaymentPauseParams, "stripe/params/v2/payments/off_session_payment_pause_params"
+      autoload :OffSessionPaymentResumeParams, "stripe/params/v2/payments/off_session_payment_resume_params"
+      autoload :OffSessionPaymentRetrieveParams, "stripe/params/v2/payments/off_session_payment_retrieve_params"
+      autoload :OffSessionPaymentUpdateParams, "stripe/params/v2/payments/off_session_payment_update_params"
     end
 
     module Signals
@@ -1608,6 +1654,28 @@ module Stripe
     stripe/params/terminal/configuration_retrieve_params
     stripe/params/terminal/configuration_update_params
     stripe/params/terminal/connection_token_create_params
+    stripe/params/terminal/deploy_plan_activate_params
+    stripe/params/terminal/deploy_plan_advance_params
+    stripe/params/terminal/deploy_plan_create_params
+    stripe/params/terminal/deploy_plan_list_params
+    stripe/params/terminal/deploy_plan_pause_params
+    stripe/params/terminal/deploy_plan_retrieve_params
+    stripe/params/terminal/device_asset_archive_params
+    stripe/params/terminal/device_asset_create_params
+    stripe/params/terminal/device_asset_list_params
+    stripe/params/terminal/device_asset_retrieve_params
+    stripe/params/terminal/device_asset_unarchive_params
+    stripe/params/terminal/device_asset_version_archive_params
+    stripe/params/terminal/device_asset_version_create_params
+    stripe/params/terminal/device_asset_version_list_params
+    stripe/params/terminal/device_asset_version_retrieve_params
+    stripe/params/terminal/device_asset_version_unarchive_params
+    stripe/params/terminal/device_asset_version_update_params
+    stripe/params/terminal/device_deploy_group_create_params
+    stripe/params/terminal/device_deploy_group_delete_params
+    stripe/params/terminal/device_deploy_group_list_params
+    stripe/params/terminal/device_deploy_group_retrieve_params
+    stripe/params/terminal/device_deploy_group_update_params
     stripe/params/terminal/location_create_params
     stripe/params/terminal/location_delete_params
     stripe/params/terminal/location_list_params
@@ -1745,26 +1813,20 @@ module Stripe
     stripe/params/treasury/transaction_entry_retrieve_params
     stripe/params/treasury/transaction_list_params
     stripe/params/treasury/transaction_retrieve_params
-    stripe/params/v2/billing/bill_setting_create_params
-    stripe/params/v2/billing/bill_setting_list_params
-    stripe/params/v2/billing/bill_setting_retrieve_params
-    stripe/params/v2/billing/bill_setting_update_params
-    stripe/params/v2/billing/bill_settings/version_list_params
-    stripe/params/v2/billing/bill_settings/version_retrieve_params
-    stripe/params/v2/billing/collection_setting_create_params
-    stripe/params/v2/billing/collection_setting_list_params
-    stripe/params/v2/billing/collection_setting_retrieve_params
-    stripe/params/v2/billing/collection_setting_update_params
-    stripe/params/v2/billing/collection_settings/version_list_params
-    stripe/params/v2/billing/collection_settings/version_retrieve_params
+    stripe/params/v2/billing/contract_activate_params
+    stripe/params/v2/billing/contract_cancel_params
+    stripe/params/v2/billing/contract_create_params
+    stripe/params/v2/billing/contract_delete_params
+    stripe/params/v2/billing/contract_list_params
+    stripe/params/v2/billing/contract_retrieve_params
+    stripe/params/v2/billing/contract_update_params
+    stripe/params/v2/billing/contracts/term_list_contract_terms_params
+    stripe/params/v2/billing/contracts/term_retrieve_contract_term_params
+    stripe/params/v2/billing/contracts/terms/quantity_change_list_contract_term_quantity_changes_params
     stripe/params/v2/billing/meter_event_adjustment_create_params
     stripe/params/v2/billing/meter_event_create_params
     stripe/params/v2/billing/meter_event_session_create_params
     stripe/params/v2/billing/meter_event_stream_create_params
-    stripe/params/v2/billing/profile_create_params
-    stripe/params/v2/billing/profile_list_params
-    stripe/params/v2/billing/profile_retrieve_params
-    stripe/params/v2/billing/profile_update_params
     stripe/params/v2/commerce/product_catalog/import_create_params
     stripe/params/v2/commerce/product_catalog/import_list_params
     stripe/params/v2/commerce/product_catalog/import_retrieve_params
@@ -1772,9 +1834,11 @@ module Stripe
     stripe/params/v2/core/account_create_params
     stripe/params/v2/core/account_link_create_params
     stripe/params/v2/core/account_list_params
+    stripe/params/v2/core/account_reject_params
     stripe/params/v2/core/account_retrieve_params
     stripe/params/v2/core/account_token_create_params
     stripe/params/v2/core/account_token_retrieve_params
+    stripe/params/v2/core/account_unreject_params
     stripe/params/v2/core/account_update_params
     stripe/params/v2/core/accounts/person_create_params
     stripe/params/v2/core/accounts/person_delete_params
@@ -1817,10 +1881,12 @@ module Stripe
     stripe/params/v2/core/vault/us_bank_account_unarchive_params
     stripe/params/v2/core/vault/us_bank_account_update_params
     stripe/params/v2/data/query_run_create_params
+    stripe/params/v2/data/query_run_list_params
     stripe/params/v2/data/query_run_retrieve_params
     stripe/params/v2/data/report_list_params
     stripe/params/v2/data/report_retrieve_params
     stripe/params/v2/data/report_run_create_params
+    stripe/params/v2/data/report_run_list_params
     stripe/params/v2/data/report_run_retrieve_params
     stripe/params/v2/data/reporting/query_run_create_params
     stripe/params/v2/data/reporting/query_run_retrieve_params
@@ -1835,6 +1901,9 @@ module Stripe
     stripe/params/v2/iam/activity_log_retrieve_params
     stripe/params/v2/money_management/adjustment_list_params
     stripe/params/v2/money_management/adjustment_retrieve_params
+    stripe/params/v2/money_management/currency_conversion_create_params
+    stripe/params/v2/money_management/currency_conversion_list_params
+    stripe/params/v2/money_management/currency_conversion_retrieve_params
     stripe/params/v2/money_management/financial_account_close_params
     stripe/params/v2/money_management/financial_account_create_params
     stripe/params/v2/money_management/financial_account_list_params
@@ -1853,6 +1922,7 @@ module Stripe
     stripe/params/v2/money_management/outbound_payment_quote_retrieve_params
     stripe/params/v2/money_management/outbound_payment_retrieve_params
     stripe/params/v2/money_management/outbound_setup_intent_cancel_params
+    stripe/params/v2/money_management/outbound_setup_intent_create_from_financial_connections_params
     stripe/params/v2/money_management/outbound_setup_intent_create_params
     stripe/params/v2/money_management/outbound_setup_intent_list_params
     stripe/params/v2/money_management/outbound_setup_intent_retrieve_params
@@ -1882,7 +1952,13 @@ module Stripe
     stripe/params/v2/money_management/recipient_verification_acknowledge_params
     stripe/params/v2/money_management/recipient_verification_create_params
     stripe/params/v2/money_management/recipient_verification_retrieve_params
+    stripe/params/v2/money_management/spending_mandate_cancel_params
+    stripe/params/v2/money_management/spending_mandate_create_params
+    stripe/params/v2/money_management/spending_mandate_list_params
+    stripe/params/v2/money_management/spending_mandate_retrieve_params
+    stripe/params/v2/money_management/spending_mandate_update_params
     stripe/params/v2/money_management/test_helpers/financial_address_credit_params
+    stripe/params/v2/money_management/test_helpers/financial_address_debit_params
     stripe/params/v2/money_management/test_helpers/financial_address_generate_microdeposits_params
     stripe/params/v2/money_management/transaction_entry_list_params
     stripe/params/v2/money_management/transaction_entry_retrieve_params
@@ -1897,6 +1973,13 @@ module Stripe
     stripe/params/v2/orchestrated_commerce/agreement_list_params
     stripe/params/v2/orchestrated_commerce/agreement_retrieve_params
     stripe/params/v2/orchestrated_commerce/agreement_terminate_params
+    stripe/params/v2/payments/off_session_payment_cancel_params
+    stripe/params/v2/payments/off_session_payment_create_params
+    stripe/params/v2/payments/off_session_payment_list_params
+    stripe/params/v2/payments/off_session_payment_pause_params
+    stripe/params/v2/payments/off_session_payment_resume_params
+    stripe/params/v2/payments/off_session_payment_retrieve_params
+    stripe/params/v2/payments/off_session_payment_update_params
     stripe/params/v2/signals/account_activity_create_params
     stripe/params/v2/signals/account_activity_delete_params
     stripe/params/v2/signals/account_activity_retrieve_params

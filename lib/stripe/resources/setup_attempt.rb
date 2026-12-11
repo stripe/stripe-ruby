@@ -125,6 +125,27 @@ module Stripe
           end
         end
 
+        class NetworkToken < ::Stripe::StripeObject
+          # Two-digit number representing the network token's expiration month.
+          attr_reader :exp_month
+          # Four-digit number representing the network token's expiration year.
+          attr_reader :exp_year
+          # Uniquely identifies this particular network token number.
+          attr_reader :fingerprint
+          # The last four digits of the network token.
+          attr_reader :last4
+          # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
+          attr_reader :used
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
         class ThreeDSecure < ::Stripe::StripeObject
           # For authenticated transactions: how the customer was authenticated by
           # the issuing bank.
@@ -215,13 +236,20 @@ module Stripe
         attr_reader :moto
         # Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
         attr_reader :network
+        # If this card has network token credentials, this contains the details of the network token credentials.
+        attr_reader :network_token
         # Populated if this authorization used 3D Secure authentication.
         attr_reader :three_d_secure
         # If this Card is part of a card wallet, this contains the details of the card wallet.
         attr_reader :wallet
 
         def self.inner_class_types
-          @inner_class_types = { checks: Checks, three_d_secure: ThreeDSecure, wallet: Wallet }
+          @inner_class_types = {
+            checks: Checks,
+            network_token: NetworkToken,
+            three_d_secure: ThreeDSecure,
+            wallet: Wallet,
+          }
         end
 
         def self.field_remappings
@@ -699,7 +727,7 @@ module Stripe
     attr_reader :flow_directions
     # Unique identifier for the object.
     attr_reader :id
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # String representing the object's type. Objects of the same type share the same value.
     attr_reader :object

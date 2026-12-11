@@ -12,7 +12,7 @@ module Stripe
           @public_name = public_name
         end
       end
-      # Requested amount of carbon removal units. Either this or `metric_tons` must be specified.
+      # Requested amount of carbon removal to purchase, in the order currency's smallest unit (for example, 1000 for 10.00 USD), including fees. Stripe orders the largest quantity that fits within this amount, so the order's total can differ from it slightly because of currency rounding. Either this or `metric_tons` must be specified.
       attr_accessor :amount
       # Publicly sharable reference for the end beneficiary of carbon removal. Assumed to be the Stripe account if not set.
       attr_accessor :beneficiary

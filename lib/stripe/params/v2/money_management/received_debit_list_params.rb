@@ -26,10 +26,13 @@ module Stripe
         attr_accessor :created
         # The page limit.
         attr_accessor :limit
+        # Filter by the SpendingMandate ID.
+        attr_accessor :spending_mandate
 
-        def initialize(created: nil, limit: nil)
+        def initialize(created: nil, limit: nil, spending_mandate: nil)
           @created = created
           @limit = limit
+          @spending_mandate = spending_mandate
         end
       end
     end

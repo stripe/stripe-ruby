@@ -264,6 +264,9 @@ module Stripe
           # The ID number type of an individual.
           sig { returns(String) }
           def type; end
+          # The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+          sig { returns(T.nilable(String)) }
+          def value; end
           def self.inner_class_types
             @inner_class_types = {}
           end
@@ -379,6 +382,20 @@ module Stripe
           end
         end
         class ScriptNames < ::Stripe::StripeObject
+          class Chinese < ::Stripe::StripeObject
+            # The person's first or given name.
+            sig { returns(T.nilable(String)) }
+            def given_name; end
+            # The person's last or family name.
+            sig { returns(T.nilable(String)) }
+            def surname; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
           class Kana < ::Stripe::StripeObject
             # The person's first or given name.
             sig { returns(T.nilable(String)) }
@@ -407,6 +424,9 @@ module Stripe
               @field_remappings = {}
             end
           end
+          # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+          sig { returns(T.nilable(Chinese)) }
+          def chinese; end
           # Persons name in kana script.
           sig { returns(T.nilable(Kana)) }
           def kana; end
@@ -414,7 +434,7 @@ module Stripe
           sig { returns(T.nilable(Kanji)) }
           def kanji; end
           def self.inner_class_types
-            @inner_class_types = {kana: Kana, kanji: Kanji}
+            @inner_class_types = {chinese: Chinese, kana: Kana, kanji: Kanji}
           end
           def self.field_remappings
             @field_remappings = {}

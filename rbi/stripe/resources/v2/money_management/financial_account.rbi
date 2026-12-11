@@ -24,6 +24,47 @@ module Stripe
             @field_remappings = {}
           end
         end
+        class FlowSettings < ::Stripe::StripeObject
+          class ReceivedDebits < ::Stripe::StripeObject
+            class Ach < ::Stripe::StripeObject
+              # Whether ACH received debits are enabled. Defaults to true.
+              sig { returns(T::Boolean) }
+              def enabled; end
+              # Whether ACH debits need a matching active SpendingMandate.
+              # If `required`, every non-micro deposit ACH debit without an active SpendingMandate is rejected.
+              # If `optional`, ACH debits are allowed with or without one. Defaults to `optional`.
+              sig { returns(String) }
+              def mandate_behavior; end
+              # Account-level per-debit limit. Set to null to clear the limit.
+              sig { returns(T.nilable(::Stripe::V2::Amount)) }
+              def transaction_limit; end
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # Settings for ACH received debits.
+            sig { returns(T.nilable(Ach)) }
+            def ach; end
+            def self.inner_class_types
+              @inner_class_types = {ach: Ach}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Settings for received debit flows.
+          sig { returns(T.nilable(ReceivedDebits)) }
+          def received_debits; end
+          def self.inner_class_types
+            @inner_class_types = {received_debits: ReceivedDebits}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class Other < ::Stripe::StripeObject
           # The FinancialAccount's actual type, represented as a string.
           # Upgrade your API version to see this value in `financial_account.type`.
@@ -120,6 +161,9 @@ module Stripe
         # A descriptive name for the FinancialAccount, up to 50 characters long. This name appears in the Stripe Dashboard and embedded components.
         sig { returns(T.nilable(String)) }
         def display_name; end
+        # Settings that control behavior for money movement flows.
+        sig { returns(T.nilable(FlowSettings)) }
+        def flow_settings; end
         # Unique identifier for the object.
         sig { returns(String) }
         def id; end

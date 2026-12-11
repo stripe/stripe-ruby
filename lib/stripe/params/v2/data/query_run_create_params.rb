@@ -23,8 +23,6 @@ module Stripe
             @compression = compression
           end
         end
-        # The dataset to query.
-        attr_accessor :dataset
         # The file format for the result.
         attr_accessor :format
         # Named bind parameters for the query. Keys are parameter names referenced in
@@ -37,8 +35,7 @@ module Stripe
         # Optional settings that customize the generated result file.
         attr_accessor :result_options
 
-        def initialize(dataset: nil, format: nil, parameters: nil, query: nil, result_options: nil)
-          @dataset = dataset
+        def initialize(format: nil, parameters: nil, query: nil, result_options: nil)
           @format = format
           @parameters = parameters
           @query = query

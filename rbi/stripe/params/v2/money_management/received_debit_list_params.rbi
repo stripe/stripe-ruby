@@ -44,10 +44,15 @@ module Stripe
         def limit; end
         sig { params(_limit: T.nilable(Integer)).returns(T.nilable(Integer)) }
         def limit=(_limit); end
+        # Filter by the SpendingMandate ID.
+        sig { returns(T.nilable(String)) }
+        def spending_mandate; end
+        sig { params(_spending_mandate: T.nilable(String)).returns(T.nilable(String)) }
+        def spending_mandate=(_spending_mandate); end
         sig {
-          params(created: T.nilable(::Stripe::V2::MoneyManagement::ReceivedDebitListParams::Created), limit: T.nilable(Integer)).void
+          params(created: T.nilable(::Stripe::V2::MoneyManagement::ReceivedDebitListParams::Created), limit: T.nilable(Integer), spending_mandate: T.nilable(String)).void
          }
-        def initialize(created: nil, limit: nil); end
+        def initialize(created: nil, limit: nil, spending_mandate: nil); end
       end
     end
   end

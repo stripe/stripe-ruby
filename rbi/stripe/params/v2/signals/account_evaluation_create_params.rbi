@@ -143,8 +143,7 @@ module Stripe
               params(_registration_attempt: T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::RegistrationAttempt)).returns(T.nilable(::Stripe::V2::Signals::AccountEvaluationCreateParams::AccountActivityDetails::Data::RegistrationAttempt))
              }
             def registration_attempt=(_registration_attempt); end
-            # The type of activity. Supports registration_attempt, login_attempt, mfa_addition, mfa_removal,
-            # credential_change, account_takeover_report, account_takeover_confirmation, or account_takeover_mitigation.
+            # The type of activity reported inline.
             sig { returns(String) }
             def type; end
             sig { params(_type: String).returns(String) }

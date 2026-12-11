@@ -138,6 +138,25 @@ module Stripe
       end
     end
 
+    class FailureDetails < ::Stripe::StripeObject
+      # For some errors that could be handled programmatically, a short string indicating the [error code](https://docs.stripe.com/error-codes) reported.
+      attr_reader :code
+      # The normalized Stripe [decline code](https://docs.stripe.com/declines/codes) for the failure, if available. Adds detail to `code`, which is the main reason for the failure. Mostly present for card declines.
+      attr_reader :decline_code
+      # A human-readable message providing more details about the error. For card errors, these messages can be shown to your users.
+      attr_reader :message
+      # The type of failure that occurred
+      attr_reader :type
+
+      def self.inner_class_types
+        @inner_class_types = {}
+      end
+
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
+
     class PaymentMethodDetails < ::Stripe::StripeObject
       class AchCreditTransfer < ::Stripe::StripeObject
         # Account number to transfer funds to.
@@ -609,6 +628,9 @@ module Stripe
           end
 
           class Link < ::Stripe::StripeObject
+            # The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.
+            attr_reader :funding_source_group
+
             def self.inner_class_types
               @inner_class_types = {}
             end
@@ -1190,13 +1212,135 @@ module Stripe
       end
 
       class Link < ::Stripe::StripeObject
+        class FundingSource < ::Stripe::StripeObject
+          class Card < ::Stripe::StripeObject
+            class Checks < ::Stripe::StripeObject
+              # If you provide a value for `address.line1`, the check result is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+              attr_reader :address_line1_check
+              # If you provide an address postal code, the check result is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+              attr_reader :address_postal_code_check
+              # If you provide a CVC, the check results is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+              attr_reader :cvc_check
+
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+
+            class NetworkToken < ::Stripe::StripeObject
+              # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
+              attr_reader :used
+
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+
+            class ThreeDSecure < ::Stripe::StripeObject
+              # For authenticated transactions: Indicates how the issuing bank authenticated the customer.
+              attr_reader :authentication_flow
+              # The Electronic Commerce Indicator (ECI). A protocol-level field indicating what degree of authentication was performed.
+              attr_reader :electronic_commerce_indicator
+              # The exemption requested via 3DS and accepted by the issuer at authentication time.
+              attr_reader :exemption_indicator
+              # Whether Stripe requested the value of `exemption_indicator` in the transaction. This will depend on the outcome of Stripe's internal risk assessment.
+              attr_reader :exemption_indicator_applied
+              # Indicates the outcome of 3D Secure authentication.
+              attr_reader :result
+              # Additional information about why 3D Secure succeeded or failed, based on the `result`.
+              attr_reader :result_reason
+              # The version of 3D Secure that was used.
+              attr_reader :version
+
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # The authorization code of the payment.
+            attr_reader :authorization_code
+            # Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
+            attr_reader :brand
+            # Check results by Card networks on Card address and CVC at time of payment.
+            attr_reader :checks
+            # Two-letter ISO code representing the country of the card. You could use this attribute to get a sense of the international breakdown of cards you've collected.
+            attr_reader :country
+            # A high-level description of the type of cards issued in this range.
+            attr_reader :description
+            # Two-digit number representing the card's expiration month.
+            attr_reader :exp_month
+            # Four-digit number representing the card's expiration year.
+            attr_reader :exp_year
+            # Uniquely identifies this particular card number. You can use this attribute to check whether two customers who’ve signed up with you are using the same card number, for example. For payment methods that tokenize card information (Apple Pay, Google Pay), the tokenized number might be provided instead of the underlying card number.
+            #
+            # *As of May 1, 2021, card fingerprint in India for Connect changed to allow two fingerprints for the same card---one for India and one for the rest of the world.*
+            attr_reader :fingerprint
+            # Card funding type. Can be `credit`, `debit`, `prepaid`, or `unknown`.
+            attr_reader :funding
+            # Issuer identification number of the card.
+            attr_reader :iin
+            # The name of the card's issuing bank.
+            attr_reader :issuer
+            # The last four digits of the card.
+            attr_reader :last4
+            # Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
+            attr_reader :network
+            # Advice code from the card network for the failed payment.
+            attr_reader :network_advice_code
+            # Decline code from the card network for the failed payment.
+            attr_reader :network_decline_code
+            # If this card has network token credentials, this contains the details of the network token credentials.
+            attr_reader :network_token
+            # This is used by the financial networks to identify a transaction. Visa calls this the Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the Acquirer Reference Data. This value will be present if it is returned by the financial network in the authorization response, and null otherwise.
+            attr_reader :network_transaction_id
+            # Populated if this transaction used 3D Secure authentication.
+            attr_reader :three_d_secure
+
+            def self.inner_class_types
+              @inner_class_types = {
+                checks: Checks,
+                network_token: NetworkToken,
+                three_d_secure: ThreeDSecure,
+              }
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field card
+          attr_reader :card
+          # The type of the underlying funding source.
+          attr_reader :type
+
+          def self.inner_class_types
+            @inner_class_types = { card: Card }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         # Two-letter ISO code representing the funding source country beneath the Link payment. You could use this attribute to get a sense of international fees.
         attr_reader :country
         # The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.
         attr_reader :funding_source_group
+        # The underlying funding sources used to fund the Link payment.
+        attr_reader :funding_sources
 
         def self.inner_class_types
-          @inner_class_types = {}
+          @inner_class_types = { funding_sources: FundingSource }
         end
 
         def self.field_remappings
@@ -1871,6 +2015,41 @@ module Stripe
         end
       end
 
+      class Vipps < ::Stripe::StripeObject
+        class Card < ::Stripe::StripeObject
+          # Brand of the card used in the transaction
+          attr_reader :brand
+          # Two-letter ISO code representing the country of the card
+          attr_reader :country
+          # Two digit number representing the card's expiration month
+          attr_reader :exp_month
+          # Two digit number representing the card's expiration year
+          attr_reader :exp_year
+          # The last 4 digits of the card
+          attr_reader :last4
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Internal card details
+        attr_reader :card
+        # The order reference that will be displayed to customers in the Vipps application
+        attr_reader :reference
+
+        def self.inner_class_types
+          @inner_class_types = { card: Card }
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class Wechat < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
@@ -2065,6 +2244,8 @@ module Stripe
       attr_reader :upi
       # Attribute for field us_bank_account
       attr_reader :us_bank_account
+      # Attribute for field vipps
+      attr_reader :vipps
       # Attribute for field wechat
       attr_reader :wechat
       # Attribute for field wechat_pay
@@ -2145,6 +2326,7 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat: Wechat,
           wechat_pay: WechatPay,
           wero: Wero,
@@ -2170,15 +2352,32 @@ module Stripe
           @field_remappings = {}
         end
       end
+
+      class Stripe < ::Stripe::StripeObject
+        # Stripe balance transactions associated with this attempt, in no guaranteed order. References can appear at submission or after success. On a PaymentRecord, these references follow the latest attempt.
+        attr_reader :derived_balance_transactions
+        # Stripe transfers associated with this attempt, in no guaranteed order. On a PaymentRecord, these references follow the latest attempt.
+        attr_reader :derived_transfers
+
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       # Custom processors represent payment processors not modeled directly in
       # the Stripe API. This resource consists of details about the custom processor
       # used for this payment attempt.
       attr_reader :custom
+      # Represents the Stripe processor. This resource consists of details specific to Stripe.
+      attr_reader :stripe
       # The processor used for this payment attempt.
       attr_reader :type
 
       def self.inner_class_types
-        @inner_class_types = { custom: Custom }
+        @inner_class_types = { custom: Custom, stripe: Stripe }
       end
 
       def self.field_remappings
@@ -2248,9 +2447,11 @@ module Stripe
     attr_reader :customer_presence
     # An arbitrary string attached to the object. Often useful for displaying to users.
     attr_reader :description
+    # Information about why this payment attempt failed.
+    attr_reader :failure_details
     # Unique identifier for the object.
     attr_reader :id
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
     attr_reader :metadata
@@ -2287,6 +2488,7 @@ module Stripe
         amount_refunded: AmountRefunded,
         amount_requested: AmountRequested,
         customer_details: CustomerDetails,
+        failure_details: FailureDetails,
         payment_method_details: PaymentMethodDetails,
         processor_details: ProcessorDetails,
         shipping_details: ShippingDetails,

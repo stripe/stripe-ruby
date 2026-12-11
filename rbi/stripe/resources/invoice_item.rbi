@@ -24,6 +24,34 @@ module Stripe
       end
     end
     class Parent < ::Stripe::StripeObject
+      class ContractDetails < ::Stripe::StripeObject
+        class Term < ::Stripe::StripeObject
+          # Whether the term supplies the source price or an applied override.
+          sig { returns(String) }
+          def role; end
+          # The contract term applied to this item.
+          sig { returns(String) }
+          def term; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # The contract that generated this invoice item
+        sig { returns(String) }
+        def contract; end
+        # The saved source term followed by applied override terms, or null when references were not recorded.
+        sig { returns(T.nilable(T::Array[Term])) }
+        def terms; end
+        def self.inner_class_types
+          @inner_class_types = {terms: Term}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class SubscriptionDetails < ::Stripe::StripeObject
         # The subscription that generated this invoice item
         sig { returns(String) }
@@ -38,6 +66,9 @@ module Stripe
           @field_remappings = {}
         end
       end
+      # Details about the contract that generated this invoice item
+      sig { returns(T.nilable(ContractDetails)) }
+      def contract_details; end
       # Details about the subscription that generated this invoice item
       sig { returns(T.nilable(SubscriptionDetails)) }
       def subscription_details; end
@@ -45,7 +76,10 @@ module Stripe
       sig { returns(String) }
       def type; end
       def self.inner_class_types
-        @inner_class_types = {subscription_details: SubscriptionDetails}
+        @inner_class_types = {
+          contract_details: ContractDetails,
+          subscription_details: SubscriptionDetails,
+        }
       end
       def self.field_remappings
         @field_remappings = {}
@@ -197,7 +231,7 @@ module Stripe
     # The rules that control when this invoice item is eligible for invoicing. All rules must be satisfied for the item to be invoiced.
     sig { returns(T.nilable(T::Array[InvoicingRule])) }
     def invoicing_rules; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # The margins which apply to the invoice item. When set, the `default_margins` on the invoice do not apply to this invoice item.

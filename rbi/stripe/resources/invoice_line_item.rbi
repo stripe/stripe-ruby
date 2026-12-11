@@ -36,6 +36,37 @@ module Stripe
       end
     end
     class Parent < ::Stripe::StripeObject
+      class ContractDetails < ::Stripe::StripeObject
+        class Term < ::Stripe::StripeObject
+          # Whether the term supplies the source price or an applied override.
+          sig { returns(String) }
+          def role; end
+          # The contract term applied to this item.
+          sig { returns(String) }
+          def term; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # The contract that generated this line item
+        sig { returns(String) }
+        def contract; end
+        # The invoice item that generated this line item
+        sig { returns(String) }
+        def invoice_item; end
+        # The saved source term followed by applied override terms, or null when references were not recorded.
+        sig { returns(T.nilable(T::Array[Term])) }
+        def terms; end
+        def self.inner_class_types
+          @inner_class_types = {terms: Term}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class InvoiceItemDetails < ::Stripe::StripeObject
         class ProrationDetails < ::Stripe::StripeObject
           class CreditedItems < ::Stripe::StripeObject
@@ -129,6 +160,9 @@ module Stripe
           @field_remappings = {}
         end
       end
+      # Details about the contract that generated this line item
+      sig { returns(T.nilable(ContractDetails)) }
+      def contract_details; end
       # Details about the invoice item that generated this line item
       sig { returns(T.nilable(InvoiceItemDetails)) }
       def invoice_item_details; end
@@ -140,6 +174,7 @@ module Stripe
       def type; end
       def self.inner_class_types
         @inner_class_types = {
+          contract_details: ContractDetails,
           invoice_item_details: InvoiceItemDetails,
           subscription_item_details: SubscriptionItemDetails,
         }
@@ -294,7 +329,7 @@ module Stripe
     # The ID of the invoice that contains this line item.
     sig { returns(T.nilable(String)) }
     def invoice; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # The amount of margin calculated per margin for this line item.

@@ -266,13 +266,18 @@ module Stripe
       def initialize(enabled: nil, liability: nil); end
     end
     class BillingCycleAnchor < ::Stripe::RequestParams
+      # A Unix timestamp within one price interval of the current time. For subscriptions with multiple items, Stripe considers the smallest interval among recurring prices. Only valid when `type` is `timestamp`.
+      sig { returns(T.nilable(Integer)) }
+      def timestamp; end
+      sig { params(_timestamp: T.nilable(Integer)).returns(T.nilable(Integer)) }
+      def timestamp=(_timestamp); end
       # Determines how the billing cycle anchor changes when the subscription is updated.
       sig { returns(String) }
       def type; end
       sig { params(_type: String).returns(String) }
       def type=(_type); end
-      sig { params(type: String).void }
-      def initialize(type: nil); end
+      sig { params(timestamp: T.nilable(Integer), type: String).void }
+      def initialize(timestamp: nil, type: nil); end
     end
     class BillingSchedule < ::Stripe::RequestParams
       class AppliesTo < ::Stripe::RequestParams
@@ -1492,7 +1497,7 @@ module Stripe
       params(_add_invoice_items: T.nilable(T::Array[::Stripe::SubscriptionUpdateParams::AddInvoiceItem])).returns(T.nilable(T::Array[::Stripe::SubscriptionUpdateParams::AddInvoiceItem]))
      }
     def add_invoice_items=(_add_invoice_items); end
-    # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+    # A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
     sig { returns(T.nilable(T.any(String, Float))) }
     def application_fee_percent; end
     sig {

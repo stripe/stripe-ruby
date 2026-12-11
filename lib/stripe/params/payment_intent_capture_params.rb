@@ -486,7 +486,7 @@ module Stripe
             attr_accessor :day
             # Month of birth (1-12).
             attr_accessor :month
-            # Year of birth (must be greater than 1900).
+            # Year of birth (1900 or later).
             attr_accessor :year
 
             def initialize(day: nil, month: nil, year: nil)

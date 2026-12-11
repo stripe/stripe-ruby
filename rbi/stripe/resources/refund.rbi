@@ -734,6 +734,9 @@ module Stripe
     # ID of the payment method associated with this refund.
     sig { returns(T.nilable(T.any(String, ::Stripe::PaymentMethod))) }
     def payment_method; end
+    # ID of the PaymentRecord associated with the payment that has been refunded.
+    sig { returns(T.nilable(T.any(String, ::Stripe::PaymentRecord))) }
+    def payment_record; end
     # Provides the reason for why the refund is pending. Possible values are: `processing`, `insufficient_funds`, or `charge_pending`.
     sig { returns(T.nilable(String)) }
     def pending_reason; end

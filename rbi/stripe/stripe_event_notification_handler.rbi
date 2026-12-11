@@ -40,9 +40,27 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AccountBusinessTypeChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_account_business_type_changed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AccountDetailsSubmittedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_account_details_submitted(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AccountExternalAccountCreatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_account_external_account_created(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AccountExternalAccountDefaultForCurrencyChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_account_external_account_default_for_currency_changed(&blk);
     end
     
     sig do
@@ -52,9 +70,51 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AccountExternalAccountErroredEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_account_external_account_errored(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AccountExternalAccountPayoutMethodAddedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_account_external_account_payout_method_added(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AccountExternalAccountPayoutMethodRemovedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_account_external_account_payout_method_removed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_account_external_account_tokenized_account_number_deactivated(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AccountExternalAccountUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_account_external_account_updated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AccountExternalAccountVerificationFailedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_account_external_account_verification_failed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AccountRequirementsChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_account_requirements_changed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AccountTosAcceptanceChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_account_tos_acceptance_changed(&blk);
     end
     
     sig do
@@ -79,6 +139,24 @@ module Stripe
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ApplicationFeeRefundedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_application_fee_refunded(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AppsInstallCreatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_apps_install_created(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AppsInstallDeletedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_apps_install_deleted(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AppsInstallUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_apps_install_updated(&blk);
     end
     
     sig do
@@ -112,9 +190,21 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1BillingCreditGrantExpiresAtChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_billing_credit_grant_expires_at_changed(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1BillingCreditGrantUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_billing_credit_grant_updated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1BillingCreditGrantVoidedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_billing_credit_grant_voided(&blk);
     end
     
     sig do
@@ -160,6 +250,24 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1BillingPortalConfigurationDeactivatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_billing_portal_configuration_deactivated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1BillingPortalConfigurationFeaturesChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_billing_portal_configuration_features_changed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1BillingPortalConfigurationReactivatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_billing_portal_configuration_reactivated(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1BillingPortalConfigurationUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_billing_portal_configuration_updated(&blk);
@@ -169,6 +277,30 @@ module Stripe
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1BillingPortalSessionCreatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_billing_portal_session_created(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CapabilityActiveEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_capability_active(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CapabilityInactiveEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_capability_inactive(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CapabilityRequirementsChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_capability_requirements_changed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CapabilityUnrequestedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_capability_unrequested(&blk);
     end
     
     sig do
@@ -184,9 +316,27 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeBalanceTransactionCreatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_balance_transaction_created(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeCapturedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_charge_captured(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputeAppealNeedsResponseEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_dispute_appeal_needs_response(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputeAppealUnderReviewEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_dispute_appeal_under_review(&blk);
     end
     
     sig do
@@ -202,6 +352,18 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputeEnhancedEligibilityChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_dispute_enhanced_eligibility_changed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputeEvidenceDueByChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_dispute_evidence_due_by_changed(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputeFundsReinstatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_charge_dispute_funds_reinstated(&blk);
@@ -214,9 +376,81 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputeLostEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_dispute_lost(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputeNeedsResponseEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_dispute_needs_response(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputePreventedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_dispute_prevented(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputeSmartDisputesAvailableEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_dispute_smart_disputes_available(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_dispute_smart_disputes_requires_evidence(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputeSmartDisputesUnavailableEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_dispute_smart_disputes_unavailable(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputeUnderReviewEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_dispute_under_review(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputeUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_charge_dispute_updated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputeWarningClosedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_dispute_warning_closed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputeWarningNeedsResponseEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_dispute_warning_needs_response(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputeWarningUnderReviewEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_dispute_warning_under_review(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputeWonEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_dispute_won(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeDisputedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_disputed(&blk);
     end
     
     sig do
@@ -232,9 +466,27 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeFraudDetailsUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_fraud_details_updated(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargePendingEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_charge_pending(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeReauthorizationFailedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_reauthorization_failed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ChargeReauthorizationSucceededEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_charge_reauthorization_succeeded(&blk);
     end
     
     sig do
@@ -277,6 +529,12 @@ module Stripe
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CheckoutSessionCompletedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_checkout_session_completed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CheckoutSessionCreatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_checkout_session_created(&blk);
     end
     
     sig do
@@ -364,15 +622,33 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerAddressChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_address_changed(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerCreatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_customer_created(&blk);
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerDefaultSourceChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_default_source_changed(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerDeletedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_customer_deleted(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerDelinquentEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_delinquent(&blk);
     end
     
     sig do
@@ -397,6 +673,60 @@ module Stripe
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerDiscountUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_customer_discount_updated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerInvoiceSettingsChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_invoice_settings_changed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerNoLongerDelinquentEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_no_longer_delinquent(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerNoLongerTaxExemptEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_no_longer_tax_exempt(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerSourceErroredEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_source_errored(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerSourceExpirationChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_source_expiration_changed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_source_tokenized_account_number_deactivated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerSourceValidatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_source_validated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerSourceVerificationFailedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_source_verification_failed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerSourceVerifiedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_source_verified(&blk);
     end
     
     sig do
@@ -502,6 +832,12 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerSubscriptionTrialEndChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_subscription_trial_end_changed(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerSubscriptionTrialWillEndEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_customer_subscription_trial_will_end(&blk);
@@ -526,6 +862,18 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerTaxExemptEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_tax_exempt(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerTaxExemptReverseEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_tax_exempt_reverse(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerTaxIdCreatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_customer_tax_id_created(&blk);
@@ -538,9 +886,27 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerTaxIdUnavailableEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_tax_id_unavailable(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerTaxIdUnverifiedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_tax_id_unverified(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerTaxIdUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_customer_tax_id_updated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1CustomerTaxIdVerifiedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_customer_tax_id_verified(&blk);
     end
     
     sig do
@@ -934,15 +1300,27 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingAuthorizationClosedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_authorization_closed(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingAuthorizationCreatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_issuing_authorization_created(&blk);
     end
     
     sig do
-      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingAuthorizationRequestEventNotification, client: ::Stripe::StripeClient).void).void
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingAuthorizationExpiredEventNotification, client: ::Stripe::StripeClient).void).void
     end
-    def on_v1_issuing_authorization_request(&blk);
+    def on_v1_issuing_authorization_expired(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingAuthorizationReversedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_authorization_reversed(&blk);
     end
     
     sig do
@@ -952,9 +1330,87 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardActivatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_card_activated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardCanceledEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_card_canceled(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardCardDeliveredEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_card_card_delivered(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardCardDeliveryFailedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_card_card_delivery_failed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardCardReturnedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_card_card_returned(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardCardShippedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_card_card_shipped(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardCreatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_issuing_card_created(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardDeactivatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_card_deactivated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardOfflinePinActiveEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_card_offline_pin_active(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardOfflinePinBlockedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_card_offline_pin_blocked(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardOfflinePinUpdatingEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_card_offline_pin_updating(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardOnlinePinActiveEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_card_online_pin_active(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardOnlinePinBlockedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_card_online_pin_blocked(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardReplacedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_card_replaced(&blk);
     end
     
     sig do
@@ -964,9 +1420,45 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardholderActivatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_cardholder_activated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardholderBillingAddressChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_cardholder_billing_address_changed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardholderBlockedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_cardholder_blocked(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardholderCreatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_issuing_cardholder_created(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardholderDeactivatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_cardholder_deactivated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardholderRequirementsChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_cardholder_requirements_changed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingCardholderSpendingControlsChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_cardholder_spending_controls_changed(&blk);
     end
     
     sig do
@@ -988,6 +1480,12 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingDisputeExpiredEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_dispute_expired(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingDisputeFundsReinstatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_issuing_dispute_funds_reinstated(&blk);
@@ -997,6 +1495,12 @@ module Stripe
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingDisputeFundsRescindedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_issuing_dispute_funds_rescinded(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingDisputeLostEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_dispute_lost(&blk);
     end
     
     sig do
@@ -1012,9 +1516,21 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingDisputeWonEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_dispute_won(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingPersonalizationDesignActivatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_issuing_personalization_design_activated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingPersonalizationDesignCreatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_personalization_design_created(&blk);
     end
     
     sig do
@@ -1036,9 +1552,33 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingTokenActivatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_token_activated(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingTokenCreatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_issuing_token_created(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingTokenDeletedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_token_deleted(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingTokenMigratedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_token_migrated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingTokenSuspendedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_token_suspended(&blk);
     end
     
     sig do
@@ -1054,6 +1594,12 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingTransactionDisputeLinkedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_issuing_transaction_dispute_linked(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_issuing_transaction_purchase_details_receipt_updated(&blk);
@@ -1066,9 +1612,99 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1MandateActiveEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_mandate_active(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1MandateInactiveEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_mandate_inactive(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1MandatePendingEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_mandate_pending(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1MandateUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_mandate_updated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_attempt_record_entry_anomalous_guaranteed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentAttemptRecordEntryAuthenticatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_attempt_record_entry_authenticated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentAttemptRecordEntryAuthorizedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_attempt_record_entry_authorized(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentAttemptRecordEntryCanceledEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_attempt_record_entry_canceled(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_attempt_record_entry_capture_initiated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentAttemptRecordEntryCaptureSettledEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_attempt_record_entry_capture_settled(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentAttemptRecordEntryFailedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_attempt_record_entry_failed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentAttemptRecordEntryGuaranteedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_attempt_record_entry_guaranteed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentAttemptRecordEntryInitiatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_attempt_record_entry_initiated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentAttemptRecordEntryRefundFailedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_attempt_record_entry_refund_failed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentAttemptRecordEntryRefundInitiatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_attempt_record_entry_refund_initiated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentAttemptRecordEntryRefundedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_attempt_record_entry_refunded(&blk);
     end
     
     sig do
@@ -1114,9 +1750,27 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentIntentRequiresCaptureEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_intent_requires_capture(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentIntentRequiresReauthorizationEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_intent_requires_reauthorization(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentIntentSucceededEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_payment_intent_succeeded(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentLinkActivatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_link_activated(&blk);
     end
     
     sig do
@@ -1126,9 +1780,21 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentLinkDeactivatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_link_deactivated(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentLinkUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_payment_link_updated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentMethodAllowRedisplayChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_method_allow_redisplay_changed(&blk);
     end
     
     sig do
@@ -1141,6 +1807,12 @@ module Stripe
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentMethodAutomaticallyUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_payment_method_automatically_updated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PaymentMethodCreatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payment_method_created(&blk);
     end
     
     sig do
@@ -1174,6 +1846,12 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PayoutInTransitEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_payout_in_transit(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PayoutPaidEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_payout_paid(&blk);
@@ -1192,6 +1870,12 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PersonAddressChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_person_address_changed(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PersonCreatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_person_created(&blk);
@@ -1201,6 +1885,24 @@ module Stripe
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PersonDeletedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_person_deleted(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PersonIdNumberChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_person_id_number_changed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PersonRelationshipChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_person_relationship_changed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1PersonRequirementsChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_person_requirements_changed(&blk);
     end
     
     sig do
@@ -1354,6 +2056,12 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1RadarEarlyFraudWarningActionableChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_radar_early_fraud_warning_actionable_changed(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1RadarEarlyFraudWarningCreatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_radar_early_fraud_warning_created(&blk);
@@ -1363,6 +2071,12 @@ module Stripe
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1RadarEarlyFraudWarningUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_radar_early_fraud_warning_updated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1RefundCanceledEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_refund_canceled(&blk);
     end
     
     sig do
@@ -1378,9 +2092,51 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1RefundPendingEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_refund_pending(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1RefundRequiresActionEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_refund_requires_action(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1RefundSucceededEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_refund_succeeded(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1RefundUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_refund_updated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ReportingReportTypeDataAvailableEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_reporting_report_type_data_available(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ReserveHoldReleaseScheduleChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_reserve_hold_release_schedule_changed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ReservePlanPercentChangedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_reserve_plan_percent_changed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1ReviewApprovedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_review_approved(&blk);
     end
     
     sig do
@@ -1408,9 +2164,27 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1SetupIntentProcessingEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_setup_intent_processing(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1SetupIntentRequiresActionEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_setup_intent_requires_action(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1SetupIntentRequiresConfirmationEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_setup_intent_requires_confirmation(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1SetupIntentRequiresPaymentMethodEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_setup_intent_requires_payment_method(&blk);
     end
     
     sig do
@@ -1444,15 +2218,63 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1SourceConsumedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_source_consumed(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1SourceFailedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_source_failed(&blk);
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1SourceMandateNotificationPendingEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_source_mandate_notification_pending(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1SourceMandateNotificationSubmittedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_source_mandate_notification_submitted(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1SourceMandateRevokedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_source_mandate_revoked(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1SourcePendingEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_source_pending(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1SourceRefundAttributesRequiredEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_source_refund_attributes_required(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1SourceTransactionFailedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_source_transaction_failed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1SourceTransactionPendingEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_source_transaction_pending(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1SourceTransactionSucceededEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_source_transaction_succeeded(&blk);
     end
     
     sig do
@@ -1510,6 +2332,12 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1SubscriptionSchedulePhaseStartedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_subscription_schedule_phase_started(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1SubscriptionSchedulePhaseTrialEndChangedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_subscription_schedule_phase_trial_end_changed(&blk);
@@ -1528,15 +2356,39 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1TaxSettingsActiveEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_tax_settings_active(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1TaxSettingsPendingEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_tax_settings_pending(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1TaxSettingsUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_tax_settings_updated(&blk);
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1TaxRateActivatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_tax_rate_activated(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1TaxRateCreatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_tax_rate_created(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1TaxRateDeactivatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_tax_rate_deactivated(&blk);
     end
     
     sig do
@@ -1642,6 +2494,156 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1TreasuryReceivedDebitFailedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_treasury_received_debit_failed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1TreasuryReceivedDebitSucceededEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_treasury_received_debit_succeeded(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractActivatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_activated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractCanceledEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_canceled(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractCancellationScheduledEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_cancellation_scheduled(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractCancellationUnscheduledEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_cancellation_unscheduled(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractCollectionBlockedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_collection_blocked(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractCollectionCurrentEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_collection_current(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractCollectionPastDueEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_collection_past_due(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractCollectionUnpaidEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_collection_unpaid(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractCreatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_created(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractEndedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_ended(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_updated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractTermCreatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_term_created(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractTermDeletedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_term_deleted(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractTermPricingOverrideEndedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_term_pricing_override_ended(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractTermPricingOverrideStartedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_term_pricing_override_started(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractTermRecurringPriceEndedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_term_recurring_price_ended(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractTermRecurringPriceStartedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_term_recurring_price_started(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_term_scheduled_fee_service_period_ended(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_term_scheduled_fee_service_period_started(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractTermTimeCommitmentEndedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_term_time_commitment_ended(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractTermTimeCommitmentRenewedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_term_time_commitment_renewed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractTermTimeCommitmentStartedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_term_time_commitment_started(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractTermUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_term_updated(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V2CommerceProductCatalogImportsFailedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v2_commerce_product_catalog_imports_failed(&blk);
@@ -1672,9 +2674,21 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2CoreAccountConnectedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_core_account_connected(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V2CoreAccountCreatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v2_core_account_created(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2CoreAccountDisconnectedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_core_account_disconnected(&blk);
     end
     
     sig do
@@ -2284,6 +3298,24 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2MoneyManagementSpendingMandateCanceledEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_money_management_spending_mandate_canceled(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2MoneyManagementSpendingMandateCreatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_money_management_spending_mandate_created(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2MoneyManagementSpendingMandateUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_money_management_spending_mandate_updated(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V2MoneyManagementTransactionCreatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v2_money_management_transaction_created(&blk);
@@ -2317,6 +3349,54 @@ module Stripe
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V2OrchestratedCommerceAgreementTerminatedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v2_orchestrated_commerce_agreement_terminated(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2PaymentsOffSessionPaymentAttemptFailedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_payments_off_session_payment_attempt_failed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2PaymentsOffSessionPaymentAttemptStartedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_payments_off_session_payment_attempt_started(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2PaymentsOffSessionPaymentCanceledEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_payments_off_session_payment_canceled(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2PaymentsOffSessionPaymentCreatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_payments_off_session_payment_created(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2PaymentsOffSessionPaymentFailedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_payments_off_session_payment_failed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2PaymentsOffSessionPaymentPausedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_payments_off_session_payment_paused(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2PaymentsOffSessionPaymentResumedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_payments_off_session_payment_resumed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2PaymentsOffSessionPaymentSucceededEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_payments_off_session_payment_succeeded(&blk);
     end
     
     sig do

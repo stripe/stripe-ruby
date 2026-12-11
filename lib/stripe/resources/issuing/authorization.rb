@@ -331,7 +331,7 @@ module Stripe
         attr_reader :amount_details
         # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
         attr_reader :currency
-        # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+        # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
         attr_reader :is_amount_controllable
         # The amount the merchant is requesting to be authorized in the `merchant_currency`. The amount is in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
         attr_reader :merchant_amount
@@ -510,7 +510,7 @@ module Stripe
       attr_reader :fuel
       # Unique identifier for the object.
       attr_reader :id
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # The total amount that was authorized or rejected. This amount is in the `merchant_currency` and in the [smallest currency unit](https://stripe.com/docs/currencies#zero-decimal). `merchant_amount` should be the same as `amount`, unless `merchant_currency` and `currency` are different.
       attr_reader :merchant_amount
@@ -631,7 +631,7 @@ module Stripe
           "Authorization"
         end
 
-        # Capture a test-mode authorization.
+        # Capture an Authorization in a sandbox.
         def self.capture(authorization, params = {}, opts = {})
           request_stripe_object(
             method: :post,
@@ -641,7 +641,7 @@ module Stripe
           )
         end
 
-        # Capture a test-mode authorization.
+        # Capture an Authorization in a sandbox.
         def capture(params = {}, opts = {})
           @resource.request_stripe_object(
             method: :post,
@@ -651,7 +651,7 @@ module Stripe
           )
         end
 
-        # Create a test-mode authorization.
+        # Create an Authorization in a sandbox.
         def self.create(params = {}, opts = {})
           request_stripe_object(
             method: :post,
@@ -661,7 +661,7 @@ module Stripe
           )
         end
 
-        # Expire a test-mode Authorization.
+        # Expire an Authorization in a sandbox.
         def self.expire(authorization, params = {}, opts = {})
           request_stripe_object(
             method: :post,
@@ -671,7 +671,7 @@ module Stripe
           )
         end
 
-        # Expire a test-mode Authorization.
+        # Expire an Authorization in a sandbox.
         def expire(params = {}, opts = {})
           @resource.request_stripe_object(
             method: :post,
@@ -701,7 +701,7 @@ module Stripe
           )
         end
 
-        # Increment a test-mode Authorization.
+        # Increment an Authorization in a sandbox.
         def self.increment(authorization, params = {}, opts = {})
           request_stripe_object(
             method: :post,
@@ -711,7 +711,7 @@ module Stripe
           )
         end
 
-        # Increment a test-mode Authorization.
+        # Increment an Authorization in a sandbox.
         def increment(params = {}, opts = {})
           @resource.request_stripe_object(
             method: :post,
@@ -721,7 +721,7 @@ module Stripe
           )
         end
 
-        # Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+        # Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
         def self.respond(authorization, params = {}, opts = {})
           request_stripe_object(
             method: :post,
@@ -731,7 +731,7 @@ module Stripe
           )
         end
 
-        # Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+        # Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
         def respond(params = {}, opts = {})
           @resource.request_stripe_object(
             method: :post,
@@ -741,7 +741,7 @@ module Stripe
           )
         end
 
-        # Reverse a test-mode Authorization.
+        # Reverse an Authorization in a sandbox.
         def self.reverse(authorization, params = {}, opts = {})
           request_stripe_object(
             method: :post,
@@ -751,7 +751,7 @@ module Stripe
           )
         end
 
-        # Reverse a test-mode Authorization.
+        # Reverse an Authorization in a sandbox.
         def reverse(params = {}, opts = {})
           @resource.request_stripe_object(
             method: :post,

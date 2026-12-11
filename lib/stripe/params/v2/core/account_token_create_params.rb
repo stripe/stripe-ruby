@@ -26,11 +26,11 @@ module Stripe
             end
 
             class PersonsProvided < ::Stripe::RequestParams
-              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               attr_accessor :directors
-              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               attr_accessor :executives
-              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               attr_accessor :owners
               # Reason for why the company is exempt from providing ownership information.
               attr_accessor :ownership_exemption_reason
@@ -534,6 +534,15 @@ module Stripe
             end
 
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # Registered name of the business.
+                attr_accessor :registered_name
+
+                def initialize(registered_name: nil)
+                  @registered_name = registered_name
+                end
+              end
+
               class Kana < ::Stripe::RequestParams
                 # Registered name of the business.
                 attr_accessor :registered_name
@@ -551,12 +560,15 @@ module Stripe
                   @registered_name = registered_name
                 end
               end
+              # Chinese name. The registered name can't exceed 32 characters.
+              attr_accessor :chinese
               # Kana name.
               attr_accessor :kana
               # Kanji name.
               attr_accessor :kanji
 
-              def initialize(kana: nil, kanji: nil)
+              def initialize(chinese: nil, kana: nil, kanji: nil)
+                @chinese = chinese
                 @kana = kana
                 @kanji = kanji
               end
@@ -960,6 +972,18 @@ module Stripe
             end
 
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # The person's first or given name.
+                attr_accessor :given_name
+                # The person's last or family name.
+                attr_accessor :surname
+
+                def initialize(given_name: nil, surname: nil)
+                  @given_name = given_name
+                  @surname = surname
+                end
+              end
+
               class Kana < ::Stripe::RequestParams
                 # The person's first or given name.
                 attr_accessor :given_name
@@ -983,12 +1007,15 @@ module Stripe
                   @surname = surname
                 end
               end
+              # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+              attr_accessor :chinese
               # Persons name in kana script.
               attr_accessor :kana
               # Persons name in kanji script.
               attr_accessor :kanji
 
-              def initialize(kana: nil, kanji: nil)
+              def initialize(chinese: nil, kana: nil, kanji: nil)
+                @chinese = chinese
                 @kana = kana
                 @kanji = kanji
               end
@@ -1015,7 +1042,10 @@ module Stripe
             attr_accessor :metadata
             # The countries where the individual is a national. Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
             attr_accessor :nationalities
-            # The individual's phone number.
+            # The individual's phone number. You can include a country calling code prefixed with `+`,
+            # for example `+12025550123`, or omit it, for example `2025550123`. Spaces, hyphens, periods,
+            # and parentheses are optional and accepted. Numbers beginning with `+` are checked against
+            # the numbering rules for their country calling code, including valid prefixes and number lengths.
             attr_accessor :phone
             # The individual's political exposure.
             attr_accessor :political_exposure

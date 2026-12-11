@@ -48,30 +48,6 @@ module Stripe
                }
               def initialize(profile: nil); end
             end
-            class Identity < ::Stripe::RequestParams
-              class BusinessDetails < ::Stripe::RequestParams
-                # Registered business name.
-                sig { returns(T.nilable(String)) }
-                def registered_name; end
-                sig { params(_registered_name: T.nilable(String)).returns(T.nilable(String)) }
-                def registered_name=(_registered_name); end
-                sig { params(registered_name: T.nilable(String)).void }
-                def initialize(registered_name: nil); end
-              end
-              # Business details for identity data.
-              sig {
-                returns(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Identity::BusinessDetails)
-               }
-              def business_details; end
-              sig {
-                params(_business_details: ::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Identity::BusinessDetails).returns(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Identity::BusinessDetails)
-               }
-              def business_details=(_business_details); end
-              sig {
-                params(business_details: ::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Identity::BusinessDetails).void
-               }
-              def initialize(business_details: nil); end
-            end
             # The account's contact email.
             sig { returns(T.nilable(String)) }
             def contact_email; end
@@ -86,19 +62,10 @@ module Stripe
               params(_defaults: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Defaults)).returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Defaults))
              }
             def defaults=(_defaults); end
-            # Identity data.
             sig {
-              returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Identity))
+              params(contact_email: T.nilable(String), defaults: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Defaults)).void
              }
-            def identity; end
-            sig {
-              params(_identity: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Identity)).returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Identity))
-             }
-            def identity=(_identity); end
-            sig {
-              params(contact_email: T.nilable(String), defaults: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Defaults), identity: T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data::Identity)).void
-             }
-            def initialize(contact_email: nil, defaults: nil, identity: nil); end
+            def initialize(contact_email: nil, defaults: nil); end
           end
           # The v2 account ID of the account.
           sig { returns(T.nilable(String)) }
@@ -110,7 +77,7 @@ module Stripe
           def customer; end
           sig { params(_customer: T.nilable(String)).returns(T.nilable(String)) }
           def customer=(_customer); end
-          # Inline account data to evaluate without creating a v2 account.
+          # Inline account data for the activity.
           sig {
             returns(T.nilable(::Stripe::V2::Signals::AccountActivityCreateParams::AccountDetails::Data))
            }

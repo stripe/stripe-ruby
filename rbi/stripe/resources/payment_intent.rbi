@@ -1149,19 +1149,19 @@ module Stripe
       end
       class PixDisplayQrCode < ::Stripe::StripeObject
         # The raw data string used to generate QR code, it should be used together with QR code library.
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         def data; end
         # The date (unix timestamp) when the PIX expires.
-        sig { returns(T.nilable(Integer)) }
+        sig { returns(Integer) }
         def expires_at; end
         # The URL to the hosted pix instructions page, which allows customers to view the pix QR code.
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         def hosted_instructions_url; end
         # The image_url_png string used to render png QR code
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         def image_url_png; end
         # The image_url_svg string used to render svg QR code
-        sig { returns(T.nilable(String)) }
+        sig { returns(String) }
         def image_url_svg; end
         def self.inner_class_types
           @inner_class_types = {}
@@ -2650,6 +2650,175 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class MoneyServices < ::Stripe::StripeObject
+        class AccountFunding < ::Stripe::StripeObject
+          class SenderDetails < ::Stripe::StripeObject
+            class Address < ::Stripe::StripeObject
+              # City, district, suburb, town, or village.
+              sig { returns(T.nilable(String)) }
+              def city; end
+              # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+              sig { returns(T.nilable(String)) }
+              def country; end
+              # Address line 1 (e.g., street, PO Box, or company name).
+              sig { returns(T.nilable(String)) }
+              def line1; end
+              # Address line 2 (e.g., apartment, suite, unit, or building).
+              sig { returns(T.nilable(String)) }
+              def line2; end
+              # ZIP or postal code.
+              sig { returns(T.nilable(String)) }
+              def postal_code; end
+              # State, county, province, or region.
+              sig { returns(T.nilable(String)) }
+              def state; end
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            class DateOfBirth < ::Stripe::StripeObject
+              # Day of birth, between 1 and 31.
+              sig { returns(Integer) }
+              def day; end
+              # Month of birth, between 1 and 12.
+              sig { returns(Integer) }
+              def month; end
+              # Four-digit year of birth.
+              sig { returns(Integer) }
+              def year; end
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # Attribute for field address
+            sig { returns(T.nilable(Address)) }
+            def address; end
+            # Attribute for field date_of_birth
+            sig { returns(T.nilable(DateOfBirth)) }
+            def date_of_birth; end
+            # Email address.
+            sig { returns(T.nilable(String)) }
+            def email; end
+            # Given name (first name).
+            sig { returns(T.nilable(String)) }
+            def given_name; end
+            # Phone number.
+            sig { returns(T.nilable(String)) }
+            def phone; end
+            # Surname (last name).
+            sig { returns(T.nilable(String)) }
+            def surname; end
+            def self.inner_class_types
+              @inner_class_types = {address: Address, date_of_birth: DateOfBirth}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field sender_details
+          sig { returns(T.nilable(SenderDetails)) }
+          def sender_details; end
+          def self.inner_class_types
+            @inner_class_types = {sender_details: SenderDetails}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class BeneficiaryDetails < ::Stripe::StripeObject
+          class Address < ::Stripe::StripeObject
+            # City, district, suburb, town, or village.
+            sig { returns(T.nilable(String)) }
+            def city; end
+            # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+            sig { returns(T.nilable(String)) }
+            def country; end
+            # Address line 1 (e.g., street, PO Box, or company name).
+            sig { returns(T.nilable(String)) }
+            def line1; end
+            # Address line 2 (e.g., apartment, suite, unit, or building).
+            sig { returns(T.nilable(String)) }
+            def line2; end
+            # ZIP or postal code.
+            sig { returns(T.nilable(String)) }
+            def postal_code; end
+            # State, county, province, or region.
+            sig { returns(T.nilable(String)) }
+            def state; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          class DateOfBirth < ::Stripe::StripeObject
+            # Day of birth, between 1 and 31.
+            sig { returns(Integer) }
+            def day; end
+            # Month of birth, between 1 and 12.
+            sig { returns(Integer) }
+            def month; end
+            # Four-digit year of birth.
+            sig { returns(Integer) }
+            def year; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field address
+          sig { returns(T.nilable(Address)) }
+          def address; end
+          # Attribute for field date_of_birth
+          sig { returns(T.nilable(DateOfBirth)) }
+          def date_of_birth; end
+          # Email address.
+          sig { returns(T.nilable(String)) }
+          def email; end
+          # Given name (first name).
+          sig { returns(T.nilable(String)) }
+          def given_name; end
+          # Phone number.
+          sig { returns(T.nilable(String)) }
+          def phone; end
+          # Surname (last name).
+          sig { returns(T.nilable(String)) }
+          def surname; end
+          def self.inner_class_types
+            @inner_class_types = {address: Address, date_of_birth: DateOfBirth}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Attribute for field account_funding
+        sig { returns(T.nilable(AccountFunding)) }
+        def account_funding; end
+        # Attribute for field beneficiary_details
+        sig { returns(T.nilable(BeneficiaryDetails)) }
+        def beneficiary_details; end
+        # The type of money services transaction.
+        sig { returns(T.nilable(String)) }
+        def transaction_type; end
+        def self.inner_class_types
+          @inner_class_types = {
+            account_funding: AccountFunding,
+            beneficiary_details: BeneficiaryDetails,
+          }
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class Subscription < ::Stripe::StripeObject
         class Affiliate < ::Stripe::StripeObject
           # The name of the affiliate that originated the purchase.
@@ -2721,6 +2890,9 @@ module Stripe
       # Attribute for field lodging_data
       sig { returns(T.nilable(T::Array[LodgingDatum])) }
       def lodging_data; end
+      # Attribute for field money_services
+      sig { returns(T.nilable(MoneyServices)) }
+      def money_services; end
       # A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.
       #
       # For Cards, this field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks. For Klarna, this field is truncated to 255 characters and is visible to customers when they view the order in the Klarna app.
@@ -2736,6 +2908,7 @@ module Stripe
           event_details: EventDetails,
           flight_data: FlightDatum,
           lodging_data: LodgingDatum,
+          money_services: MoneyServices,
           subscription: Subscription,
         }
       end
@@ -3190,6 +3363,39 @@ module Stripe
             @field_remappings = {}
           end
         end
+        class PaymentDetails < ::Stripe::StripeObject
+          class MoneyServices < ::Stripe::StripeObject
+            class AccountFunding < ::Stripe::StripeObject
+              # The category of digital asset being acquired through this account funding transaction.
+              sig { returns(T.nilable(String)) }
+              def digital_asset_category; end
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # Attribute for field account_funding
+            sig { returns(T.nilable(AccountFunding)) }
+            def account_funding; end
+            def self.inner_class_types
+              @inner_class_types = {account_funding: AccountFunding}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field money_services
+          sig { returns(T.nilable(MoneyServices)) }
+          def money_services; end
+          def self.inner_class_types
+            @inner_class_types = {money_services: MoneyServices}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class StatementDetails < ::Stripe::StripeObject
           class Address < ::Stripe::StripeObject
             # City, district, suburb, town, or village.
@@ -3241,9 +3447,12 @@ module Stripe
         # Configuration options for setting up an eMandate for cards issued in India.
         sig { returns(T.nilable(MandateOptions)) }
         def mandate_options; end
-        # Selected network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can be only set confirm-time.
+        # Requested network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can only be set at confirm-time. Adhered on a best-effort basis and doesn’t guarantee that the payment will process on the requested network.
         sig { returns(T.nilable(String)) }
         def network; end
+        # Attribute for field payment_details
+        sig { returns(T.nilable(PaymentDetails)) }
+        def payment_details; end
         # Request ability to [decrement the authorization](https://docs.stripe.com/payments/decremental-authorization) for this PaymentIntent.
         sig { returns(T.nilable(String)) }
         def request_decremental_authorization; end
@@ -3296,6 +3505,7 @@ module Stripe
           @inner_class_types = {
             installments: Installments,
             mandate_options: MandateOptions,
+            payment_details: PaymentDetails,
             statement_details: StatementDetails,
           }
         end
@@ -3304,6 +3514,39 @@ module Stripe
         end
       end
       class CardPresent < ::Stripe::StripeObject
+        class PaymentDetails < ::Stripe::StripeObject
+          class MoneyServices < ::Stripe::StripeObject
+            class AccountFunding < ::Stripe::StripeObject
+              # The category of digital asset being acquired through this account funding transaction.
+              sig { returns(T.nilable(String)) }
+              def digital_asset_category; end
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # Attribute for field account_funding
+            sig { returns(T.nilable(AccountFunding)) }
+            def account_funding; end
+            def self.inner_class_types
+              @inner_class_types = {account_funding: AccountFunding}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field money_services
+          sig { returns(T.nilable(MoneyServices)) }
+          def money_services; end
+          def self.inner_class_types
+            @inner_class_types = {money_services: MoneyServices}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class Routing < ::Stripe::StripeObject
           # Requested routing priority
           sig { returns(T.nilable(String)) }
@@ -3318,6 +3561,9 @@ module Stripe
         # Controls when the funds will be captured from the customer's account.
         sig { returns(T.nilable(String)) }
         def capture_method; end
+        # Attribute for field payment_details
+        sig { returns(T.nilable(PaymentDetails)) }
+        def payment_details; end
         # Request ability to capture this payment beyond the standard [authorization validity window](https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity)
         sig { returns(T.nilable(T::Boolean)) }
         def request_extended_authorization; end
@@ -3328,7 +3574,7 @@ module Stripe
         sig { returns(T.nilable(Routing)) }
         def routing; end
         def self.inner_class_types
-          @inner_class_types = {routing: Routing}
+          @inner_class_types = {payment_details: PaymentDetails, routing: Routing}
         end
         def self.field_remappings
           @field_remappings = {}
@@ -4433,6 +4679,26 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class Vipps < ::Stripe::StripeObject
+        # Controls when the funds will be captured from the customer's account.
+        sig { returns(T.nilable(String)) }
+        def capture_method; end
+        # Indicates that you intend to make future payments with this PaymentIntent's payment method.
+        #
+        # If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+        #
+        # If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+        #
+        # When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
+        sig { returns(T.nilable(String)) }
+        def setup_future_usage; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class WechatPay < ::Stripe::StripeObject
         # The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
         sig { returns(T.nilable(String)) }
@@ -4676,6 +4942,9 @@ module Stripe
       # Attribute for field us_bank_account
       sig { returns(T.nilable(UsBankAccount)) }
       def us_bank_account; end
+      # Attribute for field vipps
+      sig { returns(T.nilable(Vipps)) }
+      def vipps; end
       # Attribute for field wechat_pay
       sig { returns(T.nilable(WechatPay)) }
       def wechat_pay; end
@@ -4749,6 +5018,7 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat_pay: WechatPay,
           wero: Wero,
           zip: Zip,
@@ -4997,7 +5267,7 @@ module Stripe
     # ID of the latest [Charge object](https://docs.stripe.com/api/charges) created by this PaymentIntent. This property is `null` until PaymentIntent confirmation is attempted.
     sig { returns(T.nilable(T.any(String, ::Stripe::Charge))) }
     def latest_charge; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Settings for Managed Payments.

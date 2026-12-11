@@ -15,6 +15,12 @@ module Stripe
            }
           def credit(id, params = {}, opts = {}); end
 
+          # Simulate debiting a FinancialAddress in a Sandbox environment. This can be used to remove virtual funds and decrease your balance for testing.
+          sig {
+            params(id: String, params: T.any(::Stripe::V2::MoneyManagement::TestHelpers::FinancialAddressDebitParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::MoneyManagement::FinancialAddressDebitSimulation)
+           }
+          def debit(id, params = {}, opts = {}); end
+
           # Generates microdeposits for a FinancialAddress in a Sandbox environment.
           #
           # ** raises FeatureNotEnabledError

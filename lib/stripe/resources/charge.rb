@@ -492,6 +492,19 @@ module Stripe
       end
 
       class Card < ::Stripe::StripeObject
+        class AccountFunding < ::Stripe::StripeObject
+          # Indicates whether or not this charge is a funding transaction.
+          attr_reader :status
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
         class Checks < ::Stripe::StripeObject
           # If an address line1 was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.
           attr_reader :address_line1_check
@@ -592,6 +605,14 @@ module Stripe
         end
 
         class NetworkToken < ::Stripe::StripeObject
+          # Two-digit number representing the network token's expiration month.
+          attr_reader :exp_month
+          # Four-digit number representing the network token's expiration year.
+          attr_reader :exp_year
+          # Uniquely identifies this particular network token number.
+          attr_reader :fingerprint
+          # The last four digits of the network token.
+          attr_reader :last4
           # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
           attr_reader :used
 
@@ -716,6 +737,14 @@ module Stripe
                 end
 
                 class NetworkToken < ::Stripe::StripeObject
+                  # Two-digit number representing the network token's expiration month.
+                  attr_reader :exp_month
+                  # Four-digit number representing the network token's expiration year.
+                  attr_reader :exp_year
+                  # Uniquely identifies this particular network token number.
+                  attr_reader :fingerprint
+                  # The last four digits of the network token.
+                  attr_reader :last4
                   # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
                   attr_reader :used
 
@@ -1019,6 +1048,8 @@ module Stripe
             @field_remappings = {}
           end
         end
+        # Attribute for field account_funding
+        attr_reader :account_funding
         # The authorized amount.
         attr_reader :amount_authorized
         # The latest amount intended to be authorized by this charge.
@@ -1094,6 +1125,7 @@ module Stripe
 
         def self.inner_class_types
           @inner_class_types = {
+            account_funding: AccountFunding,
             checks: Checks,
             decremental_authorization: DecrementalAuthorization,
             extended_authorization: ExtendedAuthorization,
@@ -1615,6 +1647,14 @@ module Stripe
             end
 
             class NetworkToken < ::Stripe::StripeObject
+              # Two-digit number representing the network token's expiration month.
+              attr_reader :exp_month
+              # Four-digit number representing the network token's expiration year.
+              attr_reader :exp_year
+              # Uniquely identifies this particular network token number.
+              attr_reader :fingerprint
+              # The last four digits of the network token.
+              attr_reader :last4
               # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
               attr_reader :used
 
@@ -2401,6 +2441,41 @@ module Stripe
         end
       end
 
+      class Vipps < ::Stripe::StripeObject
+        class Card < ::Stripe::StripeObject
+          # Brand of the card used in the transaction
+          attr_reader :brand
+          # Two-letter ISO code representing the country of the card
+          attr_reader :country
+          # Two digit number representing the card's expiration month
+          attr_reader :exp_month
+          # Two digit number representing the card's expiration year
+          attr_reader :exp_year
+          # The last 4 digits of the card
+          attr_reader :last4
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Internal card details
+        attr_reader :card
+        # The order reference that will be displayed to customers in the Vipps application
+        attr_reader :reference
+
+        def self.inner_class_types
+          @inner_class_types = { card: Card }
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class Wechat < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
@@ -2585,6 +2660,8 @@ module Stripe
       attr_reader :upi
       # Attribute for field us_bank_account
       attr_reader :us_bank_account
+      # Attribute for field vipps
+      attr_reader :vipps
       # Attribute for field wechat
       attr_reader :wechat
       # Attribute for field wechat_pay
@@ -2662,6 +2739,7 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat: Wechat,
           wechat_pay: WechatPay,
           wero: Wero,
@@ -2816,7 +2894,7 @@ module Stripe
     attr_reader :id
     # Attribute for field level3
     attr_reader :level3
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
     attr_reader :metadata

@@ -313,6 +313,9 @@ module Stripe
             # Override showing a tipping selection screen on this transaction.
             sig { returns(T.nilable(T::Boolean)) }
             def skip_tipping; end
+            # Surcharge notice to be displayed to the cardholder on the reader screen.
+            sig { returns(T.nilable(String)) }
+            def surcharge_notice; end
             # Represents a per-transaction tipping configuration
             sig { returns(T.nilable(Tipping)) }
             def tipping; end
@@ -323,34 +326,13 @@ module Stripe
               @field_remappings = {}
             end
           end
-          # Account the payment intent belongs to.
-          sig { returns(T.nilable(String)) }
-          def account; end
-          # Represents a per-transaction override of a reader configuration
-          sig { returns(T.nilable(CollectConfig)) }
-          def collect_config; end
-          # Most recent PaymentIntent processed by the reader.
-          sig { returns(T.any(String, ::Stripe::PaymentIntent)) }
-          def payment_intent; end
-          # PaymentMethod objects represent your customer's payment instruments.
-          # You can use them with [PaymentIntents](https://docs.stripe.com/payments/payment-intents) to collect payments or save them to
-          # Customer objects to store instrument details for future payments.
-          #
-          # Related guides: [Payment Methods](https://docs.stripe.com/payments/payment-methods) and [More Payment Scenarios](https://docs.stripe.com/payments/more-payment-scenarios).
-          sig { returns(T.nilable(::Stripe::PaymentMethod)) }
-          def payment_method; end
-          def self.inner_class_types
-            @inner_class_types = {collect_config: CollectConfig}
-          end
-          def self.field_remappings
-            @field_remappings = {}
-          end
-        end
-        class ConfirmPaymentIntent < ::Stripe::StripeObject
-          class ConfirmConfig < ::Stripe::StripeObject
-            # If the customer doesn't abandon authenticating the payment, they're redirected to this URL after completion.
-            sig { returns(T.nilable(String)) }
-            def return_url; end
+          class Surcharge < ::Stripe::StripeObject
+            # The maximum surcharge amount allowed for this PaymentIntent. Not returned when surcharge validation is disabled.
+            sig { returns(T.nilable(Integer)) }
+            def maximum_amount; end
+            # Whether a surcharge can be applied to this PaymentIntent.
+            sig { returns(String) }
+            def status; end
             def self.inner_class_types
               @inner_class_types = {}
             end
@@ -362,8 +344,86 @@ module Stripe
           sig { returns(T.nilable(String)) }
           def account; end
           # Represents a per-transaction override of a reader configuration
+          sig { returns(T.nilable(CollectConfig)) }
+          def collect_config; end
+          # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+          sig { returns(T.nilable(String)) }
+          def currency; end
+          # Most recent PaymentIntent processed by the reader.
+          sig { returns(T.any(String, ::Stripe::PaymentIntent)) }
+          def payment_intent; end
+          # PaymentMethod objects represent your customer's payment instruments.
+          # You can use them with [PaymentIntents](https://docs.stripe.com/payments/payment-intents) to collect payments or save them to
+          # Customer objects to store instrument details for future payments.
+          #
+          # Related guides: [Payment Methods](https://docs.stripe.com/payments/payment-methods) and [More Payment Scenarios](https://docs.stripe.com/payments/more-payment-scenarios).
+          sig { returns(T.nilable(::Stripe::PaymentMethod)) }
+          def payment_method; end
+          # Represents a surcharge to be displayed on the reader
+          sig { returns(T.nilable(Surcharge)) }
+          def surcharge; end
+          def self.inner_class_types
+            @inner_class_types = {collect_config: CollectConfig, surcharge: Surcharge}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class ConfirmPaymentIntent < ::Stripe::StripeObject
+          class ConfirmConfig < ::Stripe::StripeObject
+            class Surcharge < ::Stripe::StripeObject
+              class Consent < ::Stripe::StripeObject
+                # Surcharge amount to be used when confirming the PaymentIntent
+                sig { returns(String) }
+                def collection; end
+                # The notice to display to the customer when collecting consent for surcharging.
+                sig { returns(T.nilable(String)) }
+                def notice; end
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
+              # Surcharge amount to be used when confirming the PaymentIntent
+              sig { returns(Integer) }
+              def amount; end
+              # The consent information for the surcharge.
+              sig { returns(T.nilable(Consent)) }
+              def consent; end
+              def self.inner_class_types
+                @inner_class_types = {consent: Consent}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # Surcharge amount to be used when confirming the PaymentIntent
+            sig { returns(T.nilable(Integer)) }
+            def amount_surcharge; end
+            # If the customer doesn't abandon authenticating the payment, they're redirected to this URL after completion.
+            sig { returns(T.nilable(String)) }
+            def return_url; end
+            # Configure surcharge related parameters for the transaction.
+            sig { returns(T.nilable(Surcharge)) }
+            def surcharge; end
+            def self.inner_class_types
+              @inner_class_types = {surcharge: Surcharge}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Account the payment intent belongs to.
+          sig { returns(T.nilable(String)) }
+          def account; end
+          # Represents a per-transaction override of a reader configuration
           sig { returns(T.nilable(ConfirmConfig)) }
           def confirm_config; end
+          # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+          sig { returns(T.nilable(String)) }
+          def currency; end
           # Most recent PaymentIntent processed by the reader.
           sig { returns(T.any(String, ::Stripe::PaymentIntent)) }
           def payment_intent; end
@@ -640,12 +700,63 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class DeploymentDetails < ::Stripe::StripeObject
+        # The result of the update
+        sig { returns(String) }
+        def completion_status; end
+        # The DeployPlan this reader most recently checked for updates against
+        sig { returns(String) }
+        def latest_deploy_plan; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class DeviceHealthDetail < ::Stripe::StripeObject
+        # The type of condition affecting the reader's device health.
+        sig { returns(String) }
+        def type; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class Software < ::Stripe::StripeObject
+        # list of installed android apks on this reader
+        sig { returns(T.nilable(T::Array[T.any(String, ::Stripe::Terminal::DeviceAssetVersion)])) }
+        def device_asset_versions; end
+        # A description of software versions on this reader
+        sig { returns(String) }
+        def version; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       # The most recent action performed by the reader.
       sig { returns(T.nilable(Action)) }
       def action; end
       # Always true for a deleted object
       sig { returns(T.nilable(T::Boolean)) }
       def deleted; end
+      # Details about the last deployment for this Reader.
+      sig { returns(T.nilable(DeploymentDetails)) }
+      def deployment_details; end
+      # The DeviceDeployGroup which this reader belongs to.
+      sig { returns(T.nilable(T.any(String, ::Stripe::Terminal::DeviceDeployGroup))) }
+      def device_deploy_group; end
+      # The reported device health of the reader. Device health is currently available only for smart readers. `needs_attention` indicates a reported security issue. Informational only, reports can originate from unauthenticated devices, so this field should not be used to block payments or money movement.
+      sig { returns(String) }
+      def device_health; end
+      # The reported conditions affecting the reader's device health. Empty when device health is unavailable or no conditions are reported. Informational only, reports can originate from unauthenticated devices, so this field should not be used to block payments or money movement.
+      sig { returns(T::Array[DeviceHealthDetail]) }
+      def device_health_details; end
       # The current software version of the reader.
       sig { returns(T.nilable(String)) }
       def device_sw_version; end
@@ -661,10 +772,13 @@ module Stripe
       # Custom label given to the reader for easier identification.
       sig { returns(String) }
       def label; end
+      # The last time this reader reported to Stripe backend. Measured in seconds since the Unix epoch.
+      sig { returns(T.nilable(Integer)) }
+      def last_reported_at; end
       # The last time this reader reported to Stripe backend. Timestamp is measured in milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use seconds, this field uses milliseconds.
       sig { returns(T.nilable(Integer)) }
       def last_seen_at; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # The location identifier of the reader.
@@ -679,6 +793,9 @@ module Stripe
       # Serial number of the reader.
       sig { returns(String) }
       def serial_number; end
+      # A description of software versions on this reader.
+      sig { returns(T.nilable(Software)) }
+      def software; end
       # The networking status of the reader. This value is `null` for mobile readers. We do not recommend using this field in flows that may block taking payments.
       sig { returns(T.nilable(String)) }
       def status; end

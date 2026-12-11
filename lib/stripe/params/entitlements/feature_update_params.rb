@@ -4,7 +4,7 @@
 module Stripe
   module Entitlements
     class FeatureUpdateParams < ::Stripe::RequestParams
-      # Inactive features cannot be attached to new products and will not be returned from the features list endpoint.
+      # Inactive features cannot be attached to new products. The features list endpoint returns them unless you set `archived` to `false`.
       attr_accessor :active
       # Specifies which fields in the response should be expanded.
       attr_accessor :expand

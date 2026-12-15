@@ -28,8 +28,22 @@ module Stripe
       "#<#{self.class}:0x#{object_id.to_s(16)}>"
     end
 
+    # Keep credentials and callbacks out of YAML diagnostics.
+    def encode_with(coder)
+      coder["registered_event_types"] = registered_event_types
+    end
+
+    def init_with(_coder)
+      raise ArgumentError, "Event notification handlers cannot be loaded from YAML. Build a new handler at startup."
+    end
+
     def registered_event_types
       @registered_handlers.keys.sort
+    end
+
+    # A handler's credentials and callbacks are not part of its JSON output.
+    def as_json(*)
+      { "registered_event_types" => registered_event_types }
     end
 
     # Registers a function that will be run before any event-specific callbacks. A useful
@@ -1249,6 +1263,26 @@ module Stripe
       register("v2.core.account_person.updated", &callback)
     end
 
+    def on_v2_core_claimable_sandbox_claimed(&callback)
+      register("v2.core.claimable_sandbox.claimed", &callback)
+    end
+
+    def on_v2_core_claimable_sandbox_created(&callback)
+      register("v2.core.claimable_sandbox.created", &callback)
+    end
+
+    def on_v2_core_claimable_sandbox_expired(&callback)
+      register("v2.core.claimable_sandbox.expired", &callback)
+    end
+
+    def on_v2_core_claimable_sandbox_expiring(&callback)
+      register("v2.core.claimable_sandbox.expiring", &callback)
+    end
+
+    def on_v2_core_claimable_sandbox_updated(&callback)
+      register("v2.core.claimable_sandbox.updated", &callback)
+    end
+
     def on_v2_core_event_destination_ping(&callback)
       register("v2.core.event_destination.ping", &callback)
     end
@@ -1405,6 +1439,16 @@ module Stripe
       raise ArgumentError, "webhook_secret must be a non-empty string" if Util.webhook_secret_blank?(webhook_secret)
 
       @webhook_secret = webhook_secret
+    end
+
+    def inspect
+      secret = @webhook_secret.b
+      masked_secret = if secret.match?(/\Awhsec_[a-zA-Z0-9]{32}\z/)
+                        "whsec_...#{secret[-4, 4]}"
+                      else
+                        "[redacted]"
+                      end
+      "#<#{self.class}:0x#{object_id.to_s(16)} webhook_secret=#{masked_secret}>"
     end
 
     def self.without_verification(client, &fallback_callback)

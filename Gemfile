@@ -5,6 +5,7 @@ source "https://rubygems.org"
 gemspec
 
 group :development do
+  gem "activesupport", ">= 7.1"
   gem "cgi"
   gem "mocha", "~> 1.16.0"
   gem "rack", ">= 2.0.6"

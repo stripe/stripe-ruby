@@ -134,7 +134,7 @@ module Stripe
     def verify(params = {}, opts = {})
       request_stripe_object(
         method: :post,
-        path: "#{Customer.resource_url}/#{customer}/sources/#{id}/verify",
+        path: "#{Customer.resource_url}/#{CGI.escape(customer.to_s)}/sources/#{CGI.escape(id.to_s)}/verify",
         params: params,
         opts: opts
       )
@@ -143,7 +143,7 @@ module Stripe
     def self.verify(customer, id, params = {}, opts = {})
       request_stripe_object(
         method: :post,
-        path: "#{Customer.resource_url}/#{customer}/sources/#{id}/verify",
+        path: "#{Customer.resource_url}/#{CGI.escape(customer.to_s)}/sources/#{CGI.escape(id.to_s)}/verify",
         params: params,
         opts: opts
       )

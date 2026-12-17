@@ -7,6 +7,8 @@ module Stripe
   # to your server for confirming a PaymentIntent or SetupIntent. If the confirmation
   # is successful, values present on the ConfirmationToken are written onto the Intent.
   #
+  # If unused, the ConfirmationToken expires 12 hours after creation.
+  #
   # To learn more about how to use ConfirmationToken, visit the related guides:
   # - [Finalize payments on the server](https://docs.stripe.com/payments/finalize-payments-on-the-server)
   # - [Build two-step confirmation](https://docs.stripe.com/payments/build-a-two-step-confirmation).
@@ -503,6 +505,32 @@ module Stripe
             @field_remappings = {}
           end
         end
+        class NetworkToken < ::Stripe::StripeObject
+          # Two-digit number representing the network token's expiration month.
+          sig { returns(T.nilable(Integer)) }
+          def exp_month; end
+          # Four-digit number representing the network token's expiration year.
+          sig { returns(T.nilable(Integer)) }
+          def exp_year; end
+          # Uniquely identifies this particular network token number.
+          sig { returns(T.nilable(String)) }
+          def fingerprint; end
+          # The last four digits of the network token.
+          sig { returns(T.nilable(String)) }
+          def last4; end
+          # The source integration type of the network token.
+          sig { returns(T.nilable(String)) }
+          def source; end
+          # The status of the network token.
+          sig { returns(T.nilable(String)) }
+          def status; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class Networks < ::Stripe::StripeObject
           # All networks available for selection via [payment_method_options.card.network](/api/payment_intents/confirm#confirm_payment_intent-payment_method_options-card-network).
           sig { returns(T::Array[String]) }
@@ -802,6 +830,9 @@ module Stripe
         # The last four digits of the card.
         sig { returns(String) }
         def last4; end
+        # If this card has a network token credential, this contains the details of the network token credential.
+        sig { returns(T.nilable(NetworkToken)) }
+        def network_token; end
         # Contains information about card networks that can be used to process the payment.
         sig { returns(T.nilable(Networks)) }
         def networks; end
@@ -818,6 +849,7 @@ module Stripe
           @inner_class_types = {
             checks: Checks,
             generated_from: GeneratedFrom,
+            network_token: NetworkToken,
             networks: Networks,
             three_d_secure_usage: ThreeDSecureUsage,
             wallet: Wallet,
@@ -1612,6 +1644,14 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class Vipps < ::Stripe::StripeObject
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class WechatPay < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
@@ -1837,6 +1877,9 @@ module Stripe
       # Attribute for field us_bank_account
       sig { returns(T.nilable(UsBankAccount)) }
       def us_bank_account; end
+      # Attribute for field vipps
+      sig { returns(T.nilable(Vipps)) }
+      def vipps; end
       # Attribute for field wechat_pay
       sig { returns(T.nilable(WechatPay)) }
       def wechat_pay; end
@@ -1911,6 +1954,7 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat_pay: WechatPay,
           wero: Wero,
           zip: Zip,
@@ -1966,13 +2010,13 @@ module Stripe
     # Time at which the object was created. Measured in seconds since the Unix epoch.
     sig { returns(Integer) }
     def created; end
-    # Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent.
+    # Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent. If unused, the ConfirmationToken expires 12 hours after creation.
     sig { returns(T.nilable(Integer)) }
     def expires_at; end
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Data used for generating a Mandate.

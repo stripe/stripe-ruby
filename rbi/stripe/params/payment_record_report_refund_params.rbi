@@ -56,7 +56,7 @@ module Stripe
       sig { params(refunded_at: Integer).void }
       def initialize(refunded_at: nil); end
     end
-    # A positive integer in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) representing how much of this payment to refund. Can refund only up to the remaining, unrefunded amount of the payment.
+    # The amount to refund, as an object with `currency` and a positive integer `value` in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). Can refund only up to the remaining, unrefunded amount of the payment.
     sig { returns(T.nilable(::Stripe::PaymentRecordReportRefundParams::Amount)) }
     def amount; end
     sig {

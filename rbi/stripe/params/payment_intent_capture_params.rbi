@@ -740,7 +740,7 @@ module Stripe
             def month; end
             sig { params(_month: Integer).returns(Integer) }
             def month=(_month); end
-            # Year of birth (must be greater than 1900).
+            # Year of birth (1900 or later).
             sig { returns(Integer) }
             def year; end
             sig { params(_year: Integer).returns(Integer) }
@@ -2967,9 +2967,9 @@ module Stripe
       params(_payment_details: T.nilable(T.any(String, ::Stripe::PaymentIntentCaptureParams::PaymentDetails))).returns(T.nilable(T.any(String, ::Stripe::PaymentIntentCaptureParams::PaymentDetails)))
      }
     def payment_details=(_payment_details); end
-    # Text that appears on the customer's statement as the statement descriptor for a non-card charge. This value overrides the account's default statement descriptor. For information about requirements, including the 22-character limit, see [the Statement Descriptor docs](https://docs.stripe.com/get-started/account/statement-descriptors).
+    # For a non-card charge, text that appears on the customer's statement as the statement descriptor. This value overrides the account's default statement descriptor. For information about requirements, including the 22-character limit, see [the Statement Descriptor docs](https://docs.stripe.com/get-started/account/statement-descriptors).
     #
-    # Setting this value for a card charge returns an error. For card charges, set the [statement_descriptor_suffix](https://docs.stripe.com/get-started/account/statement-descriptors#dynamic) instead.
+    # For a card charge, this value is ignored unless neither this request nor the PaymentIntent specifies a `statement_descriptor_suffix`, in which case this value is used as the suffix.
     sig { returns(T.nilable(String)) }
     def statement_descriptor; end
     sig { params(_statement_descriptor: T.nilable(String)).returns(T.nilable(String)) }

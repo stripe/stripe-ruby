@@ -4,10 +4,13 @@
 module Stripe
   class SubscriptionResumeParams < ::Stripe::RequestParams
     class BillingCycleAnchor < ::Stripe::RequestParams
+      # A Unix timestamp within one price interval of the current time. For subscriptions with multiple items, Stripe considers the smallest interval among recurring prices. Only valid when `type` is `timestamp`.
+      attr_accessor :timestamp
       # Determines how the billing cycle anchor changes when the subscription resumes.
       attr_accessor :type
 
-      def initialize(type: nil)
+      def initialize(timestamp: nil, type: nil)
+        @timestamp = timestamp
         @type = type
       end
     end

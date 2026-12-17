@@ -2460,7 +2460,7 @@ module Stripe
       attr_reader :invoice_creation
       # The line items purchased by the customer.
       attr_reader :line_items
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # The IETF language tag of the locale Checkout is displayed in. If blank or `auto`, the browser's locale is used.
       attr_reader :locale
@@ -2524,7 +2524,8 @@ module Stripe
       attr_reader :status
       # Describes the type of transaction being performed by Checkout in order to customize
       # relevant text on the page, such as the submit button. `submit_type` can only be
-      # specified on Checkout Sessions in `payment` mode. If blank or `auto`, `pay` is used.
+      # specified on Checkout Sessions in `payment` or `subscription` mode. If blank or `auto`,
+      # `pay` is used for `payment` mode sessions and `subscribe` for `subscription` mode sessions.
       attr_reader :submit_type
       # The ID of the [Subscription](https://docs.stripe.com/api/subscriptions) for Checkout Sessions in `subscription` mode.
       attr_reader :subscription
@@ -2611,7 +2612,7 @@ module Stripe
 
       # Updates a Checkout Session object.
       #
-      # Related guide: [Dynamically update a Checkout Session](https://docs.stripe.com/payments/advanced/dynamic-updates)
+      # Related guide: [Dynamically update a Checkout Session](https://docs.stripe.com/payments/checkout/dynamic-updates)
       def self.update(session, params = {}, opts = {})
         request_stripe_object(
           method: :post,

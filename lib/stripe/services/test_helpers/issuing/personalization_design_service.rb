@@ -5,7 +5,7 @@ module Stripe
   module TestHelpers
     module Issuing
       class PersonalizationDesignService < StripeService
-        # Updates the status of the specified testmode personalization design object to active.
+        # Updates the status of the specified personalization design object in a sandbox to active.
         def activate(personalization_design, params = {}, opts = {})
           request(
             method: :post,
@@ -16,7 +16,7 @@ module Stripe
           )
         end
 
-        # Updates the status of the specified testmode personalization design object to inactive.
+        # Updates the status of the specified personalization design object in a sandbox to inactive.
         def deactivate(personalization_design, params = {}, opts = {})
           request(
             method: :post,
@@ -27,7 +27,7 @@ module Stripe
           )
         end
 
-        # Updates the status of the specified testmode personalization design object to rejected.
+        # Updates the status of the specified personalization design object in a sandbox to rejected.
         def reject(personalization_design, params = {}, opts = {})
           request(
             method: :post,

@@ -63,10 +63,10 @@ module Stripe
 
         opts = Util.normalize_opts(opts)
 
-        APIRequestor.active_requestor.execute_request_initialize_from(:post, resource_url, :api, self,
-                                                                      params: values,
-                                                                      opts: RequestOptions.extract_opts_from_hash(opts),
-                                                                      usage: ["save"])
+        @requestor.execute_request_initialize_from(:post, resource_url, :api, self,
+                                                   params: values,
+                                                   opts: RequestOptions.extract_opts_from_hash(opts),
+                                                   usage: ["save"])
       end
       extend Gem::Deprecate
       deprecate :save, "the `update` class method (for examples " \

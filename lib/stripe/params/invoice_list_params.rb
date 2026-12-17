@@ -40,6 +40,8 @@ module Stripe
     end
     # The collection method of the invoice to retrieve. Either `charge_automatically` or `send_invoice`.
     attr_accessor :collection_method
+    # Only return invoices for the contract specified by this contract ID.
+    attr_accessor :contract
     # Only return invoices that were created during the given date interval.
     attr_accessor :created
     # Only return invoices for the customer specified by this customer ID.
@@ -56,13 +58,14 @@ module Stripe
     attr_accessor :limit
     # A cursor for use in pagination. `starting_after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with `obj_foo`, your subsequent call can include `starting_after=obj_foo` in order to fetch the next page of the list.
     attr_accessor :starting_after
-    # The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/billing/invoices/workflow#workflow-overview)
+    # The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/invoicing/overview#invoice-statuses)
     attr_accessor :status
     # Only return invoices for the subscription specified by this subscription ID.
     attr_accessor :subscription
 
     def initialize(
       collection_method: nil,
+      contract: nil,
       created: nil,
       customer: nil,
       customer_account: nil,
@@ -75,6 +78,7 @@ module Stripe
       subscription: nil
     )
       @collection_method = collection_method
+      @contract = contract
       @created = created
       @customer = customer
       @customer_account = customer_account

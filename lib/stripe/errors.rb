@@ -33,7 +33,7 @@ module Stripe
 
     def to_s
       status_string = @http_status.nil? ? "" : "(Status #{@http_status}) "
-      id_string = @request_id.nil? ? "" : "(Request #{@request_id}) "
+      id_string = @request_id.nil? ? "" : "[#{@request_id}] "
       "#{status_string}#{id_string}#{@message}"
     end
   end
@@ -172,7 +172,7 @@ module Stripe
   end
 
   class CannotProceedError < StripeError
-    attr_reader :reason
+    attr_reader :reason, :test_clock
 
     def initialize(
       message = nil,
@@ -181,7 +181,8 @@ module Stripe
       json_body: nil,
       http_headers: nil,
       code: nil,
-      reason: nil
+      reason: nil,
+      test_clock: nil
     )
       super(
         message,
@@ -192,6 +193,7 @@ module Stripe
         code: code,
       )
       @reason = reason
+      @test_clock = test_clock
     end
   end
 
@@ -205,6 +207,9 @@ module Stripe
   end
 
   class FinancialAccountNotOpenError < StripeError
+  end
+
+  class FxQuoteExpiredError < StripeError
   end
 
   class FxQuoteNeedsRefreshError < StripeError

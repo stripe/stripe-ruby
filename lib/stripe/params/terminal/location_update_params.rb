@@ -112,6 +112,8 @@ module Stripe
       attr_accessor :address_kanji
       # The ID of a configuration that will be used to customize all readers in this location.
       attr_accessor :configuration_overrides
+      # An array of device deploy groups.
+      attr_accessor :device_deploy_groups
       # A name for the location.
       attr_accessor :display_name
       # The Kana variation of the name for the location (Japan only).
@@ -130,6 +132,7 @@ module Stripe
         address_kana: nil,
         address_kanji: nil,
         configuration_overrides: nil,
+        device_deploy_groups: nil,
         display_name: nil,
         display_name_kana: nil,
         display_name_kanji: nil,
@@ -141,6 +144,7 @@ module Stripe
         @address_kana = address_kana
         @address_kanji = address_kanji
         @configuration_overrides = configuration_overrides
+        @device_deploy_groups = device_deploy_groups
         @display_name = display_name
         @display_name_kana = display_name_kana
         @display_name_kanji = display_name_kanji

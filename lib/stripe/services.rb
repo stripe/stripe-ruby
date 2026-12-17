@@ -248,6 +248,10 @@ module Stripe
   module Terminal
     autoload :ConfigurationService, "stripe/services/terminal/configuration_service"
     autoload :ConnectionTokenService, "stripe/services/terminal/connection_token_service"
+    autoload :DeployPlanService, "stripe/services/terminal/deploy_plan_service"
+    autoload :DeviceAssetService, "stripe/services/terminal/device_asset_service"
+    autoload :DeviceAssetVersionService, "stripe/services/terminal/device_asset_version_service"
+    autoload :DeviceDeployGroupService, "stripe/services/terminal/device_deploy_group_service"
     autoload :LocationService, "stripe/services/terminal/location_service"
     autoload :OnboardingLinkService, "stripe/services/terminal/onboarding_link_service"
     autoload :ReaderCollectedDataService, "stripe/services/terminal/reader_collected_data_service"
@@ -321,24 +325,23 @@ module Stripe
     autoload :MoneyManagementService, "stripe/services/v2/money_management_service"
     autoload :NetworkService, "stripe/services/v2/network_service"
     autoload :OrchestratedCommerceService, "stripe/services/v2/orchestrated_commerce_service"
+    autoload :PaymentsService, "stripe/services/v2/payments_service"
     autoload :SignalsService, "stripe/services/v2/signals_service"
     autoload :TestHelperService, "stripe/services/v2/test_helper_service"
 
     module Billing
-      autoload :BillSettingService, "stripe/services/v2/billing/bill_setting_service"
-      autoload :CollectionSettingService, "stripe/services/v2/billing/collection_setting_service"
+      autoload :ContractService, "stripe/services/v2/billing/contract_service"
       autoload :MeterEventAdjustmentService, "stripe/services/v2/billing/meter_event_adjustment_service"
       autoload :MeterEventService, "stripe/services/v2/billing/meter_event_service"
       autoload :MeterEventSessionService, "stripe/services/v2/billing/meter_event_session_service"
       autoload :MeterEventStreamService, "stripe/services/v2/billing/meter_event_stream_service"
-      autoload :ProfileService, "stripe/services/v2/billing/profile_service"
 
-      module BillSettings
-        autoload :VersionService, "stripe/services/v2/billing/bill_settings/version_service"
-      end
+      module Contracts
+        autoload :TermService, "stripe/services/v2/billing/contracts/term_service"
 
-      module CollectionSettings
-        autoload :VersionService, "stripe/services/v2/billing/collection_settings/version_service"
+        module Terms
+          autoload :QuantityChangeService, "stripe/services/v2/billing/contracts/terms/quantity_change_service"
+        end
       end
     end
 
@@ -395,6 +398,7 @@ module Stripe
 
     module MoneyManagement
       autoload :AdjustmentService, "stripe/services/v2/money_management/adjustment_service"
+      autoload :CurrencyConversionService, "stripe/services/v2/money_management/currency_conversion_service"
       autoload :FinancialAccountService, "stripe/services/v2/money_management/financial_account_service"
       autoload :FinancialAddressService, "stripe/services/v2/money_management/financial_address_service"
       autoload :InboundTransferService, "stripe/services/v2/money_management/inbound_transfer_service"
@@ -409,6 +413,7 @@ module Stripe
       autoload :ReceivedCreditService, "stripe/services/v2/money_management/received_credit_service"
       autoload :ReceivedDebitService, "stripe/services/v2/money_management/received_debit_service"
       autoload :RecipientVerificationService, "stripe/services/v2/money_management/recipient_verification_service"
+      autoload :SpendingMandateService, "stripe/services/v2/money_management/spending_mandate_service"
       autoload :TestHelpersService, "stripe/services/v2/money_management/test_helpers_service"
       autoload :TransactionEntryService, "stripe/services/v2/money_management/transaction_entry_service"
       autoload :TransactionService, "stripe/services/v2/money_management/transaction_service"
@@ -424,6 +429,10 @@ module Stripe
 
     module OrchestratedCommerce
       autoload :AgreementService, "stripe/services/v2/orchestrated_commerce/agreement_service"
+    end
+
+    module Payments
+      autoload :OffSessionPaymentService, "stripe/services/v2/payments/off_session_payment_service"
     end
 
     module Signals
@@ -614,6 +623,10 @@ module Stripe
     stripe/services/tax_service
     stripe/services/terminal/configuration_service
     stripe/services/terminal/connection_token_service
+    stripe/services/terminal/deploy_plan_service
+    stripe/services/terminal/device_asset_service
+    stripe/services/terminal/device_asset_version_service
+    stripe/services/terminal/device_deploy_group_service
     stripe/services/terminal/location_service
     stripe/services/terminal/onboarding_link_service
     stripe/services/terminal/reader_collected_data_service
@@ -660,15 +673,13 @@ module Stripe
     stripe/services/treasury/transaction_service
     stripe/services/treasury_service
     stripe/services/v1_services
-    stripe/services/v2/billing/bill_setting_service
-    stripe/services/v2/billing/bill_settings/version_service
-    stripe/services/v2/billing/collection_setting_service
-    stripe/services/v2/billing/collection_settings/version_service
+    stripe/services/v2/billing/contract_service
+    stripe/services/v2/billing/contracts/term_service
+    stripe/services/v2/billing/contracts/terms/quantity_change_service
     stripe/services/v2/billing/meter_event_adjustment_service
     stripe/services/v2/billing/meter_event_service
     stripe/services/v2/billing/meter_event_session_service
     stripe/services/v2/billing/meter_event_stream_service
-    stripe/services/v2/billing/profile_service
     stripe/services/v2/billing_service
     stripe/services/v2/commerce/product_catalog/import_service
     stripe/services/v2/commerce/product_catalog_service
@@ -700,6 +711,7 @@ module Stripe
     stripe/services/v2/iam/activity_log_service
     stripe/services/v2/iam_service
     stripe/services/v2/money_management/adjustment_service
+    stripe/services/v2/money_management/currency_conversion_service
     stripe/services/v2/money_management/financial_account_service
     stripe/services/v2/money_management/financial_address_service
     stripe/services/v2/money_management/inbound_transfer_service
@@ -713,6 +725,7 @@ module Stripe
     stripe/services/v2/money_management/received_credit_service
     stripe/services/v2/money_management/received_debit_service
     stripe/services/v2/money_management/recipient_verification_service
+    stripe/services/v2/money_management/spending_mandate_service
     stripe/services/v2/money_management/test_helpers/financial_address_service
     stripe/services/v2/money_management/test_helpers_service
     stripe/services/v2/money_management/transaction_entry_service
@@ -722,6 +735,8 @@ module Stripe
     stripe/services/v2/network_service
     stripe/services/v2/orchestrated_commerce/agreement_service
     stripe/services/v2/orchestrated_commerce_service
+    stripe/services/v2/payments/off_session_payment_service
+    stripe/services/v2/payments_service
     stripe/services/v2/signals/account_activity_service
     stripe/services/v2/signals/account_evaluation_service
     stripe/services/v2/signals/account_signal_service

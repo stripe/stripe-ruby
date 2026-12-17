@@ -80,8 +80,7 @@ module Stripe
             attr_accessor :occurred_at
             # Details for the registration attempt. Provide only when type is registration_attempt.
             attr_accessor :registration_attempt
-            # The type of activity. Supports registration_attempt, login_attempt, mfa_addition, mfa_removal,
-            # credential_change, account_takeover_report, account_takeover_confirmation, or account_takeover_mitigation.
+            # The type of activity reported inline.
             attr_accessor :type
 
             def initialize(

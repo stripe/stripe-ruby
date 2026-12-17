@@ -278,7 +278,7 @@ module Stripe
         params(_spending_controls: T.nilable(::Stripe::Issuing::CardUpdateParams::SpendingControls)).returns(T.nilable(::Stripe::Issuing::CardUpdateParams::SpendingControls))
        }
       def spending_controls=(_spending_controls); end
-      # Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. Defaults to `inactive`. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
+      # Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
       sig { returns(T.nilable(String)) }
       def status; end
       sig { params(_status: T.nilable(String)).returns(T.nilable(String)) }

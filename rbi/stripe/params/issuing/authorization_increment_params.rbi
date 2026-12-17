@@ -15,7 +15,7 @@ module Stripe
       def increment_amount; end
       sig { params(_increment_amount: Integer).returns(Integer) }
       def increment_amount=(_increment_amount); end
-      # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+      # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
       sig { returns(T.nilable(T::Boolean)) }
       def is_amount_controllable; end
       sig { params(_is_amount_controllable: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }

@@ -49,7 +49,7 @@ module Stripe
       attr_reader :alert_type
       # Unique identifier for the object.
       attr_reader :id
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # String representing the object's type. Objects of the same type share the same value.
       attr_reader :object
@@ -80,7 +80,7 @@ module Stripe
         )
       end
 
-      # Archives this alert, removing it from the list view and APIs. This is non-reversible.
+      # Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
       def archive(params = {}, opts = {})
         request_stripe_object(
           method: :post,
@@ -90,7 +90,7 @@ module Stripe
         )
       end
 
-      # Archives this alert, removing it from the list view and APIs. This is non-reversible.
+      # Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
       def self.archive(id, params = {}, opts = {})
         request_stripe_object(
           method: :post,

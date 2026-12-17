@@ -62,13 +62,18 @@ module Stripe
     def payment_intent; end
     sig { params(_payment_intent: T.nilable(String)).returns(T.nilable(String)) }
     def payment_intent=(_payment_intent); end
+    # Only return refunds for the PaymentRecord specified by this ID.
+    sig { returns(T.nilable(String)) }
+    def payment_record; end
+    sig { params(_payment_record: T.nilable(String)).returns(T.nilable(String)) }
+    def payment_record=(_payment_record); end
     # A cursor for use in pagination. `starting_after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with `obj_foo`, your subsequent call can include `starting_after=obj_foo` in order to fetch the next page of the list.
     sig { returns(T.nilable(String)) }
     def starting_after; end
     sig { params(_starting_after: T.nilable(String)).returns(T.nilable(String)) }
     def starting_after=(_starting_after); end
     sig {
-      params(charge: T.nilable(String), created: T.nilable(T.any(::Stripe::RefundListParams::Created, Integer)), ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), payment_intent: T.nilable(String), starting_after: T.nilable(String)).void
+      params(charge: T.nilable(String), created: T.nilable(T.any(::Stripe::RefundListParams::Created, Integer)), ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), payment_intent: T.nilable(String), payment_record: T.nilable(String), starting_after: T.nilable(String)).void
      }
     def initialize(
       charge: nil,
@@ -77,6 +82,7 @@ module Stripe
       expand: nil,
       limit: nil,
       payment_intent: nil,
+      payment_record: nil,
       starting_after: nil
     ); end
   end

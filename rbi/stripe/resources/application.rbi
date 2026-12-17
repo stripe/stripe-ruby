@@ -3,6 +3,7 @@
 
 # typed: true
 module Stripe
+  # A Connect platform application.
   class Application < APIResource
     # Always true for a deleted object
     sig { returns(T.nilable(T::Boolean)) }

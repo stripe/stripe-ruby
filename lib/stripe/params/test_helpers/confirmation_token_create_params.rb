@@ -393,6 +393,8 @@ module Stripe
           attr_accessor :financial_connections_account
           # Routing number of the bank account.
           attr_accessor :routing_number
+          # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+          attr_accessor :token
 
           def initialize(
             account_holder_type: nil,
@@ -400,7 +402,8 @@ module Stripe
             account_type: nil,
             external_token: nil,
             financial_connections_account: nil,
-            routing_number: nil
+            routing_number: nil,
+            token: nil
           )
             @account_holder_type = account_holder_type
             @account_number = account_number
@@ -408,9 +411,11 @@ module Stripe
             @external_token = external_token
             @financial_connections_account = financial_connections_account
             @routing_number = routing_number
+            @token = token
           end
         end
 
+        class Vipps < ::Stripe::RequestParams; end
         class WechatPay < ::Stripe::RequestParams; end
         class Wero < ::Stripe::RequestParams; end
         class Zip < ::Stripe::RequestParams; end
@@ -546,6 +551,8 @@ module Stripe
         attr_accessor :upi
         # If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
         attr_accessor :us_bank_account
+        # If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+        attr_accessor :vipps
         # If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
         attr_accessor :wechat_pay
         # If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
@@ -620,6 +627,7 @@ module Stripe
           type: nil,
           upi: nil,
           us_bank_account: nil,
+          vipps: nil,
           wechat_pay: nil,
           wero: nil,
           zip: nil
@@ -690,6 +698,7 @@ module Stripe
           @type = type
           @upi = upi
           @us_bank_account = us_bank_account
+          @vipps = vipps
           @wechat_pay = wechat_pay
           @wero = wero
           @zip = zip

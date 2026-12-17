@@ -3,6 +3,7 @@
 
 # typed: true
 module Stripe
+  # A line item of a given PaymentIntent.
   class PaymentIntentAmountDetailsLineItem < APIResource
     class PaymentMethodOptions < ::Stripe::StripeObject
       class Card < ::Stripe::StripeObject

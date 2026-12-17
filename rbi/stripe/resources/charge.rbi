@@ -511,6 +511,17 @@ module Stripe
         end
       end
       class Card < ::Stripe::StripeObject
+        class AccountFunding < ::Stripe::StripeObject
+          # Indicates whether or not this charge is a funding transaction.
+          sig { returns(String) }
+          def status; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class Checks < ::Stripe::StripeObject
           # If an address line1 was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.
           sig { returns(T.nilable(String)) }
@@ -602,6 +613,18 @@ module Stripe
           end
         end
         class NetworkToken < ::Stripe::StripeObject
+          # Two-digit number representing the network token's expiration month.
+          sig { returns(T.nilable(Integer)) }
+          def exp_month; end
+          # Four-digit number representing the network token's expiration year.
+          sig { returns(T.nilable(Integer)) }
+          def exp_year; end
+          # Uniquely identifies this particular network token number.
+          sig { returns(T.nilable(String)) }
+          def fingerprint; end
+          # The last four digits of the network token.
+          sig { returns(T.nilable(String)) }
+          def last4; end
           # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
           sig { returns(T::Boolean) }
           def used; end
@@ -720,6 +743,18 @@ module Stripe
                   end
                 end
                 class NetworkToken < ::Stripe::StripeObject
+                  # Two-digit number representing the network token's expiration month.
+                  sig { returns(T.nilable(Integer)) }
+                  def exp_month; end
+                  # Four-digit number representing the network token's expiration year.
+                  sig { returns(T.nilable(Integer)) }
+                  def exp_year; end
+                  # Uniquely identifies this particular network token number.
+                  sig { returns(T.nilable(String)) }
+                  def fingerprint; end
+                  # The last four digits of the network token.
+                  sig { returns(T.nilable(String)) }
+                  def last4; end
                   # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
                   sig { returns(T::Boolean) }
                   def used; end
@@ -1066,6 +1101,9 @@ module Stripe
             @field_remappings = {}
           end
         end
+        # Attribute for field account_funding
+        sig { returns(T.nilable(AccountFunding)) }
+        def account_funding; end
         # The authorized amount.
         sig { returns(T.nilable(Integer)) }
         def amount_authorized; end
@@ -1174,6 +1212,7 @@ module Stripe
         def wallet; end
         def self.inner_class_types
           @inner_class_types = {
+            account_funding: AccountFunding,
             checks: Checks,
             decremental_authorization: DecrementalAuthorization,
             extended_authorization: ExtendedAuthorization,
@@ -1743,6 +1782,18 @@ module Stripe
               end
             end
             class NetworkToken < ::Stripe::StripeObject
+              # Two-digit number representing the network token's expiration month.
+              sig { returns(T.nilable(Integer)) }
+              def exp_month; end
+              # Four-digit number representing the network token's expiration year.
+              sig { returns(T.nilable(Integer)) }
+              def exp_year; end
+              # Uniquely identifies this particular network token number.
+              sig { returns(T.nilable(String)) }
+              def fingerprint; end
+              # The last four digits of the network token.
+              sig { returns(T.nilable(String)) }
+              def last4; end
               # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
               sig { returns(T::Boolean) }
               def used; end
@@ -2554,6 +2605,43 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class Vipps < ::Stripe::StripeObject
+        class Card < ::Stripe::StripeObject
+          # Brand of the card used in the transaction
+          sig { returns(T.nilable(String)) }
+          def brand; end
+          # Two-letter ISO code representing the country of the card
+          sig { returns(T.nilable(String)) }
+          def country; end
+          # Two digit number representing the card's expiration month
+          sig { returns(T.nilable(Integer)) }
+          def exp_month; end
+          # Two digit number representing the card's expiration year
+          sig { returns(T.nilable(Integer)) }
+          def exp_year; end
+          # The last 4 digits of the card
+          sig { returns(T.nilable(String)) }
+          def last4; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Internal card details
+        sig { returns(T.nilable(Card)) }
+        def card; end
+        # The order reference that will be displayed to customers in the Vipps application
+        sig { returns(T.nilable(String)) }
+        def reference; end
+        def self.inner_class_types
+          @inner_class_types = {card: Card}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class Wechat < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
@@ -2801,6 +2889,9 @@ module Stripe
       # Attribute for field us_bank_account
       sig { returns(T.nilable(UsBankAccount)) }
       def us_bank_account; end
+      # Attribute for field vipps
+      sig { returns(T.nilable(Vipps)) }
+      def vipps; end
       # Attribute for field wechat
       sig { returns(T.nilable(Wechat)) }
       def wechat; end
@@ -2881,6 +2972,7 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat: Wechat,
           wechat_pay: WechatPay,
           wero: Wero,
@@ -3056,7 +3148,7 @@ module Stripe
     # Attribute for field level3
     sig { returns(T.nilable(Level3)) }
     def level3; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.

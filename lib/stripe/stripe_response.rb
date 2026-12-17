@@ -94,7 +94,8 @@ module Stripe
     attr_reader :params, :opts, :authorization, :api_mode
 
     # Builds the scope from the options a request was sent with.
-    def self.from_request(url, params, sent_opts)
+    def self.from_request(url, params, sent_opts, data)
+      api_mode = Util.get_api_mode(url)
       opts = RequestOptions.persistable(sent_opts)
       headers = sent_opts[:headers] || {}
       # Header-form options replace these selectors on the wire. Absent
@@ -103,7 +104,24 @@ module Stripe
         stripe_account: headers["Stripe-Account"] || opts[:stripe_account],
         stripe_context: headers["Stripe-Context"] || opts[:stripe_context],
       }
-      new(params, opts.merge(authorization.compact), authorization, Util.get_api_mode(url))
+      new(paging_params(url, params, data, api_mode), opts.merge(authorization.compact), authorization, api_mode)
+    end
+
+    # Only lists and search results reuse params, as the filters for later
+    # pages. Other params can hold files and data the response shouldn't keep.
+    private_class_method def self.paging_params(url, params, data, api_mode)
+      return {} unless data.is_a?(Hash)
+
+      paged = if api_mode == :v2
+                data.key?(:next_page_url)
+              else
+                [ListObject::OBJECT_NAME, SearchResultObject::OBJECT_NAME].include?(data[:object])
+              end
+      return {} unless paged
+
+      # Merged the same way as the request merges a query in the URL.
+      query = URI.parse(url).query
+      (query ? URI.decode_www_form(query).to_h : {}).merge(params || {})
     end
 
     def initialize(params, opts, authorization, api_mode)

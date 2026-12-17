@@ -112,8 +112,7 @@ module Stripe
       http_resp, merged_opts, record_metric = @requestor.send(:execute_request_internal, method, url, base_address, params, req_opts, usage: usage || ["raw_request"])
 
       resp = @requestor.interpret_response(http_resp, record_metric)
-      # Only GET params become list filters, and other params can hold files.
-      resp.raw_request_scope = RawRequestScope.from_request(url, method == :get ? params : {}, merged_opts)
+      resp.raw_request_scope = RawRequestScope.from_request(url, params, merged_opts, resp.data)
       resp
     end
 

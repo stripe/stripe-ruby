@@ -79,6 +79,31 @@ module Stripe
         assert_request_scope @requests
       end
 
+      should "keep filters from the request URL and handle nil params" do
+        @client.deserialize(@client.raw_request(:get, "/v1/customers?email=a@b.c", params: { limit: 1 })).next_page
+        @client.deserialize(@client.raw_request(:get, "/v1/customers", params: nil)).next_page
+
+        assert_equal(
+          [{ "email" => "a@b.c", "limit" => "1", "starting_after" => "cus_1" }, { "starting_after" => "cus_1" }],
+          [@requests[1], @requests[3]].map { |r| r.uri.query_values }
+        )
+      end
+
+      should "send a V2 search's params on the next page" do
+        stub_api("/v2/test/search") do
+          { object: "v2.search_result", data: [{ id: "acct_1", object: "v2.core.account" }],
+            next_page_url: "/v2/test/search?page=page_2", }
+        end
+        resp = @client.raw_request(:post, "/v2/test/search?limit=1", params: { query: "q" }, opts: REQUEST_OPTS)
+        result = @client.deserialize(resp)
+        result.fetch_next_page
+
+        assert_kind_of V2::SearchResultObject, result
+        assert_equal "/v2/test/search?page=page_2", @requests.last.uri.request_uri
+        assert_equal({ "query" => "q" }, JSON.parse(@requests.last.body))
+        assert_request_scope @requests
+      end
+
       should "send the request's scope and query on the next search result page" do
         resp = @client.raw_request(:get, "/v1/customers/search", params: { query: "email:'a@b.c'" }, opts: REQUEST_OPTS)
         result = @client.deserialize(resp)
@@ -170,7 +195,7 @@ module Stripe
         refute_includes resp.inspect, REQUEST_OPTS[:api_key]
       end
 
-      should "not keep params for requests other than GET" do
+      should "not keep params when the response isn't a list or search result" do
         resp = @client.raw_request(:post, "/v1/invoices/in_123", params: { description: "post_only_value" })
 
         refute_includes Marshal.dump(resp), "post_only_value"

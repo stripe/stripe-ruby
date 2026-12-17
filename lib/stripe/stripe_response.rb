@@ -124,11 +124,22 @@ module Stripe
       (query ? URI.decode_www_form(query).to_h : {}).merge(params || {})
     end
 
+    # Copies its inputs, so that the caller changing them later can't change
+    # the scope of the objects deserialized from the response.
     def initialize(params, opts, authorization, api_mode)
-      @params = params
-      @opts = opts
-      @authorization = authorization
+      @params = copy_params(params)
+      @opts = RequestOptions.snapshot_authorization_selectors(opts)
+      @authorization = RequestOptions.snapshot_authorization_selectors(authorization)
       @api_mode = api_mode
+    end
+
+    private def copy_params(value)
+      case value
+      when Hash then value.transform_values { |v| copy_params(v) }
+      when Array then value.map { |v| copy_params(v) }
+      when String then value.dup
+      else value
+      end
     end
 
     # The default inspect would show the API key.

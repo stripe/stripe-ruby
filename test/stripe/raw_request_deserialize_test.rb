@@ -138,6 +138,19 @@ module Stripe
         assert_request_scope @requests, account: "acct_header", context: "ctx_header", key: "sk_test_client"
       end
 
+      should "not let the caller's later changes to its options or params change follow-ups" do
+        account = +"acct_request"
+        params = { email: +"a@b.c" }
+        resp = @client.raw_request(:get, "/v1/customers", params: params, opts: REQUEST_OPTS.merge(stripe_account: account))
+        account.replace("acct_changed")
+        params[:email].replace("changed")
+        params[:limit] = 5
+        @client.deserialize(resp).next_page
+
+        assert_equal({ "email" => "a@b.c", "starting_after" => "cus_1" }, @requests.last.uri.query_values)
+        assert_request_scope @requests
+      end
+
       should "use the client's defaults without per-request options" do
         client = StripeClient.new("sk_test_client", api_base: Stripe.api_base, stripe_account: "acct_client")
         client.deserialize(client.raw_request(:get, "/v1/invoices/in_123")).refresh

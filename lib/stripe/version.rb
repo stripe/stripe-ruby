@@ -1,5 +1,5 @@
 # frozen_string_literal: true
 
 module Stripe
-  VERSION = "21.2.0-alpha.3"
+  VERSION = "22.1.0-alpha.1"
 end

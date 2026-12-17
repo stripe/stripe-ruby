@@ -7,8 +7,75 @@ Instead, edit a corresponding `.change.md` file and run `hark build`.
 
 > This changelog only covers the **private preview** releases. Each release builds on the most recent GA release; see those notes in [the GA changelog](https://github.com/stripe/stripe-ruby/blob/master/CHANGELOG.md).
 
+## <a id="22-1-0-alpha-1"></a>22.1.0-alpha.1 - 2026-12-17
+This release changes the pinned API version to `2026-12-16.preview`.
+
+* ⚠️ [#2059](https://github.com/stripe/stripe-ruby/pull/2059) Update generated code <!-- .hark/changes/2026-12-17_stripe-openapi_53741ae0.change.md -->
+  * Add support for new resources `V2::Extend::ExtensionRun`, `V2::Extend::ExtensionVersion`, and `V2::Extend::Extension`
+  * Add support for `list` and `retrieve` methods on resource `V2::Extend::Extension`
+  * Add support for `invoke`, `list`, and `retrieve` methods on resource `V2::Extend::ExtensionVersion`
+  * Add support for `create_from_token` method on resource `V2::MoneyManagement::OutboundSetupIntent`
+  * ⚠️ Change `V2::Billing::ContractTerm::PricingOverride.priority` to be optional
+  * Add support for `collection_options` on `AccountLink`
+  * Add support for `mandate` on `Charge::PaymentMethodDetail::Swish`
+  * Add support for `payment_method` on `Checkout::Session::CollectedInformation`
+  * Add support for `line_items` on `InvoiceRenderingTemplate::RenderingSetting`, `InvoiceRenderingTemplateCreateParams::RenderingSetting`, and `InvoiceRenderingTemplateUpdateParams::RenderingSetting`
+  * Add support for `atm_data` on `Issuing::AuthorizationCaptureParams`, `Issuing::TransactionCreateForceCaptureParams`, `Issuing::TransactionCreateUnlinkedRefundParams`, and `Issuing::TransactionRefundParams`
+  * Add support for `address` and `chain` on `Issuing::CardUpdateParams::CryptoWallet`
+  * Change `Issuing::CardUpdateParams::CryptoWallet.currency` to be optional
+  * Add support for `tracking_events` on `Issuing::Card::Shipping`
+  * Add support for `swish` on `Mandate::PaymentMethodDetail` and `SetupAttempt::PaymentMethodDetail`
+  * Add support for `vipps` on `Mandate::PaymentMethodDetail`, `SetupAttempt::PaymentMethodDetail`, `SetupIntent::PaymentMethodOption`, `SetupIntentConfirmParams::PaymentMethodOption`, `SetupIntentCreateParams::PaymentMethodOption`, and `SetupIntentUpdateParams::PaymentMethodOption`
+  * Add support for `mcc` on `PaymentAttemptRecord::PaymentMethodDetail::Card`, `PaymentRecord::PaymentMethodDetail::Card`, `PaymentRecordReportPaymentAttemptParams::PaymentMethodDetail::Card`, and `PaymentRecordReportPaymentParams::PaymentMethodDetail::Card`
+  * Add support for `mandate_options` on `PaymentIntent::PaymentMethodOption::Vipp`, `PaymentIntentConfirmParams::PaymentMethodOption::Vipp`, `PaymentIntentCreateParams::PaymentMethodOption::Vipp`, and `PaymentIntentUpdateParams::PaymentMethodOption::Vipp`
+  * Change type of `PaymentIntentConfirmParams::PaymentMethodOption::Vipp.setup_future_usage`, `PaymentIntentCreateParams::PaymentMethodOption::Vipp.setup_future_usage`, and `PaymentIntentUpdateParams::PaymentMethodOption::Vipp.setup_future_usage` from `literal('none')` to `enum('none'|'off_session')`
+  * ⚠️ Remove support for `radar_options` on `PaymentIntent` and `SetupIntent`
+  * Add support for `swish_await_authorization` on `PaymentIntent::NextAction` and `SetupIntent::NextAction`
+  * ⚠️ Change type of `PaymentIntent::PaymentMethodOption::Vipp.setup_future_usage` from `literal('none')` to `enum('none'|'off_session')`
+  * Add support for `customer_presence` on `PaymentRecordReportPaymentAttemptParams`
+  * Add support for `network_advice_code`, `network_decline_code`, and `network` on `PaymentRecordReportPaymentAttemptParams::PaymentMethodDetail::Card` and `PaymentRecordReportPaymentParams::PaymentMethodDetail::Card`
+  * Add support for `cashapp`, `paypal`, and `type` on `Radar::PaymentEvaluation::PaymentDetail::PaymentMethodDetail` and `Radar::PaymentEvaluationCreateParams::PaymentDetail::PaymentMethodDetail`
+  * Add support for `dependencies`, `pending`, and `status` on `Radar::PaymentEvaluation::Rule`
+  * ⚠️ Change type of `Refund.payment_record` from `string` to `nullable(expandable($PaymentRecord))`
+  * Add support for `is_free_trial` on `SetupIntentConfirmParams::RadarOption` and `SetupIntentCreateParams::RadarOption`
+  * ⚠️ Remove support for `session` on `SetupIntentConfirmParams::RadarOption` and `SetupIntentCreateParams::RadarOption`
+  * Add support for `swish_handle_redirect_or_display_qr_code` on `SetupIntent::NextAction`
+  * Add support for `test_clock` on `V2::Billing::Contract`
+  * ⚠️ Remove support for `one_time_fees`, `pricing_lines`, and `pricing_overrides` on `V2::Billing::Contract`
+  * Add support for `collection_method`, `default_payment_method`, `invoice_time_until_due`, `payment_method_configuration`, and `tax` on `V2::Billing::Contract::BillingSetting`, `V2::Billing::ContractCreateParams::BillingSetting`, and `V2::Billing::ContractUpdateParams::BillingSetting`
+  * ⚠️ Remove support for `bill_settings_details`, `billing_profile_details`, and `collection_settings_details` on `V2::Billing::Contract::BillingSetting`, `V2::Billing::ContractCreateParams::BillingSetting`, and `V2::Billing::ContractUpdateParams::BillingSetting`
+  * Add support for `has_more` on `V2::Billing::Contract::Term`
+  * ⚠️ Change `V2::Billing::Group.next_billing_date` to be optional
+  * Add support for `subscription_details` on `V2::Billing::IntentAction::Subscribe` and `V2::Billing::IntentCreateParams::Action::Subscribe`
+  * ⚠️ Remove support for `v1_subscription_details` on `V2::Billing::IntentAction::Subscribe` and `V2::Billing::IntentCreateParams::Action::Subscribe`
+  * Add support for `momo_payments` on `V2::Core::Account::Configuration::Merchant::Capability`, `V2::Core::AccountCreateParams::Configuration::Merchant::Capability`, and `V2::Core::AccountUpdateParams::Configuration::Merchant::Capability`
+  * Add support for `event_filters_api_version` and `event_filters` on `V2::Core::EventDestinationCreateParams`, `V2::Core::EventDestinationUpdateParams`, and `V2::Core::EventDestination`
+  * Add support for `underlying_card` on `V2::Core::Vault::NetworkToken`
+  * Add support for `balance_type` on `V2::MoneyManagement::CurrencyConversionCreateParams` and `V2::MoneyManagement::CurrencyConversion`
+  * Add support for `base_rate` on `V2::MoneyManagement::CurrencyConversion`
+  * ⚠️ Remove support for `exchange_rate` on `V2::MoneyManagement::CurrencyConversion`
+  * Add support for `return_code` on `V2::MoneyManagement::InboundTransfer::TransferHistory::BankDebitFailed`, `V2::MoneyManagement::InboundTransfer::TransferHistory::BankDebitReturned`, and `V2::MoneyManagement::InboundTransferFailParams`
+  * Add support for `amount_total`, `presentment_details`, `retries`, and `total_details` on `V2::Payments::OffSessionPayment`
+  * Add support for `automatic_tax`, `currency`, `customer_account`, `future_payment_context`, and `items` on `V2::Payments::OffSessionPaymentCreateParams` and `V2::Payments::OffSessionPayment`
+  * ⚠️ Remove support for `amount_requested` and `last_authorization_attempt_error` on `V2::Payments::OffSessionPayment`
+  * ⚠️ Remove support for `cadence` and `retry_details` on `V2::Payments::OffSessionPaymentCreateParams` and `V2::Payments::OffSessionPayment`
+  * ⚠️ Change `V2::Payments::OffSessionPayment.customer` to be optional
+  * Add support for `raw_amount` on `V2::Payments::OffSessionPaymentCreateParams`
+  * ⚠️ Add support for `retries` on `V2::Payments::OffSessionPaymentCreateParams`
+  * ⚠️ Remove support for `amount` on `V2::Payments::OffSessionPaymentCreateParams`
+  * Add support for `last4` and `network_token` on `V2::Payments::OffSessionPaymentCreateParams::PaymentMethodDatum::Card`
+  * ⚠️ Add support for `stored_credential_usage` on `V2::Payments::OffSessionPaymentCreateParams::PaymentMethodOption::Card`
+  * Change `V2::Payments::OffSessionPaymentCreateParams.customer` to be optional
+  * ⚠️ Add support for `customer` on `V2::Billing::ContractCreateParams`
+  * ⚠️ Remove support for `last_attempt_error` on `EventsV2PaymentsOffSessionPaymentAttemptFailedEvent` and `EventsV2PaymentsOffSessionPaymentFailedEvent`
+  * Add support for event notifications `V2CoreHealthPaymentMethodMaintenanceWindowRescheduledEvent` and `V2CoreHealthPaymentMethodMaintenanceWindowScheduledEvent`
+  * Add support for event notification `V2CoreVaultNetworkTokenUnderlyingCardUpdatedEvent` with related object `V2::Core::Vault::NetworkToken`
+  * ⚠️ Remove error type `FeatureNotEnabledError` on `V2::MoneyManagement::CurrencyConversion#create`
+  * ⚠️ Add error type `ServiceUnavailableError` on `V2::Core::Vault::NetworkToken#create_from_credential`, `V2::Core::Vault::NetworkToken#create`, and `V2::Core::Vault::NetworkToken#generate_cryptogram`
+  * ⚠️ Add error type `CannotProceedError` on `V2::Billing::Contract#activate`, `V2::Billing::Contract#cancel`, and `V2::Billing::Contract#delete`
+
 ## <a id="21-2-0-alpha-3"></a>21.2.0-alpha.3 - 2026-12-09
-* [#2057](https://github.com/stripe/stripe-ruby/pull/2057) Update generated code
+* [#2057](https://github.com/stripe/stripe-ruby/pull/2057) Update generated code <!-- .hark/changes/2026-12-08_stripe-openapi_71bc9e1a.change.md -->
   * Add support for new resources `PricingExperimentAssignment`, `PricingExperiment`, `V2::Core::AccountMerge`, `V2::Core::AccountTaxInformationRequirementsUpdateResult`, and `V2::Core::Vault::OutboundRoute`
   * Add support for `resolve` and `retrieve` methods on resource `PricingExperiment`
   * Add support for `create`, `delete`, `list`, `retrieve`, and `update` methods on resource `V2::Core::Vault::OutboundRoute`
@@ -45,7 +112,7 @@ Instead, edit a corresponding `.change.md` file and run `hark build`.
 ## <a id="21-2-0-alpha-2"></a>21.2.0-alpha.2 - 2026-12-02
 This release changes the pinned API version to `2026-12-02.preview`.
 
-* ⚠️ [#2044](https://github.com/stripe/stripe-ruby/pull/2044) Update generated code
+* ⚠️ [#2044](https://github.com/stripe/stripe-ruby/pull/2044) Update generated code <!-- .hark/changes/2026-12-02_stripe-openapi_f063c066.change.md -->
   * Add support for new resources `V2::MoneyManagement::DisputeAdjustment`, `V2::MoneyManagement::Dispute`, and `V2::Risk::EvaluationOutcome`
   * ⚠️ Remove support for `update_crypto_refund_address` method on resource `PaymentIntent`
   * ⚠️ Remove support for `attach_cadence` method on resource `Subscription`
@@ -113,7 +180,7 @@ This release changes the pinned API version to `2026-12-02.preview`.
 ## <a id="21-2-0-alpha-1"></a>21.2.0-alpha.1 - 2026-11-18
 This release changes the pinned API version to `2026-11-18.preview`.
 
-* ⚠️ [#2041](https://github.com/stripe/stripe-ruby/pull/2041) Update generated code
+* ⚠️ [#2041](https://github.com/stripe/stripe-ruby/pull/2041) Update generated code <!-- .hark/changes/2026-11-19_stripe-openapi_0034547e.change.md -->
   * Add support for new resources `V2::Billing::GroupInvoice`, `V2::Billing::GroupSpendModifier`, and `V2::Billing::Group`
   * ⚠️ Remove support for resources `V2::Billing::CadenceSpendModifier` and `V2::Billing::ContractPricingLineQuantityChange`
   * Add support for `create` and `update` methods on resource `InvoiceRenderingTemplate`
@@ -187,7 +254,7 @@ This release changes the pinned API version to `2026-11-18.preview`.
   * ⚠️ Add error type `RateLimitError` on `V2::Core::ClaimableSandbox#create`
 
 ## <a id="20-2-0-alpha-3"></a>20.2.0-alpha.3 - 2026-11-11
-* ⚠️ [#2025](https://github.com/stripe/stripe-ruby/pull/2025) Update generated code
+* ⚠️ [#2025](https://github.com/stripe/stripe-ruby/pull/2025) Update generated code <!-- .hark/changes/2026-11-09_stripe-openapi_6228a474.change.md -->
   * Add support for new resource `V2::MoneyManagement::SpendingMandate`
   * Add support for `cancel`, `list`, and `retrieve` methods on resource `V2::MoneyManagement::SpendingMandate`
   * Add support for `cardholder_message` on `Charge::PaymentMethodDetail::CardPresent::Receipt`, `ConfirmationToken::PaymentMethodPreview::Card::GeneratedFrom::PaymentMethodDetail::CardPresent::Receipt`, `PaymentAttemptRecord::PaymentMethodDetail::CardPresent::Receipt`, `PaymentMethod::Card::GeneratedFrom::PaymentMethodDetail::CardPresent::Receipt`, and `PaymentRecord::PaymentMethodDetail::CardPresent::Receipt`
@@ -208,10 +275,10 @@ This release changes the pinned API version to `2026-11-18.preview`.
   * ⚠️ Add error type `MerchantNotGatedError` on `V2::Core::Vault::NetworkToken#create_from_credential`
 
 ## <a id="20-2-0-alpha-2"></a>20.2.0-alpha.2 - 2026-11-05
-* Add AWS as workload identity federation provider
+* Add AWS as workload identity federation provider <!-- .hark/changes/2026-10-27_markisaackogan_AWS-WIF-Support-Added.change.md -->
 
   Add AWS support to the `stripe-workload-identity` gem
-* [#2016](https://github.com/stripe/stripe-ruby/pull/2016) Update generated code
+* [#2016](https://github.com/stripe/stripe-ruby/pull/2016) Update generated code <!-- .hark/changes/2026-11-06_stripe-openapi_9866ef64.change.md -->
   * Add support for new resources `Tax::Certificate`, `Tax::FormCorrection`, `V2::Extend::ObjectDefinitionVersion`, and `V2::Extend::ObjectDefinition`
   * Add support for `create`, `delete`, `list`, and `retrieve` methods on resource `Tax::Certificate`
   * Add support for `create` method on resource `Tax::Form`
@@ -254,7 +321,7 @@ This release changes the pinned API version to `2026-11-18.preview`.
 ## <a id="20-2-0-alpha-1"></a>20.2.0-alpha.1 - 2026-10-30
 This release changes the pinned API version to `2026-10-28.preview`.
 
-* ⚠️ [#2004](https://github.com/stripe/stripe-ruby/pull/2004) Update generated code
+* ⚠️ [#2004](https://github.com/stripe/stripe-ruby/pull/2004) Update generated code <!-- .hark/changes/2026-10-30_stripe-openapi_d1ad9f20.change.md -->
   * Add support for new resources `V2::Billing::ContractTermQuantityChange`, `V2::Billing::ContractTerm`, `V2::Core::AccountSession`, `V2::MoneyManagement::FundingIntent`, `V2::MoneyManagement::InboundFunding`, `V2::MoneyManagement::RewardProgramEnrollment`, `V2::MoneyManagement::RewardProgramRule`, `V2::MoneyManagement::RewardProgram`, and `V2::Risk::Form`
   * ⚠️ Remove support for resource `V2::Risk::Inquiry`
   * Add support for `retrieve` and `update` methods on resource `V2::Risk::Form`
@@ -328,10 +395,10 @@ This release changes the pinned API version to `2026-10-28.preview`.
   * ⚠️ Remove support for event notifications `V2PaymentsOffSessionPaymentAuthorizationAttemptFailedEvent` and `V2PaymentsOffSessionPaymentAuthorizationAttemptStartedEvent` with related object `V2::Payments::OffSessionPayment`
 
 ## <a id="20-1-0-alpha-4"></a>20.1.0-alpha.4 - 2026-10-21
-* Add workload identity authentication, with GCP as the first provider
+* Add workload identity authentication, with GCP as the first provider <!-- .hark/changes/2026-10-03_markkogan_workload-identity-gcp.change.md -->
 
   Add `Stripe::StripeClient.for_workload_identity`, with the `stripe-workload-identity` gem to authenticate using GCP
-* ⚠️ [#1996](https://github.com/stripe/stripe-ruby/pull/1996) Update generated code
+* ⚠️ [#1996](https://github.com/stripe/stripe-ruby/pull/1996) Update generated code <!-- .hark/changes/2026-10-21_stripe-openapi_b5209bc6.change.md -->
   * Add support for new resources `Risk::Form` and `V2::Data::SearchResultList`
   * Add support for `retrieve` and `update` methods on resource `Risk::Form`
   * Add support for `search` method on resource `V2::Data::SearchResultList`
@@ -369,7 +436,7 @@ This release changes the pinned API version to `2026-10-28.preview`.
 ## <a id="20-1-0-alpha-3"></a>20.1.0-alpha.3 - 2026-10-14
 This release changes the pinned API version to `2026-10-14.preview`.
 
-* ⚠️ [#1993](https://github.com/stripe/stripe-ruby/pull/1993) Update generated code
+* ⚠️ [#1993](https://github.com/stripe/stripe-ruby/pull/1993) Update generated code <!-- .hark/changes/2026-10-14_stripe-openapi_40196cab.change.md -->
   * ⚠️ Remove support for `capture` method on resource `V2::Payments::OffSessionPayment`
   * ⚠️ Remove support for `acknowledge_confirmation_of_payee` and `initiate_confirmation_of_payee` methods on resource `V2::Core::Vault::GbBankAccount`
   * Add support for `wechat_pay_mobile_web_payments` on `Account::Setting`, `AccountCreateParams::Setting`, and `AccountUpdateParams::Setting`
@@ -393,7 +460,7 @@ This release changes the pinned API version to `2026-10-14.preview`.
 ## <a id="20-1-0-alpha-2"></a>20.1.0-alpha.2 - 2026-10-07
 This release changes the pinned API version to `2026-10-07.preview`.
 
-* ⚠️ [#1988](https://github.com/stripe/stripe-ruby/pull/1988) Update generated code
+* ⚠️ [#1988](https://github.com/stripe/stripe-ruby/pull/1988) Update generated code <!-- .hark/changes/2026-10-08_stripe-openapi_7eea5862.change.md -->
   * Add support for new resources `Radar::Rule`, `V2::MoneyManagement::FundingSession`, and `V2::MoneyManagement::InboundTransferMandate`
   * Add support for `cancel`, `create`, `list`, and `retrieve` methods on resource `V2::MoneyManagement::InboundTransferMandate`
   * Add support for `create` method on resource `V2::MoneyManagement::FundingSession`
@@ -434,9 +501,9 @@ This release changes the pinned API version to `2026-10-07.preview`.
 ## <a id="20-1-0-alpha-1"></a>20.1.0-alpha.1 - 2026-09-30
 This release changes the pinned API version to `2026-09-30.preview`.
 
-* [#1983](https://github.com/stripe/stripe-ruby/pull/1983) Update generated code
+* [#1983](https://github.com/stripe/stripe-ruby/pull/1983) Update generated code <!-- .hark/changes/2026-09-30_stripe-openapi_64f0d706.change.md -->
   * Release specs are identical.
-* ⚠️ [#1975](https://github.com/stripe/stripe-ruby/pull/1975) Update generated code
+* ⚠️ [#1975](https://github.com/stripe/stripe-ruby/pull/1975) Update generated code <!-- .hark/changes/2026-09-30_stripe-openapi_f7d18fb1.change.md -->
   * Add support for new resources `V2::Data::QueryRun`, `V2::Data::ReportRun`, `V2::Data::Report`, `V2::Data::Schema`, `V2::MoneyManagement::EarnedCreditSimulation`, `V2::MoneyManagement::EarnedCredit`, and `V2::Provisioning::ResourceAccessConfiguration`
   * Add support for `earned_credits` method on resource `V2::MoneyManagement::EarnedCreditSimulation`
   * Add support for `list` and `retrieve` methods on resources `V2::Data::Report`, `V2::Data::Schema`, and `V2::MoneyManagement::EarnedCredit`
@@ -497,7 +564,7 @@ This release changes the pinned API version to `2026-09-30.preview`.
 ## <a id="19-7-0-alpha-5"></a>19.7.0-alpha.5 - 2026-09-23
 This release changes the pinned API version to `2026-09-23.preview`.
 
-* ⚠️ [#1970](https://github.com/stripe/stripe-ruby/pull/1970) Update generated code
+* ⚠️ [#1970](https://github.com/stripe/stripe-ruby/pull/1970) Update generated code <!-- .hark/changes/2026-09-23_stripe-openapi_387b618d.change.md -->
   * Add support for new resources `FinancialConnections::Consent`, `V2::MoneyManagement::FinancialAccountWalletExportCredentials`, `V2::MoneyManagement::FinancialAccountWalletExport`, `V2::Provisioning::Eligibility`, `V2::Provisioning::PaymentMethodRequest`, `V2::Provisioning::PaymentProfile`, `V2::Provisioning::Project`, `V2::Provisioning::ProviderConnectionRequest`, `V2::Provisioning::ProviderConnection`, `V2::Provisioning::ProviderServiceDetail`, `V2::Provisioning::Provider`, and `V2::Provisioning::Resource`
   * ⚠️ Remove support for resource `Radar::BillingEvaluation`
   * Add support for `create` and `retrieve` methods on resource `FinancialConnections::Consent`
@@ -561,7 +628,7 @@ This release changes the pinned API version to `2026-09-23.preview`.
 ## <a id="19-7-0-alpha-4"></a>19.7.0-alpha.4 - 2026-09-16
 This release changes the pinned API version to `2026-09-16.preview`.
 
-* ⚠️ [#1963](https://github.com/stripe/stripe-ruby/pull/1963) Update generated code
+* ⚠️ [#1963](https://github.com/stripe/stripe-ruby/pull/1963) Update generated code <!-- .hark/changes/2026-09-16_stripe-openapi_b6003fad.change.md -->
   * Add support for new resources `Apps::Install` and `V2::Core::Vault::NetworkToken`
   * Add support for `create_from_credential`, `create`, `generate_cryptogram`, and `retrieve` methods on resource `V2::Core::Vault::NetworkToken`
   * ⚠️ Remove support for `nesting_demo` on `AccountSession::Component`
@@ -597,7 +664,7 @@ This release changes the pinned API version to `2026-09-16.preview`.
   * Add support for error type `MerchantNotGatedError`
 
 ## <a id="19-7-0-alpha-3"></a>19.7.0-alpha.3 - 2026-09-09
-* [#1957](https://github.com/stripe/stripe-ruby/pull/1957) Update generated code for private-preview
+* [#1957](https://github.com/stripe/stripe-ruby/pull/1957) Update generated code for private-preview <!-- .hark/changes/2026-09-09_stripe-openapi_update-generated-code.change.md -->
   * Add support for `customer_tax_exemption` on `Tax::Calculation::ShippingCost::TaxBreakdown`, `Tax::CalculationLineItem::TaxBreakdown`, and `Tax::Transaction::ShippingCost::TaxBreakdown`
   * Add support for `backdate_start_date` on `Checkout::Session::Item::Subscription` and `Checkout::SessionCreateParams::Item::Subscription`
   * Add support for `signals` on `Identity::VerificationReport`
@@ -608,7 +675,7 @@ This release changes the pinned API version to `2026-09-16.preview`.
   * Change `Subscription::TrialSetting::EndBehavior.billing_cycle_anchor` to be required
 
 ## <a id="19-7-0-alpha-2"></a>19.7.0-alpha.2 - 2026-09-02
-* ⚠️ [#1946](https://github.com/stripe/stripe-ruby/pull/1946) Update generated code for private-preview
+* ⚠️ [#1946](https://github.com/stripe/stripe-ruby/pull/1946) Update generated code for private-preview <!-- .hark/changes/2026-09-02_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Radar::BillingEvaluation`, `V2::Signals::PaymentRetryEvaluation`, `V2::Signals::PaymentRetrySignal`, and `V2::Tax::IntegrationConfiguration`
   * Add support for `create` method on resource `Radar::BillingEvaluation`
   * Add support for `create`, `deactivate`, `list`, `retrieve`, and `update` methods on resource `Billing::FeedbackOption`
@@ -668,8 +735,8 @@ This release changes the pinned API version to `2026-09-16.preview`.
 ## <a id="19-7-0-alpha-1"></a>19.7.0-alpha.1 - 2026-08-26
 This release changes the pinned API version to `2026-08-26.preview`.
 
-* [#1936](https://github.com/stripe/stripe-ruby/pull/1936) Add non-verified manged handlers
-* ⚠️ [#1941](https://github.com/stripe/stripe-ruby/pull/1941) Update generated code for private-preview
+* [#1936](https://github.com/stripe/stripe-ruby/pull/1936) Add non-verified manged handlers <!-- .hark/changes/2026-08-19_xavdid_add-non-verified.change.md -->
+* ⚠️ [#1941](https://github.com/stripe/stripe-ruby/pull/1941) Update generated code for private-preview <!-- .hark/changes/2026-08-26_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `CustomerTaxExemption`
   * Add support for `create`, `delete`, `list`, and `retrieve` methods on resource `CustomerTaxExemption`
   * Add support for `details` on `Account::FutureRequirement::Error`, `Account::Requirement::Error`, `BankAccount::FutureRequirement::Error`, `BankAccount::Requirement::Error`, `Capability::FutureRequirement::Error`, `Capability::Requirement::Error`, `Person::FutureRequirement::Error`, and `Person::Requirement::Error`
@@ -694,7 +761,7 @@ This release changes the pinned API version to `2026-08-26.preview`.
   * Add support for `user_access` on `V2::Iam::ActivityLog::Detail`
 
 ## <a id="19-6-0-alpha-2"></a>19.6.0-alpha.2 - 2026-08-19
-* ⚠️ [#1933](https://github.com/stripe/stripe-ruby/pull/1933) Update generated code for private-preview
+* ⚠️ [#1933](https://github.com/stripe/stripe-ruby/pull/1933) Update generated code for private-preview <!-- .hark/changes/2026-08-19_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Billing::FeedbackOption` and `PaymentPlan`
   * ⚠️ Remove support for resource `Billing::FeedbackOptions`
   * Add support for `create`, `list`, `retrieve`, and `update` methods on resource `PaymentPlan`
@@ -722,7 +789,7 @@ This release changes the pinned API version to `2026-08-26.preview`.
 ## <a id="19-6-0-alpha-1"></a>19.6.0-alpha.1 - 2026-08-12
 This release changes the pinned API version to `2026-08-12.preview`.
 
-* ⚠️ [#1925](https://github.com/stripe/stripe-ruby/pull/1925) Update generated code for private-preview
+* ⚠️ [#1925](https://github.com/stripe/stripe-ruby/pull/1925) Update generated code for private-preview <!-- .hark/changes/2026-08-13_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `V2::Tax::OperationsResolveAddressResult`
   * Add support for `resolve_address` method on resource `V2::Tax::OperationsResolveAddressResult`
   * Add support for `confirm` and `fx_quote` methods on resource `V2::MoneyManagement::PayoutIntent`
@@ -760,7 +827,7 @@ This release changes the pinned API version to `2026-08-12.preview`.
   * Add support for error type `FxQuoteNeedsRefreshError`
 
 ## <a id="19-5-0-alpha-2"></a>19.5.0-alpha.2 - 2026-08-05
-* [#1920](https://github.com/stripe/stripe-ruby/pull/1920) Update generated code for private-preview
+* [#1920](https://github.com/stripe/stripe-ruby/pull/1920) Update generated code for private-preview <!-- .hark/changes/2026-08-05_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `Billing::FeedbackOptions`
   * Add support for `sequra_payments` on `Account::Capability`
   * Add support for `feedback_options` on `BillingPortal::Configuration::Feature::SubscriptionCancel::CancellationReason`
@@ -783,7 +850,7 @@ This release changes the pinned API version to `2026-08-12.preview`.
 ## <a id="19-5-0-alpha-1"></a>19.5.0-alpha.1 - 2026-07-29
 This release changes the pinned API version to `2026-07-29.preview`.
 
-* ⚠️ [#1916](https://github.com/stripe/stripe-ruby/pull/1916) Update generated code for private-preview
+* ⚠️ [#1916](https://github.com/stripe/stripe-ruby/pull/1916) Update generated code for private-preview <!-- .hark/changes/2026-07-30_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `V2::MoneyManagement::ReceivedDebitMandate`, `V2::Risk::Inquiry`, `V2::Signals::AccountActivity`, and `V2::Signals::AccountEvaluation`
   * Add support for `create` and `retrieve` methods on resource `V2::Signals::AccountEvaluation`
   * Add support for `create`, `delete`, and `retrieve` methods on resource `V2::Signals::AccountActivity`
@@ -824,7 +891,7 @@ This release changes the pinned API version to `2026-07-29.preview`.
   * Add support for event notifications `V2SignalsAccountSignalFraudulentWebsiteReadyEvent` and `V2SignalsAccountSignalPaymentDelinquencyExposureReadyEvent` with related object `V2::Signals::AccountSignal`
 
 ## <a id="19-4-0-alpha-5"></a>19.4.0-alpha.5 - 2026-07-22
-* ⚠️ [#1910](https://github.com/stripe/stripe-ruby/pull/1910) Update generated code for private-preview
+* ⚠️ [#1910](https://github.com/stripe/stripe-ruby/pull/1910) Update generated code for private-preview <!-- .hark/changes/2026-07-23_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Billing::AlertNotification` and `Crypto::DepositAddress`
   * Add support for `create`, `list`, and `retrieve` methods on resource `Crypto::DepositAddress`
   * Add support for `list` method on resource `Billing::AlertNotification`
@@ -841,7 +908,7 @@ This release changes the pinned API version to `2026-07-29.preview`.
   * Add support for `spend_card` on `V2::Core::Account::Configuration::CardCreator::Capability::Commercial::Stripe`, `V2::Core::AccountCreateParams::Configuration::CardCreator::Capability::Commercial::Stripe`, and `V2::Core::AccountUpdateParams::Configuration::CardCreator::Capability::Commercial::Stripe`
 
 ## <a id="19-4-0-alpha-4"></a>19.4.0-alpha.4 - 2026-07-16
-* ⚠️ [#1905](https://github.com/stripe/stripe-ruby/pull/1905) Update generated code for private-preview
+* ⚠️ [#1905](https://github.com/stripe/stripe-ruby/pull/1905) Update generated code for private-preview <!-- .hark/changes/2026-07-16_stripe-openapi_update-generated-code.change.md -->
   * ⚠️ Remove support for resource `FrMealVouchersOnboarding`
   * ⚠️ Remove support for `create`, `list`, `retrieve`, and `update` methods on resource `FrMealVouchersOnboarding`
   * Add support for `create` method on resource `PaymentRecord`
@@ -859,7 +926,7 @@ This release changes the pinned API version to `2026-07-29.preview`.
 ## <a id="19-4-0-alpha-3"></a>19.4.0-alpha.3 - 2026-07-08
 This release changes the pinned API version to `2026-07-08.preview`.
 
-* ⚠️ [#1900](https://github.com/stripe/stripe-ruby/pull/1900) Update generated code for private-preview
+* ⚠️ [#1900](https://github.com/stripe/stripe-ruby/pull/1900) Update generated code for private-preview <!-- .hark/changes/2026-07-08_stripe-openapi_update-generated-code.change.md -->
   * Add support for `activate_gift_card`, `cashout_gift_card`, `check_gift_card_balance`, and `reload_gift_card` methods on resource `Terminal::Reader`
   * Add support for `aggregation_period` on `Billing::AlertRecovered`
   * Add support for `administrative_address` and `principal_place_of_business` on `Account::Company`
@@ -898,7 +965,7 @@ This release changes the pinned API version to `2026-07-08.preview`.
 ## <a id="19-4-0-alpha-2"></a>19.4.0-alpha.2 - 2026-07-01
 This release changes the pinned API version to `2026-07-01.preview`.
 
-* ⚠️ [#1898](https://github.com/stripe/stripe-ruby/pull/1898) Update generated code for private-preview
+* ⚠️ [#1898](https://github.com/stripe/stripe-ruby/pull/1898) Update generated code for private-preview <!-- .hark/changes/2026-07-02_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Crypto::CustomerConsumerWallet`, `Crypto::CustomerPaymentToken`, `Crypto::Customer`, `Crypto::OnrampSession`, and `Crypto::OnrampTransactionLimits`
   * Add support for `list` and `retrieve` methods on resource `Crypto::Customer`
   * Add support for `checkout`, `create`, `list`, `quote`, and `retrieve` methods on resource `Crypto::OnrampSession`
@@ -944,7 +1011,7 @@ This release changes the pinned API version to `2026-07-01.preview`.
 ## <a id="19-4-0-alpha-1"></a>19.4.0-alpha.1 - 2026-06-24
 This release changes the pinned API version to `2026-06-24.preview`.
 
-* ⚠️ [#1894](https://github.com/stripe/stripe-ruby/pull/1894) Update generated code for private-preview
+* ⚠️ [#1894](https://github.com/stripe/stripe-ruby/pull/1894) Update generated code for private-preview <!-- .hark/changes/2026-06-24_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `V2::Billing::ContractPricingLineQuantityChange`, `V2::Core::Health::AlertHistoryEntry`, `V2::Core::Health::Alert`, `V2::MoneyManagement::FinancialAddressDebitSimulation`, and `V2::MoneyManagement::PayoutIntent`
   * ⚠️ Remove support for resource `V2::Billing::ContractLicensePricingQuantityChange`
   * Add support for `report_offer_acceptance` method on resource `Issuing::CreditUnderwritingRecord`
@@ -1010,7 +1077,7 @@ This release changes the pinned API version to `2026-06-24.preview`.
   * Add support for event notifications `V2MoneyManagementDebitDisputeFailedEvent`, `V2MoneyManagementDebitDisputeSubmittedEvent`, and `V2MoneyManagementDebitDisputeSucceededEvent` with related object `V2::MoneyManagement::DebitDispute`
 
 ## <a id="19-3-0-alpha-4"></a>19.3.0-alpha.4 - 2026-06-17
-* ⚠️ [#1878](https://github.com/stripe/stripe-ruby/pull/1878) Update generated code for private-preview
+* ⚠️ [#1878](https://github.com/stripe/stripe-ruby/pull/1878) Update generated code for private-preview <!-- .hark/changes/2026-06-17_stripe-openapi_update-generated-code.change.md -->
   * Add support for `retrieve` method on resource `Radar::CustomerEvaluation`
   * Add support for `disable_stripe_user_authentication` on `AccountSession::Component::Bill::Feature`
   * Add support for `tamara` on `Charge::PaymentMethodDetail`, `ConfirmationToken::PaymentMethodPreview`, `ConfirmationTokenCreateParams::PaymentMethodDatum`, `PaymentAttemptRecord::PaymentMethodDetail`, `PaymentIntentConfirmParams::PaymentMethodDatum`, `PaymentIntentCreateParams::PaymentMethodDatum`, `PaymentIntentUpdateParams::PaymentMethodDatum`, `PaymentMethodCreateParams`, `PaymentMethod`, `PaymentRecord::PaymentMethodDetail`, `SetupIntentConfirmParams::PaymentMethodDatum`, `SetupIntentCreateParams::PaymentMethodDatum`, `SetupIntentUpdateParams::PaymentMethodDatum`, and `SharedPayment::GrantedToken::PaymentMethodDetail`
@@ -1051,7 +1118,7 @@ This release changes the pinned API version to `2026-06-24.preview`.
 ## <a id="19-3-0-alpha-3"></a>19.3.0-alpha.3 - 2026-06-10
 This release changes the pinned API version to `2026-06-10.preview`.
 
-* ⚠️ [#1876](https://github.com/stripe/stripe-ruby/pull/1876) Update generated code for private-preview
+* ⚠️ [#1876](https://github.com/stripe/stripe-ruby/pull/1876) Update generated code for private-preview <!-- .hark/changes/2026-06-10_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `GiftCardOperation`, `GiftCard`, and `TaxFund`
   * Add support for `retrieve` method on resource `GiftCardOperation`
   * Add support for `activate`, `cashout`, `check_balance`, `create`, `reload`, `retrieve`, and `void_operation` methods on resource `GiftCard`
@@ -1084,7 +1151,7 @@ This release changes the pinned API version to `2026-06-10.preview`.
 ## <a id="19-3-0-alpha-2"></a>19.3.0-alpha.2 - 2026-06-03
 This release changes the pinned API version to `2026-06-03.preview`.
 
-* ⚠️ [#1870](https://github.com/stripe/stripe-ruby/pull/1870) Update generated code for private-preview
+* ⚠️ [#1870](https://github.com/stripe/stripe-ruby/pull/1870) Update generated code for private-preview <!-- .hark/changes/2026-06-03_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `DelegatedCheckout::OrderEvent`, `DelegatedCheckout::Order`, `V2::Billing::ContractLicensePricingQuantityChange`, `V2::Billing::Contract`, and `V2::Signals::AccountSignal`
   * Add support for `retrieve` method on resource `DelegatedCheckout::Order`
   * Add support for `list_orders` method on resource `DelegatedCheckout::RequestedSession`
@@ -1110,7 +1177,7 @@ This release changes the pinned API version to `2026-06-03.preview`.
 ## <a id="19-3-0-alpha-1"></a>19.3.0-alpha.1 - 2026-05-27
 This release changes the pinned API version to `2026-05-27.preview`.
 
-* ⚠️ [#1868](https://github.com/stripe/stripe-ruby/pull/1868) Update generated code for private-preview
+* ⚠️ [#1868](https://github.com/stripe/stripe-ruby/pull/1868) Update generated code for private-preview <!-- .hark/changes/2026-05-27_mbroshi_update-generated-code.change.md -->
   * Change type of `Billing::AlertCreateParams::SpendThreshold.group_by` from `literal('pricing_plan_subscription')` to `enum('billing_cadence'|'pricing_plan_subscription')`
   * ⚠️ Change type of `Billing::Alert::SpendThreshold.group_by` from `literal('pricing_plan_subscription')` to `enum('billing_cadence'|'pricing_plan_subscription')`
   * Change `DelegatedCheckout::RequestedSession.affiliate_attributions` to be required
@@ -1126,7 +1193,7 @@ This release changes the pinned API version to `2026-05-27.preview`.
   * Add support for event notifications `V2CoreHealthElementsErrorFiringEvent`, `V2CoreHealthElementsErrorResolvedEvent`, `V2CoreHealthInvoiceCountDroppedFiringEvent`, and `V2CoreHealthInvoiceCountDroppedResolvedEvent`
 
 ## <a id="19-2-0-alpha-6"></a>19.2.0-alpha.6 - 2026-05-20
-* ⚠️ [#1865](https://github.com/stripe/stripe-ruby/pull/1865) Update generated code for private-preview
+* ⚠️ [#1865](https://github.com/stripe/stripe-ruby/pull/1865) Update generated code for private-preview <!-- .hark/changes/2026-05-21_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `PaymentLocationCapability`
   * Add support for `list`, `retrieve`, and `update` methods on resource `PaymentLocationCapability`
   * Add support for `close` and `simulate_network_lifecycle_dispute_response` test helper methods on resource `Issuing::Dispute`
@@ -1146,7 +1213,7 @@ This release changes the pinned API version to `2026-05-27.preview`.
   * ⚠️ Remove support for `status_details` on `Subscription`
 
 ## <a id="19-2-0-alpha-5"></a>19.2.0-alpha.5 - 2026-05-13
-* ⚠️ [#1863](https://github.com/stripe/stripe-ruby/pull/1863) Update generated code for private-preview
+* ⚠️ [#1863](https://github.com/stripe/stripe-ruby/pull/1863) Update generated code for private-preview <!-- .hark/changes/2026-05-13_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `V2::Core::FeeBatch`, `V2::Core::FeeEntry`, `V2::MoneyManagement::DebitDispute`, and `V2::MoneyManagement::FinancialAccountStatement`
   * Add support for `simulate_network_lifecycle_pre_arbitration_response` and `simulate_network_lifecycle_pre_arbitration_submission` test helper methods on resource `Issuing::Dispute`
   * Add support for `list` method on resource `PaymentLocation`
@@ -1170,8 +1237,8 @@ This release changes the pinned API version to `2026-05-27.preview`.
   * Add support for event notifications `V2MoneyManagementFinancialAccountStatementCreatedEvent` and `V2MoneyManagementFinancialAccountStatementRestatedEvent` with related object `V2::MoneyManagement::FinancialAccountStatement`
 
 ## <a id="19-2-0-alpha-4"></a>19.2.0-alpha.4 - 2026-05-06
-* [#1862](https://github.com/stripe/stripe-ruby/pull/1862) Add EventNotificationHandler (private preview)
-* [#1861](https://github.com/stripe/stripe-ruby/pull/1861) Update generated code for private-preview
+* [#1862](https://github.com/stripe/stripe-ruby/pull/1862) Add EventNotificationHandler (private preview) <!-- .hark/changes/2026-05-05_xavdid_add-eventnotific-private.change.md -->
+* [#1861](https://github.com/stripe/stripe-ruby/pull/1861) Update generated code for private-preview <!-- .hark/changes/2026-05-06_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `PaymentLocation`
   * Add support for `create`, `delete`, `retrieve`, and `update` methods on resource `PaymentLocation`
   * Add support for `protections` on `AccountCreateParams::Capability::CardPayment`, `AccountUpdateParams::Capability::CardPayment`, and `Capability`
@@ -1182,11 +1249,11 @@ This release changes the pinned API version to `2026-05-27.preview`.
   * Add support for `status_details` on `Subscription`
 
 ## <a id="19-2-0-alpha-3"></a>19.2.0-alpha.3 - 2026-04-28
-* [#1858](https://github.com/stripe/stripe-ruby/pull/1858) Update generated code for private-preview
+* [#1858](https://github.com/stripe/stripe-ruby/pull/1858) Update generated code for private-preview <!-- .hark/changes/2026-04-29_stripe-openapi_update-generated-code.change.md -->
   * Add support for `debit_card` on `V2::Core::Account::Configuration::CardCreator::Capability::Consumer::Lead`, `V2::Core::Account::Identity::Attestation::TermsOfService::CardCreator::Consumer::Lead`, `V2::Core::AccountCreateParams::Configuration::CardCreator::Capability::Consumer::Lead`, `V2::Core::AccountCreateParams::Identity::Attestation::TermsOfService::CardCreator::Consumer::Lead`, `V2::Core::AccountUpdateParams::Configuration::CardCreator::Capability::Consumer::Lead`, and `V2::Core::AccountUpdateParams::Identity::Attestation::TermsOfService::CardCreator::Consumer::Lead`
 
 ## <a id="19-2-0-alpha-2"></a>19.2.0-alpha.2 - 2026-04-28
-* ⚠️ [#1856](https://github.com/stripe/stripe-ruby/pull/1856) Update generated code for private-preview
+* ⚠️ [#1856](https://github.com/stripe/stripe-ruby/pull/1856) Update generated code for private-preview <!-- .hark/changes/2026-04-28_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `V2::Data::Analytics::MetricQueryResult`
   * Add support for `create`, `retrieve`, and `revoke` methods on resource `SharedPayment::IssuedToken`
   * Add support for `create` method on resource `V2::Data::Analytics::MetricQueryResult`
@@ -1235,7 +1302,7 @@ This release changes the pinned API version to `2026-05-27.preview`.
 ## <a id="19-2-0-alpha-1"></a>19.2.0-alpha.1 - 2026-04-24
 This release changes the pinned API version to `2026-04-22.preview`.
 
-* ⚠️ [#1852](https://github.com/stripe/stripe-ruby/pull/1852) Update generated code for private-preview
+* ⚠️ [#1852](https://github.com/stripe/stripe-ruby/pull/1852) Update generated code for private-preview <!-- .hark/changes/2026-04-24_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `V2::Commerce::ProductCatalogImport`, `V2::Core::ApprovalRequest`, `V2::Extend::WorkflowRun`, `V2::Extend::Workflow`, `V2::Iam::ActivityLog`, `V2::Network::BusinessProfile`, and `V2::OrchestratedCommerce::Agreement`
   * ⚠️ Remove support for resources `V2::Core::WorkflowRun` and `V2::Core::Workflow`
   * Add support for `confirm`, `create`, `list`, `retrieve`, and `terminate` methods on resource `V2::OrchestratedCommerce::Agreement`
@@ -1349,10 +1416,10 @@ This release changes the pinned API version to `2026-04-22.preview`.
   * Add support for error type `FxQuoteExpiredError`
 
 ## <a id="19-1-0-alpha-5"></a>19.1.0-alpha.5 - 2026-04-15
-* [#1851](https://github.com/stripe/stripe-ruby/pull/1851) Update generated code for private-preview
+* [#1851](https://github.com/stripe/stripe-ruby/pull/1851) Update generated code for private-preview <!-- .hark/changes/2026-04-15_stripe-openapi_update-generated-code.change.md -->
   * Add support for `latest_version` on `V2::Billing::LicenseFee`, `V2::Billing::PricingPlan`, and `V2::Billing::RateCard`
   * Add support for `service_interval_count` and `service_interval` on `V2::Billing::LicenseFee` and `V2::Billing::RateCard`
-* ⚠️ [#1850](https://github.com/stripe/stripe-ruby/pull/1850) Update generated code for private-preview
+* ⚠️ [#1850](https://github.com/stripe/stripe-ruby/pull/1850) Update generated code for private-preview <!-- .hark/changes/2026-04-15_stripe-openapi_update-generated-code2.change.md -->
   * Add support for new resources `V2::Core::WorkflowRun` and `V2::Core::Workflow`
   * Add support for `report_authorized` method on resource `PaymentAttemptRecord`
   * Add support for `list` and `retrieve` methods on resource `V2::Core::WorkflowRun`
@@ -1379,7 +1446,7 @@ This release changes the pinned API version to `2026-04-22.preview`.
 ## <a id="19-1-0-alpha-4"></a>19.1.0-alpha.4 - 2026-04-08
 This release changes the pinned API version to `2026-04-08.preview`.
 
-* [#1848](https://github.com/stripe/stripe-ruby/pull/1848) Update generated code for private-preview
+* [#1848](https://github.com/stripe/stripe-ruby/pull/1848) Update generated code for private-preview <!-- .hark/changes/2026-04-08_stripe-openapi_update-generated-code.change.md -->
   * Add support for `payment_record` on `ApplicationFee::FeeSource`
   * Add support for `fleet_data` on `ChargeCaptureParams::PaymentDetail`, `ChargeUpdateParams::PaymentDetail`, `PaymentIntent::PaymentDetail`, `PaymentIntentAmountDetailsLineItem::PaymentMethodOption::Card`, `PaymentIntentCaptureParams::AmountDetail::LineItem::PaymentMethodOption::Card`, `PaymentIntentCaptureParams::PaymentDetail`, `PaymentIntentConfirmParams::AmountDetail::LineItem::PaymentMethodOption::Card`, `PaymentIntentConfirmParams::PaymentDetail`, `PaymentIntentCreateParams::AmountDetail::LineItem::PaymentMethodOption::Card`, `PaymentIntentCreateParams::PaymentDetail`, `PaymentIntentDecrementAuthorizationParams::AmountDetail::LineItem::PaymentMethodOption::Card`, `PaymentIntentIncrementAuthorizationParams::AmountDetail::LineItem::PaymentMethodOption::Card`, `PaymentIntentUpdateParams::AmountDetail::LineItem::PaymentMethodOption::Card`, and `PaymentIntentUpdateParams::PaymentDetail`
   * Add support for `beneficiary_account`, `beneficiary_details`, `sender_account`, and `sender_details` on `ChargeCaptureParams::PaymentDetail::MoneyService::AccountFunding`, `ChargeUpdateParams::PaymentDetail::MoneyService::AccountFunding`, `PaymentIntentCaptureParams::PaymentDetail::MoneyService::AccountFunding`, `PaymentIntentConfirmParams::PaymentDetail::MoneyService::AccountFunding`, `PaymentIntentCreateParams::PaymentDetail::MoneyService::AccountFunding`, and `PaymentIntentUpdateParams::PaymentDetail::MoneyService::AccountFunding`
@@ -1395,8 +1462,8 @@ This release changes the pinned API version to `2026-04-08.preview`.
 ## <a id="19-1-0-alpha-3"></a>19.1.0-alpha.3 - 2026-04-01
 This release changes the pinned API version to `2026-04-01.preview`.
 
-* [#1846](https://github.com/stripe/stripe-ruby/pull/1846) Fixes an issue encoding two-dimensional array request params where the SDK incorrectly flattens the array.
-* ⚠️ [#1843](https://github.com/stripe/stripe-ruby/pull/1843) Update generated code for private-preview
+* [#1846](https://github.com/stripe/stripe-ruby/pull/1846) Fixes an issue encoding two-dimensional array request params where the SDK incorrectly flattens the array. <!-- .hark/changes/2026-04-01_jar_fixes-issue-encoding.change.md -->
+* ⚠️ [#1843](https://github.com/stripe/stripe-ruby/pull/1843) Update generated code for private-preview <!-- .hark/changes/2026-04-01_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `SharedPayment::IssuedToken` and `V2::Data::Reporting::QueryRun`
   * Add support for `create` and `retrieve` methods on resource `V2::Data::Reporting::QueryRun`
   * Add support for `pause` and `resume` methods on resource `V2::Payments::OffSessionPayment`
@@ -1433,7 +1500,7 @@ This release changes the pinned API version to `2026-04-01.preview`.
   * Add support for event notifications `V2PaymentsOffSessionPaymentPausedEvent` and `V2PaymentsOffSessionPaymentResumedEvent` with related object `V2::Payments::OffSessionPayment`
 
 ## <a id="19-1-0-alpha-2"></a>19.1.0-alpha.2 - 2026-03-27
-* [#1839](https://github.com/stripe/stripe-ruby/pull/1839) Update generated code for private-preview
+* [#1839](https://github.com/stripe/stripe-ruby/pull/1839) Update generated code for private-preview <!-- .hark/changes/2026-03-27_stripe-openapi_update-generated-code.change.md -->
   * Fix "Unable to resolve constant" sorbet errors for Params classes
 
 ## <a id="19-1-0-alpha-1"></a>19.1.0-alpha.1 - 2026-03-25
@@ -1441,7 +1508,7 @@ This release changes the pinned API version to `2026-03-25.preview`.
 
 This release contains additional breaking changes. See the [GA changelog](https://github.com/stripe/stripe-ruby/blob/master/CHANGELOG.md#1900---2026-03-25) for more information.
 
-* ⚠️ [#1822](https://github.com/stripe/stripe-ruby/pull/1822) Update generated code for private-preview
+* ⚠️ [#1822](https://github.com/stripe/stripe-ruby/pull/1822) Update generated code for private-preview <!-- .hark/changes/2026-03-24_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `V2::Core::AccountEvaluation`
   * ⚠️ Remove support for resources `V2::Billing::LicenseFeeSubscription` and `V2::Billing::PricingPlanSubscriptionComponents`
   * Add support for `create` method on resource `V2::Core::AccountEvaluation`
@@ -1468,7 +1535,7 @@ This release contains additional breaking changes. See the [GA changelog](https:
   * Add support for `statement_descriptor` on `V2::MoneyManagement::OutboundPaymentCreateParams` and `V2::MoneyManagement::OutboundTransferCreateParams`
   * Add support for `include` on `V2::Billing::IntentCreateParams`, `V2::Billing::IntentReserveParams`, `V2::Billing::PricingPlanSubscriptionListParams`, `V2::Billing::PricingPlanSubscriptionRetrieveParams`, `V2::MoneyManagement::FinancialAccountListParams`, and `V2::MoneyManagement::FinancialAccountRetrieveParams`
   * Add support for event notifications `V1AccountSignalsIncludingDelinquencyCreatedEvent`, `V2CoreAccountSignalsFraudulentWebsiteReadyEvent`, and `V2SignalsAccountSignalFraudulentMerchantReadyEvent`
-* ⚠️ [#1836](https://github.com/stripe/stripe-ruby/pull/1836) Update generated code for private-preview
+* ⚠️ [#1836](https://github.com/stripe/stripe-ruby/pull/1836) Update generated code for private-preview <!-- .hark/changes/2026-03-25_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `RiskSignals`
   * Add support for `financial_account_rewards` and `nesting_demo` on `AccountSession::Component`
   * Add support for `upi_payments` on `Account::Capability`, `AccountCreateParams::Capability`, and `AccountUpdateParams::Capability`
@@ -1516,11 +1583,11 @@ This release contains additional breaking changes. See the [GA changelog](https:
   * Add support for `recurring_credit_grant` on `V2::Billing::IntentAction::Modify::PricingPlanSubscriptionDetail::Override::PartialPeriodBehavior`, `V2::Billing::IntentAction::Subscribe::PricingPlanSubscriptionDetail::Override::PartialPeriodBehavior`, `V2::Billing::IntentCreateParams::Action::Modify::PricingPlanSubscriptionDetail::Override::PartialPeriodBehavior`, and `V2::Billing::IntentCreateParams::Action::Subscribe::PricingPlanSubscriptionDetail::Override::PartialPeriodBehavior`
   * Add support for `consumer_privacy_disclosures` and `consumer_storer` on `V2::Core::Account::Identity::Attestation::TermsOfService`, `V2::Core::AccountCreateParams::Identity::Attestation::TermsOfService`, and `V2::Core::AccountUpdateParams::Identity::Attestation::TermsOfService`
   * ⚠️ Remove support for `include` on `V2::Billing::IntentCreateParams` and `V2::Billing::IntentReserveParams`
-* [#1835](https://github.com/stripe/stripe-ruby/pull/1835) Update generated code for private-preview
+* [#1835](https://github.com/stripe/stripe-ruby/pull/1835) Update generated code for private-preview <!-- .hark/changes/2026-03-25_stripe-openapi_update-generated-code2.change.md -->
   * Release specs are identical.
 
 ## <a id="18-5-0-alpha-4"></a>18.5.0-alpha.4 - 2026-03-18
-* ⚠️ [#1812](https://github.com/stripe/stripe-ruby/pull/1812) Update generated code for private-preview
+* ⚠️ [#1812](https://github.com/stripe/stripe-ruby/pull/1812) Update generated code for private-preview <!-- .hark/changes/2026-03-16_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Orchestration::PaymentAttempt` and `Radar::CustomerEvaluation`
   * Add support for `retrieve` method on resource `Orchestration::PaymentAttempt`
   * Add support for `create` and `update` methods on resource `Radar::CustomerEvaluation`
@@ -1544,13 +1611,13 @@ This release contains additional breaking changes. See the [GA changelog](https:
   * Add support for `recurring_interval` on `SharedPayment::GrantedTokenCreateParams::UsageLimit`
   * Change `SharedPayment::GrantedTokenCreateParams::UsageLimit.expires_at` to be optional
   * Add support for `home_rule_tax` on `Tax::Registration::CountryOption::Me` and `Tax::RegistrationCreateParams::CountryOption::Me`
-* [#1818](https://github.com/stripe/stripe-ruby/pull/1818) Update generated code for private-preview
+* [#1818](https://github.com/stripe/stripe-ruby/pull/1818) Update generated code for private-preview <!-- .hark/changes/2026-03-17_stripe-openapi_update-generated-code.change.md -->
   * Add support for `simulate_crypto_deposit` test helper method on resource `PaymentIntent`
   * Add support for `deposit_options` and `mode` on `PaymentIntent::PaymentMethodOption::Crypto`, `PaymentIntentConfirmParams::PaymentMethodOption::Crypto`, `PaymentIntentCreateParams::PaymentMethodOption::Crypto`, and `PaymentIntentUpdateParams::PaymentMethodOption::Crypto`
   * Add support for `crypto_display_details` on `PaymentIntent::NextAction`
 
 ## <a id="18-5-0-alpha-3"></a>18.5.0-alpha.3 - 2026-03-11
-* ⚠️ [#1806](https://github.com/stripe/stripe-ruby/pull/1806) Update generated code for private-preview
+* ⚠️ [#1806](https://github.com/stripe/stripe-ruby/pull/1806) Update generated code for private-preview <!-- .hark/changes/2026-03-11_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `Radar::IssuingAuthorizationEvaluation`
   * Add support for `create` method on resource `Radar::IssuingAuthorizationEvaluation`
   * ⚠️ Rename `affiliate_attributions` to `affiliate_attribution` on `DelegatedCheckout::RequestedSessionConfirmParams` and `DelegatedCheckout::RequestedSessionCreateParams`
@@ -1565,7 +1632,7 @@ This release contains additional breaking changes. See the [GA changelog](https:
 ## <a id="18-5-0-alpha-2"></a>18.5.0-alpha.2 - 2026-03-04
 This release changes the pinned API version to `2026-03-04.preview`.
 
-* ⚠️ [#1802](https://github.com/stripe/stripe-ruby/pull/1802) Update generated code for private-preview
+* ⚠️ [#1802](https://github.com/stripe/stripe-ruby/pull/1802) Update generated code for private-preview <!-- .hark/changes/2026-03-04_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Billing::AlertRecovered` and `Profile`
   * Add support for `reauthorize` method on resource `PaymentIntent`
   * Add support for `settings` on `QuoteLine::Action::AddDiscount`, `QuoteLine::Action::AddItem::Discount`, `QuoteLine::Action::SetDiscount`, `QuoteLine::Action::SetItem::Discount`, `QuotePreviewSubscriptionSchedule::Phase::Discount`, `QuotePreviewSubscriptionSchedule::Phase::Item::Discount`, `SubscriptionSchedule::Phase::Discount`, and `SubscriptionSchedule::Phase::Item::Discount`
@@ -1604,7 +1671,7 @@ This release changes the pinned API version to `2026-03-04.preview`.
 ## <a id="18-5-0-alpha-1"></a>18.5.0-alpha.1 - 2026-02-25
 This release uses the API version `2026-01-28.preview`.
 
-* [#1793](https://github.com/stripe/stripe-ruby/pull/1793) Update generated code for private-preview
+* [#1793](https://github.com/stripe/stripe-ruby/pull/1793) Update generated code for private-preview <!-- .hark/changes/2026-02-23_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `AccountSignals`
   * Add support for `retrieve` method on resource `AccountSignals`
   * Add support for `aggregation_period`, `group_by`, and `triggered_at` on `Billing::AlertTriggered`
@@ -1616,10 +1683,10 @@ This release uses the API version `2026-01-28.preview`.
   * Add support for `billing_cycle_anchor` on `SubscriptionCreateParams::TrialSetting::EndBehavior` and `SubscriptionUpdateParams::TrialSetting::EndBehavior`
 
 ## <a id="18-4-0-alpha-6"></a>18.4.0-alpha.6 - 2026-02-23
-* [#1796](https://github.com/stripe/stripe-ruby/pull/1796) Ignore unset properties of V2 Request param classes when making requests
+* [#1796](https://github.com/stripe/stripe-ruby/pull/1796) Ignore unset properties of V2 Request param classes when making requests <!-- .hark/changes/2026-02-23_prathmesh_ignore-unset-properties.change.md -->
 
 ## <a id="18-4-0-alpha-5"></a>18.4.0-alpha.5 - 2026-02-19
-* [#1792](https://github.com/stripe/stripe-ruby/pull/1792) Update generated code for private-preview
+* [#1792](https://github.com/stripe/stripe-ruby/pull/1792) Update generated code for private-preview <!-- .hark/changes/2026-02-18_stripe-openapi_update-generated-code.change.md -->
   * Add support for `spend_threshold` on `Billing::AlertCreateParams` and `Billing::Alert`
   * Add support for `invoice_item`, `proration_details`, `proration`, and `subscription` on `InvoiceLineItem::Parent::ScheduleDetail`
   * Add support for `custom` on `PaymentMethodUpdateParams`
@@ -1629,11 +1696,11 @@ This release uses the API version `2026-01-28.preview`.
   * Remove support for `payment_behavior` on `SubscriptionResumeParams`
 
 ## <a id="18-4-0-alpha-4"></a>18.4.0-alpha.4 - 2026-02-17
-* [#1788](https://github.com/stripe/stripe-ruby/pull/1788) Fix v2 typed params sending nil values on GET requests
+* [#1788](https://github.com/stripe/stripe-ruby/pull/1788) Fix v2 typed params sending nil values on GET requests <!-- .hark/changes/2026-02-16_mbroshi_fix-v2-typed.change.md -->
   - Fixes a bug on V2 GET where we were serializing `nil` query parameters as empty strings. The server would return an error in such cases like `'limit: Expected an Integer value got: .'`
 
 ## <a id="18-4-0-alpha-3"></a>18.4.0-alpha.3 - 2026-02-11
-* [#1780](https://github.com/stripe/stripe-ruby/pull/1780) Update generated code for private-preview
+* [#1780](https://github.com/stripe/stripe-ruby/pull/1780) Update generated code for private-preview <!-- .hark/changes/2026-02-11_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `V2::Billing::CadenceSpendModifier`, `V2::Billing::OneTimeItem`, and `V2::Billing::RateCardCustomPricingUnitOverageRate`
   * Add support for `create`, `delete`, `list`, and `retrieve` methods on resource `V2::Billing::RateCardCustomPricingUnitOverageRate`
   * Add support for `create`, `list`, `retrieve`, and `update` methods on resource `V2::Billing::OneTimeItem`
@@ -1649,7 +1716,7 @@ This release uses the API version `2026-01-28.preview`.
   * Change type of `V2::Billing::IntentAction::Apply.type`, `V2::Billing::IntentAction::Remove.type`, `V2::Billing::IntentCreateParams::Action::Apply.type`, and `V2::Billing::IntentCreateParams::Action::Remove.type` from `literal('invoice_discount_rule')` to `enum('invoice_discount_rule'|'spend_modifier_rule')`
 
 ## <a id="18-4-0-alpha-2"></a>18.4.0-alpha.2 - 2026-02-04
-* [#1774](https://github.com/stripe/stripe-ruby/pull/1774) Update generated code for private-preview
+* [#1774](https://github.com/stripe/stripe-ruby/pull/1774) Update generated code for private-preview <!-- .hark/changes/2026-02-04_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `V2::Core::ConnectionSession`
   * Add support for `create` and `retrieve` methods on resource `V2::Core::ConnectionSession`
   * Add support for `list` method on resources `V2::Payments::SettlementAllocationIntentSplit` and `V2::Payments::SettlementAllocationIntent`
@@ -1673,7 +1740,7 @@ This release uses the API version `2026-01-28.preview`.
 ## <a id="18-4-0-alpha-1"></a>18.4.0-alpha.1 - 2026-01-28
 This release changes the pinned API version to `2026-01-28.preview`.
 
-* [#1772](https://github.com/stripe/stripe-ruby/pull/1772) Update generated code for private-preview
+* [#1772](https://github.com/stripe/stripe-ruby/pull/1772) Update generated code for private-preview <!-- .hark/changes/2026-01-28_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `FrMealVouchersOnboarding`, `Reserve::Hold`, `Reserve::Plan`, and `Reserve::Release`
   * Add support for `create`, `list`, `retrieve`, and `update` methods on resource `FrMealVouchersOnboarding`
   * Add support for `list` and `retrieve` methods on resources `Reserve::Hold` and `Reserve::Release`
@@ -1688,12 +1755,12 @@ This release changes the pinned API version to `2026-01-28.preview`.
   * Add support for `billing_cadence` on `SubscriptionListParams`
 
 ## <a id="18-3-0-alpha-1"></a>18.3.0-alpha.1 - 2026-01-21
-* [#1770](https://github.com/stripe/stripe-ruby/pull/1770) Update generated code for private-preview
+* [#1770](https://github.com/stripe/stripe-ruby/pull/1770) Update generated code for private-preview <!-- .hark/changes/2026-01-21_stripe-openapi_update-generated-code.change.md -->
   * Remove support for `pause` method on resource `Subscription`
   * Change type of `Quote::SubscriptionDataOverride.phase_effective_at` and `Quote::SubscriptionDatum.phase_effective_at` from `enum('billing_period_start'|'phase_start')` to `nullable(enum('billing_period_start'|'phase_start'))`
 
 ## <a id="18-2-0-alpha-3"></a>18.2.0-alpha.3 - 2026-01-14
-* [#1763](https://github.com/stripe/stripe-ruby/pull/1763) Update generated code for private-preview
+* [#1763](https://github.com/stripe/stripe-ruby/pull/1763) Update generated code for private-preview <!-- .hark/changes/2026-01-14_stripe-openapi_update-generated-code.change.md -->
   * Add support for `risk_details` on `DelegatedCheckout::RequestedSession`
   * Remove support for `description`, `images`, and `name` on `DelegatedCheckout::RequestedSession::LineItemDetail`
   * Add support for `name` on `ProductCatalog::TrialOfferCreateParams` and `ProductCatalog::TrialOffer`
@@ -1704,7 +1771,7 @@ This release changes the pinned API version to `2026-01-28.preview`.
   * Add support for event notification `V2CoreAccountIncludingFutureRequirementsUpdatedEvent` with related object `V2::Core::Account`
 
 ## <a id="18-2-0-alpha-2"></a>18.2.0-alpha.2 - 2026-01-07
-* [#1745](https://github.com/stripe/stripe-ruby/pull/1745) Update generated code for private-preview
+* [#1745](https://github.com/stripe/stripe-ruby/pull/1745) Update generated code for private-preview <!-- .hark/changes/2026-01-07_stripe-openapi_update-generated-code.change.md -->
   * Nil input params are now preserved when calling V2 APIs.  Add additional tests for nil when calling V2 services you do not accidentally include an unintentional nil value.  V1 API calls are not affected (nil values are stripped from params hashes in V1).
   * Add support for new resource `Tax::Location`
   * Add support for `create`, `list`, and `retrieve` methods on resource `Tax::Location`
@@ -1723,7 +1790,7 @@ This release changes the pinned API version to `2026-01-28.preview`.
 ## <a id="18-2-0-alpha-1"></a>18.2.0-alpha.1 - 2025-12-14
 This release changes the pinned API version to `2025-12-15.preview`.
 
-* [#1743](https://github.com/stripe/stripe-ruby/pull/1743) Update generated code for private-preview
+* [#1743](https://github.com/stripe/stripe-ruby/pull/1743) Update generated code for private-preview <!-- .hark/changes/2025-12-14_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `SharedPayment::GrantedToken`, `V2::Iam::ApiKey`, `V2::Payments::SettlementAllocationIntentSplit`, `V2::Payments::SettlementAllocationIntent`, and `V2::Tax::ManualRule`
   * Add support for `retrieve` method on resource `SharedPayment::GrantedToken`
   * Add support for `create` and `update` test helper methods on resource `SharedPayment::GrantedToken`
@@ -1754,9 +1821,9 @@ This release changes the pinned API version to `2025-12-15.preview`.
   * Add support for event notifications `V2PaymentsSettlementAllocationIntentSplitCanceledEvent`, `V2PaymentsSettlementAllocationIntentSplitCreatedEvent`, and `V2PaymentsSettlementAllocationIntentSplitSettledEvent` with related object `V2::Payments::SettlementAllocationIntentSplit`
 
 ## <a id="18-1-0-alpha-4"></a>18.1.0-alpha.4 - 2025-12-04
-* [#1740](https://github.com/stripe/stripe-ruby/pull/1740) Update generated code for private-preview
+* [#1740](https://github.com/stripe/stripe-ruby/pull/1740) Update generated code for private-preview <!-- .hark/changes/2025-12-04_stripe-openapi_update-generated-code.change.md -->
   * Add support for event notifications `V2IamApiKeyCreatedEvent`, `V2IamApiKeyDefaultSecretRevealedEvent`, `V2IamApiKeyExpiredEvent`, `V2IamApiKeyPermissionsUpdatedEvent`, `V2IamApiKeyRotatedEvent`, and `V2IamApiKeyUpdatedEvent`
-* [#1739](https://github.com/stripe/stripe-ruby/pull/1739) Update generated code for private-preview
+* [#1739](https://github.com/stripe/stripe-ruby/pull/1739) Update generated code for private-preview <!-- .hark/changes/2025-12-04_stripe-openapi_update-generated-code2.change.md -->
   * Add support for `check_scanning` on `AccountSession::Component`
   * Add support for `client` on `V2::Core::Event::Reason::Request`
   * Add support for `stripe_balance_payment` on `V2::MoneyManagement::ReceivedCredit` and `V2::MoneyManagement::ReceivedDebit`
@@ -1764,7 +1831,7 @@ This release changes the pinned API version to `2025-12-15.preview`.
   * Add support for `include` on `V2::Core::EventListParams` and `V2::Core::EventRetrieveParams`
 
 ## <a id="18-1-0-alpha-3"></a>18.1.0-alpha.3 - 2025-11-24
-* [#1737](https://github.com/stripe/stripe-ruby/pull/1737) Update generated code for private-preview
+* [#1737](https://github.com/stripe/stripe-ruby/pull/1737) Update generated code for private-preview <!-- .hark/changes/2025-11-24_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `ProductCatalog::TrialOffer`
   * Add support for `create` method on resource `ProductCatalog::TrialOffer`
   * Remove support for `amount_subtotal_after_discount` on `DelegatedCheckout::RequestedSession::LineItemDetail` and `DelegatedCheckout::RequestedSession::TotalDetail`
@@ -1776,7 +1843,7 @@ This release changes the pinned API version to `2025-12-15.preview`.
 ## <a id="18-1-0-alpha-2"></a>18.1.0-alpha.2 - 2025-11-20
 This release changes the pinned API version to `2025-11-17.preview`.
 
-* [#1734](https://github.com/stripe/stripe-ruby/pull/1734) Update generated code for private-preview
+* [#1734](https://github.com/stripe/stripe-ruby/pull/1734) Update generated code for private-preview <!-- .hark/changes/2025-11-20_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `V2::Core::AccountPersonToken`, `V2::Core::AccountToken`, and `V2::MoneyManagement::CurrencyConversion`
   * Add support for `create`, `list`, and `retrieve` methods on resource `V2::MoneyManagement::CurrencyConversion`
   * Add support for `create` and `retrieve` methods on resources `V2::Core::AccountPersonToken` and `V2::Core::AccountToken`
@@ -1876,7 +1943,7 @@ This release changes the pinned API version to `2025-11-17.preview`.
 ## <a id="18-1-0-alpha-1"></a>18.1.0-alpha.1 - 2025-11-18
 This release changes the pinned API version to `2025-11-17.preview`.
 
-* [#1730](https://github.com/stripe/stripe-ruby/pull/1730) Update generated code for private-preview
+* [#1730](https://github.com/stripe/stripe-ruby/pull/1730) Update generated code for private-preview <!-- .hark/changes/2025-11-17_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `BalanceTransfer` and `Radar::AccountEvaluation`
   * Add support for `create` method on resource `BalanceTransfer`
   * Add support for `create`, `retrieve`, and `update` methods on resource `Radar::AccountEvaluation`
@@ -1898,20 +1965,20 @@ This release changes the pinned API version to `2025-11-17.preview`.
   * Add support for `allow_redisplay` and `customer_account` on `PaymentMethodListParams`
   * Add support for `mb_way` and `twint` on `Refund::DestinationDetail`
   * Change type of `SubscriptionScheduleUpdateParams.billing_schedules` from `array(billing_schedules_update_params)` to `emptyable(array(billing_schedules_update_params))`
-* [#1731](https://github.com/stripe/stripe-ruby/pull/1731) Update generated code for private-preview
+* [#1731](https://github.com/stripe/stripe-ruby/pull/1731) Update generated code for private-preview <!-- .hark/changes/2025-11-18_stripe-openapi_update-generated-code.change.md -->
   * Add support for `billing_schedules_actions` on `InvoiceCreatePreviewParams::ScheduleDetail::Amendment` and `SubscriptionScheduleAmendParams::Amendment`
 
 ## <a id="17-3-0-alpha-2"></a>17.3.0-alpha.2 - 2025-11-13
 This release changes the pinned API version to `2025-10-29.preview`.
 
-* [#1723](https://github.com/stripe/stripe-ruby/pull/1723) Update generated code for private-preview
+* [#1723](https://github.com/stripe/stripe-ruby/pull/1723) Update generated code for private-preview <!-- .hark/changes/2025-11-12_stripe-openapi_update-generated-code.change.md -->
   * Remove support for resource `V2::Tax::AutomaticRule`
   * Remove support for `create`, `deactivate`, `find`, `retrieve`, and `update` methods on resource `V2::Tax::AutomaticRule`
   * Add support for `self_reported_income` and `self_reported_monthly_housing_payment` on `AccountCreateParams::Individual`, `AccountPersonCreateParams`, `AccountPersonUpdateParams`, `AccountUpdateParams::Individual`, `Person`, `TokenCreateParams::Account::Individual`, and `TokenCreateParams::Person`
   * Add support for `billing_schedules` and `phase_effective_at` on `Quote::SubscriptionDataOverride`, `Quote::SubscriptionDatum`, `QuoteCreateParams::SubscriptionDataOverride`, `QuoteCreateParams::SubscriptionDatum`, `QuoteUpdateParams::SubscriptionDataOverride`, and `QuoteUpdateParams::SubscriptionDatum`
   * Add support for `bill_from` on `Subscription::BillingSchedule`
   * Add support for `amendment_end` and `line_ends_at` on `Subscription::BillingSchedule::BillUntil`
-* [#1728](https://github.com/stripe/stripe-ruby/pull/1728) Update generated code for private-preview
+* [#1728](https://github.com/stripe/stripe-ruby/pull/1728) Update generated code for private-preview <!-- .hark/changes/2025-11-13_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `Issuing::Program`
   * Add support for `create`, `list`, `retrieve`, and `update` methods on resource `Issuing::Program`
   * Add support for `schedule` on `Discount`
@@ -1922,7 +1989,7 @@ This release changes the pinned API version to `2025-10-29.preview`.
   * Add support for `phase_effective_at` on `QuotePreviewSubscriptionSchedule::DefaultSetting`, `SubscriptionSchedule::DefaultSetting`, `SubscriptionScheduleCreateParams::DefaultSetting`, and `SubscriptionScheduleUpdateParams::DefaultSetting`
 
 ## <a id="17-3-0-alpha-1"></a>17.3.0-alpha.1 - 2025-11-06
-* [#1720](https://github.com/stripe/stripe-ruby/pull/1720) Update generated code for private-preview
+* [#1720](https://github.com/stripe/stripe-ruby/pull/1720) Update generated code for private-preview <!-- .hark/changes/2025-11-06_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `TransitBalance`, `V2::Reporting::ReportRun`, `V2::Reporting::Report`
   * Add support for `create` and `retrieve` methods on resources `V2::Billing::ServiceAction` and `V2::Reporting::ReportRun`
     * Add support for `retrieve` method on resources `V2::Billing::LicenseFeeSubscription` and `V2::Reporting::Report`
@@ -1931,7 +1998,7 @@ This release changes the pinned API version to `2025-10-29.preview`.
   * Add support for thin events `V2ReportingReportRunCreatedEvent`, `V2ReportingReportRunFailedEvent`, `V2ReportingReportRunSucceededEvent`, and `V2ReportingReportRunUpdatedEvent` with related object `V2::Reporting::ReportRun`
 
 ## <a id="17-2-0-alpha-2"></a>17.2.0-alpha.2 - 2025-10-30
-* [#1719](https://github.com/stripe/stripe-ruby/pull/1719) Update generated code for private-preview
+* [#1719](https://github.com/stripe/stripe-ruby/pull/1719) Update generated code for private-preview <!-- .hark/changes/2025-10-30_stripe-openapi_update-generated-code.change.md -->
   * Change `DelegatedCheckout::RequestedSessionUpdateParams::LineItemDetail.quantity` to be required
   * Add support for `payment_method_preview` on `DelegatedCheckout::RequestedSession`
   * Add support for `order_id` on `DelegatedCheckout::RequestedSession::OrderDetail`
@@ -1939,7 +2006,7 @@ This release changes the pinned API version to `2025-10-29.preview`.
   * Add support for `global_account_holder` on `V2::Core::Account::Identity::Attestation::TermsOfService::CardCreator::Commercial`, `V2::Core::AccountCreateParams::Identity::Attestation::TermsOfService::CardCreator::Commercial`, and `V2::Core::AccountUpdateParams::Identity::Attestation::TermsOfService::CardCreator::Commercial`
 
 ## <a id="17-2-0-alpha-1"></a>17.2.0-alpha.1 - 2025-10-29
-* [#1713](https://github.com/stripe/stripe-ruby/pull/1713) Update generated code for private-preview
+* [#1713](https://github.com/stripe/stripe-ruby/pull/1713) Update generated code for private-preview <!-- .hark/changes/2025-10-29_stripe-openapi_update-generated-code.change.md -->
   * Add support for `report_refund` method on resource `PaymentRecord`
   * Add support for `tenants` on `Billing::Analytics::MeterUsageRow`
   * Add support for `representative_declaration` on `Account::Company`, `AccountCreateParams::Company`, `AccountUpdateParams::Company`, and `TokenCreateParams::Account::Company`
@@ -1981,7 +2048,7 @@ This release changes the pinned API version to `2025-10-29.preview`.
   * Add support for `external_amount` on `V2::MoneyManagement::ReceivedCredit` and `V2::MoneyManagement::ReceivedDebit`
 
 ## <a id="17-1-0-alpha-4"></a>17.1.0-alpha.4 - 2025-10-23
-* [#1710](https://github.com/stripe/stripe-ruby/pull/1710) Update generated code for private-preview
+* [#1710](https://github.com/stripe/stripe-ruby/pull/1710) Update generated code for private-preview <!-- .hark/changes/2025-10-23_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `V2::Billing::PricingPlanSubscriptionComponents`
   * Add support for `retrieve` method on resource `V2::Billing::PricingPlanSubscriptionComponents`
   * Add support for `dimension_payload_keys` on `Billing::MeterCreateParams` and `Billing::Meter`
@@ -1995,20 +2062,20 @@ This release changes the pinned API version to `2025-10-29.preview`.
   * Add support for `address`, `email`, `fulfillment_options`, `name`, `phone`, and `selected_fulfillment_option` on `DelegatedCheckout::RequestedSession::FulfillmentDetail`
 
 ## <a id="17-1-0-alpha-3"></a>17.1.0-alpha.3 - 2025-10-17
-* [#1702](https://github.com/stripe/stripe-ruby/pull/1702) Update generated code for private-preview
+* [#1702](https://github.com/stripe/stripe-ruby/pull/1702) Update generated code for private-preview <!-- .hark/changes/2025-10-17_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `DelegatedCheckout::RequestedSession` and `Identity::BlocklistEntry`
   * Add support for `confirm`, `create`, `expire`, `retrieve`, and `update` methods on resource `DelegatedCheckout::RequestedSession`
   * Add support for `create`, `disable`, `list`, and `retrieve` methods on resource `Identity::BlocklistEntry`
   * Add support for `blocked_by_entry` on `Identity::VerificationReport::Document`, `Identity::VerificationReport::Selfie`, and `Identity::VerificationReportListParams`
 
 ## <a id="17-1-0-alpha-2"></a>17.1.0-alpha.2 - 2025-10-16
-* [#1705](https://github.com/stripe/stripe-ruby/pull/1705) Require `V2::Amount` and `V2::DeletedObject` in gem
+* [#1705](https://github.com/stripe/stripe-ruby/pull/1705) Require `V2::Amount` and `V2::DeletedObject` in gem <!-- .hark/changes/2025-10-13_helenye_require-v2-amount.change.md -->
 
 ## <a id="17-1-0-alpha-1"></a>17.1.0-alpha.1 - 2025-10-09
-* [#1689](https://github.com/stripe/stripe-ruby/pull/1689) Update CHANGELOG.md to point to right API version
-* [#1692](https://github.com/stripe/stripe-ruby/pull/1692) Update changelog for private preview
-* Contains a breaking bug fix and other improvements from [v17.0.0](https://github.com/stripe/stripe-ruby/releases/tag/v17.0.0).
-* [#1697](https://github.com/stripe/stripe-ruby/pull/1697) Update generated code for private-preview
+* [#1689](https://github.com/stripe/stripe-ruby/pull/1689) Update CHANGELOG.md to point to right API version <!-- .hark/changes/2025-10-01_ramya_update-changelog-md.change.md -->
+* [#1692](https://github.com/stripe/stripe-ruby/pull/1692) Update changelog for private preview <!-- .hark/changes/2025-10-06_ramya_update-changelog-private.change.md -->
+* Contains a breaking bug fix and other improvements from [v17.0.0](https://github.com/stripe/stripe-ruby/releases/tag/v17.0.0). <!-- .hark/changes/2025-10-09_unknown_contains-breaking-bug.change.md -->
+* [#1697](https://github.com/stripe/stripe-ruby/pull/1697) Update generated code for private-preview <!-- .hark/changes/2025-10-09_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `PaymentMethodBalance`
   * Add support for `check_balance` method on resource `PaymentMethod`
   * Add support for `benefits` on `Card`, `Charge::PaymentMethodDetail::Card`, `ConfirmationToken::PaymentMethodPreview::Card`, and `PaymentMethod::Card`
@@ -2023,7 +2090,7 @@ This release changes the pinned API version to `2025-09-30.preview`.
 
 It is built on top of SDK version 16.0.0 and 16.1.0-beta.1 which contain breaking changes. Please review the changelog for these versions if upgrading from older SDK versions.
 
-* [#1659](https://github.com/stripe/stripe-ruby/pull/1659) Update generated code for private-preview
+* [#1659](https://github.com/stripe/stripe-ruby/pull/1659) Update generated code for private-preview <!-- .hark/changes/2025-09-24_stripe-openapi_update-generated-code.change.md -->
   * Add support for `paypay_payments` on `Account::Capability`, `Account::CreateParams::Capability`, and `Account::UpdateParams::Capability`
   * Add support for `billing_cadence` on `Invoice::ListParams`
   * Add support for `credit_grants` on `Billing::Alert::CreateParams::CreditBalanceThreshold::Filter`
@@ -2057,7 +2124,7 @@ It is built on top of SDK version 16.0.0 and 16.1.0-beta.1 which contain breakin
   * Remove support for thin events `V2ReportingReportRunCreatedEvent`, `V2ReportingReportRunFailedEvent`, `V2ReportingReportRunSucceededEvent`, and `V2ReportingReportRunUpdatedEvent` with related object `V2::Reporting::ReportRun`
 
 ## <a id="15-6-0-alpha-3"></a>15.6.0-alpha.3 - 2025-09-17
-* [#1654](https://github.com/stripe/stripe-ruby/pull/1654) generate private-preview SDK w/ mid Sept changes
+* [#1654](https://github.com/stripe/stripe-ruby/pull/1654) generate private-preview SDK w/ mid Sept changes <!-- .hark/changes/2025-09-17_xavdid_generate-private-preview.change.md -->
   * Add support for `retrieve` method on resource `V2::Core::ClaimableSandbox`
   * Add support for `month_of_year` on `V2::Billing::Cadence::BillingCycle::Month` and `V2::Billing::Cadence::CreateParams::BillingCycle::Month`
   * Add support for `claimed_at`, `expires_at`, `sandbox_details`, and `status` on `V2::Core::ClaimableSandbox`
@@ -2071,14 +2138,14 @@ It is built on top of SDK version 16.0.0 and 16.1.0-beta.1 which contain breakin
   * Remove support for thin event `V2BillingCadenceErroredEvent` with related object `V2::Billing::Cadence`
 
 ## <a id="15-6-0-alpha-2"></a>15.6.0-alpha.2 - 2025-09-02
-* ⚠️ [#1642](https://github.com/stripe/stripe-ruby/pull/1642) Deserialize inner types in resources for more detailed types
+* ⚠️ [#1642](https://github.com/stripe/stripe-ruby/pull/1642) Deserialize inner types in resources for more detailed types <!-- .hark/changes/2025-08-29_helenye_deserialize-inner-types.change.md -->
   * ⚠️ Deserialize inner classes, so inner class types will now reflect generated inner classes
-* [#1647](https://github.com/stripe/stripe-ruby/pull/1647) Update generated code for private-preview
+* [#1647](https://github.com/stripe/stripe-ruby/pull/1647) Update generated code for private-preview <!-- .hark/changes/2025-09-02_stripe-openapi_update-generated-code.change.md -->
   * Explicitly define methods for RBIs to help Tapioca generation and ship combined RBI for Tapioca
 
 ## <a id="15-6-0-alpha-1"></a>15.6.0-alpha.1 - 2025-08-27
-* [#1640](https://github.com/stripe/stripe-ruby/pull/1640) Use the right API version 2025-08-27.preview
-* [#1636](https://github.com/stripe/stripe-ruby/pull/1636) Update generated code for private-preview
+* [#1640](https://github.com/stripe/stripe-ruby/pull/1640) Use the right API version 2025-08-27.preview <!-- .hark/changes/2025-08-27_ramya_use-right-api.change.md -->
+* [#1636](https://github.com/stripe/stripe-ruby/pull/1636) Update generated code for private-preview <!-- .hark/changes/2025-08-27_stripe-openapi_update-generated-code.change.md -->
   * Add support for `attach_cadence` method on resource `Subscription`
     * Add support for `currency` and `external_customer_id` on `Billing::AlertTriggered`
     * Add support for `custom_pricing_unit` on `Billing::AlertTriggered`, `Billing::CreditBalanceSummary::Balance::AvailableBalance`, `Billing::CreditBalanceSummary::Balance::LedgerBalance`, `Billing::CreditBalanceTransaction::Credit::Amount`, `Billing::CreditBalanceTransaction::Debit::Amount`, `Billing::CreditGrant::Amount`, and `Billing::CreditGrant::CreateParams::Amount`
@@ -2124,7 +2191,7 @@ It is built on top of SDK version 16.0.0 and 16.1.0-beta.1 which contain breakin
 
     ## 15.6.0-beta.1 - 2025-08-27
   This release changes the pinned API version to `2025-08-27.preview`.
-* [#1629](https://github.com/stripe/stripe-ruby/pull/1629) Update generated code for beta
+* [#1629](https://github.com/stripe/stripe-ruby/pull/1629) Update generated code for beta <!-- .hark/changes/2025-08-27_stripe-openapi_update-generated-code2.change.md -->
   * Add support for `list` and `retrieve` methods on resource `InvoicePayment`
   * Add support for `list` method on resource `Mandate`
   * Add support for `applied` on `V2::Core::Account::Configuration::Customer`, `V2::Core::Account::Configuration::Merchant`, `V2::Core::Account::Configuration::Recipient`, `V2::Core::Account::Configuration::Storer`, `V2::Core::Account::UpdateParams::Configuration::Customer`, `V2::Core::Account::UpdateParams::Configuration::Merchant`, `V2::Core::Account::UpdateParams::Configuration::Recipient`, and `V2::Core::Account::UpdateParams::Configuration::Storer`

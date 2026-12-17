@@ -64,7 +64,7 @@ module Stripe
     end
     # Whether the promotion code is currently active. A promotion code is only active if the coupon is also valid.
     attr_reader :active
-    # The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for each customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), and dashes (-).
+    # The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for each customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), dashes (-), and underscores (_).
     attr_reader :code
     # Time at which the object was created. Measured in seconds since the Unix epoch.
     attr_reader :created
@@ -76,7 +76,7 @@ module Stripe
     attr_reader :expires_at
     # Unique identifier for the object.
     attr_reader :id
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Maximum number of times this promotion code can be redeemed.
     attr_reader :max_redemptions

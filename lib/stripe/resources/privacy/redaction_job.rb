@@ -21,7 +21,7 @@ module Stripe
       nested_resource_class_methods :validation_error, operations: %i[list]
 
       class Objects < ::Stripe::StripeObject
-        # Charge object identifiers usually starting with `ch_`
+        # Charge object identifiers usually starting with `ch_` or `py_`
         attr_reader :charges
         # CheckoutSession object identifiers starting with `cs_`
         attr_reader :checkout_sessions
@@ -52,7 +52,7 @@ module Stripe
       attr_reader :created
       # Unique identifier for the object.
       attr_reader :id
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # String representing the object's type. Objects of the same type share the same value.
       attr_reader :object

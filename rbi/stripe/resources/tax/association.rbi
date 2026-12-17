@@ -8,7 +8,7 @@ module Stripe
     class Association < APIResource
       class TaxTransactionAttempt < ::Stripe::StripeObject
         class Committed < ::Stripe::StripeObject
-          # The [Tax Transaction](https://docs.stripe.com/api/tax/transaction/object)
+          # The [Tax Transaction](https://docs.stripe.com/api/tax/transactions/object)
           sig { returns(String) }
           def transaction; end
           def self.inner_class_types

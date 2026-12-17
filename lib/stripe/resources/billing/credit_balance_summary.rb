@@ -15,7 +15,7 @@ module Stripe
           class Monetary < ::Stripe::StripeObject
             # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
             attr_reader :currency
-            # A positive integer representing the amount.
+            # A non-negative integer representing the amount.
             attr_reader :value
 
             def self.inner_class_types
@@ -44,7 +44,7 @@ module Stripe
           class Monetary < ::Stripe::StripeObject
             # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
             attr_reader :currency
-            # A positive integer representing the amount.
+            # A non-negative integer representing the amount.
             attr_reader :value
 
             def self.inner_class_types
@@ -87,7 +87,7 @@ module Stripe
       attr_reader :customer
       # The account the balance is for.
       attr_reader :customer_account
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # String representing the object's type. Objects of the same type share the same value.
       attr_reader :object

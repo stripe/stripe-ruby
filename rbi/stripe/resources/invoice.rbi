@@ -327,7 +327,7 @@ module Stripe
       #
       # Create a SetupIntent when you're ready to collect your customer's payment credentials.
       # Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
       # you through the setup process.
       #
       # Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -360,6 +360,20 @@ module Stripe
       end
     end
     class Parent < ::Stripe::StripeObject
+      class ContractDetails < ::Stripe::StripeObject
+        # The reason the contract generated this invoice.
+        sig { returns(String) }
+        def billing_reason; end
+        # The contract that generated this invoice
+        sig { returns(String) }
+        def contract; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class QuoteDetails < ::Stripe::StripeObject
         # The quote that generated this invoice
         sig { returns(String) }
@@ -406,6 +420,9 @@ module Stripe
           @field_remappings = {}
         end
       end
+      # Details about the contract that generated this invoice
+      sig { returns(T.nilable(ContractDetails)) }
+      def contract_details; end
       # Details about the quote that generated this invoice
       sig { returns(T.nilable(QuoteDetails)) }
       def quote_details; end
@@ -417,6 +434,7 @@ module Stripe
       def type; end
       def self.inner_class_types
         @inner_class_types = {
+          contract_details: ContractDetails,
           quote_details: QuoteDetails,
           subscription_details: SubscriptionDetails,
         }
@@ -1262,7 +1280,7 @@ module Stripe
     # The individual line items that make up the invoice. `lines` is sorted as follows: (1) pending invoice items (including prorations) in reverse chronological order, (2) subscription items in reverse chronological order, and (3) invoice items added after invoice creation in chronological order.
     sig { returns(::Stripe::ListObject) }
     def lines; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -1322,7 +1340,7 @@ module Stripe
     # Extra information about an invoice for the customer's credit card statement.
     sig { returns(T.nilable(String)) }
     def statement_descriptor; end
-    # The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/billing/invoices/workflow#workflow-overview)
+    # The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/invoicing/overview#invoice-statuses)
     sig { returns(T.nilable(String)) }
     def status; end
     # Attribute for field status_details
@@ -1516,7 +1534,7 @@ module Stripe
 
     # Stripe will automatically send invoices to customers according to your [subscriptions settings](https://dashboard.stripe.com/account/billing/automatic). However, if you'd like to manually send an invoice to your customer out of the normal schedule, you can do so. When sending invoices that have already been paid, there will be no reference to the payment in the email.
     #
-    # Requests made in test-mode result in no emails being sent, despite sending an invoice.sent event.
+    # Requests made in a sandbox result in no emails being sent, despite sending an invoice.sent event.
     sig {
       params(params: T.any(::Stripe::InvoiceSendInvoiceParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Invoice)
      }
@@ -1524,13 +1542,13 @@ module Stripe
 
     # Stripe will automatically send invoices to customers according to your [subscriptions settings](https://dashboard.stripe.com/account/billing/automatic). However, if you'd like to manually send an invoice to your customer out of the normal schedule, you can do so. When sending invoices that have already been paid, there will be no reference to the payment in the email.
     #
-    # Requests made in test-mode result in no emails being sent, despite sending an invoice.sent event.
+    # Requests made in a sandbox result in no emails being sent, despite sending an invoice.sent event.
     sig {
       params(invoice: String, params: T.any(::Stripe::InvoiceSendInvoiceParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Invoice)
      }
     def self.send_invoice(invoice, params = {}, opts = {}); end
 
-    # Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/billing/invoices/workflow#finalized),
+    # Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/invoicing/integration/workflow-transitions#finalized),
     # you can no longer change most of its details, including monetary values and collection_method. For most invoices,
     # this also includes description.
     #

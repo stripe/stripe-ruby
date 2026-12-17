@@ -39,6 +39,39 @@ module Stripe
         assert bank_account.is_a?(Stripe::BankAccount)
         assert_requested :post, "#{Stripe.api_base}/v1/customers/cus_123/sources/ba_123/verify"
       end
+
+      should "keep the existing path for Symbol IDs" do
+        bank_account = Stripe::BankAccount.verify(:cus_abc, :ba_abc, amounts: [1, 2])
+        assert bank_account.is_a?(Stripe::BankAccount)
+        assert_requested :post, "#{Stripe.api_base}/v1/customers/cus_abc/sources/ba_abc/verify"
+      end
+
+      # A reserved character in an ID must stay inside its path segment instead
+      # of dropping the rest of the path (#), starting a query (?), or adding
+      # segments (/).
+      { "#" => "%23", "?" => "%3F", "/" => "%2F", "%" => "%25" }.each do |char, encoded|
+        context "with #{char.inspect} in an ID" do
+          should "escape the bank account ID" do
+            url = "#{Stripe.api_base}/v1/customers/cus_123/sources/ba_123#{encoded}x/verify"
+            stub_request(:post, url).to_return(body: JSON.generate(object: "bank_account"))
+
+            Stripe::BankAccount.verify("cus_123", "ba_123#{char}x")
+            Stripe::BankAccount.construct_from(customer: "cus_123", id: "ba_123#{char}x").verify
+
+            assert_requested :post, url, times: 2
+          end
+
+          should "escape the customer ID" do
+            url = "#{Stripe.api_base}/v1/customers/cus_123#{encoded}x/sources/ba_123/verify"
+            stub_request(:post, url).to_return(body: JSON.generate(object: "bank_account"))
+
+            Stripe::BankAccount.verify("cus_123#{char}x", "ba_123")
+            Stripe::BankAccount.construct_from(customer: "cus_123#{char}x", id: "ba_123").verify
+
+            assert_requested :post, url, times: 2
+          end
+        end
+      end
     end
   end
 end

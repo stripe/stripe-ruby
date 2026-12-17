@@ -679,6 +679,15 @@ module Stripe
                 end
               end
 
+              class WeroPayments < ::Stripe::RequestParams
+                # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                attr_accessor :requested
+
+                def initialize(requested: nil)
+                  @requested = requested
+                end
+              end
+
               class ZipPayments < ::Stripe::RequestParams
                 # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                 attr_accessor :requested
@@ -791,6 +800,8 @@ module Stripe
               attr_accessor :twint_payments
               # Allow the merchant to process US bank transfer payments.
               attr_accessor :us_bank_transfer_payments
+              # Allow the merchant to process Wero payments.
+              attr_accessor :wero_payments
               # Allow the merchant to process Zip payments.
               attr_accessor :zip_payments
 
@@ -847,6 +858,7 @@ module Stripe
                 swish_payments: nil,
                 twint_payments: nil,
                 us_bank_transfer_payments: nil,
+                wero_payments: nil,
                 zip_payments: nil
               )
                 @ach_debit_payments = ach_debit_payments
@@ -901,6 +913,7 @@ module Stripe
                 @swish_payments = swish_payments
                 @twint_payments = twint_payments
                 @us_bank_transfer_payments = us_bank_transfer_payments
+                @wero_payments = wero_payments
                 @zip_payments = zip_payments
               end
             end
@@ -1566,6 +1579,15 @@ module Stripe
                   end
                 end
 
+                class SepaInstant < ::Stripe::RequestParams
+                  # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                  attr_accessor :requested
+
+                  def initialize(requested: nil)
+                    @requested = requested
+                  end
+                end
+
                 class Swift < ::Stripe::RequestParams
                   # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                   attr_accessor :requested
@@ -1586,6 +1608,8 @@ module Stripe
                 attr_accessor :rtp
                 # Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails.
                 attr_accessor :sepa
+                # Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+                attr_accessor :sepa_instant
                 # Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
                 attr_accessor :swift
 
@@ -1596,6 +1620,7 @@ module Stripe
                   local: nil,
                   rtp: nil,
                   sepa: nil,
+                  sepa_instant: nil,
                   swift: nil
                 )
                   @ach = ach
@@ -1604,6 +1629,7 @@ module Stripe
                   @local = local
                   @rtp = rtp
                   @sepa = sepa
+                  @sepa_instant = sepa_instant
                   @swift = swift
                 end
               end
@@ -1780,11 +1806,11 @@ module Stripe
             end
 
             class PersonsProvided < ::Stripe::RequestParams
-              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               attr_accessor :directors
-              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               attr_accessor :executives
-              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               attr_accessor :owners
               # Reason for why the company is exempt from providing ownership information.
               attr_accessor :ownership_exemption_reason
@@ -2805,7 +2831,10 @@ module Stripe
             attr_accessor :metadata
             # The countries where the individual is a national. Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
             attr_accessor :nationalities
-            # The individual's phone number.
+            # The individual's phone number. You can include a country calling code prefixed with `+`,
+            # for example `+12025550123`, or omit it, for example `2025550123`. Spaces, hyphens, periods,
+            # and parentheses are optional and accepted. Numbers beginning with `+` are checked against
+            # the numbering rules for their country calling code, including valid prefixes and number lengths.
             attr_accessor :phone
             # The individual's political exposure.
             attr_accessor :political_exposure

@@ -68,7 +68,7 @@ module Stripe
     def from_currencies; end
     sig { params(_from_currencies: T::Array[String]).returns(T::Array[String]) }
     def from_currencies=(_from_currencies); end
-    # The duration that you wish the quote to be locked for. The quote will be usable for the duration specified. The default is `none`. The maximum is 1 day.
+    # The duration that you wish the quote to be locked for. The quote will be usable for the duration specified. The maximum is 1 day.
     sig { returns(String) }
     def lock_duration; end
     sig { params(_lock_duration: String).returns(String) }

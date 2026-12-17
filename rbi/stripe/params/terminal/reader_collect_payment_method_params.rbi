@@ -32,6 +32,11 @@ module Stripe
         def skip_tipping; end
         sig { params(_skip_tipping: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
         def skip_tipping=(_skip_tipping); end
+        # Surcharge notice that will be displayed to the customer on the reader screen
+        sig { returns(T.nilable(String)) }
+        def surcharge_notice; end
+        sig { params(_surcharge_notice: T.nilable(String)).returns(T.nilable(String)) }
+        def surcharge_notice=(_surcharge_notice); end
         # Tipping configuration for this transaction.
         sig {
           returns(T.nilable(::Stripe::Terminal::ReaderCollectPaymentMethodParams::CollectConfig::Tipping))
@@ -42,12 +47,13 @@ module Stripe
          }
         def tipping=(_tipping); end
         sig {
-          params(allow_redisplay: T.nilable(String), enable_customer_cancellation: T.nilable(T::Boolean), skip_tipping: T.nilable(T::Boolean), tipping: T.nilable(::Stripe::Terminal::ReaderCollectPaymentMethodParams::CollectConfig::Tipping)).void
+          params(allow_redisplay: T.nilable(String), enable_customer_cancellation: T.nilable(T::Boolean), skip_tipping: T.nilable(T::Boolean), surcharge_notice: T.nilable(String), tipping: T.nilable(::Stripe::Terminal::ReaderCollectPaymentMethodParams::CollectConfig::Tipping)).void
          }
         def initialize(
           allow_redisplay: nil,
           enable_customer_cancellation: nil,
           skip_tipping: nil,
+          surcharge_notice: nil,
           tipping: nil
         ); end
       end

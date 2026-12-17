@@ -740,6 +740,8 @@ module Stripe
     attr_reader :payment_intent
     # ID of the payment method associated with this refund.
     attr_reader :payment_method
+    # ID of the PaymentRecord associated with the payment that has been refunded.
+    attr_reader :payment_record
     # Provides the reason for why the refund is pending. Possible values are: `processing`, `insufficient_funds`, or `charge_pending`.
     attr_reader :pending_reason
     # Attribute for field presentment_details

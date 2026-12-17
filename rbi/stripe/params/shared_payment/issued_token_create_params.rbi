@@ -55,7 +55,11 @@ module Stripe
       def return_url; end
       sig { params(_return_url: T.nilable(String)).returns(T.nilable(String)) }
       def return_url=(_return_url); end
+      # {% if $features.spt_issuer_scoped_creation_lifecycle %}
+      # The recipient of the SharedPaymentIssuedToken. Omit this parameter or set `seller_details.network_business_profile` to your account's own business profile to create a token that you resolve yourself.
+      # {% else /%}
       # Seller details of the SharedPaymentIssuedToken, including network_id and external_id.
+      # {% /if %}
       sig { returns(::Stripe::SharedPayment::IssuedTokenCreateParams::SellerDetails) }
       def seller_details; end
       sig {

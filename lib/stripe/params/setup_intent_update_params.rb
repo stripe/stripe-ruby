@@ -392,6 +392,8 @@ module Stripe
         attr_accessor :financial_connections_account
         # Routing number of the bank account.
         attr_accessor :routing_number
+        # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+        attr_accessor :token
 
         def initialize(
           account_holder_type: nil,
@@ -399,7 +401,8 @@ module Stripe
           account_type: nil,
           external_token: nil,
           financial_connections_account: nil,
-          routing_number: nil
+          routing_number: nil,
+          token: nil
         )
           @account_holder_type = account_holder_type
           @account_number = account_number
@@ -407,9 +410,11 @@ module Stripe
           @external_token = external_token
           @financial_connections_account = financial_connections_account
           @routing_number = routing_number
+          @token = token
         end
       end
 
+      class Vipps < ::Stripe::RequestParams; end
       class WechatPay < ::Stripe::RequestParams; end
       class Wero < ::Stripe::RequestParams; end
       class Zip < ::Stripe::RequestParams; end
@@ -545,6 +550,8 @@ module Stripe
       attr_accessor :upi
       # If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
       attr_accessor :us_bank_account
+      # If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+      attr_accessor :vipps
       # If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
       attr_accessor :wechat_pay
       # If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
@@ -619,6 +626,7 @@ module Stripe
         type: nil,
         upi: nil,
         us_bank_account: nil,
+        vipps: nil,
         wechat_pay: nil,
         wero: nil,
         zip: nil
@@ -689,6 +697,7 @@ module Stripe
         @type = type
         @upi = upi
         @us_bank_account = us_bank_account
+        @vipps = vipps
         @wechat_pay = wechat_pay
         @wero = wero
         @zip = zip
@@ -828,6 +837,23 @@ module Stripe
           end
         end
 
+        class NetworkToken < ::Stripe::RequestParams
+          # The cryptogram, also known as the "token authentication verification value" (TAVV).
+          # This value is base64-encoded and is retrieved from your Token Service
+          # Provider.
+          attr_accessor :cryptogram
+          # The Electronic Commerce Indicator (ECI) is returned by your Token Service
+          # Provider along with a cryptogram for some networks. Please note that if
+          # used alongside 3-D Secure, this ECI should still be the ECI returned by
+          # your Token Service Provider.
+          attr_accessor :electronic_commerce_indicator
+
+          def initialize(cryptogram: nil, electronic_commerce_indicator: nil)
+            @cryptogram = cryptogram
+            @electronic_commerce_indicator = electronic_commerce_indicator
+          end
+        end
+
         class ThreeDSecure < ::Stripe::RequestParams
           class NetworkOptions < ::Stripe::RequestParams
             class CartesBancaires < ::Stripe::RequestParams
@@ -906,6 +932,8 @@ module Stripe
         attr_accessor :moto
         # Selected network to process this SetupIntent on. Depends on the available networks of the card attached to the SetupIntent. Can be only set confirm-time.
         attr_accessor :network
+        # Network Token specific transaction options.
+        attr_accessor :network_token
         # We strongly recommend that you rely on our SCA Engine to automatically prompt your customers for authentication based on risk level and [other requirements](https://docs.stripe.com/strong-customer-authentication). However, if you wish to request 3D Secure based on logic from your own fraud engine, provide this option. If not provided, this value defaults to `automatic`. Read our guide on [manually requesting 3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow#manual-three-ds) for more information on how this configuration interacts with Radar and our SCA Engine.
         attr_accessor :request_three_d_secure
         # Set to indicate the future transaction type usage for the card being set up.
@@ -918,6 +946,7 @@ module Stripe
           mandate_options: nil,
           moto: nil,
           network: nil,
+          network_token: nil,
           request_three_d_secure: nil,
           setup_credential_usage: nil,
           three_d_secure: nil
@@ -925,6 +954,7 @@ module Stripe
           @mandate_options = mandate_options
           @moto = moto
           @network = network
+          @network_token = network_token
           @request_three_d_secure = request_three_d_secure
           @setup_credential_usage = setup_credential_usage
           @three_d_secure = three_d_secure

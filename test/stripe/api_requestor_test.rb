@@ -1125,6 +1125,8 @@ module Stripe
           end
 
           should "not add an idempotency key to GET requests" do
+            # Telemetry also generates UUIDs, so turn it off to isolate idempotency keys.
+            Stripe::StripeConfiguration.any_instance.stubs(:enable_telemetry?).returns(false)
             SecureRandom.expects(:uuid).times(0)
             stub_request(:get, "#{Stripe::DEFAULT_API_BASE}/v1/charges/ch_123")
               .with do |req|
@@ -1194,6 +1196,43 @@ module Stripe
             client = APIRequestor.new({  max_network_retries: 0 })
             headers = client.send(:request_headers, :post, :v1, { headers: {} })
             assert_nil(headers["Idempotency-Key"])
+          end
+        end
+
+        context "idempotency keys across retries" do
+          setup do
+            @original_max_network_retries = Stripe.max_network_retries
+            Stripe.max_network_retries = 2
+            APIRequestor.stubs(:sleep_time).returns(0)
+          end
+
+          teardown do
+            Stripe.max_network_retries = @original_max_network_retries
+          end
+
+          {
+            "v1" => ["/v1/charges", { object: "charge" }],
+            "v2" => ["/v2/billing/meter_event_session", { object: "v2.billing.meter_event_session" }],
+          }.each do |api_version, (path, body)|
+            should "send the same generated idempotency key on every attempt of a #{api_version} POST" do
+              keys = stub_flaky_post(path, body)
+
+              APIRequestor.active_requestor.send(request_method, :post, path, :api, &@read_body_chunk_block)
+
+              assert_equal 3, keys.length
+              assert_not_empty keys.first.to_s
+              assert_equal [keys.first] * 3, keys
+            end
+
+            should "reuse a provided idempotency key on every attempt of a #{api_version} POST" do
+              keys = stub_flaky_post(path, body)
+
+              APIRequestor.active_requestor.send(request_method, :post, path, :api,
+                                                 opts: { idempotency_key: "provided_key" },
+                                                 &@read_body_chunk_block)
+
+              assert_equal ["provided_key"] * 3, keys
+            end
           end
         end
 
@@ -1768,6 +1807,36 @@ module Stripe
       end
     end
 
+    UUID_PATTERN = /\A\h{8}-\h{4}-4\h{3}-[89ab]\h{3}-\h{12}\z/i
+
+    # Stubs the given responses, in order, for GET /v1/charges, performs one
+    # request per response plus one more, and returns the
+    # `last_request_metrics` carried by the final request's telemetry header.
+    def telemetry_carried_after(*responses)
+      headers = []
+      stub_request(:get, %r{/v1/charges})
+        .with do |req|
+        headers << req.headers["X-Stripe-Client-Telemetry"]
+        true
+      end.to_return(*responses, { body: JSON.generate(object: "charge") })
+      responses.each do
+        Stripe::Charge.list
+      rescue Stripe::StripeError
+        nil
+      end
+      Stripe::Charge.list
+      assert_nil(headers[0])
+      JSON.parse(headers.last)["last_request_metrics"]
+    end
+
+    def assert_common_fields(sample, retry_count: 0)
+      assert_match(UUID_PATTERN, sample["request_metric_id"])
+      assert_kind_of(Integer, sample["request_duration_ms"])
+      assert(sample["request_duration_ms"] >= 0)
+      assert_kind_of(Integer, sample["request_start_ms"])
+      assert_equal(retry_count, sample["retry_count"])
+    end
+
     context "#telemetry" do
       teardown do
         # make sure to always set telemetry back to false
@@ -1823,6 +1892,115 @@ module Stripe
         assert(trace_payload["last_request_metrics"]["request_id"] == "req_123")
         assert(!trace_payload["last_request_metrics"]["request_duration_ms"].nil?)
         assert(trace_payload["last_request_metrics"]["usage"].nil?)
+      end
+
+      context "outcomes" do
+        setup do
+          Stripe.enable_telemetry = true
+          @original_max_network_retries = Stripe.max_network_retries
+          Stripe.max_network_retries = 0
+          Stripe::APIRequestor.active_requestor.instance_variable_set(:@last_request_metrics, Queue.new)
+        end
+
+        teardown do
+          Stripe.max_network_retries = @original_max_network_retries
+        end
+
+        should "report a successful response without a request ID" do
+          sample = telemetry_carried_after({ status: 200, body: "{}" })
+          assert_common_fields(sample)
+          assert_equal(200, sample["http_status"])
+          assert_equal(%w[http_status request_duration_ms request_metric_id request_start_ms retry_count],
+                       sample.keys.sort)
+        end
+
+        should "report an API error response" do
+          body = JSON.generate(error: { type: "invalid_request_error", message: "secret-message" })
+          sample = telemetry_carried_after({ status: 400, body: body,
+                                             headers: { "Request-Id" => "req_example" }, })
+          assert_common_fields(sample)
+          assert_equal(400, sample["http_status"])
+          assert_equal("api_error", sample["error"])
+          assert_equal("req_example", sample["request_id"])
+          assert(!sample.to_s.include?("secret-message"))
+        end
+
+        should "report a non-JSON error response as an invalid response" do
+          sample = telemetry_carried_after({ status: 502, body: "<html>bad gateway</html>" })
+          assert_common_fields(sample)
+          assert_equal(502, sample["http_status"])
+          assert_equal("invalid_response", sample["error"])
+        end
+
+        should "report a successful response with an invalid body as an invalid response" do
+          sample = telemetry_carried_after({ status: 200, body: "invalid" })
+          assert_common_fields(sample)
+          assert_equal(200, sample["http_status"])
+          assert_equal("invalid_response", sample["error"])
+        end
+
+        should "report timeouts" do
+          sample = telemetry_carried_after({ exception: Net::ReadTimeout.new })
+          assert_common_fields(sample)
+          assert_equal("timeout", sample["error"])
+          assert_nil(sample["http_status"])
+          assert_nil(sample["request_id"])
+        end
+
+        should "report connection errors" do
+          sample = telemetry_carried_after({ exception: Errno::ECONNRESET.new })
+          assert_common_fields(sample)
+          assert_equal("connection_error", sample["error"])
+          assert_nil(sample["http_status"])
+          assert_nil(sample["request_id"])
+        end
+
+        should "report only the final outcome and the retry count when retrying" do
+          Stripe.max_network_retries = 1
+          Stripe::APIRequestor.stubs(:sleep_time).returns(0)
+          stub_request(:get, %r{/v1/charges})
+            .to_return({ exception: Errno::ECONNRESET.new }, { status: 201, body: "{}" })
+          Stripe::Charge.list
+          headers = nil
+          stub_request(:get, %r{/v1/charges})
+            .with do |req|
+            headers = req.headers["X-Stripe-Client-Telemetry"]
+            true
+          end.to_return(body: "{}")
+          Stripe::Charge.list
+          sample = JSON.parse(headers)["last_request_metrics"]
+          assert_common_fields(sample, retry_count: 1)
+          assert_equal(201, sample["http_status"])
+          assert_nil(sample["error"])
+        end
+
+        should "not record a metric when UUID generation fails" do
+          SecureRandom.stubs(:uuid).raises(StandardError, "random unavailable")
+          stub_request(:get, %r{/v1/charges}).to_return(body: JSON.generate(object: "charge"))
+          Stripe::Charge.list
+          SecureRandom.unstub(:uuid)
+          headers = nil
+          stub_request(:get, %r{/v1/charges})
+            .with do |req|
+            headers = req.headers["X-Stripe-Client-Telemetry"]
+            true
+          end.to_return(body: JSON.generate(object: "charge"))
+          Stripe::Charge.list
+          assert_nil(headers)
+        end
+
+        should "not send metrics when telemetry is disabled" do
+          Stripe.enable_telemetry = false
+          headers = []
+          stub_request(:get, %r{/v1/charges})
+            .with do |req|
+            headers << req.headers["X-Stripe-Client-Telemetry"]
+            true
+          end.to_return(exception: Net::ReadTimeout.new).then.to_return(body: "{}")
+          assert_raises(Stripe::APIConnectionError) { Stripe::Charge.list }
+          Stripe::Charge.list
+          assert_equal([nil, nil], headers)
+        end
       end
 
       # TODO: (http://go/j/DEVSDK-2318): This test fails intermittently in jruby/truffle
@@ -2011,6 +2189,19 @@ module Stripe
         refute_includes yaml, "proxy_secret"
       end
     end
+
+    # Fails the first two attempts with a retryable connection error and
+    # returns the Idempotency-Key header seen on each attempt.
+    private def stub_flaky_post(path, body)
+      keys = []
+      stub_request(:post, "#{Stripe.api_base}#{path}").to_return do |request|
+        keys << request.headers["Idempotency-Key"]
+        raise Errno::ECONNREFUSED if keys.length < 3
+
+        { body: JSON.generate(body) }
+      end
+      keys
+    end
   end
 
   class SystemProfilerTest < Test::Unit::TestCase
@@ -2084,6 +2275,16 @@ module Stripe
       # when it precedes the first "/".
       "/v1/customers?email=user%40example.com",
       "/v1/%5Cevil.example",
+      # Dots are fine anywhere other than a whole "." or ".." segment.
+      "/v1/reporting/report_types/balance.summary.1",
+      "/v1/customers/...",
+      "/v1/customers/.cus_123",
+      "/v1/customers/cus_123..",
+      "/v1/customers?email=a..b%40example.com",
+      # A double-encoded dot reaches the API as the literal "%2E".
+      "/v1/customers/%252E",
+      # An encoded slash is fine as long as no piece around it is a dot segment.
+      "/v1/coupons/summer%2F2017",
     ].freeze
 
     HOSTILE_PATHS = [
@@ -2102,6 +2303,26 @@ module Stripe
       "v1/customers",
       nil,
       42,
+    ].freeze
+
+    DOT_SEGMENT_PATHS = [
+      # Proxies and servers may remove these segments, so each request could
+      # reach a different endpoint than the one the path was built for.
+      "/v1/checkout/sessions/.",
+      "/v1/checkout/sessions/..",
+      "/v1/customers/../payment_methods/pm_123",
+      "/v1/customers/./payment_methods/pm_123",
+      "/v1/customers/cus_123/sources/..?expand[]=customer",
+      "/v2/core/accounts/.",
+      # Some decode "%2E" to "." before removing dot segments.
+      "/v1/checkout/sessions/%2E",
+      "/v1/checkout/sessions/%2e%2E",
+      "/v1/checkout/sessions/.%2E",
+      # A proxy that decodes "%2F" before removing dot segments turns these into
+      # real path separators.
+      "/v1/coupons/x%2F..%2F..%2Fcustomers%2Fcus_B",
+      "/v1/customers/cus_123/sources/..%2F..%2Fcus_B",
+      "/v1/coupons/..%2fsummer",
     ].freeze
 
     context "request path validation" do
@@ -2127,6 +2348,65 @@ module Stripe
             Stripe::StripeClient.new("sk_test_123").raw_request(:get, path)
           end
         end
+      end
+
+      should "reject paths with a dot segment" do
+        DOT_SEGMENT_PATHS.each do |path|
+          e = assert_raises(ArgumentError, "expected #{path.inspect} to be rejected") do
+            Util.validate_path!(path)
+          end
+          assert_equal "path may not contain a \".\" or \"..\" segment, got: #{path.split(/[?#]/).first.inspect}",
+                       e.message
+        end
+      end
+
+      should "leave the query string out of the dot segment error" do
+        e = assert_raises(ArgumentError) do
+          Util.validate_path!("/v1/payment_intents/..?client_secret=pi_123_secret_456")
+        end
+        assert_includes e.message, "\"/v1/payment_intents/..\""
+        refute_includes e.message, "pi_123_secret_456"
+      end
+
+      should "reject a dot segment path without issuing a request" do
+        DOT_SEGMENT_PATHS.each do |path|
+          assert_raises(ArgumentError, "expected #{path.inspect} to be rejected") do
+            Stripe::StripeClient.new("sk_test_123").raw_request(:get, path)
+          end
+        end
+        assert_not_requested(:any, /.*/)
+      end
+
+      should "reject a dot ID in a service method without issuing a request" do
+        client = Stripe::StripeClient.new("sk_test_123")
+
+        [".", ".."].each do |id|
+          assert_raises(ArgumentError, "expected #{id.inspect} to be rejected") do
+            client.v1.checkout.sessions.retrieve(id)
+          end
+        end
+        assert_raises(ArgumentError) do
+          client.v1.customers.payment_methods.retrieve("..", "pm_123")
+        end
+        assert_not_requested(:any, /.*/)
+      end
+
+      should "reject an ID with encoded dot segments without issuing a request" do
+        client = Stripe::StripeClient.new("sk_test_123")
+
+        assert_raises(ArgumentError) do
+          client.v1.coupons.retrieve("x/../../customers/cus_B")
+        end
+        assert_not_requested(:any, /.*/)
+      end
+
+      should "reject a dot ID in a resource method without issuing a request" do
+        [".", ".."].each do |id|
+          assert_raises(ArgumentError, "expected #{id.inspect} to be rejected") do
+            Stripe::Checkout::Session.retrieve(id)
+          end
+        end
+        assert_not_requested(:any, /.*/)
       end
 
       should "reject a hostile related_object.url without issuing a request" do

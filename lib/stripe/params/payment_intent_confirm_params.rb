@@ -525,7 +525,7 @@ module Stripe
             attr_accessor :day
             # Month of birth (1-12).
             attr_accessor :month
-            # Year of birth (must be greater than 1900).
+            # Year of birth (1900 or later).
             attr_accessor :year
 
             def initialize(day: nil, month: nil, year: nil)
@@ -1809,6 +1809,184 @@ module Stripe
         end
       end
 
+      class MoneyServices < ::Stripe::RequestParams
+        class AccountFunding < ::Stripe::RequestParams
+          class SenderDetails < ::Stripe::RequestParams
+            class Address < ::Stripe::RequestParams
+              # City, district, suburb, town, or village.
+              attr_accessor :city
+              # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+              attr_accessor :country
+              # Address line 1, such as the street, PO Box, or company name.
+              attr_accessor :line1
+              # Address line 2, such as the apartment, suite, unit, or building.
+              attr_accessor :line2
+              # ZIP or postal code.
+              attr_accessor :postal_code
+              # State, county, province, or region ([ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2)).
+              attr_accessor :state
+
+              def initialize(
+                city: nil,
+                country: nil,
+                line1: nil,
+                line2: nil,
+                postal_code: nil,
+                state: nil
+              )
+                @city = city
+                @country = country
+                @line1 = line1
+                @line2 = line2
+                @postal_code = postal_code
+                @state = state
+              end
+            end
+
+            class DateOfBirth < ::Stripe::RequestParams
+              # Day of birth, between 1 and 31.
+              attr_accessor :day
+              # Month of birth, between 1 and 12.
+              attr_accessor :month
+              # Four-digit year of birth.
+              attr_accessor :year
+
+              def initialize(day: nil, month: nil, year: nil)
+                @day = day
+                @month = month
+                @year = year
+              end
+            end
+            # Address.
+            attr_accessor :address
+            # Date of birth.
+            attr_accessor :date_of_birth
+            # Email address.
+            attr_accessor :email
+            # Given (first) name.
+            attr_accessor :given_name
+            # Phone number.
+            attr_accessor :phone
+            # Surname (family name).
+            attr_accessor :surname
+
+            def initialize(
+              address: nil,
+              date_of_birth: nil,
+              email: nil,
+              given_name: nil,
+              phone: nil,
+              surname: nil
+            )
+              @address = address
+              @date_of_birth = date_of_birth
+              @email = email
+              @given_name = given_name
+              @phone = phone
+              @surname = surname
+            end
+          end
+          # Inline identity details for the sender of this account funding transaction.
+          attr_accessor :sender_details
+
+          def initialize(sender_details: nil)
+            @sender_details = sender_details
+          end
+        end
+
+        class BeneficiaryDetails < ::Stripe::RequestParams
+          class Address < ::Stripe::RequestParams
+            # City, district, suburb, town, or village.
+            attr_accessor :city
+            # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+            attr_accessor :country
+            # Address line 1, such as the street, PO Box, or company name.
+            attr_accessor :line1
+            # Address line 2, such as the apartment, suite, unit, or building.
+            attr_accessor :line2
+            # ZIP or postal code.
+            attr_accessor :postal_code
+            # State, county, province, or region ([ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2)).
+            attr_accessor :state
+
+            def initialize(
+              city: nil,
+              country: nil,
+              line1: nil,
+              line2: nil,
+              postal_code: nil,
+              state: nil
+            )
+              @city = city
+              @country = country
+              @line1 = line1
+              @line2 = line2
+              @postal_code = postal_code
+              @state = state
+            end
+          end
+
+          class DateOfBirth < ::Stripe::RequestParams
+            # Day of birth, between 1 and 31.
+            attr_accessor :day
+            # Month of birth, between 1 and 12.
+            attr_accessor :month
+            # Four-digit year of birth.
+            attr_accessor :year
+
+            def initialize(day: nil, month: nil, year: nil)
+              @day = day
+              @month = month
+              @year = year
+            end
+          end
+          # An opaque identifier for the beneficiary's account (e.g. bank account number, card first6+last4, or other unique identifier).
+          attr_accessor :account_reference
+          # Address.
+          attr_accessor :address
+          # Date of birth.
+          attr_accessor :date_of_birth
+          # Email address.
+          attr_accessor :email
+          # Given (first) name.
+          attr_accessor :given_name
+          # Phone number.
+          attr_accessor :phone
+          # Surname (family name).
+          attr_accessor :surname
+
+          def initialize(
+            account_reference: nil,
+            address: nil,
+            date_of_birth: nil,
+            email: nil,
+            given_name: nil,
+            phone: nil,
+            surname: nil
+          )
+            @account_reference = account_reference
+            @address = address
+            @date_of_birth = date_of_birth
+            @email = email
+            @given_name = given_name
+            @phone = phone
+            @surname = surname
+          end
+        end
+        # Account funding transaction details including sender information.
+        attr_accessor :account_funding
+        # Inline identity details for the beneficiary of this transaction.
+        attr_accessor :beneficiary_details
+        # The type of money services transaction.
+        attr_accessor :transaction_type
+
+        def initialize(account_funding: nil, beneficiary_details: nil, transaction_type: nil)
+          @account_funding = account_funding
+          @beneficiary_details = beneficiary_details
+          @transaction_type = transaction_type
+        end
+      end
+
       class Subscription < ::Stripe::RequestParams
         class Affiliate < ::Stripe::RequestParams
           # The name of the affiliate that originated the purchase.
@@ -1877,6 +2055,8 @@ module Stripe
       attr_accessor :lodging
       # Lodging data for this PaymentIntent.
       attr_accessor :lodging_data
+      # Money services details for this PaymentIntent.
+      attr_accessor :money_services
       # A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.
       #
       # For Cards, this field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks. For Klarna, this field is truncated to 255 characters and is visible to customers when they view the order in the Klarna app.
@@ -1893,6 +2073,7 @@ module Stripe
         flight_data: nil,
         lodging: nil,
         lodging_data: nil,
+        money_services: nil,
         order_reference: nil,
         subscription: nil
       )
@@ -1904,6 +2085,7 @@ module Stripe
         @flight_data = flight_data
         @lodging = lodging
         @lodging_data = lodging_data
+        @money_services = money_services
         @order_reference = order_reference
         @subscription = subscription
       end
@@ -2298,6 +2480,8 @@ module Stripe
         attr_accessor :financial_connections_account
         # Routing number of the bank account.
         attr_accessor :routing_number
+        # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+        attr_accessor :token
 
         def initialize(
           account_holder_type: nil,
@@ -2305,7 +2489,8 @@ module Stripe
           account_type: nil,
           external_token: nil,
           financial_connections_account: nil,
-          routing_number: nil
+          routing_number: nil,
+          token: nil
         )
           @account_holder_type = account_holder_type
           @account_number = account_number
@@ -2313,9 +2498,11 @@ module Stripe
           @external_token = external_token
           @financial_connections_account = financial_connections_account
           @routing_number = routing_number
+          @token = token
         end
       end
 
+      class Vipps < ::Stripe::RequestParams; end
       class WechatPay < ::Stripe::RequestParams; end
       class Wero < ::Stripe::RequestParams; end
       class Zip < ::Stripe::RequestParams; end
@@ -2451,6 +2638,8 @@ module Stripe
       attr_accessor :upi
       # If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
       attr_accessor :us_bank_account
+      # If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+      attr_accessor :vipps
       # If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
       attr_accessor :wechat_pay
       # If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
@@ -2525,6 +2714,7 @@ module Stripe
         type: nil,
         upi: nil,
         us_bank_account: nil,
+        vipps: nil,
         wechat_pay: nil,
         wero: nil,
         zip: nil
@@ -2595,6 +2785,7 @@ module Stripe
         @type = type
         @upi = upi
         @us_bank_account = us_bank_account
+        @vipps = vipps
         @wechat_pay = wechat_pay
         @wero = wero
         @zip = zip
@@ -3037,6 +3228,48 @@ module Stripe
           end
         end
 
+        class NetworkToken < ::Stripe::RequestParams
+          # The cryptogram, also known as the "token authentication verification value" (TAVV).
+          # This value is base64-encoded and is retrieved from your Token Service
+          # Provider.
+          attr_accessor :cryptogram
+          # The Electronic Commerce Indicator (ECI) is returned by your Token Service
+          # Provider along with a cryptogram for some networks. Please note that if
+          # used alongside 3-D Secure, this ECI should still be the ECI returned by
+          # your Token Service Provider.
+          attr_accessor :electronic_commerce_indicator
+
+          def initialize(cryptogram: nil, electronic_commerce_indicator: nil)
+            @cryptogram = cryptogram
+            @electronic_commerce_indicator = electronic_commerce_indicator
+          end
+        end
+
+        class PaymentDetails < ::Stripe::RequestParams
+          class MoneyServices < ::Stripe::RequestParams
+            class AccountFunding < ::Stripe::RequestParams
+              # The category of digital asset being acquired through this account funding transaction.
+              attr_accessor :digital_asset_category
+
+              def initialize(digital_asset_category: nil)
+                @digital_asset_category = digital_asset_category
+              end
+            end
+            # Payment method specific account funding transaction details.
+            attr_accessor :account_funding
+
+            def initialize(account_funding: nil)
+              @account_funding = account_funding
+            end
+          end
+          # Money services details for payment method specific funding fields.
+          attr_accessor :money_services
+
+          def initialize(money_services: nil)
+            @money_services = money_services
+          end
+        end
+
         class StatementDetails < ::Stripe::RequestParams
           class Address < ::Stripe::RequestParams
             # City, district, suburb, town, or village.
@@ -3173,6 +3406,10 @@ module Stripe
         attr_accessor :moto
         # Selected network to process this PaymentIntent on. Depends on the available networks of the card attached to the PaymentIntent. Can be only set confirm-time.
         attr_accessor :network
+        # Network Token specific transaction options.
+        attr_accessor :network_token
+        # Payment details for payment method specific funding fields.
+        attr_accessor :payment_details
         # Request ability to [decrement the authorization](https://docs.stripe.com/payments/decremental-authorization) for this PaymentIntent.
         attr_accessor :request_decremental_authorization
         # Request ability to [capture beyond the standard authorization validity window](https://docs.stripe.com/payments/extended-authorization) for this PaymentIntent.
@@ -3226,6 +3463,8 @@ module Stripe
           mandate_options: nil,
           moto: nil,
           network: nil,
+          network_token: nil,
+          payment_details: nil,
           request_decremental_authorization: nil,
           request_extended_authorization: nil,
           request_incremental_authorization: nil,
@@ -3248,6 +3487,8 @@ module Stripe
           @mandate_options = mandate_options
           @moto = moto
           @network = network
+          @network_token = network_token
+          @payment_details = payment_details
           @request_decremental_authorization = request_decremental_authorization
           @request_extended_authorization = request_extended_authorization
           @request_incremental_authorization = request_incremental_authorization
@@ -3267,6 +3508,31 @@ module Stripe
       end
 
       class CardPresent < ::Stripe::RequestParams
+        class PaymentDetails < ::Stripe::RequestParams
+          class MoneyServices < ::Stripe::RequestParams
+            class AccountFunding < ::Stripe::RequestParams
+              # The category of digital asset being acquired through this account funding transaction.
+              attr_accessor :digital_asset_category
+
+              def initialize(digital_asset_category: nil)
+                @digital_asset_category = digital_asset_category
+              end
+            end
+            # Payment method specific account funding transaction details.
+            attr_accessor :account_funding
+
+            def initialize(account_funding: nil)
+              @account_funding = account_funding
+            end
+          end
+          # Money services details for payment method specific funding fields.
+          attr_accessor :money_services
+
+          def initialize(money_services: nil)
+            @money_services = money_services
+          end
+        end
+
         class Routing < ::Stripe::RequestParams
           # Routing requested priority
           attr_accessor :requested_priority
@@ -3281,6 +3547,8 @@ module Stripe
         #
         # If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
         attr_accessor :capture_method
+        # Payment details for payment method specific funding transaction fields.
+        attr_accessor :payment_details
         # Request ability to capture this payment beyond the standard [authorization validity window](https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity)
         attr_accessor :request_extended_authorization
         # Request ability to [increment](https://docs.stripe.com/terminal/features/incremental-authorizations) this PaymentIntent if the combination of MCC and card brand is eligible. Check [incremental_authorization_supported](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-incremental_authorization_supported) in the [Confirm](https://docs.stripe.com/api/payment_intents/confirm) response to verify support.
@@ -3290,11 +3558,13 @@ module Stripe
 
         def initialize(
           capture_method: nil,
+          payment_details: nil,
           request_extended_authorization: nil,
           request_incremental_authorization_support: nil,
           routing: nil
         )
           @capture_method = capture_method
+          @payment_details = payment_details
           @request_extended_authorization = request_extended_authorization
           @request_incremental_authorization_support = request_incremental_authorization_support
           @routing = routing
@@ -5481,6 +5751,30 @@ module Stripe
         end
       end
 
+      class Vipps < ::Stripe::RequestParams
+        # Controls when the funds are captured from the customer's account.
+        #
+        # If provided, this parameter overrides the behavior of the top-level [capture_method](/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+        #
+        # If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+        attr_accessor :capture_method
+        # Indicates that you intend to make future payments with this PaymentIntent's payment method.
+        #
+        # If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+        #
+        # If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+        #
+        # When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
+        #
+        # If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+        attr_accessor :setup_future_usage
+
+        def initialize(capture_method: nil, setup_future_usage: nil)
+          @capture_method = capture_method
+          @setup_future_usage = setup_future_usage
+        end
+      end
+
       class WechatPay < ::Stripe::RequestParams
         # The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
         attr_accessor :app_id
@@ -5645,7 +5939,7 @@ module Stripe
       attr_accessor :sepa_debit
       # If this is a `sequra` PaymentMethod, this sub-hash contains details about the SeQura payment method options.
       attr_accessor :sequra
-      # If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+      # If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
       attr_accessor :shopeepay
       # If this is a `sofort` PaymentMethod, this sub-hash contains details about the SOFORT payment method options.
       attr_accessor :sofort
@@ -5661,6 +5955,8 @@ module Stripe
       attr_accessor :upi
       # If this is a `us_bank_account` PaymentMethod, this sub-hash contains details about the US bank account payment method options.
       attr_accessor :us_bank_account
+      # If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+      attr_accessor :vipps
       # If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
       attr_accessor :wechat_pay
       # If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
@@ -5731,6 +6027,7 @@ module Stripe
         twint: nil,
         upi: nil,
         us_bank_account: nil,
+        vipps: nil,
         wechat_pay: nil,
         wero: nil,
         zip: nil
@@ -5797,6 +6094,7 @@ module Stripe
         @twint = twint
         @upi = upi
         @us_bank_account = us_bank_account
+        @vipps = vipps
         @wechat_pay = wechat_pay
         @wero = wero
         @zip = zip
@@ -5804,12 +6102,15 @@ module Stripe
     end
 
     class RadarOptions < ::Stripe::RequestParams
+      # Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+      attr_accessor :is_free_trial
       # The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
       attr_accessor :referrer
       # A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
       attr_accessor :session
 
-      def initialize(referrer: nil, session: nil)
+      def initialize(is_free_trial: nil, referrer: nil, session: nil)
+        @is_free_trial = is_free_trial
         @referrer = referrer
         @session = session
       end

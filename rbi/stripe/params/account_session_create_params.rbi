@@ -1274,7 +1274,7 @@ module Stripe
         params(_app_viewport: T.nilable(::Stripe::AccountSessionCreateParams::Components::AppViewport)).returns(T.nilable(::Stripe::AccountSessionCreateParams::Components::AppViewport))
        }
       def app_viewport=(_app_viewport); end
-      # Configuration for the [balance report](/connect/supported-embedded-components/financial-reports#balance-report) embedded component.
+      # Configuration for the [balance report](/connect/supported-embedded-components/balance-report/) embedded component.
       sig { returns(T.nilable(::Stripe::AccountSessionCreateParams::Components::BalanceReport)) }
       def balance_report; end
       sig {
@@ -1398,7 +1398,7 @@ module Stripe
         params(_payment_details: T.nilable(::Stripe::AccountSessionCreateParams::Components::PaymentDetails)).returns(T.nilable(::Stripe::AccountSessionCreateParams::Components::PaymentDetails))
        }
       def payment_details=(_payment_details); end
-      # Configuration for the [payment disputes](/connect/supported-embedded-components/payment-disputes/) embedded component.
+      # Configuration for the [payment disputes](/connect/supported-embedded-components/disputes-for-a-payment/) embedded component.
       sig { returns(T.nilable(::Stripe::AccountSessionCreateParams::Components::PaymentDisputes)) }
       def payment_disputes; end
       sig {
@@ -1428,7 +1428,7 @@ module Stripe
         params(_payout_details: T.nilable(::Stripe::AccountSessionCreateParams::Components::PayoutDetails)).returns(T.nilable(::Stripe::AccountSessionCreateParams::Components::PayoutDetails))
        }
       def payout_details=(_payout_details); end
-      # Configuration for the [payout reconciliation report](/connect/supported-embedded-components/financial-reports#payout-reconciliation-report) embedded component.
+      # Configuration for the [payout reconciliation report](/connect/supported-embedded-components/payout-reconciliation-report/) embedded component.
       sig {
         returns(T.nilable(::Stripe::AccountSessionCreateParams::Components::PayoutReconciliationReport))
        }

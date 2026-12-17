@@ -407,6 +407,32 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class NetworkToken < ::Stripe::StripeObject
+        # Two-digit number representing the network token's expiration month.
+        sig { returns(T.nilable(Integer)) }
+        def exp_month; end
+        # Four-digit number representing the network token's expiration year.
+        sig { returns(T.nilable(Integer)) }
+        def exp_year; end
+        # Uniquely identifies this particular network token number.
+        sig { returns(T.nilable(String)) }
+        def fingerprint; end
+        # The last four digits of the network token.
+        sig { returns(T.nilable(String)) }
+        def last4; end
+        # The source integration type of the network token.
+        sig { returns(T.nilable(String)) }
+        def source; end
+        # The status of the network token.
+        sig { returns(T.nilable(String)) }
+        def status; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class Networks < ::Stripe::StripeObject
         # All networks available for selection via [payment_method_options.card.network](/api/payment_intents/confirm#confirm_payment_intent-payment_method_options-card-network).
         sig { returns(T::Array[String]) }
@@ -706,6 +732,9 @@ module Stripe
       # The last four digits of the card.
       sig { returns(String) }
       def last4; end
+      # If this card has a network token credential, this contains the details of the network token credential.
+      sig { returns(T.nilable(NetworkToken)) }
+      def network_token; end
       # Contains information about card networks that can be used to process the payment.
       sig { returns(T.nilable(Networks)) }
       def networks; end
@@ -722,6 +751,7 @@ module Stripe
         @inner_class_types = {
           checks: Checks,
           generated_from: GeneratedFrom,
+          network_token: NetworkToken,
           networks: Networks,
           three_d_secure_usage: ThreeDSecureUsage,
           wallet: Wallet,
@@ -1569,6 +1599,14 @@ module Stripe
         @field_remappings = {}
       end
     end
+    class Vipps < ::Stripe::StripeObject
+      def self.inner_class_types
+        @inner_class_types = {}
+      end
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
     class WechatPay < ::Stripe::StripeObject
       def self.inner_class_types
         @inner_class_types = {}
@@ -1710,7 +1748,7 @@ module Stripe
     # Attribute for field link
     sig { returns(T.nilable(Link)) }
     def link; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Attribute for field mb_way
@@ -1824,6 +1862,9 @@ module Stripe
     # Attribute for field us_bank_account
     sig { returns(T.nilable(UsBankAccount)) }
     def us_bank_account; end
+    # Attribute for field vipps
+    sig { returns(T.nilable(Vipps)) }
+    def vipps; end
     # Attribute for field wechat_pay
     sig { returns(T.nilable(WechatPay)) }
     def wechat_pay; end

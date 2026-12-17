@@ -68,6 +68,8 @@ module Stripe
           # Deprecated: Use `bank_transfer.originating_bank_account.type` instead.
           # Open Enum. The type of the payment method used to originate the debit.
           attr_reader :payment_method_type
+          # The ID of the SpendingMandate associated with this debit.
+          attr_reader :spending_mandate
           # The statement descriptor set by the originator of the debit.
           attr_reader :statement_descriptor
           # Deprecated: Use `bank_transfer.originating_bank_account.aba` instead.
@@ -149,8 +151,6 @@ module Stripe
         attr_reader :livemode
         # String representing the object's type. Objects of the same type share the same value of the object field.
         attr_reader :object
-        # A link to the Stripe-hosted receipt for this ReceivedDebit.
-        attr_reader :receipt_url
         # Open Enum. The status of the ReceivedDebit.
         attr_reader :status
         # Detailed information about the status of the ReceivedDebit.

@@ -70,7 +70,7 @@ module Stripe
       attr_reader :created
       # Unique identifier for the object.
       attr_reader :id
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # A lookup key used to retrieve personalization designs dynamically from a static string. This may be up to 200 characters.
       attr_reader :lookup_key
@@ -129,7 +129,7 @@ module Stripe
           "PersonalizationDesign"
         end
 
-        # Updates the status of the specified testmode personalization design object to active.
+        # Updates the status of the specified personalization design object in a sandbox to active.
         def self.activate(personalization_design, params = {}, opts = {})
           request_stripe_object(
             method: :post,
@@ -139,7 +139,7 @@ module Stripe
           )
         end
 
-        # Updates the status of the specified testmode personalization design object to active.
+        # Updates the status of the specified personalization design object in a sandbox to active.
         def activate(params = {}, opts = {})
           @resource.request_stripe_object(
             method: :post,
@@ -149,7 +149,7 @@ module Stripe
           )
         end
 
-        # Updates the status of the specified testmode personalization design object to inactive.
+        # Updates the status of the specified personalization design object in a sandbox to inactive.
         def self.deactivate(personalization_design, params = {}, opts = {})
           request_stripe_object(
             method: :post,
@@ -159,7 +159,7 @@ module Stripe
           )
         end
 
-        # Updates the status of the specified testmode personalization design object to inactive.
+        # Updates the status of the specified personalization design object in a sandbox to inactive.
         def deactivate(params = {}, opts = {})
           @resource.request_stripe_object(
             method: :post,
@@ -169,7 +169,7 @@ module Stripe
           )
         end
 
-        # Updates the status of the specified testmode personalization design object to rejected.
+        # Updates the status of the specified personalization design object in a sandbox to rejected.
         def self.reject(personalization_design, params = {}, opts = {})
           request_stripe_object(
             method: :post,
@@ -179,7 +179,7 @@ module Stripe
           )
         end
 
-        # Updates the status of the specified testmode personalization design object to rejected.
+        # Updates the status of the specified personalization design object in a sandbox to rejected.
         def reject(params = {}, opts = {})
           @resource.request_stripe_object(
             method: :post,

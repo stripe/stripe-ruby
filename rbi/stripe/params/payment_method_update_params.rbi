@@ -83,6 +83,20 @@ module Stripe
       def initialize(address: nil, email: nil, name: nil, phone: nil, tax_id: nil); end
     end
     class Card < ::Stripe::RequestParams
+      class NetworkToken < ::Stripe::RequestParams
+        # Two-digit number representing the card's expiration month.
+        sig { returns(T.nilable(Integer)) }
+        def exp_month; end
+        sig { params(_exp_month: T.nilable(Integer)).returns(T.nilable(Integer)) }
+        def exp_month=(_exp_month); end
+        # Four-digit number representing the card's expiration year.
+        sig { returns(T.nilable(Integer)) }
+        def exp_year; end
+        sig { params(_exp_year: T.nilable(Integer)).returns(T.nilable(Integer)) }
+        def exp_year=(_exp_year); end
+        sig { params(exp_month: T.nilable(Integer), exp_year: T.nilable(Integer)).void }
+        def initialize(exp_month: nil, exp_year: nil); end
+      end
       class Networks < ::Stripe::RequestParams
         # The customer's preferred card network for co-branded cards. Supports `cartes_bancaires`, `mastercard`, or `visa`. Selection of a network that does not apply to the card will be stored as `invalid_preference` on the card.
         sig { returns(T.nilable(String)) }
@@ -102,6 +116,13 @@ module Stripe
       def exp_year; end
       sig { params(_exp_year: T.nilable(Integer)).returns(T.nilable(Integer)) }
       def exp_year=(_exp_year); end
+      # Updates the network token's expiration. The network token number can't be updated; create a new PaymentMethod instead.
+      sig { returns(T.nilable(::Stripe::PaymentMethodUpdateParams::Card::NetworkToken)) }
+      def network_token; end
+      sig {
+        params(_network_token: T.nilable(::Stripe::PaymentMethodUpdateParams::Card::NetworkToken)).returns(T.nilable(::Stripe::PaymentMethodUpdateParams::Card::NetworkToken))
+       }
+      def network_token=(_network_token); end
       # Contains information about card networks used to process the payment.
       sig { returns(T.nilable(::Stripe::PaymentMethodUpdateParams::Card::Networks)) }
       def networks; end
@@ -110,9 +131,9 @@ module Stripe
        }
       def networks=(_networks); end
       sig {
-        params(exp_month: T.nilable(Integer), exp_year: T.nilable(Integer), networks: T.nilable(::Stripe::PaymentMethodUpdateParams::Card::Networks)).void
+        params(exp_month: T.nilable(Integer), exp_year: T.nilable(Integer), network_token: T.nilable(::Stripe::PaymentMethodUpdateParams::Card::NetworkToken), networks: T.nilable(::Stripe::PaymentMethodUpdateParams::Card::Networks)).void
        }
-      def initialize(exp_month: nil, exp_year: nil, networks: nil); end
+      def initialize(exp_month: nil, exp_year: nil, network_token: nil, networks: nil); end
     end
     class UsBankAccount < ::Stripe::RequestParams
       # Bank account holder type.

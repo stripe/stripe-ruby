@@ -44,6 +44,37 @@ module Stripe
     end
 
     class Parent < ::Stripe::StripeObject
+      class ContractDetails < ::Stripe::StripeObject
+        class Term < ::Stripe::StripeObject
+          # Whether the term supplies the source price or an applied override.
+          attr_reader :role
+          # The contract term applied to this item.
+          attr_reader :term
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # The contract that generated this line item
+        attr_reader :contract
+        # The invoice item that generated this line item
+        attr_reader :invoice_item
+        # The saved source term followed by applied override terms, or null when references were not recorded.
+        attr_reader :terms
+
+        def self.inner_class_types
+          @inner_class_types = { terms: Term }
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class InvoiceItemDetails < ::Stripe::StripeObject
         class ProrationDetails < ::Stripe::StripeObject
           class CreditedItems < ::Stripe::StripeObject
@@ -135,6 +166,8 @@ module Stripe
           @field_remappings = {}
         end
       end
+      # Details about the contract that generated this line item
+      attr_reader :contract_details
       # Details about the invoice item that generated this line item
       attr_reader :invoice_item_details
       # Details about the subscription item that generated this line item
@@ -144,6 +177,7 @@ module Stripe
 
       def self.inner_class_types
         @inner_class_types = {
+          contract_details: ContractDetails,
           invoice_item_details: InvoiceItemDetails,
           subscription_item_details: SubscriptionItemDetails,
         }
@@ -290,13 +324,13 @@ module Stripe
     attr_reader :id
     # The ID of the invoice that contains this line item.
     attr_reader :invoice
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # The amount of margin calculated per margin for this line item.
     attr_reader :margin_amounts
     # The margins applied to the line item. When set, the `default_margins` on the invoice do not apply to the line item. Use `expand[]=margins` to expand each margin.
     attr_reader :margins
-    # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Note that for line items with `type=subscription`, `metadata` reflects the current metadata from the subscription associated with the line item, unless the invoice line was directly updated with different metadata after creation.
+    # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Note that for line items whose `parent.type` is `subscription_item_details` and that weren't generated from an invoice item (`parent.subscription_item_details.invoice_item` is null), `metadata` reflects the current metadata from the subscription associated with the line item, unless the invoice line was directly updated with different metadata after creation.
     attr_reader :metadata
     # String representing the object's type. Objects of the same type share the same value.
     attr_reader :object

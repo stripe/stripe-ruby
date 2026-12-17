@@ -69,6 +69,29 @@ module Stripe
         assert event.is_a?(Stripe::Event)
       end
 
+      should "build the event from the payload that was verified when the caller's string changes during verification" do
+        verified = JSON.generate({ "id" => "evt_aaaa", "object" => "event" })
+        swapped = JSON.generate({ "id" => "evt_bbbb", "object" => "event" })
+        header = Test::WebhookHelpers.generate_header(payload: verified)
+        signature = header[/v1=([^,]+)/, 1]
+
+        caller_payload = verified.dup
+        Test::WebhookHelpers.overwrite_payload_during_verification(caller_payload, swapped, signature)
+
+        event = Stripe::Webhook.construct_event(caller_payload, header, Test::WebhookHelpers::SECRET)
+        assert_equal "evt_aaaa", event.id
+      end
+
+      should "reject a payload that differs from the signed payload" do
+        signed = JSON.generate({ "id" => "evt_aaaa", "object" => "event" })
+        swapped = JSON.generate({ "id" => "evt_bbbb", "object" => "event" })
+        header = Test::WebhookHelpers.generate_header(payload: signed)
+
+        assert_raises(Stripe::SignatureVerificationError) do
+          Stripe::Webhook.construct_event(swapped, header, Test::WebhookHelpers::SECRET)
+        end
+      end
+
       should "raise a JSON::ParserError from an invalid JSON payload" do
         assert_raises JSON::ParserError do
           payload = "this is not valid JSON"
@@ -240,9 +263,24 @@ module Stripe
         assert(Stripe::Webhook::Signature.verify_header(EVENT_PAYLOAD, header, Test::WebhookHelpers::SECRET, tolerance: 10))
       end
 
-      should "return true when the header contains a valid signature and the timestamp is off but no tolerance is provided" do
-        header = Test::WebhookHelpers.generate_header(payload: EVENT_PAYLOAD, timestamp: Time.at(12_345))
+      should "raise a SignatureVerificationError when the timestamp is older than the default tolerance and no tolerance is provided" do
+        timestamp = Time.now - Stripe::Webhook::DEFAULT_TOLERANCE - 1
+        header = Test::WebhookHelpers.generate_header(payload: EVENT_PAYLOAD, timestamp: timestamp)
+        e = assert_raises(Stripe::SignatureVerificationError) do
+          Stripe::Webhook::Signature.verify_header(EVENT_PAYLOAD, header, Test::WebhookHelpers::SECRET)
+        end
+        assert_match("Timestamp outside the tolerance zone", e.message)
+      end
+
+      should "return true when the timestamp is within the default tolerance and no tolerance is provided" do
+        timestamp = Time.now - Stripe::Webhook::DEFAULT_TOLERANCE + 10
+        header = Test::WebhookHelpers.generate_header(payload: EVENT_PAYLOAD, timestamp: timestamp)
         assert(Stripe::Webhook::Signature.verify_header(EVENT_PAYLOAD, header, Test::WebhookHelpers::SECRET))
+      end
+
+      should "return true when the header contains a valid signature and the timestamp is off but tolerance is explicitly nil" do
+        header = Test::WebhookHelpers.generate_header(payload: EVENT_PAYLOAD, timestamp: Time.at(12_345))
+        assert(Stripe::Webhook::Signature.verify_header(EVENT_PAYLOAD, header, Test::WebhookHelpers::SECRET, tolerance: nil))
       end
 
       context "with debug metadata" do

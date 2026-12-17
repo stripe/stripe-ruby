@@ -4,6 +4,31 @@
 module Stripe
   module Terminal
     class ReaderListParams < ::Stripe::RequestParams
+      class DeploymentDetails < ::Stripe::RequestParams
+        # Filters readers by deployment completion status
+        attr_accessor :completion_statuses
+
+        def initialize(completion_statuses: nil)
+          @completion_statuses = completion_statuses
+        end
+      end
+
+      class DeviceHealthDetails < ::Stripe::RequestParams
+        # Filters readers by a device health condition type.
+        attr_accessor :type
+
+        def initialize(type: nil)
+          @type = type
+        end
+      end
+      # Filters readers by deployment details
+      attr_accessor :deployment_details
+      # Filters readers by device deploy group
+      attr_accessor :device_deploy_group
+      # Filters readers by device health
+      attr_accessor :device_health
+      # Filters readers by a device health condition type
+      attr_accessor :device_health_details
       # Filters readers by device type
       attr_accessor :device_type
       # A cursor for use in pagination. `ending_before` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with `obj_bar`, your subsequent call can include `ending_before=obj_bar` in order to fetch the previous page of the list.
@@ -22,6 +47,10 @@ module Stripe
       attr_accessor :status
 
       def initialize(
+        deployment_details: nil,
+        device_deploy_group: nil,
+        device_health: nil,
+        device_health_details: nil,
         device_type: nil,
         ending_before: nil,
         expand: nil,
@@ -31,6 +60,10 @@ module Stripe
         starting_after: nil,
         status: nil
       )
+        @deployment_details = deployment_details
+        @device_deploy_group = device_deploy_group
+        @device_health = device_health
+        @device_health_details = device_health_details
         @device_type = device_type
         @ending_before = ending_before
         @expand = expand

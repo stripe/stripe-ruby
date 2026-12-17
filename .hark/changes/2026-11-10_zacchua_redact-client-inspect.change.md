@@ -1,5 +1,6 @@
 ---
 title: Keep API keys out of the inspect output of clients and event notifications
+pr_url: https://github.com/stripe/stripe-ruby/pull/2031
 semver_level: patch
 jira_tickets_closed:
 - RUN_DEVSDK-3701

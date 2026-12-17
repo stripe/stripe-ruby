@@ -1,5 +1,6 @@
 ---
 title: Preserve resource authorization scope across Marshal round-trips and event-related requests
+pr_url: https://github.com/stripe/stripe-ruby/pull/2026
 semver_level: patch
 jira_tickets_closed:
 - RUN_DEVSDK-3691

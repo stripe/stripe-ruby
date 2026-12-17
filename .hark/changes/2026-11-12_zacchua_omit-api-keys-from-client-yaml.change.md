@@ -1,5 +1,6 @@
 ---
 title: Keep API keys out of YAML dumps of clients and event notifications
+pr_url: https://github.com/stripe/stripe-ruby/pull/2036
 semver_level: patch
 released_in_version: 21.1.0
 ---

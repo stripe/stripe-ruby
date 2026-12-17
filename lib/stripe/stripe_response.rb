@@ -91,23 +91,25 @@ module Stripe
   # What `StripeClient#deserialize` needs from a `raw_request` call. For
   # internal use only.
   class RawRequestScope
-    attr_reader :params, :opts, :api_mode
+    attr_reader :params, :opts, :authorization, :api_mode
 
     # Builds the scope from the options a request was sent with.
     def self.from_request(url, params, sent_opts)
       opts = RequestOptions.persistable(sent_opts)
       headers = sent_opts[:headers] || {}
-      # Header-form options replace these selectors on the wire.
-      selectors = {
+      # Header-form options replace these selectors on the wire. Absent
+      # selectors are kept too, so that another client's defaults aren't added.
+      authorization = {
         stripe_account: headers["Stripe-Account"] || opts[:stripe_account],
         stripe_context: headers["Stripe-Context"] || opts[:stripe_context],
       }
-      new(params, opts.merge(selectors.compact), Util.get_api_mode(url))
+      new(params, opts.merge(authorization.compact), authorization, Util.get_api_mode(url))
     end
 
-    def initialize(params, opts, api_mode)
+    def initialize(params, opts, authorization, api_mode)
       @params = params
       @opts = opts
+      @authorization = authorization
       @api_mode = api_mode
     end
 
@@ -123,23 +125,24 @@ module Stripe
 
     # Never write the API key out, as with a StripeObject.
     def marshal_dump
-      [@params, @opts.merge(api_key: RequestOptions::API_KEY_SERIALIZATION_CONSTANT), @api_mode]
+      [@params, @opts.merge(api_key: RequestOptions::API_KEY_SERIALIZATION_CONSTANT), @authorization, @api_mode]
     end
 
     def marshal_load(data)
-      @params, @opts, @api_mode = data
+      @params, @opts, @authorization, @api_mode = data
     end
 
     # Psych would otherwise dump the API key.
     def encode_with(coder)
-      params, opts, api_mode = marshal_dump
+      params, opts, authorization, api_mode = marshal_dump
       coder["params"] = params
       coder["opts"] = opts
+      coder["authorization"] = authorization
       coder["api_mode"] = api_mode
     end
 
     def init_with(coder)
-      marshal_load([coder["params"], coder["opts"], coder["api_mode"]])
+      marshal_load([coder["params"], coder["opts"], coder["authorization"], coder["api_mode"]])
     end
   end
 

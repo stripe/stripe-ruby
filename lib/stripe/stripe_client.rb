@@ -128,7 +128,7 @@ module Stripe
 
         return Util.convert_to_stripe_object_with_params(data.data, scope.params, scope.opts, data,
                                                          api_mode: api_mode || scope.api_mode,
-                                                         requestor: @requestor)
+                                                         requestor: @requestor.with_authorization_scope(scope.authorization))
       end
 
       data = JSON.parse(data) if data.is_a?(String)

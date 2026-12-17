@@ -120,6 +120,16 @@ module Stripe
         assert_request_scope @requests, account: "acct_client", context: nil, key: "sk_test_client"
       end
 
+      should "not add another client's account and context to an unscoped request's follow-ups" do
+        other = StripeClient.new("sk_test_other", api_base: Stripe.api_base,
+                                                  stripe_account: "acct_other", stripe_context: "ctx_other")
+        resp = @client.raw_request(:get, "/v1/invoices/in_123")
+        other.deserialize(resp).delete
+        other.deserialize(Marshal.load(Marshal.dump(resp))).reattach_api_key("sk_test_client").delete
+
+        assert_request_scope @requests, account: nil, context: nil, key: "sk_test_client"
+      end
+
       should "not send the request's idempotency key on follow-ups" do
         opts = REQUEST_OPTS.merge(idempotency_key: "idem_request")
         @client.deserialize(@client.raw_request(:post, "/v1/invoices/in_123", opts: opts)).pay

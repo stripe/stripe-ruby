@@ -7,10 +7,12 @@ Instead, edit a corresponding `.change.md` file and run `hark build`.
 
 > This changelog only covers the **public preview** releases. Each release builds on the most recent GA release; see those notes in [the GA changelog](https://github.com/stripe/stripe-ruby/blob/master/CHANGELOG.md).
 
+## <a id="22-1-0-beta-1"></a>22.1.0-beta.1 - 2026-12-17
+
 ## <a id="21-2-0-beta-1"></a>21.2.0-beta.1 - 2026-11-18
 This release changes the pinned API version to `2026-11-18.preview`.
 
-* ⚠️ [#2018](https://github.com/stripe/stripe-ruby/pull/2018) Update generated code
+* ⚠️ [#2018](https://github.com/stripe/stripe-ruby/pull/2018) Update generated code <!-- .hark/changes/2026-11-19_stripe-openapi_afbdf2cc.change.md -->
   * ⚠️ Remove support for resource `V2::Billing::Cadence`
   * Add support for `create` and `refill` test helper methods on resource `Capital::FinancingOffer`
   * ⚠️ Remove support for `cancel`, `create`, `list`, `retrieve`, and `update` methods on resource `V2::Billing::Cadence`
@@ -30,7 +32,7 @@ This release changes the pinned API version to `2026-11-18.preview`.
 ## <a id="20-2-0-beta-1"></a>20.2.0-beta.1 - 2026-10-29
 This release changes the pinned API version to `2026-10-28.preview`.
 
-* ⚠️ [#1987](https://github.com/stripe/stripe-ruby/pull/1987) Update generated code
+* ⚠️ [#1987](https://github.com/stripe/stripe-ruby/pull/1987) Update generated code <!-- .hark/changes/2026-10-29_stripe-openapi_82ec9008.change.md -->
   * Add support for new resources `PaymentPlan`, `V2::Data::QueryRun`, `V2::Data::ReportRun`, `V2::Data::Report`, and `V2::Data::Schema`
   * Add support for `create`, `list`, `retrieve`, and `update` methods on resource `PaymentPlan`
   * Add support for `list` and `retrieve` methods on resources `V2::Data::Report` and `V2::Data::Schema`
@@ -84,7 +86,7 @@ This release changes the pinned API version to `2026-10-28.preview`.
 ## <a id="20-1-0-beta-1"></a>20.1.0-beta.1 - 2026-09-30
 This release changes the pinned API version to `2026-09-30.preview`.
 
-* ⚠️ [#1947](https://github.com/stripe/stripe-ruby/pull/1947) Update generated code
+* ⚠️ [#1947](https://github.com/stripe/stripe-ruby/pull/1947) Update generated code <!-- .hark/changes/2026-09-30_stripe-openapi_813725c2.change.md -->
   * Add support for new resources `Radar::BillingEvaluation`, `V2::MoneyManagement::FinancialAddressCreditSimulation`, and `V2::MoneyManagement::FinancialAddressGeneratedMicrodeposits`
   * ⚠️ Remove support for resources `V2::FinancialAddressCreditSimulation` and `V2::FinancialAddressGeneratedMicrodeposits`
   * Add support for `create` method on resource `Radar::BillingEvaluation`
@@ -143,14 +145,14 @@ This release changes the pinned API version to `2026-09-30.preview`.
   * Add support for event notifications `V2SignalsAccountSignalFraudulentMerchantReadyEvent` and `V2SignalsAccountSignalFraudulentWebsiteReadyEvent` with related object `V2::Signals::AccountSignal`
   * Add support for error types `InvalidVaultedCredentialError`, `VerificationAttemptFailedError`, `VerificationExpiredError`, and `VerificationNotInitiatedError`
   * ⚠️ Remove support for error type `ControlledByDashboardError`
-* [#1984](https://github.com/stripe/stripe-ruby/pull/1984) Update generated code
+* [#1984](https://github.com/stripe/stripe-ruby/pull/1984) Update generated code <!-- .hark/changes/2026-09-30_stripe-openapi_ee10ca5c.change.md -->
   * Release specs are identical.
 
 ## <a id="19-7-0-beta-1"></a>19.7.0-beta.1 - 2026-08-26
 This release changes the pinned API version to `2026-08-26.preview`.
 
-* [#1935](https://github.com/stripe/stripe-ruby/pull/1935) Add non-verified methods to managed handlers
-* ⚠️ [#1919](https://github.com/stripe/stripe-ruby/pull/1919) Update generated code for beta
+* [#1935](https://github.com/stripe/stripe-ruby/pull/1935) Add non-verified methods to managed handlers <!-- .hark/changes/2026-08-19_xavdid_add-non-verified.change.md -->
+* ⚠️ [#1919](https://github.com/stripe/stripe-ruby/pull/1919) Update generated code for beta <!-- .hark/changes/2026-08-26_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `V2::Core::ApprovalRequest`, `V2::Signals::AccountActivity`, `V2::Signals::AccountEvaluation`, and `V2::Signals::AccountSignal`
   * Add support for `list` and `retrieve` methods on resource `V2::Signals::AccountSignal`
   * Add support for `create` and `retrieve` methods on resource `V2::Signals::AccountEvaluation`
@@ -171,7 +173,7 @@ This release changes the pinned API version to `2026-08-26.preview`.
 ## <a id="19-5-0-beta-1"></a>19.5.0-beta.1 - 2026-07-29
 This release changes the pinned API version to `2026-07-29.preview`.
 
-* ⚠️ [#1899](https://github.com/stripe/stripe-ruby/pull/1899) Update generated code for beta
+* ⚠️ [#1899](https://github.com/stripe/stripe-ruby/pull/1899) Update generated code for beta <!-- .hark/changes/2026-07-29_stripe-openapi_update-generated-code.change.md -->
   * Add support for `list` and `retrieve` methods on resource `ProductCatalog::TrialOffer`
   * Add support for `tax_items` on `ChargeCaptureParams::PaymentDetail::CarRentalDatum::Total::Tax`, `ChargeCaptureParams::PaymentDetail::FlightDatum::Total::Tax`, `ChargeCaptureParams::PaymentDetail::LodgingDatum::Total::Tax`, `ChargeUpdateParams::PaymentDetail::CarRentalDatum::Total::Tax`, `ChargeUpdateParams::PaymentDetail::FlightDatum::Total::Tax`, `ChargeUpdateParams::PaymentDetail::LodgingDatum::Total::Tax`, `PaymentIntent::PaymentDetail::CarRentalDatum::Total::Tax`, `PaymentIntent::PaymentDetail::FlightDatum::Total::Tax`, `PaymentIntent::PaymentDetail::LodgingDatum::Total::Tax`, `PaymentIntentCaptureParams::PaymentDetail::CarRentalDatum::Total::Tax`, `PaymentIntentCaptureParams::PaymentDetail::FlightDatum::Total::Tax`, `PaymentIntentCaptureParams::PaymentDetail::LodgingDatum::Total::Tax`, `PaymentIntentConfirmParams::PaymentDetail::CarRentalDatum::Total::Tax`, `PaymentIntentConfirmParams::PaymentDetail::FlightDatum::Total::Tax`, `PaymentIntentConfirmParams::PaymentDetail::LodgingDatum::Total::Tax`, `PaymentIntentCreateParams::PaymentDetail::CarRentalDatum::Total::Tax`, `PaymentIntentCreateParams::PaymentDetail::FlightDatum::Total::Tax`, `PaymentIntentCreateParams::PaymentDetail::LodgingDatum::Total::Tax`, `PaymentIntentUpdateParams::PaymentDetail::CarRentalDatum::Total::Tax`, `PaymentIntentUpdateParams::PaymentDetail::FlightDatum::Total::Tax`, and `PaymentIntentUpdateParams::PaymentDetail::LodgingDatum::Total::Tax`
   * ⚠️ Remove support for `taxes` on `ChargeCaptureParams::PaymentDetail::CarRentalDatum::Total::Tax`, `ChargeCaptureParams::PaymentDetail::FlightDatum::Total::Tax`, `ChargeCaptureParams::PaymentDetail::LodgingDatum::Total::Tax`, `ChargeUpdateParams::PaymentDetail::CarRentalDatum::Total::Tax`, `ChargeUpdateParams::PaymentDetail::FlightDatum::Total::Tax`, `ChargeUpdateParams::PaymentDetail::LodgingDatum::Total::Tax`, `PaymentIntent::PaymentDetail::CarRentalDatum::Total::Tax`, `PaymentIntent::PaymentDetail::FlightDatum::Total::Tax`, `PaymentIntent::PaymentDetail::LodgingDatum::Total::Tax`, `PaymentIntentCaptureParams::PaymentDetail::CarRentalDatum::Total::Tax`, `PaymentIntentCaptureParams::PaymentDetail::FlightDatum::Total::Tax`, `PaymentIntentCaptureParams::PaymentDetail::LodgingDatum::Total::Tax`, `PaymentIntentConfirmParams::PaymentDetail::CarRentalDatum::Total::Tax`, `PaymentIntentConfirmParams::PaymentDetail::FlightDatum::Total::Tax`, `PaymentIntentConfirmParams::PaymentDetail::LodgingDatum::Total::Tax`, `PaymentIntentCreateParams::PaymentDetail::CarRentalDatum::Total::Tax`, `PaymentIntentCreateParams::PaymentDetail::FlightDatum::Total::Tax`, `PaymentIntentCreateParams::PaymentDetail::LodgingDatum::Total::Tax`, `PaymentIntentUpdateParams::PaymentDetail::CarRentalDatum::Total::Tax`, `PaymentIntentUpdateParams::PaymentDetail::FlightDatum::Total::Tax`, and `PaymentIntentUpdateParams::PaymentDetail::LodgingDatum::Total::Tax`
@@ -194,7 +196,7 @@ This release changes the pinned API version to `2026-07-29.preview`.
 ## <a id="19-4-0-beta-1"></a>19.4.0-beta.1 - 2026-06-24
 This release changes the pinned API version to `2026-06-24.preview`.
 
-* ⚠️ [#1869](https://github.com/stripe/stripe-ruby/pull/1869) Update generated code for beta
+* ⚠️ [#1869](https://github.com/stripe/stripe-ruby/pull/1869) Update generated code for beta <!-- .hark/changes/2026-06-24_stripe-openapi_update-generated-code.change.md -->
   * Add support for `redaction` on `Card`, `Charge`, `Checkout::Session`, `Customer`, `Issuing::Authorization`, `Issuing::Card`, `Issuing::Cardholder`, `Issuing::Dispute`, `Issuing::Transaction`, `PaymentIntent`, `PaymentMethod`, `SetupIntent`, `Source`, and `Token`
   * Add support for `disclaimer_variant` on `Capital::FinancingOffer` and `Capital::FinancingSummary::Detail`
   * Add support for `active` on `FinancialConnections::Account::StatusDetail` and `FinancialConnections::Authorization::StatusDetail`
@@ -221,7 +223,7 @@ This release changes the pinned API version to `2026-06-24.preview`.
 ## <a id="19-3-0-beta-1"></a>19.3.0-beta.1 - 2026-05-27
 This release changes the pinned API version to `2026-05-27.preview`.
 
-* ⚠️ [#1857](https://github.com/stripe/stripe-ruby/pull/1857) Update generated code for beta
+* ⚠️ [#1857](https://github.com/stripe/stripe-ruby/pull/1857) Update generated code for beta <!-- .hark/changes/2026-05-27_stripe-openapi_update-generated-code.change.md -->
   * Add support for `pause` method on resource `Subscription`
   * Add support for `retrieve` method on resource `V2::Iam::ActivityLog`
   * Change type of `ProductCatalog::TrialOffer::EndBehavior::Transition.price` from `string` to `expandable($Price)`
@@ -236,7 +238,7 @@ This release changes the pinned API version to `2026-05-27.preview`.
   * ⚠️ Change type of `V2::MoneyManagement::ReceivedCredit::BankTransfer::GbBankAccount.network` from `literal('fps')` to `enum('chaps'|'fps')`
 
 ## <a id="19-2-0-beta-2"></a>19.2.0-beta.2 - 2026-04-24
-* ⚠️ [#1854](https://github.com/stripe/stripe-ruby/pull/1854) Update generated code for beta
+* ⚠️ [#1854](https://github.com/stripe/stripe-ruby/pull/1854) Update generated code for beta <!-- .hark/changes/2026-04-24_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `V2::Commerce::ProductCatalogImport`, `V2::Data::Reporting::QueryRun`, `V2::Extend::WorkflowRun`, `V2::Extend::Workflow`, `V2::Iam::ActivityLog`, `V2::Network::BusinessProfile`, and `V2::OrchestratedCommerce::Agreement`
   * Add support for `confirm`, `create`, `list`, `retrieve`, and `terminate` methods on resource `V2::OrchestratedCommerce::Agreement`
   * Add support for `me` and `retrieve` methods on resource `V2::Network::BusinessProfile`
@@ -260,7 +262,7 @@ This release changes the pinned API version to `2026-05-27.preview`.
 ## <a id="19-2-0-beta-1"></a>19.2.0-beta.1 - 2026-04-23
 This release changes the pinned API version to `2026-04-22.preview`.
 
-* ⚠️ [#1847](https://github.com/stripe/stripe-ruby/pull/1847) Update generated code for beta
+* ⚠️ [#1847](https://github.com/stripe/stripe-ruby/pull/1847) Update generated code for beta <!-- .hark/changes/2026-04-23_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `SharedPayment::GrantedToken` and `SharedPayment::IssuedToken`
   * Add support for `retrieve` method on resource `SharedPayment::GrantedToken`
   * Add support for `create` and `revoke` test helper methods on resource `SharedPayment::GrantedToken`
@@ -283,7 +285,7 @@ This release changes the pinned API version to `2026-04-22.preview`.
   * Add support for `purpose` on `Treasury::OutboundPaymentCreateParams` and `Treasury::OutboundPayment`
 
 ## <a id="19-1-0-beta-2"></a>19.1.0-beta.2 - 2026-03-27
-* [#1840](https://github.com/stripe/stripe-ruby/pull/1840) Update generated code for beta
+* [#1840](https://github.com/stripe/stripe-ruby/pull/1840) Update generated code for beta <!-- .hark/changes/2026-03-27_stripe-openapi_update-generated-code.change.md -->
   * Fix "Unable to resolve constant" sorbet errors for Params classes
 
 ## <a id="19-1-0-beta-1"></a>19.1.0-beta.1 - 2026-03-25
@@ -291,7 +293,7 @@ This release changes the pinned API version to `2026-03-25.preview`.
 
 It is built on top of SDK version 19.0.0 which contains breaking changes. Please review the [changelog for 19.0.0](https://github.com/stripe/stripe-ruby/blob/master/CHANGELOG.md#1900---2026-03-25) if upgrading from older SDK versions.
 
-* ⚠️ [#1801](https://github.com/stripe/stripe-ruby/pull/1801) Update generated code for beta
+* ⚠️ [#1801](https://github.com/stripe/stripe-ruby/pull/1801) Update generated code for beta <!-- .hark/changes/2026-03-23_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `ProductCatalog::TrialOffer`, `Tax::Location`, and `V2::Core::BatchJob`
   * Add support for `create` method on resource `ProductCatalog::TrialOffer`
   * Add support for `create`, `list`, and `retrieve` methods on resource `Tax::Location`
@@ -326,14 +328,14 @@ It is built on top of SDK version 19.0.0 which contains breaking changes. Please
   * Add support for `iban` on `V2::Core::Vault::GbBankAccountCreateParams`
   * Change `V2::Core::Vault::GbBankAccountCreateParams.account_number` to be optional
   * Add support for event notifications `V2CoreBatchJobBatchFailedEvent`, `V2CoreBatchJobCanceledEvent`, `V2CoreBatchJobCompletedEvent`, `V2CoreBatchJobCreatedEvent`, `V2CoreBatchJobReadyForUploadEvent`, `V2CoreBatchJobTimeoutEvent`, `V2CoreBatchJobUpdatedEvent`, `V2CoreBatchJobUploadTimeoutEvent`, `V2CoreBatchJobValidatingEvent`, and `V2CoreBatchJobValidationFailedEvent` with related object `V2::Core::BatchJob`
-* [#1832](https://github.com/stripe/stripe-ruby/pull/1832) Update generated code for beta
+* [#1832](https://github.com/stripe/stripe-ruby/pull/1832) Update generated code for beta <!-- .hark/changes/2026-03-24_stripe-openapi_update-generated-code.change.md -->
   * Release specs are identical.
-* [#1833](https://github.com/stripe/stripe-ruby/pull/1833) Update generated code for beta
+* [#1833](https://github.com/stripe/stripe-ruby/pull/1833) Update generated code for beta <!-- .hark/changes/2026-03-25_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="18-5-0-beta-1"></a>18.5.0-beta.1 - 2026-02-25
 This release changes the pinned API version to `2026-02-25.preview`.
 
-* [#1789](https://github.com/stripe/stripe-ruby/pull/1789) Update generated code for beta
+* [#1789](https://github.com/stripe/stripe-ruby/pull/1789) Update generated code for beta <!-- .hark/changes/2026-02-23_stripe-openapi_update-generated-code.change.md -->
   * Add support for `smart_disputes` on `Account::Setting`, `AccountCreateParams::Setting`, `AccountUpdateParams::Setting`, `V2::Core::Account::Configuration::Merchant`, `V2::Core::AccountCreateParams::Configuration::Merchant`, and `V2::Core::AccountUpdateParams::Configuration::Merchant`
   * Add support for `email_customers_on_successful_payment` on `Account::Setting::Payment`, `AccountCreateParams::Setting::Payment`, and `AccountUpdateParams::Setting::Payment`
   * Add support for `managed_payments` on `Checkout::SessionCreateParams`, `Checkout::Session`, `PaymentIntent`, `SetupIntent`, and `Subscription`
@@ -342,20 +344,20 @@ This release changes the pinned API version to `2026-02-25.preview`.
   * Change `V2::MoneyManagement::Transaction.flow` and `V2::MoneyManagement::TransactionEntry::TransactionDetail.flow` to be optional
 
 ## <a id="18-4-0-beta-3"></a>18.4.0-beta.3 - 2026-02-17
-* [#1787](https://github.com/stripe/stripe-ruby/pull/1787) Fix v2 typed params sending nil values on GET requests
+* [#1787](https://github.com/stripe/stripe-ruby/pull/1787) Fix v2 typed params sending nil values on GET requests <!-- .hark/changes/2026-02-16_mbroshi_fix-v2-typed.change.md -->
   - Fixes a bug on V2 GET where we were serializing `nil` query parameters as empty strings. The server would return an error in such cases like `'limit: Expected an Integer value got: .'`
 
 ## <a id="18-4-0-beta-2"></a>18.4.0-beta.2 - 2026-02-03
-* [#1775](https://github.com/stripe/stripe-ruby/pull/1775) Update generated code
+* [#1775](https://github.com/stripe/stripe-ruby/pull/1775) Update generated code <!-- .hark/changes/2026-02-04_stripe-openapi_update-generated-code-1775.change.md -->
   * References to Stripe objects from *Param class fields are now fully qualified in `stripe.rbi`.  This ensures that the class fields in .rbi files generated with tapioca are able to refer to the correct type.
 
 ## <a id="18-4-0-beta-1"></a>18.4.0-beta.1 - 2026-01-28
 This release changes the pinned API version to `2026-01-28.preview`.
 
-* [#1747](https://github.com/stripe/stripe-ruby/pull/1747) Add EventNotificationHandler example
-* [#1758](https://github.com/stripe/stripe-ruby/pull/1758) Fix preserving null param values when calling v2 APIs
+* [#1747](https://github.com/stripe/stripe-ruby/pull/1747) Add EventNotificationHandler example <!-- .hark/changes/2025-12-17_xavdid_add-eventnotific-example.change.md -->
+* [#1758](https://github.com/stripe/stripe-ruby/pull/1758) Fix preserving null param values when calling v2 APIs <!-- .hark/changes/2026-01-07_jar_fix-preserving-null.change.md -->
   - Nil input params are now preserved when calling V2 APIs.  Add additional tests for nil when calling V2 services you do not accidentally include an unintentional nil value.  V1 API calls are not affected (nil values are stripped from params hashes in V1).
-* [#1762](https://github.com/stripe/stripe-ruby/pull/1762) Update generated code for beta
+* [#1762](https://github.com/stripe/stripe-ruby/pull/1762) Update generated code for beta <!-- .hark/changes/2026-01-28_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `FinancialConnections::Authorization`
   * Add support for `retrieve` method on resource `FinancialConnections::Authorization`
   * Add support for `detach_payment` method on resource `Invoice`
@@ -379,9 +381,9 @@ This release changes the pinned API version to `2026-01-28.preview`.
 ## <a id="18-2-0-beta-1"></a>18.2.0-beta.1 - 2025-12-16
 This release changes the pinned API version to `2025-12-15.preview`.
 
-* [#1724](https://github.com/stripe/stripe-ruby/pull/1724) Add EventNotificationHandler
+* [#1724](https://github.com/stripe/stripe-ruby/pull/1724) Add EventNotificationHandler <!-- .hark/changes/2025-12-16_xavdid_add-eventnotific.change.md -->
   * This is a new, simplified way to handle event notifications (AKA thin event webhooks). Learn more in the docs: https://docs.stripe.com/webhooks/event-notification-handlers?lang=ruby
-* [#1735](https://github.com/stripe/stripe-ruby/pull/1735) Update generated code for beta
+* [#1735](https://github.com/stripe/stripe-ruby/pull/1735) Update generated code for beta <!-- .hark/changes/2025-12-15_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Reserve::Hold`, `Reserve::Plan`, and `Reserve::Release`
   * Add support for `list` and `retrieve` methods on resources `Reserve::Hold` and `Reserve::Release`
   * Add support for `retrieve` method on resource `Reserve::Plan`
@@ -417,7 +419,7 @@ This release changes the pinned API version to `2025-12-15.preview`.
 ## <a id="18-1-0-beta-1"></a>18.1.0-beta.1 - 2025-11-18
 This release changes the pinned API version to `2025-11-17.preview`.
 
-* [#1722](https://github.com/stripe/stripe-ruby/pull/1722) Update generated code for beta
+* [#1722](https://github.com/stripe/stripe-ruby/pull/1722) Update generated code for beta <!-- .hark/changes/2025-11-17_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `V2::Core::AccountPersonToken` and `V2::Core::AccountToken`
   * Remove support for resource `V2::Payments::OffSessionPayment`
   * Add support for `create` and `retrieve` methods on resources `V2::Core::AccountPersonToken` and `V2::Core::AccountToken`
@@ -445,7 +447,7 @@ This release changes the pinned API version to `2025-11-17.preview`.
 ## <a id="17-2-0-beta-1"></a>17.2.0-beta.1 - 2025-10-29
 This release changes the pinned API version to `2025-10-29.preview`.
 
-* [#1696](https://github.com/stripe/stripe-ruby/pull/1696) Update generated code for beta
+* [#1696](https://github.com/stripe/stripe-ruby/pull/1696) Update generated code for beta <!-- .hark/changes/2025-10-27_stripe-openapi_update-generated-code.change.md -->
   * Add support for `update` method on resource `V2::MoneyManagement::FinancialAccount`
   * Add support for `confirm_microdeposits`, `list`, and `send_microdeposits` methods on resource `V2::Core::Vault::UsBankAccount`
   * Add support for `list` method on resource `V2::Core::Vault::GbBankAccount`
@@ -462,20 +464,20 @@ This release changes the pinned API version to `2025-10-29.preview`.
   * Add support for `verification` on `V2::Core::Vault::UsBankAccount`
   * Add support for `v1_id` on `EventsV2MoneyManagementTransactionCreatedEvent`
   * Remove support for thin event `V2BillingBillSettingUpdatedEvent` with related object `V2::Billing::BillSetting`
-* [#1714](https://github.com/stripe/stripe-ruby/pull/1714) Update generated code for beta
+* [#1714](https://github.com/stripe/stripe-ruby/pull/1714) Update generated code for beta <!-- .hark/changes/2025-10-28_stripe-openapi_update-generated-code.change.md -->
   * Add support for `crypto_storer` on `V2::Core::AccountUpdateParams::Identity::Attestation::TermsOfService`
 
 ## <a id="17-1-0-beta-2"></a>17.1.0-beta.2 - 2025-10-16
 
 ## <a id="17-1-0-beta-1"></a>17.1.0-beta.1 - 2025-10-09
-* Contains a breaking bug fix and other improvements from [v17.0.0](https://github.com/stripe/stripe-ruby/releases/tag/v17.0.0).
+* Contains a breaking bug fix and other improvements from [v17.0.0](https://github.com/stripe/stripe-ruby/releases/tag/v17.0.0). <!-- .hark/changes/2025-10-09_unknown_contains-breaking-bug.change.md -->
 
 ## <a id="16-1-0-beta-1"></a>16.1.0-beta.1 - 2025-09-30
 This release changes the pinned API version to `2025-09-30.preview`.
 
 It is built on top of SDK version 18.0.0 which contains breaking changes. Please review the [changelog for 16.0.0](https://github.com/stripe/stripe-ruby/blob/master/CHANGELOG.md#1600---2025-09-30) if upgrading from older SDK versions.
 
-* [#1639](https://github.com/stripe/stripe-ruby/pull/1639) Update generated code for beta
+* [#1639](https://github.com/stripe/stripe-ruby/pull/1639) Update generated code for beta <!-- .hark/changes/2025-09-23_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Billing::Analytics::MeterUsageRow` and `Billing::Analytics::MeterUsage`
   * Remove support for resources `Billing::MeterUsageRow` and `Billing::MeterUsage`
   * Add support for `retrieve` method on resource `Billing::Analytics::MeterUsage`
@@ -498,7 +500,7 @@ It is built on top of SDK version 18.0.0 which contains breaking changes. Please
   * Change type of `PaymentAttemptRecord::ProcessorDetail::Custom.payment_reference` and `PaymentRecord::ProcessorDetail::Custom.payment_reference` from `string` to `nullable(string)`
   * Add support for `flexible` on `QuotePreviewSubscriptionSchedule::BillingMode`
   * Add support for `billed_until` on `SubscriptionItem`
-* [#1662](https://github.com/stripe/stripe-ruby/pull/1662) Update generated code for beta
+* [#1662](https://github.com/stripe/stripe-ruby/pull/1662) Update generated code for beta <!-- .hark/changes/2025-09-24_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `V2::Billing::BillSettingVersion`, `V2::Billing::BillSetting`, `V2::Billing::Cadence`, `V2::Billing::CollectionSettingVersion`, `V2::Billing::CollectionSetting`, and `V2::Billing::Profile`
   * Add support for `create`, `list`, `retrieve`, and `update` methods on resources `V2::Billing::BillSetting`, `V2::Billing::CollectionSetting`, and `V2::Billing::Profile`
   * Add support for `list` and `retrieve` methods on resources `V2::Billing::BillSettingVersion` and `V2::Billing::CollectionSettingVersion`
@@ -520,7 +522,7 @@ It is built on top of SDK version 18.0.0 which contains breaking changes. Please
   * Remove support for `currency` on `V2::MoneyManagement::FinancialAddress::CreateParams`
   * Add support for thin event `V2BillingBillSettingUpdatedEvent` with related object `V2::Billing::BillSetting`
   * Add support for error type `RateLimitError`
-* [#1671](https://github.com/stripe/stripe-ruby/pull/1671) Update generated code for beta
+* [#1671](https://github.com/stripe/stripe-ruby/pull/1671) Update generated code for beta <!-- .hark/changes/2025-09-25_stripe-openapi_update-generated-code.change.md -->
   * Add support for `attach_cadence` method on resource `Subscription`
   * Add support for `billing_cadence` on `Invoice::CreatePreviewParams`, `Subscription::CreateParams`, `Subscription::UpdateParams`, and `Subscription`
   * Add support for `billing_cadence_details` on `Invoice::Parent` and `QuotePreviewInvoice::Parent`
@@ -528,7 +530,7 @@ It is built on top of SDK version 18.0.0 which contains breaking changes. Please
 ## <a id="15-6-0-beta-1"></a>15.6.0-beta.1 - 2025-08-27
 This release changes the pinned API version to `2025-08-27.preview`.
 
-* [#1629](https://github.com/stripe/stripe-ruby/pull/1629) Update generated code for beta
+* [#1629](https://github.com/stripe/stripe-ruby/pull/1629) Update generated code for beta <!-- .hark/changes/2025-08-27_stripe-openapi_update-generated-code.change.md -->
   * Add support for `list` and `retrieve` methods on resource `InvoicePayment`
   * Add support for `list` method on resource `Mandate`
   * Add support for `applied` on `V2::Core::Account::Configuration::Customer`, `V2::Core::Account::Configuration::Merchant`, `V2::Core::Account::Configuration::Recipient`, `V2::Core::Account::Configuration::Storer`, `V2::Core::Account::UpdateParams::Configuration::Customer`, `V2::Core::Account::UpdateParams::Configuration::Merchant`, `V2::Core::Account::UpdateParams::Configuration::Recipient`, and `V2::Core::Account::UpdateParams::Configuration::Storer`
@@ -558,14 +560,14 @@ This release changes the pinned API version to `2025-08-27.preview`.
   * Add support for `reader_security` on `Terminal::Configuration::CreateParams`, `Terminal::Configuration::UpdateParams`, and `Terminal::Configuration`
 
 ## <a id="15-5-0-beta-2"></a>15.5.0-beta.2 - 2025-08-08
-* [#1632](https://github.com/stripe/stripe-ruby/pull/1632) Bring back invoice payments APIs that were missing in the public preview SDKs
+* [#1632](https://github.com/stripe/stripe-ruby/pull/1632) Bring back invoice payments APIs that were missing in the public preview SDKs <!-- .hark/changes/2025-08-08_prathmesh_bring-back-invoice.change.md -->
   * Add support for new resource `InvoicePayment`
   * Add support for `list` and `retrieve` methods on resource `InvoicePayment`
 
 ## <a id="15-5-0-beta-1"></a>15.5.0-beta.1 - 2025-07-30
 This release changes the pinned API version to `2025-07-30.preview`.
 
-* [#1624](https://github.com/stripe/stripe-ruby/pull/1624) Update generated code for beta
+* [#1624](https://github.com/stripe/stripe-ruby/pull/1624) Update generated code for beta <!-- .hark/changes/2025-07-30_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Billing::MeterUsageRow`, `Billing::MeterUsage`, and `Terminal::OnboardingLink`
   * Add support for `retrieve` method on resource `Billing::MeterUsage`
   * Add support for `create` method on resource `Terminal::OnboardingLink`
@@ -590,7 +592,7 @@ This release changes the pinned API version to `2025-07-30.preview`.
   * Remove support for thin event `V2OffSessionPaymentRequiresCaptureEvent` with related object `V2::Payments::OffSessionPayment`
 
 ## <a id="15-4-0-beta-2"></a>15.4.0-beta.2 - 2025-07-09
-* [#1625](https://github.com/stripe/stripe-ruby/pull/1625) Pull in V2 FinancialAccount changes for June release
+* [#1625](https://github.com/stripe/stripe-ruby/pull/1625) Pull in V2 FinancialAccount changes for June release <!-- .hark/changes/2025-07-09_helenye_pull-v2-financialacc.change.md -->
   * Add support for `close` and `create` methods on resource `V2::MoneyManagement::FinancialAccount`
   * Add support for `storer` on `V2::Core::Account::Configuration`, `V2::Core::Account::CreateParams::Configuration`, and `V2::Core::Account::UpdateParams::Configuration`
   * Add support for `status_details` on `V2::MoneyManagement::FinancialAccount`
@@ -601,7 +603,7 @@ This release changes the pinned API version to `2025-07-30.preview`.
 ## <a id="15-4-0-beta-1"></a>15.4.0-beta.1 - 2025-07-01
 This release changes the pinned API version to `2025-06-30.preview`.
 
-* [#1607](https://github.com/stripe/stripe-ruby/pull/1607) Update generated code for beta
+* [#1607](https://github.com/stripe/stripe-ruby/pull/1607) Update generated code for beta <!-- .hark/changes/2025-07-01_stripe-openapi_update-generated-code.change.md -->
   * Change type of `Checkout::Session::CreateParams::SubscriptionDatum.billing_mode`, `Invoice::CreatePreviewParams::ScheduleDetail.billing_mode`, `Invoice::CreatePreviewParams::SubscriptionDetail.billing_mode`, `Quote::CreateParams::SubscriptionDatum.billing_mode`, `Quote::SubscriptionDatum.billing_mode`, `Subscription::CreateParams.billing_mode`, and `SubscriptionSchedule::CreateParams.billing_mode` from `enum('classic'|'flexible')` to `billing_mode`
   * Add support for `submission_method` on `Dispute::EvidenceDetail`
   * Add support for `on_demand` and `subscriptions` on `Order::CreateParams::Payment::Setting::PaymentMethodOption::Klarna` and `Order::UpdateParams::Payment::Setting::PaymentMethodOption::Klarna`
@@ -623,12 +625,12 @@ This release changes the pinned API version to `2025-06-30.preview`.
   * Change `V2::Payments::OffSessionPayment::CreateParams::TransferDatum.amount` to be optional
 
 ## <a id="15-3-0-beta-2"></a>15.3.0-beta.2 - 2025-06-26
-* [#1623](https://github.com/stripe/stripe-ruby/pull/1623) Pull in OffSessionPayment changes for the May release
+* [#1623](https://github.com/stripe/stripe-ruby/pull/1623) Pull in OffSessionPayment changes for the May release <!-- .hark/changes/2025-06-26_ramya_pull-offsessionpa-changes.change.md -->
 
 ## <a id="15-3-0-beta-1"></a>15.3.0-beta.1 - 2025-05-29
 This release changes the pinned API version to `2025-05-28.preview`.
 
-* [#1599](https://github.com/stripe/stripe-ruby/pull/1599) Update generated code for beta
+* [#1599](https://github.com/stripe/stripe-ruby/pull/1599) Update generated code for beta <!-- .hark/changes/2025-05-27_stripe-openapi_update-generated-code.change.md -->
 
   ### Breaking changes
   * Remove support for deprecated previews
@@ -668,7 +670,7 @@ This release changes the pinned API version to `2025-05-28.preview`.
 ## <a id="15-2-0-beta-1"></a>15.2.0-beta.1 - 2025-04-30
 This release changes the pinned API version to `2025-04-30.preview`.
 
-* [#1589](https://github.com/stripe/stripe-ruby/pull/1589) Update generated code for beta
+* [#1589](https://github.com/stripe/stripe-ruby/pull/1589) Update generated code for beta <!-- .hark/changes/2025-04-24_stripe-openapi_update-generated-code.change.md -->
 
   This release changes the pinned API version to `2025-04-30.preview`.
 
@@ -677,9 +679,9 @@ This release changes the pinned API version to `2025-04-30.preview`.
   * Add support for `account_number` on `ConfirmationToken::PaymentMethodPreview::AcssDebit` and `PaymentMethod::AcssDebit`
 
 ## <a id="15-1-0-beta-2"></a>15.1.0-beta.2 - 2025-04-17
-* [#1588](https://github.com/stripe/stripe-ruby/pull/1588) Removed Request signing authenticator
+* [#1588](https://github.com/stripe/stripe-ruby/pull/1588) Removed Request signing authenticator <!-- .hark/changes/2025-04-16_prathmesh_removed-request-signing.change.md -->
   - Removed `RequestSigningAuthenticator` class as request signing is not supported by Stripe APIs yet. This allows us to remove the dependency on base64
-* [#1578](https://github.com/stripe/stripe-ruby/pull/1578) Update generated code for beta
+* [#1578](https://github.com/stripe/stripe-ruby/pull/1578) Update generated code for beta <!-- .hark/changes/2025-04-17_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `FxQuote` and `PaymentIntentAmountDetailsLineItem`
   * Add support for `create`, `list`, and `retrieve` methods on resource `FxQuote`
   * Remove support for `attach_payment_intent` method on resource `Invoice`
@@ -698,9 +700,9 @@ This release changes the pinned API version to `2025-04-30.preview`.
   * Add support for `aw`, `az`, `bd`, `bj`, `et`, `kg`, `la`, and `ph` on `TaxRegistration::CountryOption` and `TaxRegistration::CreateParams::CountryOption`
 
 ## <a id="15-1-0-beta-1"></a>15.1.0-beta.1 - 2025-04-10
-* [#1572](https://github.com/stripe/stripe-ruby/pull/1572) Handle external_account field
+* [#1572](https://github.com/stripe/stripe-ruby/pull/1572) Handle external_account field <!-- .hark/changes/2025-04-08_mbroshi_handle-externalacco-field.change.md -->
   - Changes `external_account` field in `external_accounts.create` from a `string` to a union type.
-* [#1569](https://github.com/stripe/stripe-ruby/pull/1569) Update generated code for beta
+* [#1569](https://github.com/stripe/stripe-ruby/pull/1569) Update generated code for beta <!-- .hark/changes/2025-04-10_stripe-openapi_update-generated-code.change.md -->
 
   ### Breaking changes
   * Change type of `V2MoneyManagementReceivedDebit.status_transitions` from `an object` to `nullable(an object)`
@@ -719,9 +721,9 @@ This release changes the pinned API version to `2025-04-30.preview`.
 ## <a id="14-1-0-beta-1"></a>14.1.0-beta.1 - 2025-04-02
 This release changes the pinned API version to `2025-03-31.preview`.
 
-* [#1557](https://github.com/stripe/stripe-ruby/pull/1557) Update Stripe.add_beta_version
+* [#1557](https://github.com/stripe/stripe-ruby/pull/1557) Update Stripe.add_beta_version <!-- .hark/changes/2025-03-27_mbroshi_update-stripe-addbetaversi.change.md -->
   * `stripe.add_beta_version` will use the highest version number used for a beta feature instead of raising an `Error` on a conflict as it had done previously.
-* [#1563](https://github.com/stripe/stripe-ruby/pull/1563) , [#1558](https://github.com/stripe/stripe-ruby/pull/1558), [#1547](https://github.com/stripe/stripe-ruby/pull/1547) Update generated code for beta
+* [#1563](https://github.com/stripe/stripe-ruby/pull/1563) , [#1558](https://github.com/stripe/stripe-ruby/pull/1558), [#1547](https://github.com/stripe/stripe-ruby/pull/1547) Update generated code for beta <!-- .hark/changes/2025-04-01_stripe-openapi_1558-1547-update.change.md -->
 
   This release changes the pinned API version to `2025-03-31.preview`
 
@@ -775,27 +777,27 @@ This release changes the pinned API version to `2025-03-31.preview`.
 ## <a id="13-6-0-beta-1"></a>13.6.0-beta.1 - 2025-03-18
 This release changes the pinned API version to `2025-02-24.acacia`.
 
-* [#1546](https://github.com/stripe/stripe-ruby/pull/1546) Beta SDK updates between Open API versions 1473 and 1505
+* [#1546](https://github.com/stripe/stripe-ruby/pull/1546) Beta SDK updates between Open API versions 1473 and 1505 <!-- .hark/changes/2025-03-17_ramya_beta-sdk-updates.change.md -->
   * Add support for `succeed_input_collection` and `timeout_input_collection` test helper methods on resource `Terminal.Reader`
 
 ## <a id="13-5-0-beta-1"></a>13.5.0-beta.1 - 2025-02-07
-* [#1527](https://github.com/stripe/stripe-ruby/pull/1527) Update generated code for beta
+* [#1527](https://github.com/stripe/stripe-ruby/pull/1527) Update generated code for beta <!-- .hark/changes/2025-02-07_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="13-4-0-beta-4"></a>13.4.0-beta.4 - 2025-01-23
-* [#1523](https://github.com/stripe/stripe-ruby/pull/1523) Update generated code for beta
+* [#1523](https://github.com/stripe/stripe-ruby/pull/1523) Update generated code for beta <!-- .hark/changes/2025-01-23_stripe-openapi_update-generated-code.change.md -->
   * Removed support for `stripe_account` from `Stripe::Terminal::Reader`. Use `account` instead.
 
 ## <a id="13-4-0-beta-3"></a>13.4.0-beta.3 - 2025-01-17
 This release changes the pinned API version to `2025-01-27.acacia`.
 
-* [#1514](https://github.com/stripe/stripe-ruby/pull/1514) Update generated code for beta
+* [#1514](https://github.com/stripe/stripe-ruby/pull/1514) Update generated code for beta <!-- .hark/changes/2025-01-18_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="13-4-0-beta-2"></a>13.4.0-beta.2 - 2025-01-09
-* [#1504](https://github.com/stripe/stripe-ruby/pull/1504) Update generated code for beta
+* [#1504](https://github.com/stripe/stripe-ruby/pull/1504) Update generated code for beta <!-- .hark/changes/2025-01-09_stripe-openapi_update-generated-code.change.md -->
   * Add support for `close` method on resource `Treasury.FinancialAccount`
 
 ## <a id="13-4-0-beta-1"></a>13.4.0-beta.1 - 2024-12-20
-* Support parameter and resource fields with typed RBIs
+* Support parameter and resource fields with typed RBIs <!-- .hark/changes/2024-12-20_unknown_support-parameter-resource.change.md -->
   * [#1509](https://github.com/stripe/stripe-ruby/pull/1509) (beta) Publish RBIs with gem
   * [#1505](https://github.com/stripe/stripe-ruby/pull/1505) Add method parameter type classes to all resources and services
 
@@ -805,7 +807,7 @@ This release changes the pinned API version to `2025-01-27.acacia`.
 ## <a id="13-3-0-beta-3"></a>13.3.0-beta.3 - 2024-12-12
 This release changes the pinned API version to `2024-12-18.acacia`.
 
-* [#1499](https://github.com/stripe/stripe-ruby/pull/1499) Update generated code for beta
+* [#1499](https://github.com/stripe/stripe-ruby/pull/1499) Update generated code for beta <!-- .hark/changes/2024-12-12_stripe-openapi_update-generated-code.change.md -->
   * Add support for `AllowRedisplay` on `Card` and `Source`
   * Add support for new values `am_tin`, `ao_tin`, `ba_tin`, `bb_tin`, `bs_tin`, `cd_nif`, `gn_nif`, `kh_tin`, `me_pib`, `mk_vat`, `mr_nif`, `np_pan`, `sn_ninea`, `sr_fin`, `tj_tin`, `ug_tin`, `zm_tin`, and `zw_tin` on enums `CheckoutSessionCollectedInformationTaxIdsType` and `OrderTaxDetailsTaxIdsType`
   * Add support for new value `network_fallback` on enum `IssuingAuthorizationRequestHistoryReason`
@@ -813,19 +815,19 @@ This release changes the pinned API version to `2024-12-18.acacia`.
   * Add support for `Account` on `TerminalReaderActionCollectPaymentMethod`, `TerminalReaderActionConfirmPaymentIntent`, `TerminalReaderActionProcessPaymentIntent`, and `TerminalReaderActionRefundPayment`
 
 ## <a id="13-3-0-beta-2"></a>13.3.0-beta.2 - 2024-12-05
-* [#1490](https://github.com/stripe/stripe-ruby/pull/1490) Add explicit attributes for fields in resources, and rbis for resources
-* [#1492](https://github.com/stripe/stripe-ruby/pull/1492) Update generated code for beta
+* [#1490](https://github.com/stripe/stripe-ruby/pull/1490) Add explicit attributes for fields in resources, and rbis for resources <!-- .hark/changes/2024-12-03_helenye_add-explicit-attributes.change.md -->
+* [#1492](https://github.com/stripe/stripe-ruby/pull/1492) Update generated code for beta <!-- .hark/changes/2024-12-05_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="13-3-0-beta-1"></a>13.3.0-beta.1 - 2024-11-21
-* [#1489](https://github.com/stripe/stripe-ruby/pull/1489) Merging code from master to get the latest bug fixes.
+* [#1489](https://github.com/stripe/stripe-ruby/pull/1489) Merging code from master to get the latest bug fixes. <!-- .hark/changes/2024-11-21_stripe-openapi_merging-code-master.change.md -->
 
 ## <a id="13-2-0-beta-3"></a>13.2.0-beta.3 - 2024-11-14
 This release changes the pinned API version to `2024-11-20.acacia`.
 
-* [#1484](https://github.com/stripe/stripe-ruby/pull/1484) Update generated code for beta
+* [#1484](https://github.com/stripe/stripe-ruby/pull/1484) Update generated code for beta <!-- .hark/changes/2024-11-14_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="13-2-0-beta-2"></a>13.2.0-beta.2 - 2024-11-07
-* [#1480](https://github.com/stripe/stripe-ruby/pull/1480) Update generated code for beta
+* [#1480](https://github.com/stripe/stripe-ruby/pull/1480) Update generated code for beta <!-- .hark/changes/2024-11-07_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Issuing.FraudLiabilityDebit`, `PaymentAttemptRecord`, and `PaymentRecord`
   * Add support for `list` and `retrieve` methods on resources `FraudLiabilityDebit` and `PaymentAttemptRecord`
   * Add support for `report_payment_attempt_canceled`, `report_payment_attempt_failed`, `report_payment_attempt_guaranteed`, `report_payment_attempt`, `report_payment`, and `retrieve` methods on resource `PaymentRecord`
@@ -833,20 +835,20 @@ This release changes the pinned API version to `2024-11-20.acacia`.
 ## <a id="13-2-0-beta-1"></a>13.2.0-beta.1 - 2024-10-29
 This release changes the pinned API version to `2024-10-28.acacia`.
 
-* [#1477](https://github.com/stripe/stripe-ruby/pull/1477) Update generated code for beta
+* [#1477](https://github.com/stripe/stripe-ruby/pull/1477) Update generated code for beta <!-- .hark/changes/2024-10-29_stripe-openapi_update-generated-code.change.md -->
   * Add support for `trigger_action` method on resource `PaymentIntent`
 
 ## <a id="13-1-0-beta-3"></a>13.1.0-beta.3 - 2024-10-18
-* [#1469](https://github.com/stripe/stripe-ruby/pull/1469) Update generated code for beta
+* [#1469](https://github.com/stripe/stripe-ruby/pull/1469) Update generated code for beta <!-- .hark/changes/2024-10-18_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="13-1-0-beta-2"></a>13.1.0-beta.2 - 2024-10-08
-* [#1468](https://github.com/stripe/stripe-ruby/pull/1468) Update generated code for beta
+* [#1468](https://github.com/stripe/stripe-ruby/pull/1468) Update generated code for beta <!-- .hark/changes/2024-10-08_stripe-openapi_update-generated-code.change.md -->
   * Add support for `submit_card` test helper method on resource `Issuing.Card`
 
 ## <a id="13-1-0-beta-1"></a>13.1.0-beta.1 - 2024-10-03
 This release changes the pinned API version to `2024-09-30.acacia`.
 
-* [#1465](https://github.com/stripe/stripe-ruby/pull/1465) Updates to the `Preview` class
+* [#1465](https://github.com/stripe/stripe-ruby/pull/1465) Updates to the `Preview` class <!-- .hark/changes/2024-10-03_prathmesh_updates-preview-class.change.md -->
   * Remove `Stripe::Preview`. Use `StripeClient#raw_request` instead (see below).
   * Marked `Stripe.raw_request` and `Stripe.deserialize` as deprecated. Use `StripeClient#raw_request` and `StripeClient#deserialize` instead. In StripeClient, the params and opts parameters are passed as keyword arguments:
     ```ruby
@@ -861,27 +863,27 @@ This release changes the pinned API version to `2024-09-30.acacia`.
     ```
 
 ## <a id="12-7-0-beta-2"></a>12.7.0-beta.2 - 2024-09-18
-* [#1449](https://github.com/stripe/stripe-ruby/pull/1449) Update generated code for beta
+* [#1449](https://github.com/stripe/stripe-ruby/pull/1449) Update generated code for beta <!-- .hark/changes/2024-09-18_stripe-openapi_update-generated-code.change.md -->
   * Remove support for resource `QuotePhase`
   * Remove support for `list_line_items` and `retrieve` methods on resource `QuotePhase`
 
 ## <a id="12-7-0-beta-1"></a>12.7.0-beta.1 - 2024-09-13
-* [#1446](https://github.com/stripe/stripe-ruby/pull/1446) Update generated code for beta
+* [#1446](https://github.com/stripe/stripe-ruby/pull/1446) Update generated code for beta <!-- .hark/changes/2024-09-13_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Issuing.DisputeSettlementDetail` and `Issuing.Settlement`
   * Add support for `list` and `retrieve` methods on resource `DisputeSettlementDetail`
   * Remove support for `list` method on resource `QuotePhase`
 
 ## <a id="12-6-0-beta-1"></a>12.6.0-beta.1 - 2024-09-05
-* [#1441](https://github.com/stripe/stripe-ruby/pull/1441) Update generated code for beta
+* [#1441](https://github.com/stripe/stripe-ruby/pull/1441) Update generated code for beta <!-- .hark/changes/2024-09-05_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Billing.MeterErrorReport` and `Terminal.ReaderCollectedData`
   * Add support for `retrieve` method on resource `ReaderCollectedData`
 
 ## <a id="12-5-0-beta-2"></a>12.5.0-beta.2 - 2024-08-01
-* [#1439](https://github.com/stripe/stripe-ruby/pull/1439) Update generated code for beta
+* [#1439](https://github.com/stripe/stripe-ruby/pull/1439) Update generated code for beta <!-- .hark/changes/2024-08-01_stripe-openapi_update-generated-code.change.md -->
   * Add support for `attach_payment` method on resource `Invoice`
 
 ## <a id="12-5-0-beta-1"></a>12.5.0-beta.1 - 2024-07-25
-* [#1429](https://github.com/stripe/stripe-ruby/pull/1429) Update generated code for beta
+* [#1429](https://github.com/stripe/stripe-ruby/pull/1429) Update generated code for beta <!-- .hark/changes/2024-07-25_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Billing.AlertTriggered`, `Billing.Alert`, and `Tax.Association`
   * Add support for `activate`, `archive`, `create`, `deactivate`, `list`, and `retrieve` methods on resource `Alert`
   * Add support for `find` method on resource `Association`
@@ -889,43 +891,43 @@ This release changes the pinned API version to `2024-09-30.acacia`.
 ## <a id="12-2-0-beta-1"></a>12.2.0-beta.1 - 2024-07-05
 This release changes the pinned API version to `2024-06-20`.
 
-* [#1409](https://github.com/stripe/stripe-ruby/pull/1409) Update generated code for beta
-* [#1428](https://github.com/stripe/stripe-ruby/pull/1428) Update generated code for beta
+* [#1409](https://github.com/stripe/stripe-ruby/pull/1409) Update generated code for beta <!-- .hark/changes/2024-06-27_stripe-openapi_update-generated-code.change.md -->
+* [#1428](https://github.com/stripe/stripe-ruby/pull/1428) Update generated code for beta <!-- .hark/changes/2024-07-05_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `FinancialConnections.Institution`
   * Add support for `list` and `retrieve` methods on resource `Institution`
 
 ## <a id="11-7-0-beta-1"></a>11.7.0-beta.1 - 2024-05-30
-* [#1400](https://github.com/stripe/stripe-ruby/pull/1400) Update generated code for beta
+* [#1400](https://github.com/stripe/stripe-ruby/pull/1400) Update generated code for beta <!-- .hark/changes/2024-05-30_stripe-openapi_update-generated-code.change.md -->
   * Keeping up with the changes from version 11.6.0
 
 ## <a id="11-5-0-beta-1"></a>11.5.0-beta.1 - 2024-05-09
-* [#1395](https://github.com/stripe/stripe-ruby/pull/1395) Update generated code for beta
+* [#1395](https://github.com/stripe/stripe-ruby/pull/1395) Update generated code for beta <!-- .hark/changes/2024-05-09_stripe-openapi_update-generated-code.change.md -->
   * No new beta features. Merging changes from the main branch.
 
 ## <a id="11-4-0-beta-1"></a>11.4.0-beta.1 - 2024-05-02
-* [#1386](https://github.com/stripe/stripe-ruby/pull/1386) Update generated code for beta
+* [#1386](https://github.com/stripe/stripe-ruby/pull/1386) Update generated code for beta <!-- .hark/changes/2024-05-02_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="11-3-0-beta-1"></a>11.3.0-beta.1 - 2024-04-18
-* [#1383](https://github.com/stripe/stripe-ruby/pull/1383) Update generated code for beta
+* [#1383](https://github.com/stripe/stripe-ruby/pull/1383) Update generated code for beta <!-- .hark/changes/2024-04-18_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="11-1-0-beta-1"></a>11.1.0-beta.1 - 2024-04-11
 This release changes the pinned API version to `2024-04-10`.
 
-* [#1376](https://github.com/stripe/stripe-ruby/pull/1376) Update generated code for beta
+* [#1376](https://github.com/stripe/stripe-ruby/pull/1376) Update generated code for beta <!-- .hark/changes/2024-04-11_stripe-openapi_update-generated-code.change.md -->
   * Add support for `retrieve` method on resources `Entitlements.ActiveEntitlement` and `Entitlements.Feature`
 
 ## <a id="10-15-0-beta-1"></a>10.15.0-beta.1 - 2024-04-04
-* [#1370](https://github.com/stripe/stripe-ruby/pull/1370) Update generated code for beta
-* [#1373](https://github.com/stripe/stripe-ruby/pull/1373) Update generated code for beta
+* [#1370](https://github.com/stripe/stripe-ruby/pull/1370) Update generated code for beta <!-- .hark/changes/2024-03-28_stripe-openapi_update-generated-code.change.md -->
+* [#1373](https://github.com/stripe/stripe-ruby/pull/1373) Update generated code for beta <!-- .hark/changes/2024-04-04_stripe-openapi_update-generated-code.change.md -->
   - Add support for `update` method on resource `Entitlements.Feature`
 
 ## <a id="10-14-0-beta-1"></a>10.14.0-beta.1 - 2024-03-21
-* [#1363](https://github.com/stripe/stripe-ruby/pull/1363) Update generated code for beta
+* [#1363](https://github.com/stripe/stripe-ruby/pull/1363) Update generated code for beta <!-- .hark/changes/2024-03-21_stripe-openapi_update-generated-code.change.md -->
   - Add support for new resources `Entitlements.ActiveEntitlementSummary` and `Entitlements.ActiveEntitlement`
   - Add support for `list` method on resource `ActiveEntitlement`
 
 ## <a id="10-13-0-beta-1"></a>10.13.0-beta.1 - 2024-03-14
-* [#1360](https://github.com/stripe/stripe-ruby/pull/1360) Update generated code for beta
+* [#1360](https://github.com/stripe/stripe-ruby/pull/1360) Update generated code for beta <!-- .hark/changes/2024-03-14_stripe-openapi_update-generated-code.change.md -->
   - Add support for new resources `Billing.MeterEventAdjustment`, `Billing.MeterEvent`, and `Billing.Meter`
   - Add support for `create`, `deactivate`, `list`, `reactivate`, `retrieve`, and `update` methods on resource `Meter`
   - Add support for `create` method on resources `MeterEventAdjustment` and `MeterEvent`
@@ -933,302 +935,302 @@ This release changes the pinned API version to `2024-04-10`.
   - Add support for `add_lines`, `remove_lines`, and `update_lines` methods on resource `Invoice`
 
 ## <a id="10-12-0-beta-1"></a>10.12.0-beta.1 - 2024-02-29
-* [#1343](https://github.com/stripe/stripe-ruby/pull/1343) Add a helper to add a beta version
-* [#1352](https://github.com/stripe/stripe-ruby/pull/1352) Update generated code for beta
+* [#1343](https://github.com/stripe/stripe-ruby/pull/1343) Add a helper to add a beta version <!-- .hark/changes/2024-02-28_helenye_add-helper-add.change.md -->
+* [#1352](https://github.com/stripe/stripe-ruby/pull/1352) Update generated code for beta <!-- .hark/changes/2024-02-29_stripe-openapi_update-generated-code.change.md -->
 
   Release specs are identical.
-* [#1350](https://github.com/stripe/stripe-ruby/pull/1350) Update generated code for beta
-* [#1341](https://github.com/stripe/stripe-ruby/pull/1341) Update generated code for beta
+* [#1350](https://github.com/stripe/stripe-ruby/pull/1350) Update generated code for beta <!-- .hark/changes/2024-02-29_stripe-openapi_update-generated-code2.change.md -->
+* [#1341](https://github.com/stripe/stripe-ruby/pull/1341) Update generated code for beta <!-- .hark/changes/2024-02-29_stripe-openapi_update-generated-code3.change.md -->
   - Remove support for resource `Entitlements.Event`
 
 ## <a id="10-11-0-beta-1"></a>10.11.0-beta.1 - 2024-02-22
-* [#1335](https://github.com/stripe/stripe-ruby/pull/1335) Update generated code for beta
+* [#1335](https://github.com/stripe/stripe-ruby/pull/1335) Update generated code for beta <!-- .hark/changes/2024-02-22_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="10-10-0-beta-1"></a>10.10.0-beta.1 - 2024-02-16
-* [#1328](https://github.com/stripe/stripe-ruby/pull/1328) Update generated code for beta
-* [#1332](https://github.com/stripe/stripe-ruby/pull/1332) Update generated code for beta
+* [#1328](https://github.com/stripe/stripe-ruby/pull/1328) Update generated code for beta <!-- .hark/changes/2024-02-14_stripe-openapi_update-generated-code.change.md -->
+* [#1332](https://github.com/stripe/stripe-ruby/pull/1332) Update generated code for beta <!-- .hark/changes/2024-02-16_stripe-openapi_update-generated-code.change.md -->
   - Add support for `decrement_authorization` method on resource `PaymentIntent`
 
 ## <a id="10-9-0-beta-1"></a>10.9.0-beta.1 - 2024-02-08
-* [#1321](https://github.com/stripe/stripe-ruby/pull/1321) Update generated code for beta
+* [#1321](https://github.com/stripe/stripe-ruby/pull/1321) Update generated code for beta <!-- .hark/changes/2024-02-08_stripe-openapi_update-generated-code.change.md -->
   - Release specs are identical.
 
 ## <a id="10-8-0-beta-1"></a>10.8.0-beta.1 - 2024-02-01
-* [#1318](https://github.com/stripe/stripe-ruby/pull/1318) Update generated code for beta
+* [#1318](https://github.com/stripe/stripe-ruby/pull/1318) Update generated code for beta <!-- .hark/changes/2024-02-02_stripe-openapi_update-generated-code.change.md -->
   - Add support for new resources `Entitlements.Event` and `Entitlements.Feature`
   - Add support for `create` method on resource `Event`
   - Add support for `create` and `list` methods on resource `Feature`
 
 ## <a id="10-7-0-beta-3"></a>10.7.0-beta.3 - 2024-01-25
-* [#1307](https://github.com/stripe/stripe-ruby/pull/1307) Beta: report raw request usage
-* [#1313](https://github.com/stripe/stripe-ruby/pull/1313) Update generated code for beta
+* [#1307](https://github.com/stripe/stripe-ruby/pull/1307) Beta: report raw request usage <!-- .hark/changes/2024-01-19_richardm_beta-report-raw.change.md -->
+* [#1313](https://github.com/stripe/stripe-ruby/pull/1313) Update generated code for beta <!-- .hark/changes/2024-01-25_stripe-openapi_update-generated-code.change.md -->
   - Add support for `create_preview` method on resource `Invoice`
 
 ## <a id="10-7-0-beta-2"></a>10.7.0-beta.2 - 2024-01-19
-* [#1307](https://github.com/stripe/stripe-ruby/pull/1307) Beta: report raw request usage
+* [#1307](https://github.com/stripe/stripe-ruby/pull/1307) Beta: report raw request usage <!-- .hark/changes/2024-01-19_richardm_beta-report-raw2.change.md -->
 
 ## <a id="10-7-0-beta-1"></a>10.7.0-beta.1 - 2024-01-12
-* [#1305](https://github.com/stripe/stripe-ruby/pull/1305) Update generated code for beta
-* [#1309](https://github.com/stripe/stripe-ruby/pull/1309) Update generated code for beta
+* [#1305](https://github.com/stripe/stripe-ruby/pull/1305) Update generated code for beta <!-- .hark/changes/2024-01-04_stripe-openapi_update-generated-code.change.md -->
+* [#1309](https://github.com/stripe/stripe-ruby/pull/1309) Update generated code for beta <!-- .hark/changes/2024-01-12_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="10-6-0-beta-1"></a>10.6.0-beta.1 - 2024-01-04
-* [#1302](https://github.com/stripe/stripe-ruby/pull/1302) Update generated code for beta
+* [#1302](https://github.com/stripe/stripe-ruby/pull/1302) Update generated code for beta <!-- .hark/changes/2023-12-22_stripe-openapi_update-generated-code.change.md -->
   - Updated stable APIs to the latest version
 
 ## <a id="10-5-0-beta-1"></a>10.5.0-beta.1 - 2023-12-22
-* [#1302](https://github.com/stripe/stripe-ruby/pull/1302) Update generated code for beta
+* [#1302](https://github.com/stripe/stripe-ruby/pull/1302) Update generated code for beta <!-- .hark/changes/2023-12-22_stripe-openapi_update-generated-code2.change.md -->
 
 ## <a id="10-4-0-beta-1"></a>10.4.0-beta.1 - 2023-12-14
 Updated stable APIs to the latest version
 
 ## <a id="10-3-0-beta-1"></a>10.3.0-beta.1 - 2023-11-30
-* [#1298](https://github.com/stripe/stripe-ruby/pull/1298) Update generated code for beta
+* [#1298](https://github.com/stripe/stripe-ruby/pull/1298) Update generated code for beta <!-- .hark/changes/2023-11-30_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="10-2-0-beta-1"></a>10.2.0-beta.1 - 2023-11-02
-* [#1285](https://github.com/stripe/stripe-ruby/pull/1285) Update generated code for beta
-* [#1287](https://github.com/stripe/stripe-ruby/pull/1287) Update generated code for beta
+* [#1285](https://github.com/stripe/stripe-ruby/pull/1285) Update generated code for beta <!-- .hark/changes/2023-10-26_stripe-openapi_update-generated-code.change.md -->
+* [#1287](https://github.com/stripe/stripe-ruby/pull/1287) Update generated code for beta <!-- .hark/changes/2023-11-02_stripe-openapi_update-generated-code.change.md -->
   - Add support for `attach_payment_intent` method on resource `Invoice`
 
 ## <a id="10-1-0-beta-2"></a>10.1.0-beta.2 - 2023-10-26
-* [#1285](https://github.com/stripe/stripe-ruby/pull/1285) Update generated code for beta
+* [#1285](https://github.com/stripe/stripe-ruby/pull/1285) Update generated code for beta <!-- .hark/changes/2023-10-26_stripe-openapi_update-generated-code2.change.md -->
   - Add support for new resource `Margin`
   - Add support for `create`, `list`, `retrieve`, and `update` methods on resource `Margin`
 
 ## <a id="10-1-0-beta-1"></a>10.1.0-beta.1 - 2023-10-17
 This release changes the pinned API version to `2023-10-16`.
 
-* [#1282](https://github.com/stripe/stripe-ruby/pull/1282) Update generated code for beta
-* [#1284](https://github.com/stripe/stripe-ruby/pull/1284) Update generated code for beta
+* [#1282](https://github.com/stripe/stripe-ruby/pull/1282) Update generated code for beta <!-- .hark/changes/2023-10-16_stripe-openapi_update-generated-code.change.md -->
+* [#1284](https://github.com/stripe/stripe-ruby/pull/1284) Update generated code for beta <!-- .hark/changes/2023-10-17_stripe-openapi_update-generated-code.change.md -->
   - Update pinned API version to `2023-10-16`
 
 ## <a id="9-5-0-beta-2"></a>9.5.0-beta.2 - 2023-10-12
-* [#1280](https://github.com/stripe/stripe-ruby/pull/1280) Update generated code for beta
+* [#1280](https://github.com/stripe/stripe-ruby/pull/1280) Update generated code for beta <!-- .hark/changes/2023-10-11_stripe-openapi_update-generated-code.change.md -->
   - Add support for new resources `AccountNotice` and `Issuing.CreditUnderwritingRecord`
   - Add support for `list`, `retrieve`, and `update` methods on resource `AccountNotice`
   - Add support for `correct`, `create_from_application`, `create_from_proactive_review`, `list`, `report_decision`, and `retrieve` methods on resource `CreditUnderwritingRecord`
 
 ## <a id="9-5-0-beta-1"></a>9.5.0-beta.1 - 2023-10-05
-* [#1278](https://github.com/stripe/stripe-ruby/pull/1278) Update generated code for beta
+* [#1278](https://github.com/stripe/stripe-ruby/pull/1278) Update generated code for beta <!-- .hark/changes/2023-10-05_stripe-openapi_update-generated-code.change.md -->
   - Add support for `mark_draft` and `mark_stale` methods on resource `Quote`
   - Remove support for `draft_quote` and `mark_stale_quote` methods on resource `Quote`
   - Rename `preview_invoice_lines` to `list_preview_invoice_lines` on resource `Quote`
 
 ## <a id="9-4-0-beta-3"></a>9.4.0-beta.3 - 2023-09-28
-* [#1276](https://github.com/stripe/stripe-ruby/pull/1276) Update generated code for beta
+* [#1276](https://github.com/stripe/stripe-ruby/pull/1276) Update generated code for beta <!-- .hark/changes/2023-09-29_stripe-openapi_update-generated-code.change.md -->
   - Rename resources `Issuing.CardDesign` and `Issuing.CardBundle` to `Issuing.PersonalizationDesign` and `Issuing.PhysicalBundle`
 
 ## <a id="9-4-0-beta-2"></a>9.4.0-beta.2 - 2023-09-21
-* [#1273](https://github.com/stripe/stripe-ruby/pull/1273) Update generated code for beta
+* [#1273](https://github.com/stripe/stripe-ruby/pull/1273) Update generated code for beta <!-- .hark/changes/2023-09-21_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="9-4-0-beta-1"></a>9.4.0-beta.1 - 2023-09-14
-* Updated stable APIs to the latest version
+* Updated stable APIs to the latest version <!-- .hark/changes/2023-09-14_unknown_updated-stable-apis.change.md -->
 
 ## <a id="9-3-0-beta-1"></a>9.3.0-beta.1 - 2023-09-07
-* [#1252](https://github.com/stripe/stripe-ruby/pull/1252) Remove developer_message support
-* [#1254](https://github.com/stripe/stripe-ruby/pull/1254) Update generated code for beta
+* [#1252](https://github.com/stripe/stripe-ruby/pull/1252) Remove developer_message support <!-- .hark/changes/2023-07-28_pakrym_remove-developermes-support.change.md -->
+* [#1254](https://github.com/stripe/stripe-ruby/pull/1254) Update generated code for beta <!-- .hark/changes/2023-08-03_stripe-openapi_update-generated-code.change.md -->
   - Add support for `submit_card` test helper method on resource `Issuing.Card`
-* [#1257](https://github.com/stripe/stripe-ruby/pull/1257) Update generated code for beta
-* [#1259](https://github.com/stripe/stripe-ruby/pull/1259) Update generated code for beta
-* [#1264](https://github.com/stripe/stripe-ruby/pull/1264) Update generated code for beta
+* [#1257](https://github.com/stripe/stripe-ruby/pull/1257) Update generated code for beta <!-- .hark/changes/2023-08-11_stripe-openapi_update-generated-code.change.md -->
+* [#1259](https://github.com/stripe/stripe-ruby/pull/1259) Update generated code for beta <!-- .hark/changes/2023-08-17_stripe-openapi_update-generated-code.change.md -->
+* [#1264](https://github.com/stripe/stripe-ruby/pull/1264) Update generated code for beta <!-- .hark/changes/2023-08-24_stripe-openapi_update-generated-code.change.md -->
   - Add support for new resources `QuotePreviewInvoice` and `QuotePreviewSchedule`
-* [#1265](https://github.com/stripe/stripe-ruby/pull/1265) Update generated code for beta
+* [#1265](https://github.com/stripe/stripe-ruby/pull/1265) Update generated code for beta <!-- .hark/changes/2023-08-31_stripe-openapi_update-generated-code.change.md -->
   - Rename `Quote.preview_invoices` to `QuotePreviewInvoice.list` and `Quote.preview_schedules` to `QuotePreviewSchedules.list`
-* [#1269](https://github.com/stripe/stripe-ruby/pull/1269) Update generated code for beta
+* [#1269](https://github.com/stripe/stripe-ruby/pull/1269) Update generated code for beta <!-- .hark/changes/2023-09-07_stripe-openapi_update-generated-code.change.md -->
   - Release specs are identical.
-* [#1268](https://github.com/stripe/stripe-ruby/pull/1268) Update generated code for beta
+* [#1268](https://github.com/stripe/stripe-ruby/pull/1268) Update generated code for beta <!-- .hark/changes/2023-09-07_stripe-openapi_update-generated-code2.change.md -->
   - Remove support for `submit_card` test helper method on resource `Issuing.Card`
 
 ## <a id="9-2-0-beta-1"></a>9.2.0-beta.1 - 2023-08-31
-* [#1265](https://github.com/stripe/stripe-ruby/pull/1265) Update generated code for beta
+* [#1265](https://github.com/stripe/stripe-ruby/pull/1265) Update generated code for beta <!-- .hark/changes/2023-08-31_stripe-openapi_update-generated-code2.change.md -->
   - Rename `Quote.preview_invoices` to `QuotePreviewInvoice.list` and `Quote.preview_schedules` to `QuotePreviewSchedules.list`
 
 ## <a id="9-0-0-beta-1"></a>9.0.0-beta.1 - 2023-08-24
 This release changes the pinned API version to `2023-08-16`.
 
-* [#1259](https://github.com/stripe/stripe-ruby/pull/1259) Update generated code for beta
-* [#1264](https://github.com/stripe/stripe-ruby/pull/1264) Update generated code for beta
+* [#1259](https://github.com/stripe/stripe-ruby/pull/1259) Update generated code for beta <!-- .hark/changes/2023-08-17_stripe-openapi_update-generated-code2.change.md -->
+* [#1264](https://github.com/stripe/stripe-ruby/pull/1264) Update generated code for beta <!-- .hark/changes/2023-08-24_stripe-openapi_update-generated-code2.change.md -->
   - Add support for new resources `QuotePreviewInvoice` and `QuotePreviewSchedule`
 
 ## <a id="8-8-0-beta-1"></a>8.8.0-beta.1 - 2023-08-10
-* [#1257](https://github.com/stripe/stripe-ruby/pull/1257) Update generated code for beta
+* [#1257](https://github.com/stripe/stripe-ruby/pull/1257) Update generated code for beta <!-- .hark/changes/2023-08-11_stripe-openapi_update-generated-code2.change.md -->
   - Updated stable APIs to the latest version
 
 ## <a id="8-7-0-beta-3"></a>8.7.0-beta.3 - 2023-08-03
-* [#1252](https://github.com/stripe/stripe-ruby/pull/1252) Remove developer_message support
-* [#1254](https://github.com/stripe/stripe-ruby/pull/1254) Update generated code for beta
+* [#1252](https://github.com/stripe/stripe-ruby/pull/1252) Remove developer_message support <!-- .hark/changes/2023-07-28_pakrym_remove-developermes-support2.change.md -->
+* [#1254](https://github.com/stripe/stripe-ruby/pull/1254) Update generated code for beta <!-- .hark/changes/2023-08-03_stripe-openapi_update-generated-code2.change.md -->
   - Add support for `submit_card` test helper method on resource `Issuing.Card`
 
 ## <a id="8-7-0-beta-2"></a>8.7.0-beta.2 - 2023-07-28
-* [#1246](https://github.com/stripe/stripe-ruby/pull/1246) Update generated code for beta
-* [#1249](https://github.com/stripe/stripe-ruby/pull/1249) Update generated code for beta
-* [#1251](https://github.com/stripe/stripe-ruby/pull/1251) Update generated code for beta
+* [#1246](https://github.com/stripe/stripe-ruby/pull/1246) Update generated code for beta <!-- .hark/changes/2023-07-20_stripe-openapi_update-generated-code.change.md -->
+* [#1249](https://github.com/stripe/stripe-ruby/pull/1249) Update generated code for beta <!-- .hark/changes/2023-07-24_stripe-openapi_update-generated-code.change.md -->
+* [#1251](https://github.com/stripe/stripe-ruby/pull/1251) Update generated code for beta <!-- .hark/changes/2023-07-25_stripe-openapi_update-generated-code.change.md -->
   - Add support for new resource `Tax.Form`
   - Add support for `list`, `pdf`, and `retrieve` methods on resource `Form`
 
 ## <a id="8-7-0-beta-1"></a>8.7.0-beta.1 - 2023-07-13
-* [#1239](https://github.com/stripe/stripe-ruby/pull/1239) Update generated code for beta
-* [#1245](https://github.com/stripe/stripe-ruby/pull/1245) Update generated code for beta
+* [#1239](https://github.com/stripe/stripe-ruby/pull/1239) Update generated code for beta <!-- .hark/changes/2023-07-06_stripe-openapi_update-generated-code.change.md -->
+* [#1245](https://github.com/stripe/stripe-ruby/pull/1245) Update generated code for beta <!-- .hark/changes/2023-07-13_stripe-openapi_update-generated-code.change.md -->
 
   Release specs are identical.
-* [#1243](https://github.com/stripe/stripe-ruby/pull/1243) Update generated code for beta
+* [#1243](https://github.com/stripe/stripe-ruby/pull/1243) Update generated code for beta <!-- .hark/changes/2023-07-13_stripe-openapi_update-generated-code2.change.md -->
   - Add support for new resource `PaymentMethodConfiguration`
   - Add support for `create`, `list`, `retrieve`, and `update` methods on resource `PaymentMethodConfiguration`
 
 ## <a id="8-6-0-beta-6"></a>8.6.0-beta.6 - 2023-06-22
-* [#1229](https://github.com/stripe/stripe-ruby/pull/1229) Update generated code for beta
-* [#1233](https://github.com/stripe/stripe-ruby/pull/1233) Update generated code for beta
-* [#1237](https://github.com/stripe/stripe-ruby/pull/1237) Update generated code for beta
+* [#1229](https://github.com/stripe/stripe-ruby/pull/1229) Update generated code for beta <!-- .hark/changes/2023-06-13_stripe-openapi_update-generated-code.change.md -->
+* [#1233](https://github.com/stripe/stripe-ruby/pull/1233) Update generated code for beta <!-- .hark/changes/2023-06-15_pakrym_update-generated-code.change.md -->
+* [#1237](https://github.com/stripe/stripe-ruby/pull/1237) Update generated code for beta <!-- .hark/changes/2023-06-22_stripe-openapi_update-generated-code.change.md -->
   - Add support for new resource `CustomerSession`
   - Add support for `create` method on resource `CustomerSession`
 
 ## <a id="8-6-0-beta-5"></a>8.6.0-beta.5 - 2023-06-01
-* [#1224](https://github.com/stripe/stripe-ruby/pull/1224) Handle developer message in preview error responses
-* [#1228](https://github.com/stripe/stripe-ruby/pull/1228) Document raw_request
-* [#1222](https://github.com/stripe/stripe-ruby/pull/1222) Update generated code for beta
-* [#1227](https://github.com/stripe/stripe-ruby/pull/1227) Update generated code for beta
+* [#1224](https://github.com/stripe/stripe-ruby/pull/1224) Handle developer message in preview error responses <!-- .hark/changes/2023-05-23_pakrym_handle-developer-message.change.md -->
+* [#1228](https://github.com/stripe/stripe-ruby/pull/1228) Document raw_request <!-- .hark/changes/2023-05-31_richardm_document-rawrequest.change.md -->
+* [#1222](https://github.com/stripe/stripe-ruby/pull/1222) Update generated code for beta <!-- .hark/changes/2023-05-25_stripe-openapi_update-generated-code.change.md -->
+* [#1227](https://github.com/stripe/stripe-ruby/pull/1227) Update generated code for beta <!-- .hark/changes/2023-06-01_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="8-6-0-beta-4"></a>8.6.0-beta.4 - 2023-05-19
-* [#1217](https://github.com/stripe/stripe-ruby/pull/1217) Add raw_request
-* [#1214](https://github.com/stripe/stripe-ruby/pull/1214) Update generated code for beta
-* [#1216](https://github.com/stripe/stripe-ruby/pull/1216) Update generated code for beta
-* [#1220](https://github.com/stripe/stripe-ruby/pull/1220) Update generated code for beta
+* [#1217](https://github.com/stripe/stripe-ruby/pull/1217) Add raw_request <!-- .hark/changes/2023-05-18_pakrym_add-rawrequest.change.md -->
+* [#1214](https://github.com/stripe/stripe-ruby/pull/1214) Update generated code for beta <!-- .hark/changes/2023-04-20_stripe-openapi_update-generated-code.change.md -->
+* [#1216](https://github.com/stripe/stripe-ruby/pull/1216) Update generated code for beta <!-- .hark/changes/2023-04-27_stripe-openapi_update-generated-code.change.md -->
+* [#1220](https://github.com/stripe/stripe-ruby/pull/1220) Update generated code for beta <!-- .hark/changes/2023-05-19_stripe-openapi_update-generated-code.change.md -->
   - Add support for `subscribe` and `unsubscribe` methods on resource `FinancialConnections.Account`
 
 ## <a id="8-6-0-beta-3"></a>8.6.0-beta.3 - 2023-04-17
-* [#1210](https://github.com/stripe/stripe-ruby/pull/1210) , [#1212](https://github.com/stripe/stripe-ruby/pull/1212), [#1213](https://github.com/stripe/stripe-ruby/pull/1213) Add support for request signing
-* [#1211](https://github.com/stripe/stripe-ruby/pull/1211) Update generated code for beta
+* [#1210](https://github.com/stripe/stripe-ruby/pull/1210) , [#1212](https://github.com/stripe/stripe-ruby/pull/1212), [#1213](https://github.com/stripe/stripe-ruby/pull/1213) Add support for request signing <!-- .hark/changes/2023-04-14_anniel_1212-1213-add.change.md -->
+* [#1211](https://github.com/stripe/stripe-ruby/pull/1211) Update generated code for beta <!-- .hark/changes/2023-04-17_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="8-6-0-beta-2"></a>8.6.0-beta.2 - 2023-04-13
-* [#1205](https://github.com/stripe/stripe-ruby/pull/1205) Update generated code for beta
-* [#1206](https://github.com/stripe/stripe-ruby/pull/1206) Update generated code for beta
+* [#1205](https://github.com/stripe/stripe-ruby/pull/1205) Update generated code for beta <!-- .hark/changes/2023-04-06_richardm_update-generated-code.change.md -->
+* [#1206](https://github.com/stripe/stripe-ruby/pull/1206) Update generated code for beta <!-- .hark/changes/2023-04-13_stripe-openapi_update-generated-code.change.md -->
   - Add support for `collect_payment_method` and `confirm_payment_intent` methods on resource `Terminal.Reader`
 
 ## <a id="8-6-0-beta-1"></a>8.6.0-beta.1 - 2023-03-30
-* [#1202](https://github.com/stripe/stripe-ruby/pull/1202) Update generated code for beta
+* [#1202](https://github.com/stripe/stripe-ruby/pull/1202) Update generated code for beta <!-- .hark/changes/2023-03-30_anniel_update-generated-code.change.md -->
 
 ## <a id="8-5-0-beta-1"></a>8.5.0-beta.1 - 2023-03-23
-* [#1194](https://github.com/stripe/stripe-ruby/pull/1194) Update generated code for beta (new)
+* [#1194](https://github.com/stripe/stripe-ruby/pull/1194) Update generated code for beta (new) <!-- .hark/changes/2023-03-23_pakrym_update-generated-code.change.md -->
   - Add support for new resources `Tax.CalculationLineItem` and `Tax.TransactionLineItem`
   - Add support for `collect_inputs` method on resource `Terminal.Reader`
 
 ## <a id="8-4-0-beta-4"></a>8.4.0-beta.4 - 2023-03-16
-* [#1188](https://github.com/stripe/stripe-ruby/pull/1188) Update generated code for beta (new)
+* [#1188](https://github.com/stripe/stripe-ruby/pull/1188) Update generated code for beta (new) <!-- .hark/changes/2023-03-15_stripe-openapi_update-generated-code.change.md -->
   - Remove support for resources `Capital.FinancingOffer` and `Capital.FinancingSummary`
   - Remove support for `list`, `mark_delivered`, and `retrieve` methods on resource `FinancingOffer`
   - Remove support for `retrieve` method on resource `FinancingSummary`
-* [#1189](https://github.com/stripe/stripe-ruby/pull/1189) Update generated code for beta (new)
+* [#1189](https://github.com/stripe/stripe-ruby/pull/1189) Update generated code for beta (new) <!-- .hark/changes/2023-03-17_richardm_update-generated-code.change.md -->
   - Add support for `create_from_calculation` method on resource `Tax.Transaction`
 
 ## <a id="8-4-0-beta-3"></a>8.4.0-beta.3 - 2023-03-09
-* [#1184](https://github.com/stripe/stripe-ruby/pull/1184) API Updates for beta branch
+* [#1184](https://github.com/stripe/stripe-ruby/pull/1184) API Updates for beta branch <!-- .hark/changes/2023-03-09_anniel_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Remove support for `list_transactions` method on resource `Tax.Transaction`
 
 ## <a id="8-4-0-beta-2"></a>8.4.0-beta.2 - 2023-03-03
-* [#1183](https://github.com/stripe/stripe-ruby/pull/1183) API Updates for beta branch
+* [#1183](https://github.com/stripe/stripe-ruby/pull/1183) API Updates for beta branch <!-- .hark/changes/2023-03-03_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add support for new resources `Issuing.CardBundle` and `Issuing.CardDesign`
   - Add support for `list` and `retrieve` methods on resource `CardBundle`
   - Add support for `list`, `retrieve`, and `update` methods on resource `CardDesign`
 
 ## <a id="8-4-0-beta-1"></a>8.4.0-beta.1 - 2023-02-23
-* [#1182](https://github.com/stripe/stripe-ruby/pull/1182) API Updates for beta branch
+* [#1182](https://github.com/stripe/stripe-ruby/pull/1182) API Updates for beta branch <!-- .hark/changes/2023-02-24_richardm_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
 
 ## <a id="8-3-0-beta-1"></a>8.3.0-beta.1 - 2023-02-02
-* [#1174](https://github.com/stripe/stripe-ruby/pull/1174) API Updates for beta branch
+* [#1174](https://github.com/stripe/stripe-ruby/pull/1174) API Updates for beta branch <!-- .hark/changes/2023-02-02_richardm_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add support for new resource `FinancialConnections.Transaction`
   - Add support for `list` method on resource `Transaction`
 
 ## <a id="8-2-0-beta-3"></a>8.2.0-beta.3 - 2023-01-26
-* [#1172](https://github.com/stripe/stripe-ruby/pull/1172) API Updates for beta branch
+* [#1172](https://github.com/stripe/stripe-ruby/pull/1172) API Updates for beta branch <!-- .hark/changes/2023-01-27_anniel_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add support for `list_transactions` method on resource `Tax.Transaction`
 
 ## <a id="8-2-0-beta-2"></a>8.2.0-beta.2 - 2023-01-19
-* [#1170](https://github.com/stripe/stripe-ruby/pull/1170) API Updates for beta branch
+* [#1170](https://github.com/stripe/stripe-ruby/pull/1170) API Updates for beta branch <!-- .hark/changes/2023-01-19_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add support for `Tax.Settings` resource.
 
 ## <a id="8-2-0-beta-1"></a>8.2.0-beta.1 - 2023-01-12
-* [#1167](https://github.com/stripe/stripe-ruby/pull/1167) API Updates for beta branch
+* [#1167](https://github.com/stripe/stripe-ruby/pull/1167) API Updates for beta branch <!-- .hark/changes/2023-01-12_richardm_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Change `quote.draft_quote` implementation to from calling `POST /v1/quotes/{quote}/draft` to `POST /v1/quotes/{quote}/mark_draft`
   - Add support for `Tax::Register` resource
 
 ## <a id="8-1-0-beta-4"></a>8.1.0-beta.4 - 2023-01-05
-* [#1164](https://github.com/stripe/stripe-ruby/pull/1164) API Updates for beta branch
+* [#1164](https://github.com/stripe/stripe-ruby/pull/1164) API Updates for beta branch <!-- .hark/changes/2023-01-05_anniel_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add support for `mark_stale_quote` method on resource `Quote`
 
 ## <a id="8-1-0-beta-3"></a>8.1.0-beta.3 - 2022-12-22
-* [#1158](https://github.com/stripe/stripe-ruby/pull/1158) API Updates for beta branch
+* [#1158](https://github.com/stripe/stripe-ruby/pull/1158) API Updates for beta branch <!-- .hark/changes/2022-12-22_richardm_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Move `TaxCalculation` and `TaxTransaction` to `Tax::Calculation` and `Tax::Transaction`.
 
 ## <a id="8-1-0-beta-2"></a>8.1.0-beta.2 - 2022-12-15
-* [#1156](https://github.com/stripe/stripe-ruby/pull/1156) API Updates for beta branch
+* [#1156](https://github.com/stripe/stripe-ruby/pull/1156) API Updates for beta branch <!-- .hark/changes/2022-12-15_anniel_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add support for new resources `TaxCalculation`, and `TaxTransaction`
   - Add support for `create` and `list_line_items` methods on resource `TaxCalculation`
   - Add support for `create_reversal`, `create`, and `retrieve` methods on resource `TaxTransaction`
-* [#1155](https://github.com/stripe/stripe-ruby/pull/1155) API Updates for beta branch
+* [#1155](https://github.com/stripe/stripe-ruby/pull/1155) API Updates for beta branch <!-- .hark/changes/2022-12-15_richardm_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add support for new resource `QuoteLine`.
 
 ## <a id="8-1-0-beta-1"></a>8.1.0-beta.1 - 2022-12-08
 This release changes the pinned API version to `2022-11-15`.
 
-* [#1146](https://github.com/stripe/stripe-ruby/pull/1146) API Updates for beta branch
+* [#1146](https://github.com/stripe/stripe-ruby/pull/1146) API Updates for beta branch <!-- .hark/changes/2022-11-10_anniel_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
-* [#1153](https://github.com/stripe/stripe-ruby/pull/1153) API Updates for beta branch
+* [#1153](https://github.com/stripe/stripe-ruby/pull/1153) API Updates for beta branch <!-- .hark/changes/2022-12-08_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
 
 ## <a id="7-2-0-beta-5"></a>7.2.0-beta.5 - 2022-11-02
-* [#1135](https://github.com/stripe/stripe-ruby/pull/1135) API Updates for beta branch
+* [#1135](https://github.com/stripe/stripe-ruby/pull/1135) API Updates for beta branch <!-- .hark/changes/2022-10-14_richardm_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
-* [#1139](https://github.com/stripe/stripe-ruby/pull/1139) API Updates for beta branch
+* [#1139](https://github.com/stripe/stripe-ruby/pull/1139) API Updates for beta branch <!-- .hark/changes/2022-11-02_kamil_api-updates-beta.change.md -->
   - Updated beta APIs to the latest stable version
 
 ## <a id="7-2-0-beta-4"></a>7.2.0-beta.4 - 2022-10-07
-* [#999](https://github.com/stripe/stripe-ruby/pull/999) DESCRIBE CHANGES HERE (try to use the same style, tense, etc. as the other entries)
+* [#999](https://github.com/stripe/stripe-ruby/pull/999) DESCRIBE CHANGES HERE (try to use the same style, tense, etc. as the other entries) <!-- .hark/changes/2022-10-07_unknown_describe-changes-here.change.md -->
 
 ## <a id="7-2-0-beta-3"></a>7.2.0-beta.3 - 2022-09-26
-* [#1129](https://github.com/stripe/stripe-ruby/pull/1129) API Updates for beta branch
+* [#1129](https://github.com/stripe/stripe-ruby/pull/1129) API Updates for beta branch <!-- .hark/changes/2022-09-26_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add `FinancingOffer`, `FinancingSummary` and `FinancingTransaction` resources.
 
 ## <a id="7-2-0-beta-2"></a>7.2.0-beta.2 - 2022-08-26
-* [#1127](https://github.com/stripe/stripe-ruby/pull/1127) API Updates for beta branch
+* [#1127](https://github.com/stripe/stripe-ruby/pull/1127) API Updates for beta branch <!-- .hark/changes/2022-08-25_dcr_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add support for the beta [Gift Card API](https://stripe.com/docs/gift-cards).
 
 ## <a id="7-2-0-beta-1"></a>7.2.0-beta.1 - 2022-08-23
-* [#1122](https://github.com/stripe/stripe-ruby/pull/1122) API Updates for beta branch
+* [#1122](https://github.com/stripe/stripe-ruby/pull/1122) API Updates for beta branch <!-- .hark/changes/2022-08-23_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - `Stripe-Version` beta headers are not pinned by-default and need to be manually specified, please refer to [beta SDKs README section](https://github.com/stripe/stripe-ruby/blob/master/README.md#beta-sdks)
 
 ## <a id="7-1-0-beta-2"></a>7.1.0-beta.2 - 2022-08-11
-* [#1113](https://github.com/stripe/stripe-ruby/pull/1113) API Updates for beta branch
+* [#1113](https://github.com/stripe/stripe-ruby/pull/1113) API Updates for beta branch <!-- .hark/changes/2022-08-11_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add `refund_payment` method to Terminal resource
 
 ## <a id="7-1-0-beta-1"></a>7.1.0-beta.1 - 2022-08-03
-* [#1107](https://github.com/stripe/stripe-ruby/pull/1107) API Updates for beta branch
+* [#1107](https://github.com/stripe/stripe-ruby/pull/1107) API Updates for beta branch <!-- .hark/changes/2022-08-03_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Added the `Order` resource support
 
 ## <a id="6-6-0-beta-1"></a>6.6.0-beta.1 - 2022-07-22
-* [#1075](https://github.com/stripe/stripe-ruby/pull/1075) Use the generated API version
-* [#1085](https://github.com/stripe/stripe-ruby/pull/1085) API Updates for beta branch
+* [#1075](https://github.com/stripe/stripe-ruby/pull/1075) Use the generated API version <!-- .hark/changes/2022-06-21_pakrym_use-generated-api.change.md -->
+* [#1085](https://github.com/stripe/stripe-ruby/pull/1085) API Updates for beta branch <!-- .hark/changes/2022-06-30_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
-* [#1093](https://github.com/stripe/stripe-ruby/pull/1093) API Updates for beta branch
+* [#1093](https://github.com/stripe/stripe-ruby/pull/1093) API Updates for beta branch <!-- .hark/changes/2022-07-07_pakrym_api-updates-beta.change.md -->
   - Include `server_side_confirmation_beta=v1` beta
   - Add `secretKeyConfirmation` to `PaymentIntent`
-* [#1097](https://github.com/stripe/stripe-ruby/pull/1097) API Updates for beta branch
+* [#1097](https://github.com/stripe/stripe-ruby/pull/1097) API Updates for beta branch <!-- .hark/changes/2022-07-19_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add `SubscriptionSchedule.amend` method.
-* [#1100](https://github.com/stripe/stripe-ruby/pull/1100) API Updates for beta branch
+* [#1100](https://github.com/stripe/stripe-ruby/pull/1100) API Updates for beta branch <!-- .hark/changes/2022-07-21_dcr_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add `QuotePhase` resource

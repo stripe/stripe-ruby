@@ -601,7 +601,7 @@ module Stripe
             end
           end
 
-          class V1SubscriptionDetails < ::Stripe::StripeObject
+          class SubscriptionDetails < ::Stripe::StripeObject
             class Item < ::Stripe::StripeObject
               # Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
               attr_reader :metadata
@@ -625,6 +625,9 @@ module Stripe
             attr_reader :items
             # Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
             attr_reader :metadata
+            # The ID of the created Subscription. This is only present once the
+            # Billing Intent is committed and the Subscription is created.
+            attr_reader :subscription
 
             def self.inner_class_types
               @inner_class_types = { items: Item }
@@ -640,16 +643,16 @@ module Stripe
           attr_reader :effective_at
           # Details for subscribing to a Pricing Plan.
           attr_reader :pricing_plan_subscription_details
+          # Details for subscribing to a subscription.
+          attr_reader :subscription_details
           # Type of the action details.
           attr_reader :type
-          # Details for subscribing to a V1 subscription.
-          attr_reader :v1_subscription_details
 
           def self.inner_class_types
             @inner_class_types = {
               effective_at: EffectiveAt,
               pricing_plan_subscription_details: PricingPlanSubscriptionDetails,
-              v1_subscription_details: V1SubscriptionDetails,
+              subscription_details: SubscriptionDetails,
             }
           end
 

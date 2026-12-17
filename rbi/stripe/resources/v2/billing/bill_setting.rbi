@@ -9,7 +9,7 @@ module Stripe
       class BillSetting < APIResource
         class Calculation < ::Stripe::StripeObject
           class Tax < ::Stripe::StripeObject
-            # Determines if tax is calculated automatically based on a PTC or manually based on rules defined by the business. Defaults to "manual".
+            # Determines how tax is calculated. Create and update requests accept "automatic" or "manual" and default to "manual".
             sig { returns(String) }
             def type; end
             def self.inner_class_types

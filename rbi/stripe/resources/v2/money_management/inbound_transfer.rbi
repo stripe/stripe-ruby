@@ -83,6 +83,9 @@ module Stripe
             # Open Enum. The return reason for the failed InboundTransfer.
             sig { returns(String) }
             def failure_reason; end
+            # The return code reported by the bank, such as `R01`.
+            sig { returns(T.nilable(String)) }
+            def return_code; end
             def self.inner_class_types
               @inner_class_types = {}
             end
@@ -107,6 +110,9 @@ module Stripe
             end
           end
           class BankDebitReturned < ::Stripe::StripeObject
+            # The return code reported by the bank, such as `R02`.
+            sig { returns(T.nilable(String)) }
+            def return_code; end
             # Open Enum. The return reason for the returned InboundTransfer.
             sig { returns(String) }
             def return_reason; end
@@ -192,9 +198,6 @@ module Stripe
         # String representing the object's type. Objects of the same type share the same value of the object field.
         sig { returns(String) }
         def object; end
-        # A hosted transaction receipt URL that is provided when money movement is considered regulated under Stripe's money transmission licenses.
-        sig { returns(T.nilable(String)) }
-        def receipt_url; end
         # The statement descriptor surfaced on the payer's bank statement. Echoes the submitted value.
         sig { returns(T.nilable(String)) }
         def statement_descriptor; end

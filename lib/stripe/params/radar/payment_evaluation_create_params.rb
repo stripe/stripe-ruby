@@ -199,17 +199,63 @@ module Stripe
               @number = number
             end
           end
+
+          class Cashapp < ::Stripe::RequestParams
+            # A unique and immutable identifier assigned by Cash App to every buyer.
+            attr_accessor :buyer_id
+            # A public identifier for buyers using Cash App.
+            attr_accessor :cashtag
+
+            def initialize(buyer_id: nil, cashtag: nil)
+              @buyer_id = buyer_id
+              @cashtag = cashtag
+            end
+          end
+
+          class Paypal < ::Stripe::RequestParams
+            # Two-letter ISO code representing the buyer's country.
+            attr_accessor :country
+            # PayPal account owner's email.
+            attr_accessor :payer_email
+            # PayPal account PayerID. This identifier uniquely identifies the PayPal customer.
+            attr_accessor :payer_id
+            # PayPal account owner's full name.
+            attr_accessor :payer_name
+
+            def initialize(country: nil, payer_email: nil, payer_id: nil, payer_name: nil)
+              @country = country
+              @payer_email = payer_email
+              @payer_id = payer_id
+              @payer_name = payer_name
+            end
+          end
           # Billing information associated with the payment evaluation.
           attr_accessor :billing_details
           # Masked/raw PAN card details to use as an alternative to a payment_method token.
           attr_accessor :card
+          # Inline Cash App Pay details.
+          attr_accessor :cashapp
           # ID of the payment method used in this payment evaluation.
           attr_accessor :payment_method
+          # Inline PayPal details.
+          attr_accessor :paypal
+          # Type of the inline payment method details. Required when `payment_method` is omitted.
+          attr_accessor :type
 
-          def initialize(billing_details: nil, card: nil, payment_method: nil)
+          def initialize(
+            billing_details: nil,
+            card: nil,
+            cashapp: nil,
+            payment_method: nil,
+            paypal: nil,
+            type: nil
+          )
             @billing_details = billing_details
             @card = card
+            @cashapp = cashapp
             @payment_method = payment_method
+            @paypal = paypal
+            @type = type
           end
         end
 
@@ -300,7 +346,7 @@ module Stripe
       attr_accessor :metadata
       # Details about the payment.
       attr_accessor :payment_details
-      # The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted for a tokenized card payment, the default signals are `fraudulent_payment`, `fraudulent_dispute`, and `early_fraud_warning`.
+      # The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted, defaults to requesting only `fraudulent_payment`.
       attr_accessor :requested_signals
 
       def initialize(

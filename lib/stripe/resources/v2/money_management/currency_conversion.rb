@@ -36,10 +36,12 @@ module Stripe
             @field_remappings = {}
           end
         end
+        # The type of balance used for the conversion.
+        attr_reader :balance_type
+        # The exchange rate used, excluding applicable fees.
+        attr_reader :base_rate
         # The time the Currency Conversion was created at.
         attr_reader :created
-        # The exchange rate used, excluding applicable fees.
-        attr_reader :exchange_rate
         # The ID of the Financial Account the Currency Conversion was created in. If `null`, it was created in the payments balance.
         attr_reader :financial_account
         # The amount that was debited from the source currency.

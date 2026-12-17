@@ -6,7 +6,8 @@ module Stripe
   module V2
     module Billing
       class ContractRetrieveParams < ::Stripe::RequestParams
-        # Additional fields to include in the response.
+        # Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+        # include them. For example, pass `include: ["terms"]` to get the terms.
         sig { returns(T.nilable(T::Array[String])) }
         def include; end
         sig { params(_include: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }

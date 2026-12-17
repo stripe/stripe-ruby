@@ -28,6 +28,25 @@ module Stripe
               @field_remappings = {}
             end
           end
+
+          class UnderlyingCard < ::Stripe::StripeObject
+            # The month the underlying card expires.
+            attr_reader :exp_month
+            # The year the underlying card expires.
+            attr_reader :exp_year
+            # The last four digits of the underlying card number.
+            attr_reader :last4
+            # The Payment Account Reference (PAR) for the underlying card.
+            attr_reader :payment_account_reference
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
           # Created timestamp.
           attr_reader :created
           # This field is unset in create and retrieve responses. It is populated only after a successful generate_cryptogram request.
@@ -48,9 +67,11 @@ module Stripe
           attr_reader :origin
           # Closed Enum. The status of the network token.
           attr_reader :status
+          # The card underlying this network token. Present when the card network has reported at least one of its fields.
+          attr_reader :underlying_card
 
           def self.inner_class_types
-            @inner_class_types = { cryptogram: Cryptogram }
+            @inner_class_types = { cryptogram: Cryptogram, underlying_card: UnderlyingCard }
           end
 
           def self.field_remappings

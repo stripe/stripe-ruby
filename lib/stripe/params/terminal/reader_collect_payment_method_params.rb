@@ -21,6 +21,8 @@ module Stripe
         attr_accessor :gift_card_brand
         # Override showing a tipping selection screen on this transaction.
         attr_accessor :skip_tipping
+        # Surcharge notice that will be displayed to the customer on the reader screen
+        attr_accessor :surcharge_notice
         # Tipping configuration for this transaction.
         attr_accessor :tipping
 
@@ -29,12 +31,14 @@ module Stripe
           enable_customer_cancellation: nil,
           gift_card_brand: nil,
           skip_tipping: nil,
+          surcharge_notice: nil,
           tipping: nil
         )
           @allow_redisplay = allow_redisplay
           @enable_customer_cancellation = enable_customer_cancellation
           @gift_card_brand = gift_card_brand
           @skip_tipping = skip_tipping
+          @surcharge_notice = surcharge_notice
           @tipping = tipping
         end
       end

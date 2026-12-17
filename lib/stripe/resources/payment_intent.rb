@@ -404,7 +404,7 @@ module Stripe
       #
       # Create a SetupIntent when you're ready to collect your customer's payment credentials.
       # Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
       # you through the setup process.
       #
       # Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -1376,6 +1376,16 @@ module Stripe
         end
       end
 
+      class SwishAwaitAuthorization < ::Stripe::StripeObject
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class SwishHandleRedirectOrDisplayQrCode < ::Stripe::StripeObject
         class QrCode < ::Stripe::StripeObject
           # The raw data string used to generate QR code, it should be used together with QR code library.
@@ -1583,6 +1593,8 @@ module Stripe
       attr_reader :promptpay_display_qr_code
       # Attribute for field redirect_to_url
       attr_reader :redirect_to_url
+      # Attribute for field swish_await_authorization
+      attr_reader :swish_await_authorization
       # Attribute for field swish_handle_redirect_or_display_qr_code
       attr_reader :swish_handle_redirect_or_display_qr_code
       # Type of the next action to perform. Refer to the other child attributes under `next_action` for available values. Examples include: `redirect_to_url`, `use_stripe_sdk`, `alipay_handle_redirect`, `oxxo_display_details`, or `verify_with_microdeposits`.
@@ -1621,6 +1633,7 @@ module Stripe
           pix_display_qr_code: PixDisplayQrCode,
           promptpay_display_qr_code: PromptpayDisplayQrCode,
           redirect_to_url: RedirectToUrl,
+          swish_await_authorization: SwishAwaitAuthorization,
           swish_handle_redirect_or_display_qr_code: SwishHandleRedirectOrDisplayQrCode,
           upi_handle_redirect_or_display_qr_code: UpiHandleRedirectOrDisplayQrCode,
           verify_with_microdeposits: VerifyWithMicrodeposits,
@@ -5296,6 +5309,21 @@ module Stripe
       end
 
       class Vipps < ::Stripe::StripeObject
+        class MandateOptions < ::Stripe::StripeObject
+          # HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+          attr_reader :management_url
+          # Product name displayed when the customer approves the agreement.
+          attr_reader :product_name
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
         class PaymentDetails < ::Stripe::StripeObject
           class MoneyServices < ::Stripe::StripeObject
             class AccountFunding < ::Stripe::StripeObject
@@ -5334,6 +5362,8 @@ module Stripe
         end
         # Controls when the funds will be captured from the customer's account.
         attr_reader :capture_method
+        # Attribute for field mandate_options
+        attr_reader :mandate_options
         # Attribute for field payment_details
         attr_reader :payment_details
         # Request ability to make [multiple captures](https://docs.stripe.com/payments/multicapture) for this PaymentIntent.
@@ -5348,7 +5378,7 @@ module Stripe
         attr_reader :setup_future_usage
 
         def self.inner_class_types
-          @inner_class_types = { payment_details: PaymentDetails }
+          @inner_class_types = { mandate_options: MandateOptions, payment_details: PaymentDetails }
         end
 
         def self.field_remappings
@@ -5704,19 +5734,6 @@ module Stripe
       end
     end
 
-    class RadarOptions < ::Stripe::StripeObject
-      # The value you provided for whether this transaction starts a free trial. This field is omitted if you haven't explicitly set it.
-      attr_reader :is_free_trial_transaction
-
-      def self.inner_class_types
-        @inner_class_types = {}
-      end
-
-      def self.field_remappings
-        @field_remappings = {}
-      end
-    end
-
     class Redaction < ::Stripe::StripeObject
       # Indicates whether this object and its related objects have been redacted or not.
       attr_reader :status
@@ -5910,8 +5927,6 @@ module Stripe
     attr_reader :presentment_details
     # If present, this property tells you about the processing state of the payment.
     attr_reader :processing
-    # Options to configure Radar.
-    attr_reader :radar_options
     # Email address that the receipt for the resulting payment will be sent to. If `receipt_email` is specified for a payment in live mode, a receipt will be sent regardless of your [email settings](https://dashboard.stripe.com/account/emails).
     attr_reader :receipt_email
     # Redaction status of this PaymentIntent. If the PaymentIntent isn't redacted, this field is null.
@@ -5938,7 +5953,7 @@ module Stripe
     attr_reader :statement_descriptor
     # Provides information about a card charge. Concatenated to the account's [statement descriptor prefix](https://docs.stripe.com/get-started/account/statement-descriptors#static) to form the complete statement descriptor that appears on the customer's statement.
     attr_reader :statement_descriptor_suffix
-    # Status of this PaymentIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `requires_capture`, `canceled`, or `succeeded`. Read more about each PaymentIntent [status](https://docs.stripe.com/payments/intents#intent-statuses).
+    # Status of this PaymentIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `requires_capture`, `canceled`, or `succeeded`. Read more about each PaymentIntent [status](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle).
     attr_reader :status
     # The data that automatically creates a Transfer after the payment finalizes. Learn more about the [use case for connected accounts](https://docs.stripe.com/payments/connected-accounts).
     attr_reader :transfer_data
@@ -6390,7 +6405,6 @@ module Stripe
         payments_orchestration: PaymentsOrchestration,
         presentment_details: PresentmentDetails,
         processing: Processing,
-        radar_options: RadarOptions,
         redaction: Redaction,
         shipping: Shipping,
         transfer_data: TransferData,

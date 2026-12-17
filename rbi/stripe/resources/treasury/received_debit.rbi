@@ -56,7 +56,7 @@ module Stripe
           # The FinancialAccount ID.
           sig { returns(String) }
           def id; end
-          # The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
+          # The rails used to move the funds. A FinancialAccount can only move funds over `stripe`.
           sig { returns(String) }
           def network; end
           def self.inner_class_types
@@ -122,7 +122,7 @@ module Stripe
         # Set if the ReceivedDebit was created due to an [Issuing Authorization](https://docs.stripe.com/api#issuing_authorizations) object.
         sig { returns(T.nilable(String)) }
         def issuing_authorization; end
-        # Set if the ReceivedDebit is also viewable as an [Issuing Dispute](https://docs.stripe.com/api#issuing_disputes) object.
+        # Set if the ReceivedDebit is also viewable as an [Issuing Transaction](https://docs.stripe.com/api#issuing_transactions) object.
         sig { returns(T.nilable(String)) }
         def issuing_transaction; end
         # Set if the ReceivedDebit was created due to a [Payout](https://docs.stripe.com/api#payouts) object.

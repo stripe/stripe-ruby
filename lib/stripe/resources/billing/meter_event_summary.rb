@@ -13,7 +13,7 @@ module Stripe
         "billing.meter_event_summary"
       end
 
-      # Aggregated value of all the events within `start_time` (inclusive) and `end_time` (inclusive). The aggregation strategy is defined on meter via `default_aggregation`.
+      # Aggregated value of all the events within `start_time` (inclusive) and `end_time` (exclusive). The aggregation strategy is defined on meter via `default_aggregation`.
       attr_reader :aggregated_value
       # Key-value pairs of dimension values for event summaries with grouping on dimensions.
       attr_reader :dimensions

@@ -14,6 +14,20 @@ module Stripe
       "account_link"
     end
 
+    class CollectionOptions < ::Stripe::StripeObject
+      # Whether the platform asked Connect Onboarding to collect external account information from the connected account. Defaults to `true` when not specified.
+      attr_reader :external_account_collection
+
+      def self.inner_class_types
+        @inner_class_types = {}
+      end
+
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
+    # The collection options requested for this link. Present for `account_onboarding` and `account_update` links.
+    attr_reader :collection_options
     # Time at which the object was created. Measured in seconds since the Unix epoch.
     attr_reader :created
     # The timestamp at which this account link will expire.
@@ -29,7 +43,7 @@ module Stripe
     end
 
     def self.inner_class_types
-      @inner_class_types = {}
+      @inner_class_types = { collection_options: CollectionOptions }
     end
 
     def self.field_remappings

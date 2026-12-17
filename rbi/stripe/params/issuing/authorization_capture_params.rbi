@@ -5,6 +5,22 @@
 module Stripe
   module Issuing
     class AuthorizationCaptureParams < ::Stripe::RequestParams
+      class AtmData < ::Stripe::RequestParams
+        # The ATM location to simulate, such as a street address or branch descriptor.
+        sig { returns(T.nilable(String)) }
+        def location_descriptor; end
+        sig { params(_location_descriptor: T.nilable(String)).returns(T.nilable(String)) }
+        def location_descriptor=(_location_descriptor); end
+        # The ATM institution or operator name, label, or identifier to simulate.
+        sig { returns(T.nilable(String)) }
+        def name_descriptor; end
+        sig { params(_name_descriptor: T.nilable(String)).returns(T.nilable(String)) }
+        def name_descriptor=(_name_descriptor); end
+        sig {
+          params(location_descriptor: T.nilable(String), name_descriptor: T.nilable(String)).void
+         }
+        def initialize(location_descriptor: nil, name_descriptor: nil); end
+      end
       class NetworkData < ::Stripe::RequestParams
         # Optional. A test value to populate network_data.acquirer_reference_number on the resulting Issuing Transaction. Must contain only digits and be at most 23 characters long. This value is intended only for integration validation in a sandbox and doesn't need to correspond to a real network-assigned acquirer reference number.
         sig { returns(T.nilable(String)) }
@@ -488,6 +504,13 @@ module Stripe
         sig { params(amount: Integer, currency: String, exchange_rate: Float).void }
         def initialize(amount: nil, currency: nil, exchange_rate: nil); end
       end
+      # Details about ATM activity to simulate on the capture Transaction. Omitted or null fields fall back to the Authorization's `atm_data`. Only allowed when the Authorization's `merchant_data.category` is `automated_cash_disburse`.
+      sig { returns(T.nilable(::Stripe::Issuing::AuthorizationCaptureParams::AtmData)) }
+      def atm_data; end
+      sig {
+        params(_atm_data: T.nilable(::Stripe::Issuing::AuthorizationCaptureParams::AtmData)).returns(T.nilable(::Stripe::Issuing::AuthorizationCaptureParams::AtmData))
+       }
+      def atm_data=(_atm_data); end
       # The amount to capture from the authorization. If not provided, the full amount of the authorization will be captured. This amount is in the authorization currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
       sig { returns(T.nilable(Integer)) }
       def capture_amount; end
@@ -530,9 +553,10 @@ module Stripe
        }
       def settlement_details=(_settlement_details); end
       sig {
-        params(capture_amount: T.nilable(Integer), close_authorization: T.nilable(T::Boolean), expand: T.nilable(T::Array[String]), merchant_amount_exchange_rate: T.nilable(Float), network_data: T.nilable(::Stripe::Issuing::AuthorizationCaptureParams::NetworkData), purchase_details: T.nilable(::Stripe::Issuing::AuthorizationCaptureParams::PurchaseDetails), settlement_details: T.nilable(::Stripe::Issuing::AuthorizationCaptureParams::SettlementDetails)).void
+        params(atm_data: T.nilable(::Stripe::Issuing::AuthorizationCaptureParams::AtmData), capture_amount: T.nilable(Integer), close_authorization: T.nilable(T::Boolean), expand: T.nilable(T::Array[String]), merchant_amount_exchange_rate: T.nilable(Float), network_data: T.nilable(::Stripe::Issuing::AuthorizationCaptureParams::NetworkData), purchase_details: T.nilable(::Stripe::Issuing::AuthorizationCaptureParams::PurchaseDetails), settlement_details: T.nilable(::Stripe::Issuing::AuthorizationCaptureParams::SettlementDetails)).void
        }
       def initialize(
+        atm_data: nil,
         capture_amount: nil,
         close_authorization: nil,
         expand: nil,

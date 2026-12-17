@@ -47,6 +47,31 @@ module Stripe
             @field_remappings = {}
           end
         end
+        class EventFilters < ::Stripe::StripeObject
+          class Typescript < ::Stripe::StripeObject
+            # TypeScript expression evaluated against the thin event. Must return a boolean.
+            sig { returns(String) }
+            def source; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # The language of the filter expression.
+          sig { returns(String) }
+          def language; end
+          # The TypeScript expression. Present when language is typescript.
+          sig { returns(Typescript) }
+          def typescript; end
+          def self.inner_class_types
+            @inner_class_types = {typescript: Typescript}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class StatusDetails < ::Stripe::StripeObject
           class Disabled < ::Stripe::StripeObject
             # Reason event destination has been disabled.
@@ -98,6 +123,14 @@ module Stripe
         # The list of event types enabled for delivery to this destination.
         sig { returns(T::Array[String]) }
         def enabled_events; end
+        # Filters that decide whether an event is delivered to this destination, keyed by event type.
+        # An empty object means every enabled event is delivered.
+        sig { returns(T::Hash[String, EventFilters]) }
+        def event_filters; end
+        # The Stripe API version at which every expression in event_filters is compiled and evaluated.
+        # Null until the first filter is added, and retained after every filter is removed.
+        sig { returns(T.nilable(String)) }
+        def event_filters_api_version; end
         # Whether to deliver as snapshot or thin events.
         sig { returns(String) }
         def event_payload; end

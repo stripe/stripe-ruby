@@ -594,7 +594,7 @@ module Stripe
               @field_remappings = {}
             end
           end
-          class V1SubscriptionDetails < ::Stripe::StripeObject
+          class SubscriptionDetails < ::Stripe::StripeObject
             class Item < ::Stripe::StripeObject
               # Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
               sig { returns(T.nilable(T::Hash[String, String])) }
@@ -622,6 +622,10 @@ module Stripe
             # Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
             sig { returns(T.nilable(T::Hash[String, String])) }
             def metadata; end
+            # The ID of the created Subscription. This is only present once the
+            # Billing Intent is committed and the Subscription is created.
+            sig { returns(T.nilable(String)) }
+            def subscription; end
             def self.inner_class_types
               @inner_class_types = {items: Item}
             end
@@ -638,17 +642,17 @@ module Stripe
           # Details for subscribing to a Pricing Plan.
           sig { returns(T.nilable(PricingPlanSubscriptionDetails)) }
           def pricing_plan_subscription_details; end
+          # Details for subscribing to a subscription.
+          sig { returns(T.nilable(SubscriptionDetails)) }
+          def subscription_details; end
           # Type of the action details.
           sig { returns(String) }
           def type; end
-          # Details for subscribing to a V1 subscription.
-          sig { returns(T.nilable(V1SubscriptionDetails)) }
-          def v1_subscription_details; end
           def self.inner_class_types
             @inner_class_types = {
               effective_at: EffectiveAt,
               pricing_plan_subscription_details: PricingPlanSubscriptionDetails,
-              v1_subscription_details: V1SubscriptionDetails,
+              subscription_details: SubscriptionDetails,
             }
           end
           def self.field_remappings

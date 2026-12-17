@@ -784,7 +784,7 @@ module Stripe
                 pricing_plan_version: nil
               ); end
             end
-            class V1SubscriptionDetails < ::Stripe::RequestParams
+            class SubscriptionDetails < ::Stripe::RequestParams
               class Item < ::Stripe::RequestParams
                 # Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
                 sig { returns(T.nilable(T::Hash[String, String])) }
@@ -816,11 +816,11 @@ module Stripe
               def description=(_description); end
               # A list of up to 20 subscription items, each with an attached price.
               sig {
-                returns(T::Array[::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::V1SubscriptionDetails::Item])
+                returns(T::Array[::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::SubscriptionDetails::Item])
                }
               def items; end
               sig {
-                params(_items: T::Array[::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::V1SubscriptionDetails::Item]).returns(T::Array[::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::V1SubscriptionDetails::Item])
+                params(_items: T::Array[::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::SubscriptionDetails::Item]).returns(T::Array[::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::SubscriptionDetails::Item])
                }
               def items=(_items); end
               # Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -831,7 +831,7 @@ module Stripe
                }
               def metadata=(_metadata); end
               sig {
-                params(description: T.nilable(String), items: T::Array[::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::V1SubscriptionDetails::Item], metadata: T.nilable(T::Hash[String, String])).void
+                params(description: T.nilable(String), items: T::Array[::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::SubscriptionDetails::Item], metadata: T.nilable(T::Hash[String, String])).void
                }
               def initialize(description: nil, items: nil, metadata: nil); end
             end
@@ -858,29 +858,29 @@ module Stripe
               params(_pricing_plan_subscription_details: T.nilable(::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::PricingPlanSubscriptionDetails)).returns(T.nilable(::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::PricingPlanSubscriptionDetails))
              }
             def pricing_plan_subscription_details=(_pricing_plan_subscription_details); end
+            # Details for subscribing to a subscription.
+            sig {
+              returns(T.nilable(::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::SubscriptionDetails))
+             }
+            def subscription_details; end
+            sig {
+              params(_subscription_details: T.nilable(::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::SubscriptionDetails)).returns(T.nilable(::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::SubscriptionDetails))
+             }
+            def subscription_details=(_subscription_details); end
             # Type of the action details.
             sig { returns(String) }
             def type; end
             sig { params(_type: String).returns(String) }
             def type=(_type); end
-            # Details for subscribing to a v1 subscription.
             sig {
-              returns(T.nilable(::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::V1SubscriptionDetails))
-             }
-            def v1_subscription_details; end
-            sig {
-              params(_v1_subscription_details: T.nilable(::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::V1SubscriptionDetails)).returns(T.nilable(::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::V1SubscriptionDetails))
-             }
-            def v1_subscription_details=(_v1_subscription_details); end
-            sig {
-              params(collect_at: T.nilable(String), effective_at: T.nilable(::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::EffectiveAt), pricing_plan_subscription_details: T.nilable(::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::PricingPlanSubscriptionDetails), type: String, v1_subscription_details: T.nilable(::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::V1SubscriptionDetails)).void
+              params(collect_at: T.nilable(String), effective_at: T.nilable(::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::EffectiveAt), pricing_plan_subscription_details: T.nilable(::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::PricingPlanSubscriptionDetails), subscription_details: T.nilable(::Stripe::V2::Billing::IntentCreateParams::Action::Subscribe::SubscriptionDetails), type: String).void
              }
             def initialize(
               collect_at: nil,
               effective_at: nil,
               pricing_plan_subscription_details: nil,
-              type: nil,
-              v1_subscription_details: nil
+              subscription_details: nil,
+              type: nil
             ); end
           end
           # Details for an apply action.

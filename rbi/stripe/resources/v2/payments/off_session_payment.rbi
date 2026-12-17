@@ -118,6 +118,80 @@ module Stripe
             @field_remappings = {}
           end
         end
+        class AutomaticTax < ::Stripe::StripeObject
+          class Liability < ::Stripe::StripeObject
+            # The type of account liable for tax.
+            sig { returns(String) }
+            def type; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Whether automatic tax calculation is enabled for this OffSessionPayment.
+          sig { returns(T::Boolean) }
+          def enabled; end
+          # The account liable for tax. Null when automatic tax is disabled; otherwise,
+          # an object with type set to `self`, indicating the account making the API request.
+          sig { returns(T.nilable(Liability)) }
+          def liability; end
+          def self.inner_class_types
+            @inner_class_types = {liability: Liability}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class Item < ::Stripe::StripeObject
+          class OneTimePrice < ::Stripe::StripeObject
+            class Item < ::Stripe::StripeObject
+              # An opaque key for this Price entry, unique within the Off-Session Payment.
+              sig { returns(String) }
+              def key; end
+              # The ID of the resolved one-time Price.
+              sig { returns(String) }
+              def price; end
+              # Quantity of this price in the item group.
+              sig { returns(Integer) }
+              def quantity; end
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # A description of this item group.
+            sig { returns(T.nilable(String)) }
+            def description; end
+            # The resolved price IDs and quantities in their original order.
+            sig { returns(T::Array[Item]) }
+            def items; end
+            # Additional information about this item group.
+            sig { returns(T.nilable(T::Hash[String, String])) }
+            def metadata; end
+            def self.inner_class_types
+              @inner_class_types = {items: Item}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # The persisted one-time prices in this item group.
+          sig { returns(OneTimePrice) }
+          def one_time_price; end
+          # The type of item. Currently, only `one_time_price` is supported.
+          sig { returns(String) }
+          def type; end
+          def self.inner_class_types
+            @inner_class_types = {one_time_price: OneTimePrice}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class LatestPaymentAttemptRecordDetails < ::Stripe::StripeObject
           class FailureDetails < ::Stripe::StripeObject
             # Code for the failure.
@@ -232,16 +306,41 @@ module Stripe
             @field_remappings = {}
           end
         end
-        class RetryDetails < ::Stripe::StripeObject
+        class PresentmentDetails < ::Stripe::StripeObject
+          # Three-letter ISO currency code configured on the associated FuturePaymentContext, in lowercase, for example, cad.
+          sig { returns(String) }
+          def presentment_currency; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class Retries < ::Stripe::StripeObject
           # Number of authorization attempts so far.
           sig { returns(Integer) }
           def attempts; end
+          # Whether retries are enabled for this OffSessionPayment.
+          sig { returns(T::Boolean) }
+          def enabled; end
           # The pre-configured retry policy to use for the payment.
           sig { returns(T.nilable(String)) }
           def retry_policy; end
-          # Indicates the strategy for how you want Stripe to retry the payment.
-          sig { returns(String) }
-          def retry_strategy; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class TotalDetails < ::Stripe::StripeObject
+          # The subtotal of the items, including any inclusive tax and excluding exclusive tax.
+          sig { returns(::Stripe::V2::Amount) }
+          def amount_subtotal; end
+          # The calculated tax amount, including zero. Null when automatic tax was disabled.
+          sig { returns(T.nilable(::Stripe::V2::Amount)) }
+          def amount_tax; end
           def self.inner_class_types
             @inner_class_types = {}
           end
@@ -273,37 +372,46 @@ module Stripe
         # Provides industry-specific information about the amount.
         sig { returns(T.nilable(AmountDetails)) }
         def amount_details; end
-        # Amount intended to be collected by this payment.
+        # The total amount to collect, including tax when applicable.
         sig { returns(::Stripe::V2::Amount) }
-        def amount_requested; end
+        def amount_total; end
         # The application associated with this OffSessionPayment.
         sig { returns(T.nilable(String)) }
         def application; end
         # The amount of the application fee requested to be applied to the payment.
         sig { returns(T.nilable(::Stripe::V2::Amount)) }
         def application_fee_amount_requested; end
-        # The frequency of the underlying payment.
-        sig { returns(String) }
-        def cadence; end
+        # Details about automatic tax calculation.
+        sig { returns(T.nilable(AutomaticTax)) }
+        def automatic_tax; end
         # Creation time of the OffSessionPayment. Represented as a RFC 3339 date & time UTC
         # value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
         sig { returns(String) }
         def created; end
-        # ID of the Customer to which this OffSessionPayment belongs.
+        # Three-letter ISO currency code, in lowercase.
         sig { returns(String) }
+        def currency; end
+        # ID of the Customer to which this OffSessionPayment belongs, if one exists.
+        sig { returns(T.nilable(String)) }
         def customer; end
+        # ID of the Account representing the customer to which this OffSessionPayment belongs, if one exists.
+        sig { returns(T.nilable(String)) }
+        def customer_account; end
         # An arbitrary string attached to the object. Often useful for displaying to users.
         sig { returns(T.nilable(String)) }
         def description; end
         # The reason why the OffSessionPayment failed.
         sig { returns(T.nilable(String)) }
         def failure_reason; end
+        # ID of the FuturePaymentContext associated with this OffSessionPayment, if one exists.
+        sig { returns(T.nilable(String)) }
+        def future_payment_context; end
         # Unique identifier for the object.
         sig { returns(String) }
         def id; end
-        # The payment error encountered in the previous attempt to authorize the payment.
-        sig { returns(T.nilable(String)) }
-        def last_authorization_attempt_error; end
+        # The persisted item groups for this OffSessionPayment, in their original order. Null for raw-amount payments.
+        sig { returns(T.nilable(T::Array[Item])) }
+        def items; end
         # Payment attempt record for the latest attempt, if one exists.
         sig { returns(T.nilable(String)) }
         def latest_payment_attempt_record; end
@@ -337,9 +445,12 @@ module Stripe
         # Details about the payments orchestration configuration.
         sig { returns(PaymentsOrchestration) }
         def payments_orchestration; end
-        # Details about the OffSessionPayment retries.
-        sig { returns(RetryDetails) }
-        def retry_details; end
+        # Presentment currency configured on the associated FuturePaymentContext, available regardless of payment progress. Null when the context has no Adaptive Pricing configuration.
+        sig { returns(T.nilable(PresentmentDetails)) }
+        def presentment_details; end
+        # Retry configuration and attempts for this OffSessionPayment.
+        sig { returns(Retries) }
+        def retries; end
         # Text that appears on the customer's statement as the statement descriptor for a
         # non-card charge. This value overrides the account's default statement descriptor.
         # For information about requirements, including the 22-character limit, see the
@@ -351,8 +462,8 @@ module Stripe
         # to form the complete statement descriptor that appears on the customer's statement.
         sig { returns(T.nilable(String)) }
         def statement_descriptor_suffix; end
-        # Status of this OffSessionPayment, one of `pending`, `pending_retry`, `processing`,
-        # `failed`, `canceled`, or `succeeded`.
+        # Status of this OffSessionPayment, one of `pending_initial_attempt`, `pending_retry`,
+        # `processing`, `failed`, `canceled`, `succeeded`, or `paused`.
         sig { returns(String) }
         def status; end
         # Provides a way to schedule deferred payments for cards and debits, in YYYY-MM-DD format.
@@ -361,6 +472,9 @@ module Stripe
         # Test clock that can be used to advance the retry attempts in a sandbox.
         sig { returns(T.nilable(String)) }
         def test_clock; end
+        # Subtotal and tax for an itemized OffSessionPayment. Null for raw-amount payments.
+        sig { returns(T.nilable(TotalDetails)) }
+        def total_details; end
         # The data that automatically creates a Transfer after the payment finalizes. Learn more about the use case for [connected accounts](https://docs.stripe.com/payments/connected-accounts).
         sig { returns(T.nilable(TransferData)) }
         def transfer_data; end

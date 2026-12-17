@@ -467,6 +467,8 @@ module Stripe
         attr_accessor :financial_connections_account
         # Routing number of the bank account.
         attr_accessor :routing_number
+        # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+        attr_accessor :token
 
         def initialize(
           account_holder_type: nil,
@@ -474,7 +476,8 @@ module Stripe
           account_type: nil,
           external_token: nil,
           financial_connections_account: nil,
-          routing_number: nil
+          routing_number: nil,
+          token: nil
         )
           @account_holder_type = account_holder_type
           @account_number = account_number
@@ -482,6 +485,7 @@ module Stripe
           @external_token = external_token
           @financial_connections_account = financial_connections_account
           @routing_number = routing_number
+          @token = token
         end
       end
 
@@ -962,6 +966,29 @@ module Stripe
           end
         end
 
+        class NetworkToken < ::Stripe::RequestParams
+          # The cryptogram, also known as the "token authentication verification value" (TAVV).
+          # This value is base64-encoded and is retrieved from your Token Service
+          # Provider.
+          attr_accessor :cryptogram
+          # The dynamic CVC (dCVC) for an externally provisioned American Express or
+          # Discover network token. This is a 3 to 6 digit one-time value retrieved from
+          # your Token Service Provider, and is the credential those networks use in
+          # place of a cryptogram. It is not the card's CVC.
+          attr_accessor :dynamic_cvc
+          # The Electronic Commerce Indicator (ECI) is returned by your Token Service
+          # Provider along with a cryptogram for some networks. Please note that if
+          # used alongside 3-D Secure, this ECI should still be the ECI returned by
+          # your Token Service Provider.
+          attr_accessor :electronic_commerce_indicator
+
+          def initialize(cryptogram: nil, dynamic_cvc: nil, electronic_commerce_indicator: nil)
+            @cryptogram = cryptogram
+            @dynamic_cvc = dynamic_cvc
+            @electronic_commerce_indicator = electronic_commerce_indicator
+          end
+        end
+
         class ThreeDSecure < ::Stripe::RequestParams
           class NetworkOptions < ::Stripe::RequestParams
             class CartesBancaires < ::Stripe::RequestParams
@@ -1040,6 +1067,8 @@ module Stripe
         attr_accessor :moto
         # Selected network to process this SetupIntent on. Depends on the available networks of the card attached to the SetupIntent. Can be only set confirm-time.
         attr_accessor :network
+        # Network Token specific transaction options.
+        attr_accessor :network_token
         # We strongly recommend that you rely on our SCA Engine to automatically prompt your customers for authentication based on risk level and [other requirements](https://docs.stripe.com/strong-customer-authentication). However, if you wish to request 3D Secure based on logic from your own fraud engine, provide this option. If not provided, this value defaults to `automatic`. Read our guide on [manually requesting 3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow#manual-three-ds) for more information on how this configuration interacts with Radar and our SCA Engine.
         attr_accessor :request_three_d_secure
         # Set to indicate the future transaction type usage for the card being set up.
@@ -1052,6 +1081,7 @@ module Stripe
           mandate_options: nil,
           moto: nil,
           network: nil,
+          network_token: nil,
           request_three_d_secure: nil,
           setup_credential_usage: nil,
           three_d_secure: nil
@@ -1059,6 +1089,7 @@ module Stripe
           @mandate_options = mandate_options
           @moto = moto
           @network = network
+          @network_token = network_token
           @request_three_d_secure = request_three_d_secure
           @setup_credential_usage = setup_credential_usage
           @three_d_secure = three_d_secure
@@ -1412,6 +1443,29 @@ module Stripe
           @verification_method = verification_method
         end
       end
+
+      class Vipps < ::Stripe::RequestParams
+        class MandateOptions < ::Stripe::RequestParams
+          # Three-letter ISO currency code for the agreement, in lowercase.
+          attr_accessor :currency
+          # HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+          attr_accessor :management_url
+          # Product name displayed when the customer approves the agreement.
+          attr_accessor :product_name
+
+          def initialize(currency: nil, management_url: nil, product_name: nil)
+            @currency = currency
+            @management_url = management_url
+            @product_name = product_name
+          end
+        end
+        # Details of the Vipps agreement to create.
+        attr_accessor :mandate_options
+
+        def initialize(mandate_options: nil)
+          @mandate_options = mandate_options
+        end
+      end
       # If this is a `acss_debit` SetupIntent, this sub-hash contains details about the ACSS Debit payment method options.
       attr_accessor :acss_debit
       # If this is a `amazon_pay` SetupIntent, this sub-hash contains details about the AmazonPay payment method options.
@@ -1444,6 +1498,8 @@ module Stripe
       attr_accessor :upi
       # If this is a `us_bank_account` SetupIntent, this sub-hash contains details about the US bank account payment method options.
       attr_accessor :us_bank_account
+      # Details of the Vipps agreement to create.
+      attr_accessor :vipps
 
       def initialize(
         acss_debit: nil,
@@ -1461,7 +1517,8 @@ module Stripe
         sepa_debit: nil,
         stripe_balance: nil,
         upi: nil,
-        us_bank_account: nil
+        us_bank_account: nil,
+        vipps: nil
       )
         @acss_debit = acss_debit
         @amazon_pay = amazon_pay
@@ -1479,18 +1536,19 @@ module Stripe
         @stripe_balance = stripe_balance
         @upi = upi
         @us_bank_account = us_bank_account
+        @vipps = vipps
       end
     end
 
     class RadarOptions < ::Stripe::RequestParams
       # Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+      attr_accessor :is_free_trial
+      # Deprecated. Use `is_free_trial` instead, which takes precedence when both are provided.
       attr_accessor :is_free_trial_transaction
-      # A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
-      attr_accessor :session
 
-      def initialize(is_free_trial_transaction: nil, session: nil)
+      def initialize(is_free_trial: nil, is_free_trial_transaction: nil)
+        @is_free_trial = is_free_trial
         @is_free_trial_transaction = is_free_trial_transaction
-        @session = session
       end
     end
 
@@ -1572,7 +1630,7 @@ module Stripe
     attr_accessor :mandate_data
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
     attr_accessor :metadata
-    # The Stripe account ID created for this SetupIntent.
+    # The Stripe account ID for which this SetupIntent is created.
     attr_accessor :on_behalf_of
     # The ID of a PaymentMethod to attach to this SetupIntent.
     attr_accessor :payment_method
@@ -1591,7 +1649,7 @@ module Stripe
     attr_accessor :setup_details
     # If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion.
     #
-    # Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `sepa_debit`, and `us_bank_account`.
+    # Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `nz_bank_account`, `sepa_debit`, and `us_bank_account`.
     attr_accessor :single_use
     # Indicates how the payment method is intended to be used in the future. If not provided, this value defaults to `off_session`.
     attr_accessor :usage

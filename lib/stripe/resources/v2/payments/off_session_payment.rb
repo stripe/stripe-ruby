@@ -119,6 +119,81 @@ module Stripe
           end
         end
 
+        class AutomaticTax < ::Stripe::StripeObject
+          class Liability < ::Stripe::StripeObject
+            # The type of account liable for tax.
+            attr_reader :type
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Whether automatic tax calculation is enabled for this OffSessionPayment.
+          attr_reader :enabled
+          # The account liable for tax. Null when automatic tax is disabled; otherwise,
+          # an object with type set to `self`, indicating the account making the API request.
+          attr_reader :liability
+
+          def self.inner_class_types
+            @inner_class_types = { liability: Liability }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
+        class Item < ::Stripe::StripeObject
+          class OneTimePrice < ::Stripe::StripeObject
+            class Item < ::Stripe::StripeObject
+              # An opaque key for this Price entry, unique within the Off-Session Payment.
+              attr_reader :key
+              # The ID of the resolved one-time Price.
+              attr_reader :price
+              # Quantity of this price in the item group.
+              attr_reader :quantity
+
+              def self.inner_class_types
+                @inner_class_types = {}
+              end
+
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # A description of this item group.
+            attr_reader :description
+            # The resolved price IDs and quantities in their original order.
+            attr_reader :items
+            # Additional information about this item group.
+            attr_reader :metadata
+
+            def self.inner_class_types
+              @inner_class_types = { items: Item }
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # The persisted one-time prices in this item group.
+          attr_reader :one_time_price
+          # The type of item. Currently, only `one_time_price` is supported.
+          attr_reader :type
+
+          def self.inner_class_types
+            @inner_class_types = { one_time_price: OneTimePrice }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
         class LatestPaymentAttemptRecordDetails < ::Stripe::StripeObject
           class FailureDetails < ::Stripe::StripeObject
             # Code for the failure.
@@ -239,13 +314,41 @@ module Stripe
           end
         end
 
-        class RetryDetails < ::Stripe::StripeObject
+        class PresentmentDetails < ::Stripe::StripeObject
+          # Three-letter ISO currency code configured on the associated FuturePaymentContext, in lowercase, for example, cad.
+          attr_reader :presentment_currency
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
+        class Retries < ::Stripe::StripeObject
           # Number of authorization attempts so far.
           attr_reader :attempts
+          # Whether retries are enabled for this OffSessionPayment.
+          attr_reader :enabled
           # The pre-configured retry policy to use for the payment.
           attr_reader :retry_policy
-          # Indicates the strategy for how you want Stripe to retry the payment.
-          attr_reader :retry_strategy
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
+        class TotalDetails < ::Stripe::StripeObject
+          # The subtotal of the items, including any inclusive tax and excluding exclusive tax.
+          attr_reader :amount_subtotal
+          # The calculated tax amount, including zero. Null when automatic tax was disabled.
+          attr_reader :amount_tax
 
           def self.inner_class_types
             @inner_class_types = {}
@@ -279,27 +382,33 @@ module Stripe
         end
         # Provides industry-specific information about the amount.
         attr_reader :amount_details
-        # Amount intended to be collected by this payment.
-        attr_reader :amount_requested
+        # The total amount to collect, including tax when applicable.
+        attr_reader :amount_total
         # The application associated with this OffSessionPayment.
         attr_reader :application
         # The amount of the application fee requested to be applied to the payment.
         attr_reader :application_fee_amount_requested
-        # The frequency of the underlying payment.
-        attr_reader :cadence
+        # Details about automatic tax calculation.
+        attr_reader :automatic_tax
         # Creation time of the OffSessionPayment. Represented as a RFC 3339 date & time UTC
         # value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
         attr_reader :created
-        # ID of the Customer to which this OffSessionPayment belongs.
+        # Three-letter ISO currency code, in lowercase.
+        attr_reader :currency
+        # ID of the Customer to which this OffSessionPayment belongs, if one exists.
         attr_reader :customer
+        # ID of the Account representing the customer to which this OffSessionPayment belongs, if one exists.
+        attr_reader :customer_account
         # An arbitrary string attached to the object. Often useful for displaying to users.
         attr_reader :description
         # The reason why the OffSessionPayment failed.
         attr_reader :failure_reason
+        # ID of the FuturePaymentContext associated with this OffSessionPayment, if one exists.
+        attr_reader :future_payment_context
         # Unique identifier for the object.
         attr_reader :id
-        # The payment error encountered in the previous attempt to authorize the payment.
-        attr_reader :last_authorization_attempt_error
+        # The persisted item groups for this OffSessionPayment, in their original order. Null for raw-amount payments.
+        attr_reader :items
         # Payment attempt record for the latest attempt, if one exists.
         attr_reader :latest_payment_attempt_record
         # Details from the latest Payment Attempt Record, if one exists.
@@ -323,8 +432,10 @@ module Stripe
         attr_reader :payment_record
         # Details about the payments orchestration configuration.
         attr_reader :payments_orchestration
-        # Details about the OffSessionPayment retries.
-        attr_reader :retry_details
+        # Presentment currency configured on the associated FuturePaymentContext, available regardless of payment progress. Null when the context has no Adaptive Pricing configuration.
+        attr_reader :presentment_details
+        # Retry configuration and attempts for this OffSessionPayment.
+        attr_reader :retries
         # Text that appears on the customer's statement as the statement descriptor for a
         # non-card charge. This value overrides the account's default statement descriptor.
         # For information about requirements, including the 22-character limit, see the
@@ -334,23 +445,29 @@ module Stripe
         # [statement descriptor prefix](https://docs.stripe.com/get-started/account/statement-descriptors#static)
         # to form the complete statement descriptor that appears on the customer's statement.
         attr_reader :statement_descriptor_suffix
-        # Status of this OffSessionPayment, one of `pending`, `pending_retry`, `processing`,
-        # `failed`, `canceled`, or `succeeded`.
+        # Status of this OffSessionPayment, one of `pending_initial_attempt`, `pending_retry`,
+        # `processing`, `failed`, `canceled`, `succeeded`, or `paused`.
         attr_reader :status
         # Provides a way to schedule deferred payments for cards and debits, in YYYY-MM-DD format.
         attr_reader :target_date
         # Test clock that can be used to advance the retry attempts in a sandbox.
         attr_reader :test_clock
+        # Subtotal and tax for an itemized OffSessionPayment. Null for raw-amount payments.
+        attr_reader :total_details
         # The data that automatically creates a Transfer after the payment finalizes. Learn more about the use case for [connected accounts](https://docs.stripe.com/payments/connected-accounts).
         attr_reader :transfer_data
 
         def self.inner_class_types
           @inner_class_types = {
             amount_details: AmountDetails,
+            automatic_tax: AutomaticTax,
+            items: Item,
             latest_payment_attempt_record_details: LatestPaymentAttemptRecordDetails,
             payment_details: PaymentDetails,
             payments_orchestration: PaymentsOrchestration,
-            retry_details: RetryDetails,
+            presentment_details: PresentmentDetails,
+            retries: Retries,
+            total_details: TotalDetails,
             transfer_data: TransferData,
           }
         end

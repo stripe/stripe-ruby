@@ -636,6 +636,14 @@ module Stripe
         end
 
         class NetworkToken < ::Stripe::StripeObject
+          # Two-digit number representing the network token's expiration month.
+          attr_reader :exp_month
+          # Four-digit number representing the network token's expiration year.
+          attr_reader :exp_year
+          # Uniquely identifies this particular network token number.
+          attr_reader :fingerprint
+          # The last four digits of the network token.
+          attr_reader :last4
           # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
           attr_reader :used
 
@@ -773,6 +781,14 @@ module Stripe
                 end
 
                 class NetworkToken < ::Stripe::StripeObject
+                  # Two-digit number representing the network token's expiration month.
+                  attr_reader :exp_month
+                  # Four-digit number representing the network token's expiration year.
+                  attr_reader :exp_year
+                  # Uniquely identifies this particular network token number.
+                  attr_reader :fingerprint
+                  # The last four digits of the network token.
+                  attr_reader :last4
                   # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
                   attr_reader :used
 
@@ -1882,6 +1898,14 @@ module Stripe
             end
 
             class NetworkToken < ::Stripe::StripeObject
+              # Two-digit number representing the network token's expiration month.
+              attr_reader :exp_month
+              # Four-digit number representing the network token's expiration year.
+              attr_reader :exp_year
+              # Uniquely identifies this particular network token number.
+              attr_reader :fingerprint
+              # The last four digits of the network token.
+              attr_reader :last4
               # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
               attr_reader :used
 
@@ -2633,6 +2657,8 @@ module Stripe
         attr_reader :fingerprint
         # ID of the [location](https://docs.stripe.com/api/terminal/locations) that this transaction's reader is assigned to.
         attr_reader :location
+        # ID of the mandate used for this payment, if any.
+        attr_reader :mandate
         # Payer bank reference number for the payment
         attr_reader :payment_reference
         # ID of the [reader](https://docs.stripe.com/api/terminal/readers) this transaction was made on.
@@ -2725,6 +2751,58 @@ module Stripe
 
         def self.inner_class_types
           @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
+      class Vipps < ::Stripe::StripeObject
+        class Card < ::Stripe::StripeObject
+          # Brand of the card used in the transaction
+          attr_reader :brand
+          # Two-letter ISO code representing the country of the card
+          attr_reader :country
+          # Two digit number representing the card's expiration month
+          attr_reader :exp_month
+          # Two digit number representing the card's expiration year
+          attr_reader :exp_year
+          # The last 4 digits of the card
+          attr_reader :last4
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
+        class Multicapture < ::Stripe::StripeObject
+          # Indicates whether multicapture is supported. Can be `available` or `unavailable`.
+          attr_reader :status
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Internal card details
+        attr_reader :card
+        # ID of the multi-use Mandate created by, or used to make, this Vipps payment.
+        attr_reader :mandate
+        # Information about the multicapture capability of the payment method.
+        attr_reader :multicapture
+        # The order reference that will be displayed to customers in the Vipps application
+        attr_reader :reference
+
+        def self.inner_class_types
+          @inner_class_types = { card: Card, multicapture: Multicapture }
         end
 
         def self.field_remappings
@@ -2930,6 +3008,8 @@ module Stripe
       attr_reader :upi
       # Attribute for field us_bank_account
       attr_reader :us_bank_account
+      # Attribute for field vipps
+      attr_reader :vipps
       # Attribute for field wechat
       attr_reader :wechat
       # Attribute for field wechat_pay
@@ -3016,6 +3096,7 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat: Wechat,
           wechat_pay: WechatPay,
           zip: Zip,

@@ -14,7 +14,8 @@ module Stripe
                                 .new(@requestor)
           end
 
-          # List the terms on a contract, optionally filtered by type.
+          # Returns the terms of a contract. To list only one kind of term, set `type`. For example, set `type` to
+          # `pricing_override` to list only the pricing override terms.
           def list_contract_terms(contract_id, params = {}, opts = {})
             request(
               method: :get,
@@ -25,7 +26,7 @@ module Stripe
             )
           end
 
-          # Retrieve a term on a contract.
+          # Retrieves a term of a contract by its ID.
           def retrieve_contract_term(contract_id, id, params = {}, opts = {})
             request(
               method: :get,

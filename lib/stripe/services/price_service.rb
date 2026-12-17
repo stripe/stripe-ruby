@@ -10,7 +10,7 @@ module Stripe
       request(method: :post, path: "/v1/prices", params: params, opts: opts, base_address: :api)
     end
 
-    # Returns a list of your active prices, excluding [inline prices](https://docs.stripe.com/docs/products-prices/pricing-models#inline-pricing). For the list of inactive prices, set active to false.
+    # Returns a list of your active prices, excluding [inline prices](https://docs.stripe.com/docs/products-prices/how-products-and-prices-work#inline-pricing). For the list of inactive prices, set active to false.
     def list(params = {}, opts = {})
       request(method: :get, path: "/v1/prices", params: params, opts: opts, base_address: :api)
     end

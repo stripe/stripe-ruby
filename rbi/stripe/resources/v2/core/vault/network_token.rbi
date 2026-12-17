@@ -25,6 +25,26 @@ module Stripe
               @field_remappings = {}
             end
           end
+          class UnderlyingCard < ::Stripe::StripeObject
+            # The month the underlying card expires.
+            sig { returns(T.nilable(String)) }
+            def exp_month; end
+            # The year the underlying card expires.
+            sig { returns(T.nilable(String)) }
+            def exp_year; end
+            # The last four digits of the underlying card number.
+            sig { returns(T.nilable(String)) }
+            def last4; end
+            # The Payment Account Reference (PAR) for the underlying card.
+            sig { returns(T.nilable(String)) }
+            def payment_account_reference; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
           # Created timestamp.
           sig { returns(String) }
           def created; end
@@ -55,6 +75,9 @@ module Stripe
           # Closed Enum. The status of the network token.
           sig { returns(String) }
           def status; end
+          # The card underlying this network token. Present when the card network has reported at least one of its fields.
+          sig { returns(T.nilable(UnderlyingCard)) }
+          def underlying_card; end
         end
       end
     end

@@ -89,6 +89,8 @@ module Stripe
           class BankDebitFailed < ::Stripe::StripeObject
             # Open Enum. The return reason for the failed InboundTransfer.
             attr_reader :failure_reason
+            # The return code reported by the bank, such as `R01`.
+            attr_reader :return_code
 
             def self.inner_class_types
               @inner_class_types = {}
@@ -120,6 +122,8 @@ module Stripe
           end
 
           class BankDebitReturned < ::Stripe::StripeObject
+            # The return code reported by the bank, such as `R02`.
+            attr_reader :return_code
             # Open Enum. The return reason for the returned InboundTransfer.
             attr_reader :return_reason
 
@@ -192,8 +196,6 @@ module Stripe
         attr_reader :network_details
         # String representing the object's type. Objects of the same type share the same value of the object field.
         attr_reader :object
-        # A hosted transaction receipt URL that is provided when money movement is considered regulated under Stripe's money transmission licenses.
-        attr_reader :receipt_url
         # The statement descriptor surfaced on the payer's bank statement. Echoes the submitted value.
         attr_reader :statement_descriptor
         # A nested object containing information about the destination of the InboundTransfer.

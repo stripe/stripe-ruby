@@ -88,11 +88,79 @@ module Stripe
           @field_remappings = {}
         end
       end
+
+      class LineItems < ::Stripe::StripeObject
+        class Column < ::Stripe::StripeObject
+          class CustomPlainTextCel < ::Stripe::StripeObject
+            # The merchant's CEL expression for this column.
+            attr_reader :cel_expression
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field custom_plain_text_cel
+          attr_reader :custom_plain_text_cel
+          # The stable key of this column within the template.
+          attr_reader :key
+          # The merchant's column heading. Null uses the standard heading in the invoice's language.
+          attr_reader :label
+          # The type of column.
+          attr_reader :type
+          # The column visibility mode. Tax defaults to auto, following invoice tax-display rules. Merchants can override it with visible or hidden; other columns use visible or hidden.
+          attr_reader :visibility
+
+          def self.inner_class_types
+            @inner_class_types = { custom_plain_text_cel: CustomPlainTextCel }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
+        class SummaryItem < ::Stripe::StripeObject
+          # Either `all` or `none`. For all summary items created from this policy, if `all`, every line item will be shown under the summary item header. If `none`, the line items will be hidden and only the summary item header will be shown.
+          attr_reader :display_items
+          # A CEL expression that takes in a line item and returns a boolean indicating whether the line item should be considered when grouping.
+          attr_reader :filter
+          # A CEL expression that takes in a line item and returns a string. Line items with the same string results are put in the same summary items. The string result will become the description of the summary item.
+          attr_reader :group_by
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # The ordered line item columns. Null uses the default columns.
+        attr_reader :columns
+        # The saved boolean CEL expression for hiding zero-amount lines. Null when unset.
+        attr_reader :hidden_if_zero
+        # The saved summary policies, applied in order. Null when unset.
+        attr_reader :summary_items
+
+        def self.inner_class_types
+          @inner_class_types = { columns: Column, summary_items: SummaryItem }
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       # Attribute for field invoice_pdf
       attr_reader :invoice_pdf
+      # Rendering settings for invoice line items.
+      attr_reader :line_items
 
       def self.inner_class_types
-        @inner_class_types = { invoice_pdf: InvoicePdf }
+        @inner_class_types = { invoice_pdf: InvoicePdf, line_items: LineItems }
       end
 
       def self.field_remappings
@@ -120,7 +188,7 @@ module Stripe
     attr_reader :created
     # Unique identifier for the object.
     attr_reader :id
-    # The policy that controls how individual line items are rendered
+    # Deprecated: use rendering_settings.line_items.hidden_if_zero. The policy that controls how individual line items are rendered
     attr_reader :line_item_policy
     # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
@@ -134,7 +202,7 @@ module Stripe
     attr_reader :rendering_settings
     # The status of the template, one of `active` or `archived`.
     attr_reader :status
-    # The policies that control how line items are grouped into summary items
+    # Deprecated: use rendering_settings.line_items.summary_items. The policies that control how line items are grouped into summary items
     attr_reader :summary_item_policies
     # Version of this template; version increases by one when an update on the template changes any field that controls invoice rendering
     attr_reader :version

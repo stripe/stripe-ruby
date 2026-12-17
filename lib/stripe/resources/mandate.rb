@@ -406,6 +406,16 @@ module Stripe
         end
       end
 
+      class Swish < ::Stripe::StripeObject
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class TossPay < ::Stripe::StripeObject
         # The buyer identifier provided by NICE for this Toss Pay account, when available.
         attr_reader :buyer_id
@@ -451,6 +461,21 @@ module Stripe
       class UsBankAccount < ::Stripe::StripeObject
         # Mandate collection method
         attr_reader :collection_method
+
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
+      class Vipps < ::Stripe::StripeObject
+        # HTTPS URL where the customer can manage the agreement.
+        attr_reader :management_url
+        # Product name displayed when the customer approved the agreement.
+        attr_reader :product_name
 
         def self.inner_class_types
           @inner_class_types = {}
@@ -506,6 +531,8 @@ module Stripe
       attr_reader :revolut_pay
       # Attribute for field sepa_debit
       attr_reader :sepa_debit
+      # Attribute for field swish
+      attr_reader :swish
       # Attribute for field toss_pay
       attr_reader :toss_pay
       # Attribute for field twint
@@ -516,6 +543,8 @@ module Stripe
       attr_reader :upi
       # Attribute for field us_bank_account
       attr_reader :us_bank_account
+      # Attribute for field vipps
+      attr_reader :vipps
 
       def self.inner_class_types
         @inner_class_types = {
@@ -542,10 +571,12 @@ module Stripe
           rakuten_pay: RakutenPay,
           revolut_pay: RevolutPay,
           sepa_debit: SepaDebit,
+          swish: Swish,
           toss_pay: TossPay,
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
         }
       end
 

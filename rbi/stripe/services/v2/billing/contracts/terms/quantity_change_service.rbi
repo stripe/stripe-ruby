@@ -8,7 +8,9 @@ module Stripe
       module Contracts
         module Terms
           class QuantityChangeService < StripeService
-            # List quantity changes for a licensed recurring-price term.
+            # Returns the quantity history of a `recurring_price` term that uses a licensed (per-seat) price.
+            # Each entry shows a quantity and the time it takes effect, ordered by `effective_at`. For example, a term that
+            # started with 50 seats and later grew to 60 seats has two entries.
             sig {
               params(contract_id: String, term: String, params: T.any(::Stripe::V2::Billing::Contracts::Terms::QuantityChangeListContractTermQuantityChangesParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::ListObject)
              }

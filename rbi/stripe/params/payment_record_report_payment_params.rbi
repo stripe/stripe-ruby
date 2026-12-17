@@ -343,6 +343,26 @@ module Stripe
           params(_checks: T.nilable(::Stripe::PaymentRecordReportPaymentParams::PaymentMethodDetails::Card::Checks)).returns(T.nilable(::Stripe::PaymentRecordReportPaymentParams::PaymentMethodDetails::Card::Checks))
          }
         def checks=(_checks); end
+        # The merchant category code (MCC) for this payment attempt, as a four-digit string. For example, `5812`.
+        sig { returns(T.nilable(String)) }
+        def mcc; end
+        sig { params(_mcc: T.nilable(String)).returns(T.nilable(String)) }
+        def mcc=(_mcc); end
+        # Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
+        sig { returns(T.nilable(String)) }
+        def network; end
+        sig { params(_network: T.nilable(String)).returns(T.nilable(String)) }
+        def network=(_network); end
+        # Advice code from the card network for the failed payment.
+        sig { returns(T.nilable(String)) }
+        def network_advice_code; end
+        sig { params(_network_advice_code: T.nilable(String)).returns(T.nilable(String)) }
+        def network_advice_code=(_network_advice_code); end
+        # Decline code from the card network for the failed payment.
+        sig { returns(T.nilable(String)) }
+        def network_decline_code; end
+        sig { params(_network_decline_code: T.nilable(String)).returns(T.nilable(String)) }
+        def network_decline_code=(_network_decline_code); end
         # Populated if this transaction used 3D Secure authentication.
         sig {
           returns(T.nilable(::Stripe::PaymentRecordReportPaymentParams::PaymentMethodDetails::Card::ThreeDSecure))
@@ -353,9 +373,16 @@ module Stripe
          }
         def three_d_secure=(_three_d_secure); end
         sig {
-          params(checks: T.nilable(::Stripe::PaymentRecordReportPaymentParams::PaymentMethodDetails::Card::Checks), three_d_secure: T.nilable(::Stripe::PaymentRecordReportPaymentParams::PaymentMethodDetails::Card::ThreeDSecure)).void
+          params(checks: T.nilable(::Stripe::PaymentRecordReportPaymentParams::PaymentMethodDetails::Card::Checks), mcc: T.nilable(String), network: T.nilable(String), network_advice_code: T.nilable(String), network_decline_code: T.nilable(String), three_d_secure: T.nilable(::Stripe::PaymentRecordReportPaymentParams::PaymentMethodDetails::Card::ThreeDSecure)).void
          }
-        def initialize(checks: nil, three_d_secure: nil); end
+        def initialize(
+          checks: nil,
+          mcc: nil,
+          network: nil,
+          network_advice_code: nil,
+          network_decline_code: nil,
+          three_d_secure: nil
+        ); end
       end
       class Custom < ::Stripe::RequestParams
         # Display name for the custom (user-defined) payment method type used to make this payment.

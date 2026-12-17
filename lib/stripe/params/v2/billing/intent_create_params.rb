@@ -501,7 +501,7 @@ module Stripe
               end
             end
 
-            class V1SubscriptionDetails < ::Stripe::RequestParams
+            class SubscriptionDetails < ::Stripe::RequestParams
               class Item < ::Stripe::RequestParams
                 # Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
                 attr_accessor :metadata
@@ -536,23 +536,23 @@ module Stripe
             attr_accessor :effective_at
             # Details for subscribing to a pricing plan.
             attr_accessor :pricing_plan_subscription_details
+            # Details for subscribing to a subscription.
+            attr_accessor :subscription_details
             # Type of the action details.
             attr_accessor :type
-            # Details for subscribing to a v1 subscription.
-            attr_accessor :v1_subscription_details
 
             def initialize(
               collect_at: nil,
               effective_at: nil,
               pricing_plan_subscription_details: nil,
-              type: nil,
-              v1_subscription_details: nil
+              subscription_details: nil,
+              type: nil
             )
               @collect_at = collect_at
               @effective_at = effective_at
               @pricing_plan_subscription_details = pricing_plan_subscription_details
+              @subscription_details = subscription_details
               @type = type
-              @v1_subscription_details = v1_subscription_details
             end
           end
           # Details for an apply action.

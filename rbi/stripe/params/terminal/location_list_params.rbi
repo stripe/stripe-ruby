@@ -5,6 +5,11 @@
 module Stripe
   module Terminal
     class LocationListParams < ::Stripe::RequestParams
+      # If present, filter locations by DeviceDeployGroup ID.
+      sig { returns(T.nilable(String)) }
+      def device_deploy_group; end
+      sig { params(_device_deploy_group: T.nilable(String)).returns(T.nilable(String)) }
+      def device_deploy_group=(_device_deploy_group); end
       # A cursor for use in pagination. `ending_before` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with `obj_bar`, your subsequent call can include `ending_before=obj_bar` in order to fetch the previous page of the list.
       sig { returns(T.nilable(String)) }
       def ending_before; end
@@ -26,9 +31,15 @@ module Stripe
       sig { params(_starting_after: T.nilable(String)).returns(T.nilable(String)) }
       def starting_after=(_starting_after); end
       sig {
-        params(ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), starting_after: T.nilable(String)).void
+        params(device_deploy_group: T.nilable(String), ending_before: T.nilable(String), expand: T.nilable(T::Array[String]), limit: T.nilable(Integer), starting_after: T.nilable(String)).void
        }
-      def initialize(ending_before: nil, expand: nil, limit: nil, starting_after: nil); end
+      def initialize(
+        device_deploy_group: nil,
+        ending_before: nil,
+        expand: nil,
+        limit: nil,
+        starting_after: nil
+      ); end
     end
   end
 end

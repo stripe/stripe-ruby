@@ -651,7 +651,7 @@ module Stripe
           params(_healthcare: T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::Healthcare)).returns(T.nilable(::Stripe::TestHelpers::Issuing::AuthorizationCreateParams::Healthcare))
          }
         def healthcare=(_healthcare); end
-        # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+        # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
         sig { returns(T.nilable(T::Boolean)) }
         def is_amount_controllable; end
         sig {

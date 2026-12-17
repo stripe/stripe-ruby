@@ -49,6 +49,33 @@ module Stripe
           end
         end
 
+        class EventFilters < ::Stripe::StripeObject
+          class Typescript < ::Stripe::StripeObject
+            # TypeScript expression evaluated against the thin event. Must return a boolean.
+            attr_reader :source
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # The language of the filter expression.
+          attr_reader :language
+          # The TypeScript expression. Present when language is typescript.
+          attr_reader :typescript
+
+          def self.inner_class_types
+            @inner_class_types = { typescript: Typescript }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
         class StatusDetails < ::Stripe::StripeObject
           class Disabled < ::Stripe::StripeObject
             # Reason event destination has been disabled.
@@ -98,6 +125,12 @@ module Stripe
         attr_reader :description
         # The list of event types enabled for delivery to this destination.
         attr_reader :enabled_events
+        # Filters that decide whether an event is delivered to this destination, keyed by event type.
+        # An empty object means every enabled event is delivered.
+        attr_reader :event_filters
+        # The Stripe API version at which every expression in event_filters is compiled and evaluated.
+        # Null until the first filter is added, and retained after every filter is removed.
+        attr_reader :event_filters_api_version
         # Whether to deliver as snapshot or thin events.
         attr_reader :event_payload
         # Specifies which accounts' events route to this destination.
@@ -133,6 +166,7 @@ module Stripe
           @inner_class_types = {
             amazon_eventbridge: AmazonEventbridge,
             azure_event_grid: AzureEventGrid,
+            event_filters: EventFilters,
             status_details: StatusDetails,
             webhook_endpoint: WebhookEndpoint,
           }

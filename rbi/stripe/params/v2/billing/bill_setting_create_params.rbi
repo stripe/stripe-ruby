@@ -8,7 +8,7 @@ module Stripe
       class BillSettingCreateParams < ::Stripe::RequestParams
         class Calculation < ::Stripe::RequestParams
           class Tax < ::Stripe::RequestParams
-            # Determines if tax is calculated automatically based on a PTC or manually based on rules defined by the business. Defaults to "manual".
+            # Determines how tax is calculated. Create and update requests accept "automatic" or "manual" and default to "manual".
             sig { returns(String) }
             def type; end
             sig { params(_type: String).returns(String) }

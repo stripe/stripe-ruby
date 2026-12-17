@@ -8,17 +8,17 @@ module Stripe
       class ContractCancelParams < ::Stripe::RequestParams
         class Term < ::Stripe::RequestParams
           class Term < ::Stripe::RequestParams
-            # Select this term by its stable ID.
+            # The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
             sig { returns(T.nilable(String)) }
             def id; end
             sig { params(_id: T.nilable(String)).returns(T.nilable(String)) }
             def id=(_id); end
-            # Select this term by its unique lookup key.
+            # The `lookup_key` of the term, for example `seats`. Required when `type` is `lookup_key`.
             sig { returns(T.nilable(String)) }
             def lookup_key; end
             sig { params(_lookup_key: T.nilable(String)).returns(T.nilable(String)) }
             def lookup_key=(_lookup_key); end
-            # Whether the selector uses a term ID or lookup key.
+            # How you identify the term: `id` or `lookup_key`.
             sig { returns(String) }
             def type; end
             sig { params(_type: String).returns(String) }
@@ -26,12 +26,13 @@ module Stripe
             sig { params(id: T.nilable(String), lookup_key: T.nilable(String), type: String).void }
             def initialize(id: nil, lookup_key: nil, type: nil); end
           end
-          # Falls back to the contract cancellation's top-level proration behavior.
+          # Whether Stripe prorates charges for partial service periods of this term: `prorated` or `none`. If you omit it,
+          # Stripe uses the top-level `proration_behavior` of the request.
           sig { returns(T.nilable(String)) }
           def proration_behavior; end
           sig { params(_proration_behavior: T.nilable(String)).returns(T.nilable(String)) }
           def proration_behavior=(_proration_behavior); end
-          # Select a term by ID or its unique lookup key.
+          # The term that this setting applies to, by ID or `lookup_key`.
           sig { returns(::Stripe::V2::Billing::ContractCancelParams::Term::Term) }
           def term; end
           sig {
@@ -43,17 +44,21 @@ module Stripe
            }
           def initialize(proration_behavior: nil, term: nil); end
         end
-        # Additional fields to include in the response.
+        # Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+        # include them. For example, pass `include: ["terms"]` to get the terms.
         sig { returns(T.nilable(T::Array[String])) }
         def include; end
         sig { params(_include: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
         def include=(_include); end
-        # Top-level proration behavior for the cancellation. Defaults to `prorated` if not set.
+        # Whether Stripe prorates charges for partial service periods when the cancellation takes effect. With `prorated`,
+        # Stripe credits the unused part of a period that the customer already paid for. With `none`, Stripe doesn't create
+        # debits or credits. Defaults to `prorated`. To specify per-term proration behavior, use `terms`.
         sig { returns(T.nilable(String)) }
         def proration_behavior; end
         sig { params(_proration_behavior: T.nilable(String)).returns(T.nilable(String)) }
         def proration_behavior=(_proration_behavior); end
-        # Per-term proration overrides.
+        # Proration settings for specific terms. Each entry overrides the top-level `proration_behavior` for one term. For
+        # example, set `proration_behavior: "none"` for a term to not give a credit for that term only.
         sig { returns(T.nilable(T::Array[::Stripe::V2::Billing::ContractCancelParams::Term])) }
         def terms; end
         sig {

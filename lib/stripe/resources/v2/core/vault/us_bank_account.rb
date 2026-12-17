@@ -31,7 +31,7 @@ module Stripe
             class MicrodepositVerificationDetails < ::Stripe::StripeObject
               # Time when microdeposits will expire and have to be re-sent.
               attr_reader :expires
-              # Microdeposit type can be amounts or descriptor_type.
+              # Microdeposit type can be `amounts` or `descriptor_code`.
               attr_reader :microdeposit_type
               # Time when microdeposits were sent.
               attr_reader :sent

@@ -2531,7 +2531,7 @@ module Stripe
                     @field_remappings = {}
                   end
                 end
-                # The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty string to remove previously-defined fields.
+                # The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty array to remove previously-defined fields.
                 sig { returns(T::Array[CustomField]) }
                 def custom_fields; end
                 # Default invoice footer.
@@ -5532,6 +5532,89 @@ module Stripe
                   }
                 end
               end
+              class MomoPayments < ::Stripe::StripeObject
+                class Protections < ::Stripe::StripeObject
+                  class PspMigration < ::Stripe::StripeObject
+                    # The time until which the protection will expire, as a Unix timestamp.
+                    sig { returns(T.nilable(Integer)) }
+                    def expires_at; end
+                    # The time at which the protection was requested, as a Unix timestamp.
+                    sig { returns(Integer) }
+                    def requested_at; end
+                    # The current status of the protection.
+                    sig { returns(String) }
+                    def status; end
+                    def self.inner_class_types
+                      @inner_class_types = {}
+                    end
+                    def self.field_remappings
+                      @field_remappings = {}
+                    end
+                    def self.field_encodings
+                      @field_encodings = {expires_at: :int64_string, requested_at: :int64_string}
+                    end
+                  end
+                  # Protection details for PSP migration.
+                  sig { returns(PspMigration) }
+                  def psp_migration; end
+                  def self.inner_class_types
+                    @inner_class_types = {psp_migration: PspMigration}
+                  end
+                  def self.field_remappings
+                    @field_remappings = {}
+                  end
+                  def self.field_encodings
+                    @field_encodings = {
+                      psp_migration: {
+                        kind: :object,
+                        fields: {expires_at: :int64_string, requested_at: :int64_string},
+                      },
+                    }
+                  end
+                end
+                class StatusDetail < ::Stripe::StripeObject
+                  # Machine-readable code explaining the reason for the Capability to be in its current status.
+                  sig { returns(String) }
+                  def code; end
+                  # Machine-readable code explaining how to make the Capability active.
+                  sig { returns(String) }
+                  def resolution; end
+                  def self.inner_class_types
+                    @inner_class_types = {}
+                  end
+                  def self.field_remappings
+                    @field_remappings = {}
+                  end
+                end
+                # Protections applied to this capability, keyed by protection type (e.g. "psp_migration").
+                sig { returns(Protections) }
+                def protections; end
+                # The status of the Capability.
+                sig { returns(String) }
+                def status; end
+                # Additional details about the capability's status. This value is empty when `status` is `active`.
+                sig { returns(T::Array[StatusDetail]) }
+                def status_details; end
+                def self.inner_class_types
+                  @inner_class_types = {protections: Protections, status_details: StatusDetail}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+                def self.field_encodings
+                  @field_encodings = {
+                    protections: {
+                      kind: :object,
+                      fields: {
+                        psp_migration: {
+                          kind: :object,
+                          fields: {expires_at: :int64_string, requested_at: :int64_string},
+                        },
+                      },
+                    },
+                  }
+                end
+              end
               class MultibancoPayments < ::Stripe::StripeObject
                 class Protections < ::Stripe::StripeObject
                   class PspMigration < ::Stripe::StripeObject
@@ -8393,6 +8476,9 @@ module Stripe
               # Allow the merchant to process MobilePay payments.
               sig { returns(T.nilable(MobilepayPayments)) }
               def mobilepay_payments; end
+              # Allow the merchant to process Momo payments.
+              sig { returns(T.nilable(MomoPayments)) }
+              def momo_payments; end
               # Allow the merchant to process Multibanco payments.
               sig { returns(T.nilable(MultibancoPayments)) }
               def multibanco_payments; end
@@ -8525,6 +8611,7 @@ module Stripe
                   link_payments: LinkPayments,
                   mb_way_payments: MbWayPayments,
                   mobilepay_payments: MobilepayPayments,
+                  momo_payments: MomoPayments,
                   multibanco_payments: MultibancoPayments,
                   mx_bank_transfer_payments: MxBankTransferPayments,
                   naver_pay_payments: NaverPayPayments,
@@ -8986,6 +9073,20 @@ module Stripe
                     },
                   },
                   mobilepay_payments: {
+                    kind: :object,
+                    fields: {
+                      protections: {
+                        kind: :object,
+                        fields: {
+                          psp_migration: {
+                            kind: :object,
+                            fields: {expires_at: :int64_string, requested_at: :int64_string},
+                          },
+                        },
+                      },
+                    },
+                  },
+                  momo_payments: {
                     kind: :object,
                     fields: {
                       protections: {
@@ -10255,6 +10356,20 @@ module Stripe
                       },
                     },
                     mobilepay_payments: {
+                      kind: :object,
+                      fields: {
+                        protections: {
+                          kind: :object,
+                          fields: {
+                            psp_migration: {
+                              kind: :object,
+                              fields: {expires_at: :int64_string, requested_at: :int64_string},
+                            },
+                          },
+                        },
+                      },
+                    },
+                    momo_payments: {
                       kind: :object,
                       fields: {
                         protections: {
@@ -30296,6 +30411,20 @@ module Stripe
                           },
                         },
                       },
+                      momo_payments: {
+                        kind: :object,
+                        fields: {
+                          protections: {
+                            kind: :object,
+                            fields: {
+                              psp_migration: {
+                                kind: :object,
+                                fields: {expires_at: :int64_string, requested_at: :int64_string},
+                              },
+                            },
+                          },
+                        },
+                      },
                       multibanco_payments: {
                         kind: :object,
                         fields: {
@@ -32932,6 +33061,9 @@ module Stripe
             end
           end
           class Responsibilities < ::Stripe::StripeObject
+            # The application that controls this account, relative to the caller. Null when no application controls the account.
+            sig { returns(T.nilable(String)) }
+            def application_controller; end
             # Controls who pays Stripe fees for direct charges and other pricing-control-eligible Stripe products. For new integrations, setting `losses_collector=application` requires `fees_collector=application`; legacy Custom and Express accounts can also use `application_custom` or `application_express`. For destination charges and separate charges and transfers, Stripe bills the platform regardless of this setting. Learn more about [fee behavior on connected accounts](https://docs.stripe.com/connect/direct-charges-fee-payer-behavior), including application fees and pricing considerations.
             sig { returns(T.nilable(String)) }
             def fees_collector; end
@@ -32995,7 +33127,7 @@ module Stripe
                   # If `inquiry` is the type, the inquiry token.
                   sig { returns(T.nilable(String)) }
                   def inquiry; end
-                  # If `resource` is the type, the resource token.
+                  # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                   sig { returns(T.nilable(String)) }
                   def resource; end
                   # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -33043,7 +33175,7 @@ module Stripe
                 # If `inquiry` is the type, the inquiry token.
                 sig { returns(T.nilable(String)) }
                 def inquiry; end
-                # If `resource` is the type, the resource token.
+                # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                 sig { returns(T.nilable(String)) }
                 def resource; end
                 # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -33186,7 +33318,7 @@ module Stripe
               # If `inquiry` is the type, the inquiry token.
               sig { returns(T.nilable(String)) }
               def inquiry; end
-              # If `resource` is the type, the resource token.
+              # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
               sig { returns(T.nilable(String)) }
               def resource; end
               # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -33260,7 +33392,7 @@ module Stripe
                 @field_remappings = {}
               end
             end
-            # The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
+            # The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.
             sig { returns(T.nilable(MinimumDeadline)) }
             def minimum_deadline; end
             def self.inner_class_types
@@ -33326,13 +33458,13 @@ module Stripe
               end
             end
             class PersonsProvided < ::Stripe::StripeObject
-              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def directors; end
-              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def executives; end
-              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               sig { returns(T.nilable(T::Boolean)) }
               def owners; end
               # Reason for why the company is exempt from providing ownership information.
@@ -35839,7 +35971,7 @@ module Stripe
                   # If `inquiry` is the type, the inquiry token.
                   sig { returns(T.nilable(String)) }
                   def inquiry; end
-                  # If `resource` is the type, the resource token.
+                  # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                   sig { returns(T.nilable(String)) }
                   def resource; end
                   # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -35887,7 +36019,7 @@ module Stripe
                 # If `inquiry` is the type, the inquiry token.
                 sig { returns(T.nilable(String)) }
                 def inquiry; end
-                # If `resource` is the type, the resource token.
+                # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                 sig { returns(T.nilable(String)) }
                 def resource; end
                 # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -36030,7 +36162,7 @@ module Stripe
               # If `inquiry` is the type, the inquiry token.
               sig { returns(T.nilable(String)) }
               def inquiry; end
-              # If `resource` is the type, the resource token.
+              # If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
               sig { returns(T.nilable(String)) }
               def resource; end
               # The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
@@ -36104,7 +36236,7 @@ module Stripe
                 @field_remappings = {}
               end
             end
-            # The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
+            # The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.
             sig { returns(T.nilable(MinimumDeadline)) }
             def minimum_deadline; end
             def self.inner_class_types

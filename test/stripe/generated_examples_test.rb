@@ -7683,6 +7683,7 @@ module Stripe
       contract = client.v2.billing.contracts.create({
         contract_number: "contract_number",
         currency: "usd",
+        customer: "customer",
       })
       assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/billing/contracts"
     end
@@ -7837,7 +7838,7 @@ module Stripe
     end
     should "Test v2 billing group get (service)" do
       stub_request(:get, "#{Stripe::DEFAULT_API_BASE}/v2/billing/groups").to_return(
-        body: '{"data":[{"object":"v2.billing.group","created":"1970-01-12T21:42:34.472Z","customer":"customer","grouping_behavior":{"type":"by_cadence"},"id":"obj_123","livemode":true,"next_billing_date":"1970-01-15T21:07:23.454Z","status":"active","status_transitions":{}}],"next_page_url":null,"previous_page_url":null}',
+        body: '{"data":[{"object":"v2.billing.group","created":"1970-01-12T21:42:34.472Z","customer":"customer","grouping_behavior":{"type":"by_cadence"},"id":"obj_123","livemode":true,"status":"active","status_transitions":{}}],"next_page_url":null,"previous_page_url":null}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -7847,7 +7848,7 @@ module Stripe
     end
     should "Test v2 billing group post (service)" do
       stub_request(:post, "#{Stripe::DEFAULT_API_BASE}/v2/billing/groups").to_return(
-        body: '{"object":"v2.billing.group","created":"1970-01-12T21:42:34.472Z","customer":"customer","grouping_behavior":{"type":"by_cadence"},"id":"obj_123","livemode":true,"next_billing_date":"1970-01-15T21:07:23.454Z","status":"active","status_transitions":{}}',
+        body: '{"object":"v2.billing.group","created":"1970-01-12T21:42:34.472Z","customer":"customer","grouping_behavior":{"type":"by_cadence"},"id":"obj_123","livemode":true,"status":"active","status_transitions":{}}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -7857,7 +7858,7 @@ module Stripe
     end
     should "Test v2 billing group get 2 (service)" do
       stub_request(:get, "#{Stripe::DEFAULT_API_BASE}/v2/billing/groups/id_123").to_return(
-        body: '{"object":"v2.billing.group","created":"1970-01-12T21:42:34.472Z","customer":"customer","grouping_behavior":{"type":"by_cadence"},"id":"obj_123","livemode":true,"next_billing_date":"1970-01-15T21:07:23.454Z","status":"active","status_transitions":{}}',
+        body: '{"object":"v2.billing.group","created":"1970-01-12T21:42:34.472Z","customer":"customer","grouping_behavior":{"type":"by_cadence"},"id":"obj_123","livemode":true,"status":"active","status_transitions":{}}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -7867,7 +7868,7 @@ module Stripe
     end
     should "Test v2 billing group post 2 (service)" do
       stub_request(:post, "#{Stripe::DEFAULT_API_BASE}/v2/billing/groups/id_123").to_return(
-        body: '{"object":"v2.billing.group","created":"1970-01-12T21:42:34.472Z","customer":"customer","grouping_behavior":{"type":"by_cadence"},"id":"obj_123","livemode":true,"next_billing_date":"1970-01-15T21:07:23.454Z","status":"active","status_transitions":{}}',
+        body: '{"object":"v2.billing.group","created":"1970-01-12T21:42:34.472Z","customer":"customer","grouping_behavior":{"type":"by_cadence"},"id":"obj_123","livemode":true,"status":"active","status_transitions":{}}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -7877,7 +7878,7 @@ module Stripe
     end
     should "Test v2 billing group post 3 (service)" do
       stub_request(:post, "#{Stripe::DEFAULT_API_BASE}/v2/billing/groups/id_123/cancel").to_return(
-        body: '{"object":"v2.billing.group","created":"1970-01-12T21:42:34.472Z","customer":"customer","grouping_behavior":{"type":"by_cadence"},"id":"obj_123","livemode":true,"next_billing_date":"1970-01-15T21:07:23.454Z","status":"active","status_transitions":{}}',
+        body: '{"object":"v2.billing.group","created":"1970-01-12T21:42:34.472Z","customer":"customer","grouping_behavior":{"type":"by_cadence"},"id":"obj_123","livemode":true,"status":"active","status_transitions":{}}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -8069,8 +8070,7 @@ module Stripe
                 pricing_plan: "pricing_plan",
                 pricing_plan_version: "pricing_plan_version",
               },
-              type: "pricing_plan_subscription_details",
-              v1_subscription_details: {
+              subscription_details: {
                 description: "description",
                 items: [
                   {
@@ -8081,6 +8081,7 @@ module Stripe
                 ],
                 metadata: { key: "metadata" },
               },
+              type: "pricing_plan_subscription_details",
             },
             type: "apply",
           },
@@ -9569,7 +9570,7 @@ module Stripe
     end
     should "Test v2 core event destination get (service)" do
       stub_request(:get, "#{Stripe::DEFAULT_API_BASE}/v2/core/event_destinations").to_return(
-        body: '{"data":[{"object":"v2.core.event_destination","created":"1970-01-12T21:42:34.472Z","description":"description","enabled_events":["enabled_events"],"event_payload":"thin","id":"obj_123","livemode":true,"name":"name","status":"disabled","type":"amazon_eventbridge","updated":"1970-01-03T17:07:10.277Z"}],"next_page_url":null,"previous_page_url":null}',
+        body: '{"data":[{"object":"v2.core.event_destination","created":"1970-01-12T21:42:34.472Z","description":"description","enabled_events":["enabled_events"],"event_filters":{"key":{"language":"typescript","typescript":{"source":"source"}}},"event_payload":"thin","id":"obj_123","livemode":true,"name":"name","status":"disabled","type":"amazon_eventbridge","updated":"1970-01-03T17:07:10.277Z"}],"next_page_url":null,"previous_page_url":null}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -9579,7 +9580,7 @@ module Stripe
     end
     should "Test v2 core event destination post (service)" do
       stub_request(:post, "#{Stripe::DEFAULT_API_BASE}/v2/core/event_destinations").to_return(
-        body: '{"object":"v2.core.event_destination","created":"1970-01-12T21:42:34.472Z","description":"description","enabled_events":["enabled_events"],"event_payload":"thin","id":"obj_123","livemode":true,"name":"name","status":"disabled","type":"amazon_eventbridge","updated":"1970-01-03T17:07:10.277Z"}',
+        body: '{"object":"v2.core.event_destination","created":"1970-01-12T21:42:34.472Z","description":"description","enabled_events":["enabled_events"],"event_filters":{"key":{"language":"typescript","typescript":{"source":"source"}}},"event_payload":"thin","id":"obj_123","livemode":true,"name":"name","status":"disabled","type":"amazon_eventbridge","updated":"1970-01-03T17:07:10.277Z"}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -9604,7 +9605,7 @@ module Stripe
     end
     should "Test v2 core event destination get 2 (service)" do
       stub_request(:get, "#{Stripe::DEFAULT_API_BASE}/v2/core/event_destinations/id_123").to_return(
-        body: '{"object":"v2.core.event_destination","created":"1970-01-12T21:42:34.472Z","description":"description","enabled_events":["enabled_events"],"event_payload":"thin","id":"obj_123","livemode":true,"name":"name","status":"disabled","type":"amazon_eventbridge","updated":"1970-01-03T17:07:10.277Z"}',
+        body: '{"object":"v2.core.event_destination","created":"1970-01-12T21:42:34.472Z","description":"description","enabled_events":["enabled_events"],"event_filters":{"key":{"language":"typescript","typescript":{"source":"source"}}},"event_payload":"thin","id":"obj_123","livemode":true,"name":"name","status":"disabled","type":"amazon_eventbridge","updated":"1970-01-03T17:07:10.277Z"}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -9617,7 +9618,7 @@ module Stripe
         :post,
         "#{Stripe::DEFAULT_API_BASE}/v2/core/event_destinations/id_123"
       ).to_return(
-        body: '{"object":"v2.core.event_destination","created":"1970-01-12T21:42:34.472Z","description":"description","enabled_events":["enabled_events"],"event_payload":"thin","id":"obj_123","livemode":true,"name":"name","status":"disabled","type":"amazon_eventbridge","updated":"1970-01-03T17:07:10.277Z"}',
+        body: '{"object":"v2.core.event_destination","created":"1970-01-12T21:42:34.472Z","description":"description","enabled_events":["enabled_events"],"event_filters":{"key":{"language":"typescript","typescript":{"source":"source"}}},"event_payload":"thin","id":"obj_123","livemode":true,"name":"name","status":"disabled","type":"amazon_eventbridge","updated":"1970-01-03T17:07:10.277Z"}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -9630,7 +9631,7 @@ module Stripe
         :post,
         "#{Stripe::DEFAULT_API_BASE}/v2/core/event_destinations/id_123/disable"
       ).to_return(
-        body: '{"object":"v2.core.event_destination","created":"1970-01-12T21:42:34.472Z","description":"description","enabled_events":["enabled_events"],"event_payload":"thin","id":"obj_123","livemode":true,"name":"name","status":"disabled","type":"amazon_eventbridge","updated":"1970-01-03T17:07:10.277Z"}',
+        body: '{"object":"v2.core.event_destination","created":"1970-01-12T21:42:34.472Z","description":"description","enabled_events":["enabled_events"],"event_filters":{"key":{"language":"typescript","typescript":{"source":"source"}}},"event_payload":"thin","id":"obj_123","livemode":true,"name":"name","status":"disabled","type":"amazon_eventbridge","updated":"1970-01-03T17:07:10.277Z"}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -9643,7 +9644,7 @@ module Stripe
         :post,
         "#{Stripe::DEFAULT_API_BASE}/v2/core/event_destinations/id_123/enable"
       ).to_return(
-        body: '{"object":"v2.core.event_destination","created":"1970-01-12T21:42:34.472Z","description":"description","enabled_events":["enabled_events"],"event_payload":"thin","id":"obj_123","livemode":true,"name":"name","status":"disabled","type":"amazon_eventbridge","updated":"1970-01-03T17:07:10.277Z"}',
+        body: '{"object":"v2.core.event_destination","created":"1970-01-12T21:42:34.472Z","description":"description","enabled_events":["enabled_events"],"event_filters":{"key":{"language":"typescript","typescript":{"source":"source"}}},"event_payload":"thin","id":"obj_123","livemode":true,"name":"name","status":"disabled","type":"amazon_eventbridge","updated":"1970-01-03T17:07:10.277Z"}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -10176,6 +10177,74 @@ module Stripe
       schema = client.v2.data.schemas.retrieve("id_123")
       assert_requested :get, "#{Stripe::DEFAULT_API_BASE}/v2/data/schemas/id_123"
     end
+    should "Test v2 extend extension get (service)" do
+      stub_request(:get, "#{Stripe::DEFAULT_API_BASE}/v2/extend/extensions").to_return(
+        body: '{"data":[{"object":"v2.extend.extension","created":"1970-01-12T21:42:34.472Z","id":"obj_123","in_use":true,"interface_id":"interface_id","livemode":true,"name":"name"}],"next_page_url":null,"previous_page_url":null}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      extensions = client.v2.extend.extensions.list
+      assert_requested :get, "#{Stripe::DEFAULT_API_BASE}/v2/extend/extensions"
+    end
+    should "Test v2 extend extension get 2 (service)" do
+      stub_request(
+        :get,
+        "#{Stripe::DEFAULT_API_BASE}/v2/extend/extensions/extension_id_123"
+      ).to_return(
+        body: '{"object":"v2.extend.extension","created":"1970-01-12T21:42:34.472Z","id":"obj_123","in_use":true,"interface_id":"interface_id","livemode":true,"name":"name"}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      extension = client.v2.extend.extensions.retrieve("extension_id_123")
+      assert_requested :get, "#{Stripe::DEFAULT_API_BASE}/v2/extend/extensions/extension_id_123"
+    end
+    should "Test v2 extend extensions version get (service)" do
+      stub_request(
+        :get,
+        "#{Stripe::DEFAULT_API_BASE}/v2/extend/extensions/extension_id_123/versions"
+      ).to_return(
+        body: '{"data":[{"object":"v2.extend.extension_version","created":"1970-01-12T21:42:34.472Z","extension":"extension","id":"obj_123","in_use":true,"livemode":true,"parent_details":{"id":"obj_123","interface_id":"interface_id","name":"name"},"schemas":{"configuration":{"json_schema":{"int_key":123,"string_key":"value","boolean_key":true,"object_key":{"object_int_key":123,"object_string_key":"value","object_boolean_key":true},"array_key":[1,2,3]},"type":"json_schema"},"input":{"json_schema":{"int_key":123,"string_key":"value","boolean_key":true,"object_key":{"object_int_key":123,"object_string_key":"value","object_boolean_key":true},"array_key":[1,2,3]},"type":"json_schema"},"output":{"json_schema":{"int_key":123,"string_key":"value","boolean_key":true,"object_key":{"object_int_key":123,"object_string_key":"value","object_boolean_key":true},"array_key":[1,2,3]},"type":"json_schema"}},"status":"archived","version":"version"}],"next_page_url":null,"previous_page_url":null}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      extension_versions = client.v2.extend.extensions.versions.list("extension_id_123")
+      assert_requested :get, "#{Stripe::DEFAULT_API_BASE}/v2/extend/extensions/extension_id_123/versions"
+    end
+    should "Test v2 extend extensions version get 2 (service)" do
+      stub_request(
+        :get,
+        "#{Stripe::DEFAULT_API_BASE}/v2/extend/extensions/extension_id_123/versions/extension_version_id_123"
+      ).to_return(
+        body: '{"object":"v2.extend.extension_version","created":"1970-01-12T21:42:34.472Z","extension":"extension","id":"obj_123","in_use":true,"livemode":true,"parent_details":{"id":"obj_123","interface_id":"interface_id","name":"name"},"schemas":{"configuration":{"json_schema":{"int_key":123,"string_key":"value","boolean_key":true,"object_key":{"object_int_key":123,"object_string_key":"value","object_boolean_key":true},"array_key":[1,2,3]},"type":"json_schema"},"input":{"json_schema":{"int_key":123,"string_key":"value","boolean_key":true,"object_key":{"object_int_key":123,"object_string_key":"value","object_boolean_key":true},"array_key":[1,2,3]},"type":"json_schema"},"output":{"json_schema":{"int_key":123,"string_key":"value","boolean_key":true,"object_key":{"object_int_key":123,"object_string_key":"value","object_boolean_key":true},"array_key":[1,2,3]},"type":"json_schema"}},"status":"archived","version":"version"}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      extension_version = client.v2.extend.extensions.versions.retrieve(
+        "extension_id_123",
+        "extension_version_id_123"
+      )
+      assert_requested :get, "#{Stripe::DEFAULT_API_BASE}/v2/extend/extensions/extension_id_123/versions/extension_version_id_123"
+    end
+    should "Test v2 extend extensions version post (service)" do
+      stub_request(
+        :post,
+        "#{Stripe::DEFAULT_API_BASE}/v2/extend/extensions/extension_id_123/versions/extension_version_id_123/invoke"
+      ).to_return(
+        body: '{"object":"v2.extend.extension_run","account":"account","completed_at":"1970-01-05T17:45:46.073Z","created":"1970-01-12T21:42:34.472Z","extension_version":"extension_version","id":"obj_123","input":{"int_key":123,"string_key":"value","boolean_key":true,"object_key":{"object_int_key":123,"object_string_key":"value","object_boolean_key":true},"array_key":[1,2,3]},"livemode":true,"started_at":"1970-01-19T03:34:50.959Z","status":"failed","status_details":{}}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      extension_run = client.v2.extend.extensions.versions.invoke(
+        "extension_id_123",
+        "extension_version_id_123"
+      )
+      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/extend/extensions/extension_id_123/versions/extension_version_id_123/invoke"
+    end
     should "Test v2 extend object definition get (service)" do
       stub_request(:get, "#{Stripe::DEFAULT_API_BASE}/v2/extend/object_definitions").to_return(
         body: '{"data":[{"object":"v2.extend.object_definition","api_name_plural":"api_name_plural","api_name_singular":"api_name_singular","created":"1970-01-12T21:42:34.472Z","id":"obj_123","latest_version":"latest_version","livemode":true}],"next_page_url":null,"previous_page_url":null}',
@@ -10404,7 +10473,7 @@ module Stripe
         :get,
         "#{Stripe::DEFAULT_API_BASE}/v2/money_management/currency_conversions"
       ).to_return(
-        body: '{"data":[{"object":"v2.money_management.currency_conversion","created":"1970-01-12T21:42:34.472Z","exchange_rate":"exchange_rate","from":{"amount":{"currency":"USD","value":96}},"id":"obj_123","livemode":true,"to":{"amount":{"currency":"USD","value":96}}}],"next_page_url":null,"previous_page_url":null}',
+        body: '{"data":[{"object":"v2.money_management.currency_conversion","balance_type":"payments","base_rate":"base_rate","created":"1970-01-12T21:42:34.472Z","from":{"amount":{"currency":"USD","value":96}},"id":"obj_123","livemode":true,"to":{"amount":{"currency":"USD","value":96}}}],"next_page_url":null,"previous_page_url":null}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -10417,7 +10486,7 @@ module Stripe
         :post,
         "#{Stripe::DEFAULT_API_BASE}/v2/money_management/currency_conversions"
       ).to_return(
-        body: '{"object":"v2.money_management.currency_conversion","created":"1970-01-12T21:42:34.472Z","exchange_rate":"exchange_rate","from":{"amount":{"currency":"USD","value":96}},"id":"obj_123","livemode":true,"to":{"amount":{"currency":"USD","value":96}}}',
+        body: '{"object":"v2.money_management.currency_conversion","balance_type":"payments","base_rate":"base_rate","created":"1970-01-12T21:42:34.472Z","from":{"amount":{"currency":"USD","value":96}},"id":"obj_123","livemode":true,"to":{"amount":{"currency":"USD","value":96}}}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -10445,7 +10514,7 @@ module Stripe
         :get,
         "#{Stripe::DEFAULT_API_BASE}/v2/money_management/currency_conversions/id_123"
       ).to_return(
-        body: '{"object":"v2.money_management.currency_conversion","created":"1970-01-12T21:42:34.472Z","exchange_rate":"exchange_rate","from":{"amount":{"currency":"USD","value":96}},"id":"obj_123","livemode":true,"to":{"amount":{"currency":"USD","value":96}}}',
+        body: '{"object":"v2.money_management.currency_conversion","balance_type":"payments","base_rate":"base_rate","created":"1970-01-12T21:42:34.472Z","from":{"amount":{"currency":"USD","value":96}},"id":"obj_123","livemode":true,"to":{"amount":{"currency":"USD","value":96}}}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -11157,6 +11226,34 @@ module Stripe
       outbound_setup_intent = client.v2.money_management.outbound_setup_intents.create
       assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/money_management/outbound_setup_intents"
     end
+    should "Test v2 money management outbound setup intent post 2 (service)" do
+      stub_request(
+        :post,
+        "#{Stripe::DEFAULT_API_BASE}/v2/money_management/outbound_setup_intents/create_from_financial_connections"
+      ).to_return(
+        body: '{"object":"v2.money_management.outbound_setup_intent","created":"1970-01-12T21:42:34.472Z","id":"obj_123","livemode":true,"status":"requires_payout_method","usage_intent":"payment"}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      outbound_setup_intent = client.v2.money_management.outbound_setup_intents.create_from_financial_connections
+      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/money_management/outbound_setup_intents/create_from_financial_connections"
+    end
+    should "Test v2 money management outbound setup intent post 3 (service)" do
+      stub_request(
+        :post,
+        "#{Stripe::DEFAULT_API_BASE}/v2/money_management/outbound_setup_intents/create_from_token"
+      ).to_return(
+        body: '{"object":"v2.money_management.outbound_setup_intent","created":"1970-01-12T21:42:34.472Z","id":"obj_123","livemode":true,"status":"requires_payout_method","usage_intent":"payment"}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      outbound_setup_intent = client.v2.money_management.outbound_setup_intents.create_from_token({
+        token: "token",
+      })
+      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/money_management/outbound_setup_intents/create_from_token"
+    end
     should "Test v2 money management outbound setup intent get 2 (service)" do
       stub_request(
         :get,
@@ -11170,7 +11267,7 @@ module Stripe
       outbound_setup_intent = client.v2.money_management.outbound_setup_intents.retrieve("id_123")
       assert_requested :get,  "#{Stripe::DEFAULT_API_BASE}/v2/money_management/outbound_setup_intents/id_123"
     end
-    should "Test v2 money management outbound setup intent post 2 (service)" do
+    should "Test v2 money management outbound setup intent post 4 (service)" do
       stub_request(
         :post,
         "#{Stripe::DEFAULT_API_BASE}/v2/money_management/outbound_setup_intents/id_123"
@@ -11183,7 +11280,7 @@ module Stripe
       outbound_setup_intent = client.v2.money_management.outbound_setup_intents.update("id_123")
       assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/money_management/outbound_setup_intents/id_123"
     end
-    should "Test v2 money management outbound setup intent post 3 (service)" do
+    should "Test v2 money management outbound setup intent post 5 (service)" do
       stub_request(
         :post,
         "#{Stripe::DEFAULT_API_BASE}/v2/money_management/outbound_setup_intents/id_123/cancel"
@@ -12169,7 +12266,7 @@ module Stripe
     end
     should "Test v2 payments off session payment get (service)" do
       stub_request(:get, "#{Stripe::DEFAULT_API_BASE}/v2/payments/off_session_payments").to_return(
-        body: '{"data":[{"object":"v2.payments.off_session_payment","amount_requested":{"currency":"USD","value":47},"cadence":"unscheduled","created":"1970-01-12T21:42:34.472Z","customer":"customer","id":"obj_123","livemode":true,"metadata":{"key":"metadata"},"payment_method":"payment_method","payments_orchestration":{"enabled":true},"retry_details":{"attempts":542738246,"retry_strategy":"scheduled"},"status":"paused"}],"next_page_url":null,"previous_page_url":null}',
+        body: '{"data":[{"object":"v2.payments.off_session_payment","amount_total":{"currency":"USD","value":93},"created":"1970-01-12T21:42:34.472Z","currency":"usd","id":"obj_123","livemode":true,"metadata":{"key":"metadata"},"payment_method":"payment_method","payments_orchestration":{"enabled":true},"retries":{"attempts":542738246,"enabled":true},"status":"paused"}],"next_page_url":null,"previous_page_url":null}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -12179,18 +12276,16 @@ module Stripe
     end
     should "Test v2 payments off session payment post (service)" do
       stub_request(:post, "#{Stripe::DEFAULT_API_BASE}/v2/payments/off_session_payments").to_return(
-        body: '{"object":"v2.payments.off_session_payment","amount_requested":{"currency":"USD","value":47},"cadence":"unscheduled","created":"1970-01-12T21:42:34.472Z","customer":"customer","id":"obj_123","livemode":true,"metadata":{"key":"metadata"},"payment_method":"payment_method","payments_orchestration":{"enabled":true},"retry_details":{"attempts":542738246,"retry_strategy":"scheduled"},"status":"paused"}',
+        body: '{"object":"v2.payments.off_session_payment","amount_total":{"currency":"USD","value":93},"created":"1970-01-12T21:42:34.472Z","currency":"usd","id":"obj_123","livemode":true,"metadata":{"key":"metadata"},"payment_method":"payment_method","payments_orchestration":{"enabled":true},"retries":{"attempts":542738246,"enabled":true},"status":"paused"}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
 
       off_session_payment = client.v2.payments.off_session_payments.create({
-        amount: {
-          currency: "USD",
-          value: 96,
+        retries: {
+          enabled: true,
+          retry_policy: "retry_policy",
         },
-        cadence: "unscheduled",
-        customer: "customer",
       })
       assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/payments/off_session_payments"
     end
@@ -12199,7 +12294,7 @@ module Stripe
         :get,
         "#{Stripe::DEFAULT_API_BASE}/v2/payments/off_session_payments/id_123"
       ).to_return(
-        body: '{"object":"v2.payments.off_session_payment","amount_requested":{"currency":"USD","value":47},"cadence":"unscheduled","created":"1970-01-12T21:42:34.472Z","customer":"customer","id":"obj_123","livemode":true,"metadata":{"key":"metadata"},"payment_method":"payment_method","payments_orchestration":{"enabled":true},"retry_details":{"attempts":542738246,"retry_strategy":"scheduled"},"status":"paused"}',
+        body: '{"object":"v2.payments.off_session_payment","amount_total":{"currency":"USD","value":93},"created":"1970-01-12T21:42:34.472Z","currency":"usd","id":"obj_123","livemode":true,"metadata":{"key":"metadata"},"payment_method":"payment_method","payments_orchestration":{"enabled":true},"retries":{"attempts":542738246,"enabled":true},"status":"paused"}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -12210,9 +12305,22 @@ module Stripe
     should "Test v2 payments off session payment post 2 (service)" do
       stub_request(
         :post,
+        "#{Stripe::DEFAULT_API_BASE}/v2/payments/off_session_payments/id_123"
+      ).to_return(
+        body: '{"object":"v2.payments.off_session_payment","amount_total":{"currency":"USD","value":93},"created":"1970-01-12T21:42:34.472Z","currency":"usd","id":"obj_123","livemode":true,"metadata":{"key":"metadata"},"payment_method":"payment_method","payments_orchestration":{"enabled":true},"retries":{"attempts":542738246,"enabled":true},"status":"paused"}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      off_session_payment = client.v2.payments.off_session_payments.update("id_123")
+      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/payments/off_session_payments/id_123"
+    end
+    should "Test v2 payments off session payment post 3 (service)" do
+      stub_request(
+        :post,
         "#{Stripe::DEFAULT_API_BASE}/v2/payments/off_session_payments/id_123/cancel"
       ).to_return(
-        body: '{"object":"v2.payments.off_session_payment","amount_requested":{"currency":"USD","value":47},"cadence":"unscheduled","created":"1970-01-12T21:42:34.472Z","customer":"customer","id":"obj_123","livemode":true,"metadata":{"key":"metadata"},"payment_method":"payment_method","payments_orchestration":{"enabled":true},"retry_details":{"attempts":542738246,"retry_strategy":"scheduled"},"status":"paused"}',
+        body: '{"object":"v2.payments.off_session_payment","amount_total":{"currency":"USD","value":93},"created":"1970-01-12T21:42:34.472Z","currency":"usd","id":"obj_123","livemode":true,"metadata":{"key":"metadata"},"payment_method":"payment_method","payments_orchestration":{"enabled":true},"retries":{"attempts":542738246,"enabled":true},"status":"paused"}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -12220,12 +12328,12 @@ module Stripe
       off_session_payment = client.v2.payments.off_session_payments.cancel("id_123")
       assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/payments/off_session_payments/id_123/cancel"
     end
-    should "Test v2 payments off session payment post 3 (service)" do
+    should "Test v2 payments off session payment post 4 (service)" do
       stub_request(
         :post,
         "#{Stripe::DEFAULT_API_BASE}/v2/payments/off_session_payments/id_123/pause"
       ).to_return(
-        body: '{"object":"v2.payments.off_session_payment","amount_requested":{"currency":"USD","value":47},"cadence":"unscheduled","created":"1970-01-12T21:42:34.472Z","customer":"customer","id":"obj_123","livemode":true,"metadata":{"key":"metadata"},"payment_method":"payment_method","payments_orchestration":{"enabled":true},"retry_details":{"attempts":542738246,"retry_strategy":"scheduled"},"status":"paused"}',
+        body: '{"object":"v2.payments.off_session_payment","amount_total":{"currency":"USD","value":93},"created":"1970-01-12T21:42:34.472Z","currency":"usd","id":"obj_123","livemode":true,"metadata":{"key":"metadata"},"payment_method":"payment_method","payments_orchestration":{"enabled":true},"retries":{"attempts":542738246,"enabled":true},"status":"paused"}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -12233,12 +12341,12 @@ module Stripe
       off_session_payment = client.v2.payments.off_session_payments.pause("id_123")
       assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/payments/off_session_payments/id_123/pause"
     end
-    should "Test v2 payments off session payment post 4 (service)" do
+    should "Test v2 payments off session payment post 5 (service)" do
       stub_request(
         :post,
         "#{Stripe::DEFAULT_API_BASE}/v2/payments/off_session_payments/id_123/resume"
       ).to_return(
-        body: '{"object":"v2.payments.off_session_payment","amount_requested":{"currency":"USD","value":47},"cadence":"unscheduled","created":"1970-01-12T21:42:34.472Z","customer":"customer","id":"obj_123","livemode":true,"metadata":{"key":"metadata"},"payment_method":"payment_method","payments_orchestration":{"enabled":true},"retry_details":{"attempts":542738246,"retry_strategy":"scheduled"},"status":"paused"}',
+        body: '{"object":"v2.payments.off_session_payment","amount_total":{"currency":"USD","value":93},"created":"1970-01-12T21:42:34.472Z","currency":"usd","id":"obj_123","livemode":true,"metadata":{"key":"metadata"},"payment_method":"payment_method","payments_orchestration":{"enabled":true},"retries":{"attempts":542738246,"enabled":true},"status":"paused"}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -12878,15 +12986,21 @@ module Stripe
     should "Test v2 signals account signal get (service)" do
       stub_request(
         :get,
-        "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_signals?type[0]=account_takeover"
+        "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_signals?account_details[account]=account&account_details[customer]=customer&type[0]=account_takeover"
       ).to_return(
         body: '{"data":[{"object":"v2.signals.account_signal","created":"1970-01-12T21:42:34.472Z","id":"obj_123","livemode":true,"type":"account_takeover"}],"next_page_url":null,"previous_page_url":null}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
 
-      account_signals = client.v2.signals.account_signals.list({ type: ["account_takeover"] })
-      assert_requested :get, "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_signals?type[0]=account_takeover"
+      account_signals = client.v2.signals.account_signals.list({
+        account_details: {
+          account: "account",
+          customer: "customer",
+        },
+        type: ["account_takeover"],
+      })
+      assert_requested :get, "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_signals?account_details[account]=account&account_details[customer]=customer&type[0]=account_takeover"
     end
     should "Test v2 signals account signal get 2 (service)" do
       stub_request(:get, "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_signals/id_123").to_return(
@@ -13178,6 +13292,7 @@ module Stripe
         contract = client.v2.billing.contracts.create({
           contract_number: "contract_number",
           currency: "usd",
+          customer: "customer",
         })
       end
       assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/billing/contracts"
@@ -13195,16 +13310,16 @@ module Stripe
       assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/gb_bank_accounts"
     end
     should "Test cannot proceed error (service)" do
-      stub_request(:post, "#{Stripe::DEFAULT_API_BASE}/v2/billing/contracts/id_123").to_return(
+      stub_request(:delete, "#{Stripe::DEFAULT_API_BASE}/v2/billing/contracts/id_123").to_return(
         body: '{"error":{"type":"cannot_proceed","code":"card_brand_not_supported"}}',
         status: 400
       )
       client = Stripe::StripeClient.new("sk_test_123")
 
       assert_raises Stripe::CannotProceedError do
-        contract = client.v2.billing.contracts.update("id_123")
+        deleted = client.v2.billing.contracts.delete("id_123")
       end
-      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/billing/contracts/id_123"
+      assert_requested :delete, "#{Stripe::DEFAULT_API_BASE}/v2/billing/contracts/id_123"
     end
     should "Test capability not enabled error (service)" do
       stub_request(
@@ -13249,7 +13364,7 @@ module Stripe
     should "Test feature not enabled error (service)" do
       stub_request(
         :post,
-        "#{Stripe::DEFAULT_API_BASE}/v2/money_management/currency_conversions"
+        "#{Stripe::DEFAULT_API_BASE}/v2/money_management/financial_accounts"
       ).to_return(
         body: '{"error":{"type":"feature_not_enabled","code":"funding_intent_settlement_timing_not_available_for_account_type"}}',
         status: 400
@@ -13257,12 +13372,9 @@ module Stripe
       client = Stripe::StripeClient.new("sk_test_123")
 
       assert_raises Stripe::FeatureNotEnabledError do
-        currency_conversion = client.v2.money_management.currency_conversions.create({
-          from: {},
-          to: {},
-        })
+        financial_account = client.v2.money_management.financial_accounts.create({ type: "credit" })
       end
-      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/money_management/currency_conversions"
+      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/money_management/financial_accounts"
     end
     should "Test financial account not open error (service)" do
       stub_request(
@@ -13474,27 +13586,16 @@ module Stripe
       assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/money_management/outbound_payments"
     end
     should "Test service unavailable error (service)" do
-      stub_request(
-        :post,
-        "#{Stripe::DEFAULT_API_BASE}/v2/money_management/financial_accounts/id_123/wallet_export/export_credentials"
-      ).to_return(
+      stub_request(:post, "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/network_tokens").to_return(
         body: '{"error":{"type":"service_unavailable","code":"financial_account_wallet_export_temporarily_unavailable"}}',
         status: 400
       )
       client = Stripe::StripeClient.new("sk_test_123")
 
       assert_raises Stripe::ServiceUnavailableError do
-        financial_account_wallet_export_credentials = client.v2.money_management.financial_accounts.wallet_export.export_credentials(
-          "id_123",
-          {
-            encryption: {
-              recipient_public_key: "recipient_public_key",
-              type: "hpke",
-            },
-          }
-        )
+        network_token = client.v2.core.vault.network_tokens.create({ type: "card" })
       end
-      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/money_management/financial_accounts/id_123/wallet_export/export_credentials"
+      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/network_tokens"
     end
     should "Test temporary session expired error (service)" do
       stub_request(

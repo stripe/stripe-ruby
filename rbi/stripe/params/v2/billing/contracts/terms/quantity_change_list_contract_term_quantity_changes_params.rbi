@@ -8,7 +8,7 @@ module Stripe
       module Contracts
         module Terms
           class QuantityChangeListContractTermQuantityChangesParams < ::Stripe::RequestParams
-            # Maximum results per page.
+            # The maximum number of quantity changes to return on one page.
             sig { returns(T.nilable(Integer)) }
             def limit; end
             sig { params(_limit: T.nilable(Integer)).returns(T.nilable(Integer)) }

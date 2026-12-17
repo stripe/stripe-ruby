@@ -29,12 +29,15 @@ module Stripe
             @field_remappings = {}
           end
         end
+        # The type of balance used for the conversion.
+        sig { returns(String) }
+        def balance_type; end
+        # The exchange rate used, excluding applicable fees.
+        sig { returns(String) }
+        def base_rate; end
         # The time the Currency Conversion was created at.
         sig { returns(String) }
         def created; end
-        # The exchange rate used, excluding applicable fees.
-        sig { returns(String) }
-        def exchange_rate; end
         # The ID of the Financial Account the Currency Conversion was created in. If `null`, it was created in the payments balance.
         sig { returns(T.nilable(String)) }
         def financial_account; end

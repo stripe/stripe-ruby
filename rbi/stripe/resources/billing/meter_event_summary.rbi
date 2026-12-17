@@ -9,7 +9,7 @@ module Stripe
     #
     # Note: Meters events are aggregated asynchronously so the meter event summaries provide an eventually consistent view of the reported usage.
     class MeterEventSummary < APIResource
-      # Aggregated value of all the events within `start_time` (inclusive) and `end_time` (inclusive). The aggregation strategy is defined on meter via `default_aggregation`.
+      # Aggregated value of all the events within `start_time` (inclusive) and `end_time` (exclusive). The aggregation strategy is defined on meter via `default_aggregation`.
       sig { returns(Float) }
       def aggregated_value; end
       # Key-value pairs of dimension values for event summaries with grouping on dimensions.

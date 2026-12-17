@@ -54,7 +54,8 @@ module Stripe
           params(_notification_suppression: T.nilable(::Stripe::V2::Core::BatchJobCreateParams::NotificationSuppression)).returns(T.nilable(::Stripe::V2::Core::BatchJobCreateParams::NotificationSuppression))
          }
         def notification_suppression=(_notification_suppression); end
-        # Allows the user to skip validation.
+        # Set to `false` to have Stripe validate your input file before executing any requests.
+        # Set to `true` to skip that file validation. Individual requests can still fail.
         sig { returns(T::Boolean) }
         def skip_validation; end
         sig { params(_skip_validation: T::Boolean).returns(T::Boolean) }

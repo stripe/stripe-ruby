@@ -168,6 +168,32 @@ module Stripe
         @field_remappings = {}
       end
     end
+    class FailureDetails < ::Stripe::StripeObject
+      # For some errors that could be handled programmatically, a short string indicating the [error code](https://docs.stripe.com/error-codes) reported.
+      sig { returns(T.nilable(String)) }
+      def code; end
+      # The normalized Stripe [decline code](https://docs.stripe.com/declines/codes) for the failure, if available. Adds detail to `code`, which is the main reason for the failure. Mostly present for card declines.
+      sig { returns(T.nilable(String)) }
+      def decline_code; end
+      # A human-readable message providing more details about the error. For card errors, these messages can be shown to your users.
+      sig { returns(T.nilable(String)) }
+      def message; end
+      # The raw decline code reported by the processor.
+      sig { returns(T.nilable(String)) }
+      def processor_decline_code; end
+      # The raw message reported by the processor.
+      sig { returns(T.nilable(String)) }
+      def processor_message; end
+      # The type of failure that occurred
+      sig { returns(T.nilable(String)) }
+      def type; end
+      def self.inner_class_types
+        @inner_class_types = {}
+      end
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
     class PaymentMethodDetails < ::Stripe::StripeObject
       class AchCreditTransfer < ::Stripe::StripeObject
         # Account number to transfer funds to.
@@ -703,7 +729,7 @@ module Stripe
         # The authorization code of the payment.
         sig { returns(T.nilable(String)) }
         def authorization_code; end
-        # Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
+        # Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
         sig { returns(T.nilable(String)) }
         def brand; end
         # When using manual capture, a future timestamp at which the charge will be automatically refunded if uncaptured.
@@ -744,6 +770,9 @@ module Stripe
         # The last four digits of the card.
         sig { returns(T.nilable(String)) }
         def last4; end
+        # The merchant category code (MCC) for this payment attempt, as a four-digit string. For example, `5812`.
+        sig { returns(T.nilable(String)) }
+        def mcc; end
         # True if this payment was marked as MOTO and out of scope for SCA.
         sig { returns(T.nilable(T::Boolean)) }
         def moto; end
@@ -762,7 +791,7 @@ module Stripe
         # This is used by the financial networks to identify a transaction. Visa calls this the Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the Acquirer Reference Data. This value will be present if it is returned by the financial network in the authorization response, and null otherwise.
         sig { returns(T.nilable(String)) }
         def network_transaction_id; end
-        # The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of `recurring` or `unscheduled`.
+        # The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of `recurring`, `unscheduled`, or `installment`.
         sig { returns(T.nilable(String)) }
         def stored_credential_usage; end
         # Populated if this transaction used 3D Secure authentication.
@@ -2404,6 +2433,43 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class Vipps < ::Stripe::StripeObject
+        class Card < ::Stripe::StripeObject
+          # Brand of the card used in the transaction
+          sig { returns(T.nilable(String)) }
+          def brand; end
+          # Two-letter ISO code representing the country of the card
+          sig { returns(T.nilable(String)) }
+          def country; end
+          # Two digit number representing the card's expiration month
+          sig { returns(T.nilable(Integer)) }
+          def exp_month; end
+          # Two digit number representing the card's expiration year
+          sig { returns(T.nilable(Integer)) }
+          def exp_year; end
+          # The last 4 digits of the card
+          sig { returns(T.nilable(String)) }
+          def last4; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Internal card details
+        sig { returns(T.nilable(Card)) }
+        def card; end
+        # The order reference that will be displayed to customers in the Vipps application
+        sig { returns(T.nilable(String)) }
+        def reference; end
+        def self.inner_class_types
+          @inner_class_types = {card: Card}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class Wechat < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
@@ -2690,6 +2756,9 @@ module Stripe
       # Attribute for field us_bank_account
       sig { returns(T.nilable(UsBankAccount)) }
       def us_bank_account; end
+      # Attribute for field vipps
+      sig { returns(T.nilable(Vipps)) }
+      def vipps; end
       # Attribute for field wechat
       sig { returns(T.nilable(Wechat)) }
       def wechat; end
@@ -2781,6 +2850,7 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat: Wechat,
           wechat_pay: WechatPay,
           zip: Zip,
@@ -2964,6 +3034,9 @@ module Stripe
     # Summary information about disputes associated with this Payment Attempt Record.
     sig { returns(T.nilable(DisputeDetails)) }
     def dispute_details; end
+    # Information about why this payment attempt failed.
+    sig { returns(T.nilable(FailureDetails)) }
+    def failure_details; end
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end

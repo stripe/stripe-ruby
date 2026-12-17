@@ -5,14 +5,20 @@
 module Stripe
   module V2
     module Billing
-      # A commercial term. Display order is independent of billing evaluation order.
+      # A term is one part of a contract's agreement. Each term has a `type`, and the attribute with the same name holds its
+      # details. For example, a term with `type: "recurring_price"` has its details in `recurring_price`. A `recurring_price`
+      # term bills a recurring price on a regular interval, such as 50 seats at $20 per seat each month. A `scheduled_fee`
+      # term bills a product for amounts at times that you choose, such as a $5,000 setup fee. A `pricing_override` term
+      # changes the price of other terms for a period of time, such as 20% off for the first three months. Terms keep a
+      # display order, and new terms show first. Give a term a `lookup_key` so that you can refer to it by your own name
+      # instead of its ID.
       class ContractTerm < APIResource
         class PricingOverride < ::Stripe::StripeObject
           class Criterion < ::Stripe::StripeObject
-            # Resolved IDs of recurring or scheduled_fee terms. Override terms are not valid targets.
+            # The IDs of the `recurring_price` and `scheduled_fee` terms that the rule names.
             sig { returns(T.nilable(T::Array[String])) }
             def terms; end
-            # Whether to include or exclude the selected recurring or scheduled_fee terms.
+            # Whether the rule selects terms (`include`) or removes them from the selection (`exclude`).
             sig { returns(String) }
             def type; end
             def self.inner_class_types
@@ -23,7 +29,7 @@ module Stripe
             end
           end
           class EndsAt < ::Stripe::StripeObject
-            # The timestamp when the item ends.
+            # The exclusive end time.
             sig { returns(String) }
             def timestamp; end
             def self.inner_class_types
@@ -34,7 +40,8 @@ module Stripe
             end
           end
           class Multiply < ::Stripe::StripeObject
-            # The multiplier, for example 0.85 for a 15% discount.
+            # The number to multiply the original price by, as a decimal string. For example, `"0.85"` gives 15% off, and `"1.1"`
+            # adds 10%.
             sig { returns(BigDecimal) }
             def factor; end
             def self.inner_class_types
@@ -49,13 +56,16 @@ module Stripe
           end
           class Overwrite < ::Stripe::StripeObject
             class Tier < ::Stripe::StripeObject
-              # Flat amount in minor currency units.
+              # A fixed amount for the tier in the smallest currency unit, as a decimal string. With `graduated`, Stripe adds the
+              # flat amount of each tier that the quantity reaches. With `volume`, Stripe adds only the flat amount of the selected
+              # tier.
               sig { returns(T.nilable(BigDecimal)) }
               def flat_amount_decimal; end
-              # Per-unit amount in minor currency units.
+              # The price of each unit in this tier in the smallest currency unit, as a decimal string.
               sig { returns(T.nilable(BigDecimal)) }
               def unit_amount_decimal; end
-              # Inclusive whole-number upper bound. Omitted for an unbounded final tier.
+              # The largest quantity in this tier. The tier includes this quantity. Empty for the last tier, which has no upper
+              # limit.
               sig { returns(T.nilable(Integer)) }
               def up_to; end
               def self.inner_class_types
@@ -72,16 +82,19 @@ module Stripe
                 }
               end
             end
-            # Whether the replacement pricing is per unit or tiered.
+            # How the new price calculates the amount. With `per_unit`, each unit costs `unit_amount_decimal`. With `tiered`, the
+            # price depends on the quantity, as set in `tiers`.
             sig { returns(T.nilable(String)) }
             def billing_scheme; end
-            # Replacement pricing tiers.
+            # The price tiers, from the lowest quantity to the highest.
             sig { returns(T.nilable(T::Array[Tier])) }
             def tiers; end
-            # How the pricing tiers are applied.
+            # How Stripe uses `tiers`: `graduated` or `volume`. For more information, see [tiered
+            # pricing](/docs/subscriptions/pricing-models/tiered-pricing).
             sig { returns(T.nilable(String)) }
             def tiers_mode; end
-            # The replacement per-unit amount in minor currency units.
+            # The new price of one unit in the smallest currency unit, as a decimal string. For example, `"1500"` in `usd` is
+            # $15.00 per unit.
             sig { returns(T.nilable(BigDecimal)) }
             def unit_amount_decimal; end
             def self.inner_class_types
@@ -108,7 +121,7 @@ module Stripe
             end
           end
           class StartsAt < ::Stripe::StripeObject
-            # The timestamp when the item starts.
+            # The start time. The period includes this exact time.
             sig { returns(String) }
             def timestamp; end
             def self.inner_class_types
@@ -118,25 +131,31 @@ module Stripe
               @field_remappings = {}
             end
           end
-          # Recurring or scheduled_fee terms selected by this override. An override without criteria applies to all recurring and scheduled_fee terms.
+          # Rules that choose which terms the override applies to. If this is empty, the override applies to all
+          # `recurring_price` and `scheduled_fee` terms on the contract.
           sig { returns(T::Array[Criterion]) }
           def criteria; end
-          # The exclusive end of the validity window. Null for an open end.
+          # When the override stops changing prices. Empty if the override is open-ended.
           sig { returns(T.nilable(EndsAt)) }
           def ends_at; end
-          # Present when type is multiply.
+          # How much to multiply the price by. Present when `type` is `multiply`.
           sig { returns(T.nilable(Multiply)) }
           def multiply; end
-          # Present when type is overwrite.
+          # The new price. Present when `type` is `overwrite`.
           sig { returns(T.nilable(Overwrite)) }
           def overwrite; end
-          # Lower numbers win. Equal priorities resolve by display order; overrides do not stack.
-          sig { returns(Integer) }
+          # Decides which override wins when more than one override applies to the same term at the same time. Lower numbers
+          # win. An override without a priority loses to any override that has one. If two overrides have the same priority, or
+          # neither has one, an `overwrite` override wins over a `multiply` override. If they're also the same type, the
+          # override that comes first in the contract's list of terms wins. Overrides don't combine: only the winning override
+          # changes the price.
+          sig { returns(T.nilable(Integer)) }
           def priority; end
-          # The inclusive start of the override's validity window.
+          # When the override starts to change prices.
           sig { returns(StartsAt) }
           def starts_at; end
-          # The pricing operation.
+          # How the override changes the price. With `multiply`, Stripe multiplies the original price by a factor, for example
+          # `0.8` for 20% off. With `overwrite`, Stripe replaces the original price with a new price.
           sig { returns(String) }
           def type; end
           def self.inner_class_types
@@ -176,7 +195,7 @@ module Stripe
         end
         class RecurringPrice < ::Stripe::StripeObject
           class EndsAt < ::Stripe::StripeObject
-            # The timestamp when the item ends.
+            # The exclusive end time.
             sig { returns(String) }
             def timestamp; end
             def self.inner_class_types
@@ -187,7 +206,7 @@ module Stripe
             end
           end
           class StartsAt < ::Stripe::StripeObject
-            # The timestamp when the item starts.
+            # The start time. The period includes this exact time.
             sig { returns(String) }
             def timestamp; end
             def self.inner_class_types
@@ -197,16 +216,18 @@ module Stripe
               @field_remappings = {}
             end
           end
-          # The exclusive end of the term. Null for an open end.
+          # The exclusive end of the term. Empty if the term is open-ended.
           sig { returns(T.nilable(EndsAt)) }
           def ends_at; end
-          # The V1 recurring Price.
+          # The ID of the recurring price to bill, for example `price_123`. The price sets the amount and the billing interval,
+          # such as $20 per seat each month.
           sig { returns(String) }
           def price; end
-          # Current licensed quantity. Null for metered Prices; history is available separately.
+          # The current number of units, as a decimal string. For example, `"50"` for 50 seats. To see how the quantity changed
+          # over time, use the List contract term quantity changes endpoint.
           sig { returns(T.nilable(BigDecimal)) }
           def quantity; end
-          # The inclusive start of the term.
+          # When the term starts.
           sig { returns(StartsAt) }
           def starts_at; end
           def self.inner_class_types
@@ -223,7 +244,7 @@ module Stripe
           class BillSchedule < ::Stripe::StripeObject
             class Custom < ::Stripe::StripeObject
               class BillAt < ::Stripe::StripeObject
-                # The timestamp at which the fee will be billed.
+                # The time at which Stripe bills the amount.
                 sig { returns(String) }
                 def timestamp; end
                 def self.inner_class_types
@@ -233,13 +254,15 @@ module Stripe
                   @field_remappings = {}
                 end
               end
-              # The resolved bill date.
+              # When Stripe bills this payment.
               sig { returns(BillAt) }
               def bill_at; end
-              # Resolved installment quantity. Always present; defaults to 1 when omitted on input.
+              # The number of units, as a decimal string. For example, a `unit_amount_decimal` of `"10000"` and a `quantity` of
+              # `"3"` bills $300.00 in `usd`.
               sig { returns(BigDecimal) }
               def quantity; end
-              # Unit price in minor units of the contract's currency, before multiplying by quantity.
+              # The price of one unit in the smallest currency unit, as a decimal string. For example, `"250000"` in `usd` is
+              # $2,500.00.
               sig { returns(BigDecimal) }
               def unit_amount_decimal; end
               def self.inner_class_types
@@ -252,10 +275,10 @@ module Stripe
                 @field_encodings = {quantity: :decimal_string, unit_amount_decimal: :decimal_string}
               end
             end
-            # Scheduled installments and billed history.
+            # The payments, with the amount and bill time of each. Payments that Stripe already billed stay in the list.
             sig { returns(T::Array[Custom]) }
             def custom; end
-            # The type of billing schedule.
+            # The kind of schedule. With `custom`, each payment is listed in `custom`.
             sig { returns(String) }
             def type; end
             def self.inner_class_types
@@ -278,7 +301,7 @@ module Stripe
           end
           class ServicePeriod < ::Stripe::StripeObject
             class EndsAt < ::Stripe::StripeObject
-              # The timestamp when the item ends.
+              # The exclusive end time.
               sig { returns(String) }
               def timestamp; end
               def self.inner_class_types
@@ -289,7 +312,7 @@ module Stripe
               end
             end
             class StartsAt < ::Stripe::StripeObject
-              # The timestamp when the item starts.
+              # The start time. The period includes this exact time.
               sig { returns(String) }
               def timestamp; end
               def self.inner_class_types
@@ -312,13 +335,15 @@ module Stripe
               @field_remappings = {}
             end
           end
-          # Explicit bill dates and amounts, including billed history.
+          # The payments of the fee, with the amount and bill time of each. Payments that Stripe already billed stay in the
+          # list.
           sig { returns(BillSchedule) }
           def bill_schedule; end
-          # The V1 Product being billed.
+          # The ID of the product that the fee bills, for example `prod_123`.
           sig { returns(String) }
           def product; end
-          # Informational invoice and revenue-recognition period with timestamp objects; does not affect billing or proration.
+          # The period that the fee pays for, for example the year of onboarding support that a setup fee covers. Stripe shows
+          # this period on the invoice and uses it for revenue recognition.
           sig { returns(T.nilable(ServicePeriod)) }
           def service_period; end
           def self.inner_class_types
@@ -344,31 +369,33 @@ module Stripe
             }
           end
         end
-        # The stable ID of the term.
+        # Unique identifier for the term, for example `ctrm_123`. The ID stays the same when you update the term.
         sig { returns(String) }
         def id; end
         # Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
         sig { returns(T::Boolean) }
         def livemode; end
-        # The lookup key, unique across all term types on this contract.
+        # Your own unique name for the term, for example `platform_fee`. You can use it instead of the term ID to refer to
+        # the term in requests. It's unique among all terms on the contract.
         sig { returns(T.nilable(String)) }
         def lookup_key; end
-        # Set of key-value pairs attached to the term.
+        # Set of [key-value pairs](/docs/api/metadata) that you can attach to an object.
         sig { returns(T.nilable(T::Hash[String, String])) }
         def metadata; end
         # String representing the object's type. Objects of the same type share the same value of the object field.
         sig { returns(String) }
         def object; end
-        # Present when type is pricing_override.
+        # Details of the pricing override. Present when `type` is `pricing_override`.
         sig { returns(T.nilable(PricingOverride)) }
         def pricing_override; end
-        # Present when type is recurring_price.
+        # Details of the recurring price. Present when `type` is `recurring_price`.
         sig { returns(T.nilable(RecurringPrice)) }
         def recurring_price; end
-        # Present when type is scheduled_fee.
+        # Details of the scheduled fee. Present when `type` is `scheduled_fee`.
         sig { returns(T.nilable(ScheduledFee)) }
         def scheduled_fee; end
-        # The type of this term.
+        # The kind of term. The attribute with the same name as the type holds the term's details. For example, if `type` is
+        # `recurring_price`, then `recurring_price` holds the details of the term.
         sig { returns(String) }
         def type; end
       end

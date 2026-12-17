@@ -10,6 +10,7 @@ module Stripe
           #
           # ** raises CannotProceedError
           # ** raises BlockedByStripeError
+          # ** raises ServiceUnavailableError
           # ** raises MerchantNotGatedError
           def create(params = {}, opts = {})
             request(
@@ -25,6 +26,7 @@ module Stripe
           #
           # ** raises CannotProceedError
           # ** raises BlockedByStripeError
+          # ** raises ServiceUnavailableError
           # ** raises MerchantNotGatedError
           def create_from_credential(params = {}, opts = {})
             request(
@@ -41,6 +43,7 @@ module Stripe
           #
           # ** raises RateLimitError
           # ** raises CannotProceedError
+          # ** raises ServiceUnavailableError
           # ** raises MerchantNotGatedError
           def generate_cryptogram(id, params = {}, opts = {})
             request(

@@ -183,6 +183,29 @@ module Stripe
       end
     end
 
+    class FailureDetails < ::Stripe::StripeObject
+      # For some errors that could be handled programmatically, a short string indicating the [error code](https://docs.stripe.com/error-codes) reported.
+      attr_reader :code
+      # The normalized Stripe [decline code](https://docs.stripe.com/declines/codes) for the failure, if available. Adds detail to `code`, which is the main reason for the failure. Mostly present for card declines.
+      attr_reader :decline_code
+      # A human-readable message providing more details about the error. For card errors, these messages can be shown to your users.
+      attr_reader :message
+      # The raw decline code reported by the processor.
+      attr_reader :processor_decline_code
+      # The raw message reported by the processor.
+      attr_reader :processor_message
+      # The type of failure that occurred
+      attr_reader :type
+
+      def self.inner_class_types
+        @inner_class_types = {}
+      end
+
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
+
     class PaymentMethodDetails < ::Stripe::StripeObject
       class AchCreditTransfer < ::Stripe::StripeObject
         # Account number to transfer funds to.
@@ -706,7 +729,7 @@ module Stripe
         end
         # The authorization code of the payment.
         attr_reader :authorization_code
-        # Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
+        # Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
         attr_reader :brand
         # When using manual capture, a future timestamp at which the charge will be automatically refunded if uncaptured.
         attr_reader :capture_before
@@ -734,6 +757,8 @@ module Stripe
         attr_reader :issuer
         # The last four digits of the card.
         attr_reader :last4
+        # The merchant category code (MCC) for this payment attempt, as a four-digit string. For example, `5812`.
+        attr_reader :mcc
         # True if this payment was marked as MOTO and out of scope for SCA.
         attr_reader :moto
         # Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
@@ -746,7 +771,7 @@ module Stripe
         attr_reader :network_token
         # This is used by the financial networks to identify a transaction. Visa calls this the Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the Acquirer Reference Data. This value will be present if it is returned by the financial network in the authorization response, and null otherwise.
         attr_reader :network_transaction_id
-        # The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of `recurring` or `unscheduled`.
+        # The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of `recurring`, `unscheduled`, or `installment`.
         attr_reader :stored_credential_usage
         # Populated if this transaction used 3D Secure authentication.
         attr_reader :three_d_secure
@@ -2322,6 +2347,41 @@ module Stripe
         end
       end
 
+      class Vipps < ::Stripe::StripeObject
+        class Card < ::Stripe::StripeObject
+          # Brand of the card used in the transaction
+          attr_reader :brand
+          # Two-letter ISO code representing the country of the card
+          attr_reader :country
+          # Two digit number representing the card's expiration month
+          attr_reader :exp_month
+          # Two digit number representing the card's expiration year
+          attr_reader :exp_year
+          # The last 4 digits of the card
+          attr_reader :last4
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Internal card details
+        attr_reader :card
+        # The order reference that will be displayed to customers in the Vipps application
+        attr_reader :reference
+
+        def self.inner_class_types
+          @inner_class_types = { card: Card }
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class Wechat < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
@@ -2528,6 +2588,8 @@ module Stripe
       attr_reader :upi
       # Attribute for field us_bank_account
       attr_reader :us_bank_account
+      # Attribute for field vipps
+      attr_reader :vipps
       # Attribute for field wechat
       attr_reader :wechat
       # Attribute for field wechat_pay
@@ -2617,6 +2679,7 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat: Wechat,
           wechat_pay: WechatPay,
           zip: Zip,
@@ -2789,6 +2852,8 @@ module Stripe
     attr_reader :description
     # Summary information about disputes associated with this Payment Record.
     attr_reader :dispute_details
+    # Information about why the latest payment attempt failed.
+    attr_reader :failure_details
     # Unique identifier for the object.
     attr_reader :id
     # ID of the latest Payment Attempt Record attached to this Payment Record.
@@ -3001,6 +3066,7 @@ module Stripe
         amount_requested: AmountRequested,
         customer_details: CustomerDetails,
         dispute_details: DisputeDetails,
+        failure_details: FailureDetails,
         payment_method_details: PaymentMethodDetails,
         processor_details: ProcessorDetails,
         shipping_details: ShippingDetails,

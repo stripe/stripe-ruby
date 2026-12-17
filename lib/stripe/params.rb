@@ -765,6 +765,28 @@ module Stripe
     autoload :ConfigurationRetrieveParams, "stripe/params/terminal/configuration_retrieve_params"
     autoload :ConfigurationUpdateParams, "stripe/params/terminal/configuration_update_params"
     autoload :ConnectionTokenCreateParams, "stripe/params/terminal/connection_token_create_params"
+    autoload :DeployPlanActivateParams, "stripe/params/terminal/deploy_plan_activate_params"
+    autoload :DeployPlanAdvanceParams, "stripe/params/terminal/deploy_plan_advance_params"
+    autoload :DeployPlanCreateParams, "stripe/params/terminal/deploy_plan_create_params"
+    autoload :DeployPlanListParams, "stripe/params/terminal/deploy_plan_list_params"
+    autoload :DeployPlanPauseParams, "stripe/params/terminal/deploy_plan_pause_params"
+    autoload :DeployPlanRetrieveParams, "stripe/params/terminal/deploy_plan_retrieve_params"
+    autoload :DeviceAssetArchiveParams, "stripe/params/terminal/device_asset_archive_params"
+    autoload :DeviceAssetCreateParams, "stripe/params/terminal/device_asset_create_params"
+    autoload :DeviceAssetListParams, "stripe/params/terminal/device_asset_list_params"
+    autoload :DeviceAssetRetrieveParams, "stripe/params/terminal/device_asset_retrieve_params"
+    autoload :DeviceAssetUnarchiveParams, "stripe/params/terminal/device_asset_unarchive_params"
+    autoload :DeviceAssetVersionArchiveParams, "stripe/params/terminal/device_asset_version_archive_params"
+    autoload :DeviceAssetVersionCreateParams, "stripe/params/terminal/device_asset_version_create_params"
+    autoload :DeviceAssetVersionListParams, "stripe/params/terminal/device_asset_version_list_params"
+    autoload :DeviceAssetVersionRetrieveParams, "stripe/params/terminal/device_asset_version_retrieve_params"
+    autoload :DeviceAssetVersionUnarchiveParams, "stripe/params/terminal/device_asset_version_unarchive_params"
+    autoload :DeviceAssetVersionUpdateParams, "stripe/params/terminal/device_asset_version_update_params"
+    autoload :DeviceDeployGroupCreateParams, "stripe/params/terminal/device_deploy_group_create_params"
+    autoload :DeviceDeployGroupDeleteParams, "stripe/params/terminal/device_deploy_group_delete_params"
+    autoload :DeviceDeployGroupListParams, "stripe/params/terminal/device_deploy_group_list_params"
+    autoload :DeviceDeployGroupRetrieveParams, "stripe/params/terminal/device_deploy_group_retrieve_params"
+    autoload :DeviceDeployGroupUpdateParams, "stripe/params/terminal/device_deploy_group_update_params"
     autoload :LocationCreateParams, "stripe/params/terminal/location_create_params"
     autoload :LocationDeleteParams, "stripe/params/terminal/location_delete_params"
     autoload :LocationListParams, "stripe/params/terminal/location_list_params"
@@ -1216,6 +1238,8 @@ module Stripe
     end
 
     module Extend
+      autoload :ExtensionListParams, "stripe/params/v2/extend/extension_list_params"
+      autoload :ExtensionRetrieveParams, "stripe/params/v2/extend/extension_retrieve_params"
       autoload :ObjectDefinitionListParams, "stripe/params/v2/extend/object_definition_list_params"
       autoload :ObjectDefinitionRetrieveParams, "stripe/params/v2/extend/object_definition_retrieve_params"
       autoload :WorkflowInvokeParams, "stripe/params/v2/extend/workflow_invoke_params"
@@ -1223,6 +1247,12 @@ module Stripe
       autoload :WorkflowRetrieveParams, "stripe/params/v2/extend/workflow_retrieve_params"
       autoload :WorkflowRunListParams, "stripe/params/v2/extend/workflow_run_list_params"
       autoload :WorkflowRunRetrieveParams, "stripe/params/v2/extend/workflow_run_retrieve_params"
+
+      module Extensions
+        autoload :VersionInvokeParams, "stripe/params/v2/extend/extensions/version_invoke_params"
+        autoload :VersionListParams, "stripe/params/v2/extend/extensions/version_list_params"
+        autoload :VersionRetrieveParams, "stripe/params/v2/extend/extensions/version_retrieve_params"
+      end
 
       module ObjectDefinitions
         autoload :VersionListParams, "stripe/params/v2/extend/object_definitions/version_list_params"
@@ -1295,6 +1325,10 @@ module Stripe
                "stripe/params/v2/money_management/outbound_payment_quote_retrieve_params"
       autoload :OutboundPaymentRetrieveParams, "stripe/params/v2/money_management/outbound_payment_retrieve_params"
       autoload :OutboundSetupIntentCancelParams, "stripe/params/v2/money_management/outbound_setup_intent_cancel_params"
+      autoload :OutboundSetupIntentCreateFromFinancialConnectionsParams,
+               "stripe/params/v2/money_management/outbound_setup_intent_create_from_financial_connections_params"
+      autoload :OutboundSetupIntentCreateFromTokenParams,
+               "stripe/params/v2/money_management/outbound_setup_intent_create_from_token_params"
       autoload :OutboundSetupIntentCreateParams, "stripe/params/v2/money_management/outbound_setup_intent_create_params"
       autoload :OutboundSetupIntentListParams, "stripe/params/v2/money_management/outbound_setup_intent_list_params"
       autoload :OutboundSetupIntentRetrieveParams,
@@ -1415,6 +1449,7 @@ module Stripe
       autoload :OffSessionPaymentPauseParams, "stripe/params/v2/payments/off_session_payment_pause_params"
       autoload :OffSessionPaymentResumeParams, "stripe/params/v2/payments/off_session_payment_resume_params"
       autoload :OffSessionPaymentRetrieveParams, "stripe/params/v2/payments/off_session_payment_retrieve_params"
+      autoload :OffSessionPaymentUpdateParams, "stripe/params/v2/payments/off_session_payment_update_params"
       autoload :SettlementAllocationIntentCancelParams,
                "stripe/params/v2/payments/settlement_allocation_intent_cancel_params"
       autoload :SettlementAllocationIntentCreateParams,
@@ -2175,6 +2210,28 @@ module Stripe
     stripe/params/terminal/configuration_retrieve_params
     stripe/params/terminal/configuration_update_params
     stripe/params/terminal/connection_token_create_params
+    stripe/params/terminal/deploy_plan_activate_params
+    stripe/params/terminal/deploy_plan_advance_params
+    stripe/params/terminal/deploy_plan_create_params
+    stripe/params/terminal/deploy_plan_list_params
+    stripe/params/terminal/deploy_plan_pause_params
+    stripe/params/terminal/deploy_plan_retrieve_params
+    stripe/params/terminal/device_asset_archive_params
+    stripe/params/terminal/device_asset_create_params
+    stripe/params/terminal/device_asset_list_params
+    stripe/params/terminal/device_asset_retrieve_params
+    stripe/params/terminal/device_asset_unarchive_params
+    stripe/params/terminal/device_asset_version_archive_params
+    stripe/params/terminal/device_asset_version_create_params
+    stripe/params/terminal/device_asset_version_list_params
+    stripe/params/terminal/device_asset_version_retrieve_params
+    stripe/params/terminal/device_asset_version_unarchive_params
+    stripe/params/terminal/device_asset_version_update_params
+    stripe/params/terminal/device_deploy_group_create_params
+    stripe/params/terminal/device_deploy_group_delete_params
+    stripe/params/terminal/device_deploy_group_list_params
+    stripe/params/terminal/device_deploy_group_retrieve_params
+    stripe/params/terminal/device_deploy_group_update_params
     stripe/params/terminal/location_create_params
     stripe/params/terminal/location_delete_params
     stripe/params/terminal/location_list_params
@@ -2517,6 +2574,11 @@ module Stripe
     stripe/params/v2/data/reporting/query_run_retrieve_params
     stripe/params/v2/data/schema_list_params
     stripe/params/v2/data/schema_retrieve_params
+    stripe/params/v2/extend/extension_list_params
+    stripe/params/v2/extend/extension_retrieve_params
+    stripe/params/v2/extend/extensions/version_invoke_params
+    stripe/params/v2/extend/extensions/version_list_params
+    stripe/params/v2/extend/extensions/version_retrieve_params
     stripe/params/v2/extend/object_definition_list_params
     stripe/params/v2/extend/object_definition_retrieve_params
     stripe/params/v2/extend/object_definitions/version_list_params
@@ -2584,6 +2646,8 @@ module Stripe
     stripe/params/v2/money_management/outbound_payment_quote_retrieve_params
     stripe/params/v2/money_management/outbound_payment_retrieve_params
     stripe/params/v2/money_management/outbound_setup_intent_cancel_params
+    stripe/params/v2/money_management/outbound_setup_intent_create_from_financial_connections_params
+    stripe/params/v2/money_management/outbound_setup_intent_create_from_token_params
     stripe/params/v2/money_management/outbound_setup_intent_create_params
     stripe/params/v2/money_management/outbound_setup_intent_list_params
     stripe/params/v2/money_management/outbound_setup_intent_retrieve_params
@@ -2661,6 +2725,7 @@ module Stripe
     stripe/params/v2/payments/off_session_payment_pause_params
     stripe/params/v2/payments/off_session_payment_resume_params
     stripe/params/v2/payments/off_session_payment_retrieve_params
+    stripe/params/v2/payments/off_session_payment_update_params
     stripe/params/v2/payments/settlement_allocation_intent_cancel_params
     stripe/params/v2/payments/settlement_allocation_intent_create_params
     stripe/params/v2/payments/settlement_allocation_intent_list_params

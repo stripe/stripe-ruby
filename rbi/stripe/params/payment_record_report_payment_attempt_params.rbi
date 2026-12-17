@@ -303,6 +303,26 @@ module Stripe
           params(_checks: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::PaymentMethodDetails::Card::Checks)).returns(T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::PaymentMethodDetails::Card::Checks))
          }
         def checks=(_checks); end
+        # The merchant category code (MCC) for this payment attempt, as a four-digit string. For example, `5812`.
+        sig { returns(T.nilable(String)) }
+        def mcc; end
+        sig { params(_mcc: T.nilable(String)).returns(T.nilable(String)) }
+        def mcc=(_mcc); end
+        # Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
+        sig { returns(T.nilable(String)) }
+        def network; end
+        sig { params(_network: T.nilable(String)).returns(T.nilable(String)) }
+        def network=(_network); end
+        # Advice code from the card network for the failed payment.
+        sig { returns(T.nilable(String)) }
+        def network_advice_code; end
+        sig { params(_network_advice_code: T.nilable(String)).returns(T.nilable(String)) }
+        def network_advice_code=(_network_advice_code); end
+        # Decline code from the card network for the failed payment.
+        sig { returns(T.nilable(String)) }
+        def network_decline_code; end
+        sig { params(_network_decline_code: T.nilable(String)).returns(T.nilable(String)) }
+        def network_decline_code=(_network_decline_code); end
         # Populated if this transaction used 3D Secure authentication.
         sig {
           returns(T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::PaymentMethodDetails::Card::ThreeDSecure))
@@ -313,9 +333,16 @@ module Stripe
          }
         def three_d_secure=(_three_d_secure); end
         sig {
-          params(checks: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::PaymentMethodDetails::Card::Checks), three_d_secure: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::PaymentMethodDetails::Card::ThreeDSecure)).void
+          params(checks: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::PaymentMethodDetails::Card::Checks), mcc: T.nilable(String), network: T.nilable(String), network_advice_code: T.nilable(String), network_decline_code: T.nilable(String), three_d_secure: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::PaymentMethodDetails::Card::ThreeDSecure)).void
          }
-        def initialize(checks: nil, three_d_secure: nil); end
+        def initialize(
+          checks: nil,
+          mcc: nil,
+          network: nil,
+          network_advice_code: nil,
+          network_decline_code: nil,
+          three_d_secure: nil
+        ); end
       end
       class Custom < ::Stripe::RequestParams
         # Display name for the custom (user-defined) payment method type used to make this payment.
@@ -473,6 +500,11 @@ module Stripe
       params(_canceled: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::Canceled)).returns(T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::Canceled))
      }
     def canceled=(_canceled); end
+    # Indicates whether the customer was present in your checkout flow during this payment.
+    sig { returns(T.nilable(String)) }
+    def customer_presence; end
+    sig { params(_customer_presence: T.nilable(String)).returns(T.nilable(String)) }
+    def customer_presence=(_customer_presence); end
     # An arbitrary string attached to the object. Often useful for displaying to users.
     sig { returns(T.nilable(String)) }
     def description; end
@@ -531,10 +563,11 @@ module Stripe
      }
     def shipping_details=(_shipping_details); end
     sig {
-      params(canceled: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::Canceled), description: T.nilable(String), expand: T.nilable(T::Array[String]), failed: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::Failed), guaranteed: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::Guaranteed), initiated_at: Integer, metadata: T.nilable(T.any(String, T::Hash[String, String])), outcome: T.nilable(String), payment_method_details: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::PaymentMethodDetails), shipping_details: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::ShippingDetails)).void
+      params(canceled: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::Canceled), customer_presence: T.nilable(String), description: T.nilable(String), expand: T.nilable(T::Array[String]), failed: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::Failed), guaranteed: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::Guaranteed), initiated_at: Integer, metadata: T.nilable(T.any(String, T::Hash[String, String])), outcome: T.nilable(String), payment_method_details: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::PaymentMethodDetails), shipping_details: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::ShippingDetails)).void
      }
     def initialize(
       canceled: nil,
+      customer_presence: nil,
       description: nil,
       expand: nil,
       failed: nil,

@@ -83,7 +83,8 @@ module Stripe
         attr_accessor :display_name
         # Sparse flow setting updates. Omitting a field leaves its current value unchanged.
         attr_accessor :flow_settings
-        # Forwarding settings for a closed FinancialAccount. Post-close forwarding updates are not yet implemented.
+        # Forwarding settings to update after the FinancialAccount is closed.
+        # Settings omitted from the request retain their current values.
         attr_accessor :forwarding_settings
         # Set of key-value pairs that you can attach to the FinancialAccount. Individual keys can be unset by posting
         # null to them.

@@ -113,11 +113,7 @@ module Stripe
 
       resp = @requestor.interpret_response(http_resp, record_metric)
       # Only GET params become list filters, and other params can hold files.
-      resp.raw_request_scope = RawRequestScope.new(
-        method == :get ? params : {},
-        RequestOptions.persistable(RequestOptions.extract_opts_from_hash(merged_opts)),
-        Util.get_api_mode(url)
-      )
+      resp.raw_request_scope = RawRequestScope.from_request(url, method == :get ? params : {}, merged_opts)
       resp
     end
 

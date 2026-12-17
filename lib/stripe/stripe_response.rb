@@ -93,6 +93,18 @@ module Stripe
   class RawRequestScope
     attr_reader :params, :opts, :api_mode
 
+    # Builds the scope from the options a request was sent with.
+    def self.from_request(url, params, sent_opts)
+      opts = RequestOptions.persistable(sent_opts)
+      headers = sent_opts[:headers] || {}
+      # Header-form options replace these selectors on the wire.
+      selectors = {
+        stripe_account: headers["Stripe-Account"] || opts[:stripe_account],
+        stripe_context: headers["Stripe-Context"] || opts[:stripe_context],
+      }
+      new(params, opts.merge(selectors.compact), Util.get_api_mode(url))
+    end
+
     def initialize(params, opts, api_mode)
       @params = params
       @opts = opts

@@ -106,6 +106,13 @@ module Stripe
         assert_instance_of StripeObject, @client.deserialize(resp, api_mode: :v1)
       end
 
+      should "send header-form account and context options on follow-ups, as sent on the request" do
+        opts = { stripe_account: "acct_option", "Stripe-Account": "acct_header", "Stripe-Context": "ctx_header" }
+        @client.deserialize(@client.raw_request(:get, "/v1/invoices/in_123", opts: opts)).refresh
+
+        assert_request_scope @requests, account: "acct_header", context: "ctx_header", key: "sk_test_client"
+      end
+
       should "use the client's defaults without per-request options" do
         client = StripeClient.new("sk_test_client", api_base: Stripe.api_base, stripe_account: "acct_client")
         client.deserialize(client.raw_request(:get, "/v1/invoices/in_123")).refresh

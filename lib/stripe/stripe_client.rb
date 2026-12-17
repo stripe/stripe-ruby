@@ -104,19 +104,50 @@ module Stripe
       cls.new(parsed, self)
     end
 
+    # Sends a request to any Stripe API endpoint and returns the
+    # `StripeResponse`. Pass the response to `deserialize` to get an object
+    # whose follow-up calls use this request's options.
     def raw_request(method, url, base_address: :api, params: {}, opts: {}, usage: nil)
       opts = Util.normalize_opts(opts)
       req_opts = RequestOptions.extract_opts_from_hash(opts)
 
       params = params.to_h if params.is_a?(Stripe::RequestParams)
-      resp, _, record_metric = @requestor.send(:execute_request_internal, method, url, base_address, params, req_opts, usage: usage || ["raw_request"])
+      http_resp, merged_opts, record_metric = @requestor.send(:execute_request_internal, method, url, base_address, params, req_opts, usage: usage || ["raw_request"])
 
-      @requestor.interpret_response(resp, record_metric)
+      resp = @requestor.interpret_response(http_resp, record_metric)
+      # Only GET params can become list filters. Other params can hold files
+      # and request data that the response shouldn't keep.
+      resp.raw_request_scope = RawRequestScope.new(
+        method == :get ? params : {},
+        RequestOptions.persistable(RequestOptions.extract_opts_from_hash(merged_opts)),
+        Util.get_api_mode(url)
+      )
+      resp
     end
 
-    def deserialize(data, api_mode: :v1)
+    # Converts a `StripeResponse` from `raw_request`, a JSON string or a Hash
+    # into a `StripeObject`.
+    #
+    # Objects built from a `raw_request` response use that request's account,
+    # context and API key on follow-up calls, and lists keep its filters. Its
+    # API mode is inferred from the request path unless `api_mode` is given.
+    # Objects built from a string or Hash use the client's defaults, and
+    # `api_mode` defaults to `:v1`.
+    def deserialize(data, api_mode: nil)
+      if data.is_a?(StripeResponse)
+        scope = data.raw_request_scope
+        if scope.nil?
+          raise ArgumentError,
+                "Only a StripeResponse returned by StripeClient#raw_request can be deserialized."
+        end
+
+        return Util.convert_to_stripe_object_with_params(data.data, scope.params, scope.opts, data,
+                                                         api_mode: api_mode || scope.api_mode,
+                                                         requestor: @requestor)
+      end
+
       data = JSON.parse(data) if data.is_a?(String)
-      Util.convert_to_stripe_object(data, {}, api_mode: api_mode, requestor: @requestor)
+      Util.convert_to_stripe_object(data, {}, api_mode: api_mode || :v1, requestor: @requestor)
     end
 
     # Returns a new StripeClient with the same configuration as this one, but

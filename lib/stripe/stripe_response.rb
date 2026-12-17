@@ -74,6 +74,13 @@ module Stripe
     # The raw HTTP body of the response.
     attr_accessor :http_body
 
+    # The scope of the `StripeClient#raw_request` call that returned this
+    # response, or nil for responses from other calls.
+    #
+    # For internal use only. Does not provide a stable API and may be broken
+    # with future non-major changes.
+    attr_accessor :raw_request_scope
+
     # Initializes a StripeResponse object from a Net::HTTP::HTTPResponse
     # object.
     def self.from_net_http(http_resp)
@@ -82,6 +89,59 @@ module Stripe
       resp.http_body = http_resp.body
       StripeResponseBase.populate_for_net_http(resp, http_resp)
       resp
+    end
+  end
+
+  # The params, persistable request options and API mode of a
+  # `StripeClient#raw_request` call. `StripeClient#deserialize` builds objects
+  # from the response with them, so that follow-up calls on those objects use
+  # the same account, context and API key as the original request, and list
+  # pages keep its filters.
+  #
+  # For internal use only. Does not provide a stable API and may be broken
+  # with future non-major changes.
+  class RawRequestScope
+    attr_reader :params, :opts, :api_mode
+
+    def initialize(params, opts, api_mode)
+      @params = params
+      @opts = opts
+      @api_mode = api_mode
+    end
+
+    # The default inspect renders every instance variable, which would
+    # include the API key.
+    def inspect
+      "#<#{self.class}:0x#{object_id.to_s(16)}>"
+    end
+
+    # Keep the API key out of JSON diagnostics.
+    def as_json(*)
+      { "api_mode" => @api_mode.to_s }
+    end
+
+    # Responses can land in caches and queues that aren't protected like
+    # secrets, so never write the API key out. As with a StripeObject, objects
+    # deserialized from a restored response need `reattach_api_key`.
+    def marshal_dump
+      [@params, @opts.merge(api_key: RequestOptions::API_KEY_SERIALIZATION_CONSTANT), @api_mode]
+    end
+
+    def marshal_load(data)
+      @params, @opts, @api_mode = data
+    end
+
+    # Without these, Psych dumps every instance variable, including the API
+    # key.
+    def encode_with(coder)
+      params, opts, api_mode = marshal_dump
+      coder["params"] = params
+      coder["opts"] = opts
+      coder["api_mode"] = api_mode
+    end
+
+    def init_with(coder)
+      marshal_load([coder["params"], coder["opts"], coder["api_mode"]])
     end
   end
 

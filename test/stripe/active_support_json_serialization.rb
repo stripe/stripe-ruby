@@ -11,6 +11,7 @@ WebMock.disable_net_connect!
 class StripeActiveSupportJsonSerializationTest < Test::Unit::TestCase
   API_KEY = "sk_test_serialization_client"
   GLOBAL_KEY = "sk_test_serialization_global"
+  REQUEST_KEY = "sk_test_serialization_request"
   WEBHOOK_SECRET = "whsec_serialization_handler"
   PROXY_PASSWORD = "serialization_proxy_password"
   EVENT_TYPE = "v1.billing.meter.error_report_triggered"
@@ -30,6 +31,9 @@ class StripeActiveSupportJsonSerializationTest < Test::Unit::TestCase
     notification = @client.parse_event_notification_without_verification(
       JSON.generate(id: "evt_serialization", object: "v2.core.event", type: EVENT_TYPE, livemode: false)
     )
+    stub_request(:get, "https://api.stripe.com/v1/customers/cus_serialization")
+      .to_return(body: JSON.generate(id: "cus_serialization", object: "customer"))
+    raw_response = @client.raw_request(:get, "/v1/customers/cus_serialization", opts: { api_key: REQUEST_KEY })
 
     holders = {
       client: @client,
@@ -40,12 +44,13 @@ class StripeActiveSupportJsonSerializationTest < Test::Unit::TestCase
       requestor: requestor,
       configuration: requestor.config,
       global_configuration: Stripe.config,
+      raw_response: raw_response,
     }
     holders.each do |name, holder|
       [holder, { "holder" => holder }, [holder]].each do |input|
         outputs = { "as_json" => JSON.generate(input.as_json), "to_json" => input.to_json }
         outputs.each do |method, output|
-          [API_KEY, GLOBAL_KEY, WEBHOOK_SECRET, PROXY_PASSWORD].each do |credential|
+          [API_KEY, GLOBAL_KEY, REQUEST_KEY, WEBHOOK_SECRET, PROXY_PASSWORD].each do |credential|
             refute output.include?(credential), "#{name}: #{input.class}##{method} included a credential"
           end
         end

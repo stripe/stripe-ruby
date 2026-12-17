@@ -27,6 +27,39 @@ module Stripe
     sig { params(payload: String).returns(::Stripe::V2::Core::EventNotification) }
     def parse_event_notification_without_verification(payload); end
 
+    # Sends a request to any Stripe API endpoint and returns the
+    # `StripeResponse`. Pass the response to `deserialize` to get an object
+    # whose follow-up calls use this request's options.
+    sig do
+      params(
+        method: Symbol,
+        url: String,
+        base_address: Symbol,
+        params: T.nilable(T.any(T::Hash[T.untyped, T.untyped], ::Stripe::RequestParams)),
+        opts: T::Hash[T.untyped, T.untyped],
+        usage: T.nilable(T::Array[String])
+      )
+        .returns(::Stripe::StripeResponse)
+    end
+    def raw_request(method, url, base_address: :api, params: {}, opts: {}, usage: nil); end
+
+    # Converts a `StripeResponse` from `raw_request`, a JSON string or a Hash
+    # into a `StripeObject`.
+    #
+    # Objects built from a `raw_request` response use that request's account,
+    # context and API key on follow-up calls, and lists keep its filters. Its
+    # API mode is inferred from the request path unless `api_mode` is given.
+    # Objects built from a string or Hash use the client's defaults, and
+    # `api_mode` defaults to `:v1`.
+    sig do
+      params(
+        data: T.any(::Stripe::StripeResponse, String, T::Hash[T.untyped, T.untyped]),
+        api_mode: T.nilable(Symbol)
+      )
+        .returns(T.untyped)
+    end
+    def deserialize(data, api_mode: nil); end
+
     # Returns a new StripeClient with the same configuration as this one, but
     # scoped to the given Stripe-Context. Useful when handling event
     # notifications, where each event may carry its own context.

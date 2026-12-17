@@ -67,7 +67,7 @@ module Stripe
     def active; end
     sig { params(_active: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
     def active=(_active); end
-    # The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), and dashes (-).
+    # The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), dashes (-), and underscores (_).
     #
     # If left blank, we will generate one automatically.
     sig { returns(T.nilable(String)) }
@@ -89,7 +89,7 @@ module Stripe
     def expand; end
     sig { params(_expand: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
     def expand=(_expand); end
-    # The timestamp at which this promotion code will expire. If the coupon has specified a `redeems_by`, then this value cannot be after the coupon's `redeems_by`.
+    # The timestamp at which this promotion code will expire. If the coupon has specified a `redeem_by`, then this value cannot be after the coupon's `redeem_by`.
     sig { returns(T.nilable(Integer)) }
     def expires_at; end
     sig { params(_expires_at: T.nilable(Integer)).returns(T.nilable(Integer)) }

@@ -188,6 +188,45 @@ module Stripe
         @field_remappings = {}
       end
     end
+    class CollectionDetails < ::Stripe::StripeObject
+      class RequiresAttention < ::Stripe::StripeObject
+        class FailedInvoiceFinalization < ::Stripe::StripeObject
+          # Unix timestamp in seconds when the invoice failed finalization.
+          sig { returns(Integer) }
+          def failed_at; end
+          # ID of the invoice that failed finalization.
+          sig { returns(T.any(String, ::Stripe::Invoice)) }
+          def invoice; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # The invoice whose finalization failed and when it failed.
+        sig { returns(FailedInvoiceFinalization) }
+        def failed_invoice_finalization; end
+        # Reason collection requires attention.
+        sig { returns(String) }
+        def reason; end
+        def self.inner_class_types
+          @inner_class_types = {failed_invoice_finalization: FailedInvoiceFinalization}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      # Information about a collection issue requiring attention, if any.
+      sig { returns(T.nilable(RequiresAttention)) }
+      def requires_attention; end
+      def self.inner_class_types
+        @inner_class_types = {requires_attention: RequiresAttention}
+      end
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
     class InvoiceSettings < ::Stripe::StripeObject
       class CustomField < ::Stripe::StripeObject
         # The name of the custom field.
@@ -854,6 +893,9 @@ module Stripe
     # Details about why this subscription was cancelled
     sig { returns(T.nilable(CancellationDetails)) }
     def cancellation_details; end
+    # Details about collection issues that require attention on this subscription.
+    sig { returns(T.nilable(CollectionDetails)) }
+    def collection_details; end
     # Either `charge_automatically`, or `send_invoice`. When charging automatically, Stripe will attempt to pay this subscription at the end of the cycle using the default source attached to the customer. When sending an invoice, Stripe will email your customer an invoice with payment instructions and mark the subscription as `active`.
     sig { returns(String) }
     def collection_method; end
@@ -904,7 +946,7 @@ module Stripe
     # The most recent invoice this subscription has generated over its lifecycle (for example, when it cycles or is updated).
     sig { returns(T.nilable(T.any(String, ::Stripe::Invoice))) }
     def latest_invoice; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Settings for Managed Payments for this Subscription and resulting [Invoices](/api/invoices/object) and [PaymentIntents](/api/payment_intents/object).

@@ -20,6 +20,15 @@ module Stripe
       end
 
       class Features < ::Stripe::RequestParams
+        class BrowserBinding < ::Stripe::RequestParams
+          # Whether the feature is enabled.
+          attr_accessor :enabled
+
+          def initialize(enabled: nil)
+            @enabled = enabled
+          end
+        end
+
         class CustomerUpdate < ::Stripe::RequestParams
           # The types of customer updates that are supported. When empty, customers are not updateable.
           attr_accessor :allowed_updates
@@ -122,7 +131,7 @@ module Stripe
         class SubscriptionUpdate < ::Stripe::RequestParams
           class Product < ::Stripe::RequestParams
             class AdjustableQuantity < ::Stripe::RequestParams
-              # Set to true if the quantity can be adjusted to any non-negative integer.
+              # Set to true if the quantity can be adjusted within the `minimum` and `maximum` bounds.
               attr_accessor :enabled
               # The maximum quantity that can be set for the product.
               attr_accessor :maximum
@@ -198,6 +207,8 @@ module Stripe
             @trial_update_behavior = trial_update_behavior
           end
         end
+        # Information about binding new portal sessions to their first browser.
+        attr_accessor :browser_binding
         # Information about updating the customer details in the portal.
         attr_accessor :customer_update
         # Information about showing the billing history in the portal.
@@ -212,6 +223,7 @@ module Stripe
         attr_accessor :subscription_update
 
         def initialize(
+          browser_binding: nil,
           customer_update: nil,
           invoice_history: nil,
           payment_method_update: nil,
@@ -219,6 +231,7 @@ module Stripe
           subscription_pause: nil,
           subscription_update: nil
         )
+          @browser_binding = browser_binding
           @customer_update = customer_update
           @invoice_history = invoice_history
           @payment_method_update = payment_method_update
@@ -244,7 +257,7 @@ module Stripe
       attr_accessor :expand
       # Information about the features available in the portal.
       attr_accessor :features
-      # The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).
+      # The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).
       attr_accessor :login_page
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
       attr_accessor :metadata

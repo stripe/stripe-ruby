@@ -10,7 +10,7 @@ module Stripe
     # [API Access to Reports documentation](https://docs.stripe.com/reporting/statements/api)
     # for those Report Type IDs, along with required and optional parameters.
     #
-    # Note that certain report types can only be run based on your live-mode data (not test-mode
+    # Certain report types can only be run based on your live-mode data (not sandbox
     # data), and will error when queried without a [live-mode API key](https://docs.stripe.com/keys#test-live-modes).
     class ReportType < APIResource
       # Most recent time for which this Report Type is available. Measured in seconds since the Unix epoch.
@@ -25,7 +25,7 @@ module Stripe
       # The [ID of the Report Type](https://docs.stripe.com/reporting/statements/api#available-report-types), such as `balance.summary.1`.
       sig { returns(String) }
       def id; end
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       sig { returns(T::Boolean) }
       def livemode; end
       # Human-readable name of the Report Type

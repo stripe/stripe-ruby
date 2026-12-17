@@ -38,7 +38,7 @@ module Stripe
         attr_accessor :automatic_transfer_rules_by_currency
         # The minimum balance amount to retain per currency after automatic payouts. Only funds that exceed these amounts are paid out. Learn more about the [minimum balances for automatic payouts](/payouts/minimum-balances-for-automatic-payouts).
         attr_accessor :minimum_balance_by_currency
-        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](/connect/bank-transfers#payout-information) documentation.
+        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](/connect/manage-payout-schedule).
         attr_accessor :schedule
         # The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard.
         attr_accessor :statement_descriptor
@@ -85,12 +85,20 @@ module Stripe
       attr_accessor :debit_negative_balances
       # Settings specific to the account's payouts.
       attr_accessor :payouts
+      # A hash of settlement currencies to update. Each key is an ISO 4217 currency code, and the value is either `enabled` or `disabled`.
+      attr_accessor :settlement_currencies
       # Settings related to the account's balance settlement timing.
       attr_accessor :settlement_timing
 
-      def initialize(debit_negative_balances: nil, payouts: nil, settlement_timing: nil)
+      def initialize(
+        debit_negative_balances: nil,
+        payouts: nil,
+        settlement_currencies: nil,
+        settlement_timing: nil
+      )
         @debit_negative_balances = debit_negative_balances
         @payouts = payouts
+        @settlement_currencies = settlement_currencies
         @settlement_timing = settlement_timing
       end
     end

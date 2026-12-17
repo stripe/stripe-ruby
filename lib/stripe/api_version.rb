@@ -3,7 +3,7 @@
 
 module Stripe
   module ApiVersion
-    CURRENT = "2026-11-18.endive"
+    CURRENT = "2026-12-16.endive"
     CURRENT_MAJOR = "endive"
   end
 end

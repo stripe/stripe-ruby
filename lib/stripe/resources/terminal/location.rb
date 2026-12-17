@@ -99,6 +99,10 @@ module Stripe
       attr_reader :configuration_overrides
       # Always true for a deleted object
       attr_reader :deleted
+      # A hash with key as device_type, value as ID of a device deploy group.
+      attr_reader :device_deploy_group_details
+      # An array of device deploy groups.
+      attr_reader :device_deploy_groups
       # The display name of the location.
       attr_reader :display_name
       # The Kana variation of the display name of the location.
@@ -107,7 +111,7 @@ module Stripe
       attr_reader :display_name_kanji
       # Unique identifier for the object.
       attr_reader :id
-      # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+      # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
       attr_reader :metadata

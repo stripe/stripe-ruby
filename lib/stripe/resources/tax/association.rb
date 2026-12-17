@@ -12,7 +12,7 @@ module Stripe
 
       class TaxTransactionAttempt < ::Stripe::StripeObject
         class Committed < ::Stripe::StripeObject
-          # The [Tax Transaction](https://docs.stripe.com/api/tax/transaction/object)
+          # The [Tax Transaction](https://docs.stripe.com/api/tax/transactions/object)
           attr_reader :transaction
 
           def self.inner_class_types

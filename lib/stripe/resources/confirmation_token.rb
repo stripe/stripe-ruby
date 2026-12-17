@@ -6,6 +6,8 @@ module Stripe
   # to your server for confirming a PaymentIntent or SetupIntent. If the confirmation
   # is successful, values present on the ConfirmationToken are written onto the Intent.
   #
+  # If unused, the ConfirmationToken expires 12 hours after creation.
+  #
   # To learn more about how to use ConfirmationToken, visit the related guides:
   # - [Finalize payments on the server](https://docs.stripe.com/payments/finalize-payments-on-the-server)
   # - [Build two-step confirmation](https://docs.stripe.com/payments/build-a-two-step-confirmation).
@@ -1523,6 +1525,16 @@ module Stripe
         end
       end
 
+      class Wero < ::Stripe::StripeObject
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class Zip < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
@@ -1656,6 +1668,8 @@ module Stripe
       attr_reader :us_bank_account
       # Attribute for field wechat_pay
       attr_reader :wechat_pay
+      # Attribute for field wero
+      attr_reader :wero
       # Attribute for field zip
       attr_reader :zip
 
@@ -1719,6 +1733,7 @@ module Stripe
           upi: Upi,
           us_bank_account: UsBankAccount,
           wechat_pay: WechatPay,
+          wero: Wero,
           zip: Zip,
         }
       end
@@ -1768,11 +1783,11 @@ module Stripe
     end
     # Time at which the object was created. Measured in seconds since the Unix epoch.
     attr_reader :created
-    # Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent.
+    # Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent. If unused, the ConfirmationToken expires 12 hours after creation.
     attr_reader :expires_at
     # Unique identifier for the object.
     attr_reader :id
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Data used for generating a Mandate.
     attr_reader :mandate_data
@@ -1809,7 +1824,7 @@ module Stripe
         "ConfirmationToken"
       end
 
-      # Creates a test mode Confirmation Token server side for your integration tests.
+      # Creates a test Confirmation Token server side for your integration tests.
       def self.create(params = {}, opts = {})
         request_stripe_object(
           method: :post,

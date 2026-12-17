@@ -4,6 +4,7 @@ pr_url: https://github.com/stripe/stripe-ruby/pull/2054
 semver_level: major
 jira_tickets_closed:
 - RUN_DEVSDK-3793
+released_in_version: 22.0.0
 ---
 
 <!--

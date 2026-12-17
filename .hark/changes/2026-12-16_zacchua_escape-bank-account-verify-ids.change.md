@@ -4,4 +4,5 @@ semver_level: patch
 jira_tickets_closed:
 - RUN_DEVSDK-3789
 - RUN_DEVSDK-3871
+released_in_version: 22.0.0
 ---

@@ -172,7 +172,7 @@ module Stripe
         @field_remappings = {}
       end
     end
-    # Amount (in the `currency` specified) of the invoice item. This should always be equal to `unit_amount * quantity`.
+    # Amount (in the `currency` specified) of the invoice item.
     attr_reader :amount
     # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
     attr_reader :currency
@@ -198,7 +198,7 @@ module Stripe
     attr_reader :invoice
     # The rules that control when this invoice item is eligible for invoicing. All rules must be satisfied for the item to be invoiced.
     attr_reader :invoicing_rules
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
     attr_reader :metadata

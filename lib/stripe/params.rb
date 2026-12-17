@@ -548,6 +548,28 @@ module Stripe
     autoload :ConfigurationRetrieveParams, "stripe/params/terminal/configuration_retrieve_params"
     autoload :ConfigurationUpdateParams, "stripe/params/terminal/configuration_update_params"
     autoload :ConnectionTokenCreateParams, "stripe/params/terminal/connection_token_create_params"
+    autoload :DeployPlanActivateParams, "stripe/params/terminal/deploy_plan_activate_params"
+    autoload :DeployPlanAdvanceParams, "stripe/params/terminal/deploy_plan_advance_params"
+    autoload :DeployPlanCreateParams, "stripe/params/terminal/deploy_plan_create_params"
+    autoload :DeployPlanListParams, "stripe/params/terminal/deploy_plan_list_params"
+    autoload :DeployPlanPauseParams, "stripe/params/terminal/deploy_plan_pause_params"
+    autoload :DeployPlanRetrieveParams, "stripe/params/terminal/deploy_plan_retrieve_params"
+    autoload :DeviceAssetArchiveParams, "stripe/params/terminal/device_asset_archive_params"
+    autoload :DeviceAssetCreateParams, "stripe/params/terminal/device_asset_create_params"
+    autoload :DeviceAssetListParams, "stripe/params/terminal/device_asset_list_params"
+    autoload :DeviceAssetRetrieveParams, "stripe/params/terminal/device_asset_retrieve_params"
+    autoload :DeviceAssetUnarchiveParams, "stripe/params/terminal/device_asset_unarchive_params"
+    autoload :DeviceAssetVersionArchiveParams, "stripe/params/terminal/device_asset_version_archive_params"
+    autoload :DeviceAssetVersionCreateParams, "stripe/params/terminal/device_asset_version_create_params"
+    autoload :DeviceAssetVersionListParams, "stripe/params/terminal/device_asset_version_list_params"
+    autoload :DeviceAssetVersionRetrieveParams, "stripe/params/terminal/device_asset_version_retrieve_params"
+    autoload :DeviceAssetVersionUnarchiveParams, "stripe/params/terminal/device_asset_version_unarchive_params"
+    autoload :DeviceAssetVersionUpdateParams, "stripe/params/terminal/device_asset_version_update_params"
+    autoload :DeviceDeployGroupCreateParams, "stripe/params/terminal/device_deploy_group_create_params"
+    autoload :DeviceDeployGroupDeleteParams, "stripe/params/terminal/device_deploy_group_delete_params"
+    autoload :DeviceDeployGroupListParams, "stripe/params/terminal/device_deploy_group_list_params"
+    autoload :DeviceDeployGroupRetrieveParams, "stripe/params/terminal/device_deploy_group_retrieve_params"
+    autoload :DeviceDeployGroupUpdateParams, "stripe/params/terminal/device_deploy_group_update_params"
     autoload :LocationCreateParams, "stripe/params/terminal/location_create_params"
     autoload :LocationDeleteParams, "stripe/params/terminal/location_delete_params"
     autoload :LocationListParams, "stripe/params/terminal/location_list_params"
@@ -723,9 +745,11 @@ module Stripe
       autoload :AccountCreateParams, "stripe/params/v2/core/account_create_params"
       autoload :AccountLinkCreateParams, "stripe/params/v2/core/account_link_create_params"
       autoload :AccountListParams, "stripe/params/v2/core/account_list_params"
+      autoload :AccountRejectParams, "stripe/params/v2/core/account_reject_params"
       autoload :AccountRetrieveParams, "stripe/params/v2/core/account_retrieve_params"
       autoload :AccountTokenCreateParams, "stripe/params/v2/core/account_token_create_params"
       autoload :AccountTokenRetrieveParams, "stripe/params/v2/core/account_token_retrieve_params"
+      autoload :AccountUnrejectParams, "stripe/params/v2/core/account_unreject_params"
       autoload :AccountUpdateParams, "stripe/params/v2/core/account_update_params"
       autoload :ClaimableSandboxCreateParams, "stripe/params/v2/core/claimable_sandbox_create_params"
       autoload :ClaimableSandboxRenewOnboardingLinkParams,
@@ -829,6 +853,16 @@ module Stripe
         autoload :FinancialAddressCreditParams,
                  "stripe/params/v2/money_management/test_helpers/financial_address_credit_params"
       end
+    end
+
+    module Signals
+      autoload :AccountActivityCreateParams, "stripe/params/v2/signals/account_activity_create_params"
+      autoload :AccountActivityDeleteParams, "stripe/params/v2/signals/account_activity_delete_params"
+      autoload :AccountActivityRetrieveParams, "stripe/params/v2/signals/account_activity_retrieve_params"
+      autoload :AccountEvaluationCreateParams, "stripe/params/v2/signals/account_evaluation_create_params"
+      autoload :AccountEvaluationRetrieveParams, "stripe/params/v2/signals/account_evaluation_retrieve_params"
+      autoload :AccountSignalListParams, "stripe/params/v2/signals/account_signal_list_params"
+      autoload :AccountSignalRetrieveParams, "stripe/params/v2/signals/account_signal_retrieve_params"
     end
 
     module TestHelpers
@@ -1314,6 +1348,28 @@ module Stripe
     stripe/params/terminal/configuration_retrieve_params
     stripe/params/terminal/configuration_update_params
     stripe/params/terminal/connection_token_create_params
+    stripe/params/terminal/deploy_plan_activate_params
+    stripe/params/terminal/deploy_plan_advance_params
+    stripe/params/terminal/deploy_plan_create_params
+    stripe/params/terminal/deploy_plan_list_params
+    stripe/params/terminal/deploy_plan_pause_params
+    stripe/params/terminal/deploy_plan_retrieve_params
+    stripe/params/terminal/device_asset_archive_params
+    stripe/params/terminal/device_asset_create_params
+    stripe/params/terminal/device_asset_list_params
+    stripe/params/terminal/device_asset_retrieve_params
+    stripe/params/terminal/device_asset_unarchive_params
+    stripe/params/terminal/device_asset_version_archive_params
+    stripe/params/terminal/device_asset_version_create_params
+    stripe/params/terminal/device_asset_version_list_params
+    stripe/params/terminal/device_asset_version_retrieve_params
+    stripe/params/terminal/device_asset_version_unarchive_params
+    stripe/params/terminal/device_asset_version_update_params
+    stripe/params/terminal/device_deploy_group_create_params
+    stripe/params/terminal/device_deploy_group_delete_params
+    stripe/params/terminal/device_deploy_group_list_params
+    stripe/params/terminal/device_deploy_group_retrieve_params
+    stripe/params/terminal/device_deploy_group_update_params
     stripe/params/terminal/location_create_params
     stripe/params/terminal/location_delete_params
     stripe/params/terminal/location_list_params
@@ -1457,9 +1513,11 @@ module Stripe
     stripe/params/v2/core/account_create_params
     stripe/params/v2/core/account_link_create_params
     stripe/params/v2/core/account_list_params
+    stripe/params/v2/core/account_reject_params
     stripe/params/v2/core/account_retrieve_params
     stripe/params/v2/core/account_token_create_params
     stripe/params/v2/core/account_token_retrieve_params
+    stripe/params/v2/core/account_unreject_params
     stripe/params/v2/core/account_update_params
     stripe/params/v2/core/accounts/person_create_params
     stripe/params/v2/core/accounts/person_delete_params
@@ -1539,6 +1597,13 @@ module Stripe
     stripe/params/v2/money_management/transaction_refresh_regulatory_receipt_params
     stripe/params/v2/money_management/transaction_retrieve_params
     stripe/params/v2/money_management/transaction_update_params
+    stripe/params/v2/signals/account_activity_create_params
+    stripe/params/v2/signals/account_activity_delete_params
+    stripe/params/v2/signals/account_activity_retrieve_params
+    stripe/params/v2/signals/account_evaluation_create_params
+    stripe/params/v2/signals/account_evaluation_retrieve_params
+    stripe/params/v2/signals/account_signal_list_params
+    stripe/params/v2/signals/account_signal_retrieve_params
     stripe/params/v2/test_helpers/money_management_recipient_verifications_params
     stripe/params/webhook_endpoint_create_params
     stripe/params/webhook_endpoint_delete_params

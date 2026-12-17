@@ -47,7 +47,7 @@ module Stripe
     end
     # Whether the promotion code is currently active.
     attr_accessor :active
-    # The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), and dashes (-).
+    # The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), dashes (-), and underscores (_).
     #
     # If left blank, we will generate one automatically.
     attr_accessor :code
@@ -57,7 +57,7 @@ module Stripe
     attr_accessor :customer_account
     # Specifies which fields in the response should be expanded.
     attr_accessor :expand
-    # The timestamp at which this promotion code will expire. If the coupon has specified a `redeems_by`, then this value cannot be after the coupon's `redeems_by`.
+    # The timestamp at which this promotion code will expire. If the coupon has specified a `redeem_by`, then this value cannot be after the coupon's `redeem_by`.
     attr_accessor :expires_at
     # A positive integer specifying the number of times the promotion code can be redeemed. If the coupon has specified a `max_redemptions`, then this value cannot be greater than the coupon's `max_redemptions`.
     attr_accessor :max_redemptions

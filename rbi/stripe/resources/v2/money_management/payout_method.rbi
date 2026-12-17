@@ -8,7 +8,7 @@ module Stripe
       # Use the PayoutMethods API to list and interact with PayoutMethod objects.
       class PayoutMethod < APIResource
         class BankAccount < ::Stripe::StripeObject
-          # The type of bank account (checking or savings).
+          # The type of bank account. `futsu` and `toza` are Japan-specific types.
           sig { returns(String) }
           def bank_account_type; end
           # The name of the bank this bank account is in. This field is populated automatically by Stripe.

@@ -168,6 +168,8 @@ module Stripe
           end
 
           class HandleFailure < ::Stripe::StripeObject
+            # A human-readable message with more detail about the failure, such as the limit that was exceeded and how to resolve it.
+            attr_reader :failure_message
             # Open Enum. The reason for the failure.
             attr_reader :failure_reason
 

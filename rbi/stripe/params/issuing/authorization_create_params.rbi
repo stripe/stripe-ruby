@@ -542,7 +542,7 @@ module Stripe
         params(_fuel: T.nilable(::Stripe::Issuing::AuthorizationCreateParams::Fuel)).returns(T.nilable(::Stripe::Issuing::AuthorizationCreateParams::Fuel))
        }
       def fuel=(_fuel); end
-      # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+      # If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
       sig { returns(T.nilable(T::Boolean)) }
       def is_amount_controllable; end
       sig { params(_is_amount_controllable: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
@@ -557,7 +557,7 @@ module Stripe
       def merchant_currency; end
       sig { params(_merchant_currency: T.nilable(String)).returns(T.nilable(String)) }
       def merchant_currency=(_merchant_currency); end
-      # Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened.
+      # Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened. Provide `merchant_data.state` and `merchant_data.postal_code` only if `merchant_data.country` is `US` or `CA`, or they will be ignored.
       sig { returns(T.nilable(::Stripe::Issuing::AuthorizationCreateParams::MerchantData)) }
       def merchant_data; end
       sig {

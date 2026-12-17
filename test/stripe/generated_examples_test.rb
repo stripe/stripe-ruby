@@ -7671,6 +7671,26 @@ module Stripe
       account = client.v2.core.accounts.close("id_123")
       assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/core/accounts/id_123/close"
     end
+    should "Test v2 core account post 4 (service)" do
+      stub_request(:post, "#{Stripe::DEFAULT_API_BASE}/v2/core/accounts/id_123/reject").to_return(
+        body: '{"object":"v2.core.account","applied_configurations":["recipient"],"created":"1970-01-12T21:42:34.472Z","id":"obj_123","livemode":true}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      account = client.v2.core.accounts.reject("id_123", { reason: "fraud_no_intent_to_fulfill" })
+      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/core/accounts/id_123/reject"
+    end
+    should "Test v2 core account post 5 (service)" do
+      stub_request(:post, "#{Stripe::DEFAULT_API_BASE}/v2/core/accounts/id_123/unreject").to_return(
+        body: '{"object":"v2.core.account","applied_configurations":["recipient"],"created":"1970-01-12T21:42:34.472Z","id":"obj_123","livemode":true}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      account = client.v2.core.accounts.unreject("id_123")
+      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/core/accounts/id_123/unreject"
+    end
     should "Test v2 core accounts person get (service)" do
       stub_request(
         :get,
@@ -8337,7 +8357,7 @@ module Stripe
                   transaction_purpose: "payroll",
                 },
               },
-              preferred_networks: ["rtp"],
+              preferred_networks: ["swift"],
             },
           },
           recipient: "recipient",
@@ -8479,7 +8499,7 @@ module Stripe
                   transaction_purpose: "payroll",
                 },
               },
-              preferred_networks: ["rtp"],
+              preferred_networks: ["swift"],
             },
           },
           recipient: "recipient",
@@ -8793,6 +8813,108 @@ module Stripe
 
       transaction_entry = client.v2.money_management.transaction_entries.retrieve("id_123")
       assert_requested :get, "#{Stripe::DEFAULT_API_BASE}/v2/money_management/transaction_entries/id_123"
+    end
+    should "Test v2 signals account activity post (service)" do
+      stub_request(:post, "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_activities").to_return(
+        body: '{"object":"v2.signals.account_activity","created":"1970-01-12T21:42:34.472Z","id":"obj_123","livemode":true,"occurred_at":"1970-01-10T01:49:44.717Z","type":"registration_attempt"}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      account_activity = client.v2.signals.account_activities.create({ type: "registration_attempt" })
+      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_activities"
+    end
+    should "Test v2 signals account activity delete (service)" do
+      stub_request(
+        :delete,
+        "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_activities/id_123"
+      ).to_return(body: '{"id":"abc_123","object":"some.object.tag"}', status: 200)
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      deleted = client.v2.signals.account_activities.delete("id_123")
+      assert_requested :delete, "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_activities/id_123"
+    end
+    should "Test v2 signals account activity get (service)" do
+      stub_request(
+        :get,
+        "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_activities/id_123"
+      ).to_return(
+        body: '{"object":"v2.signals.account_activity","created":"1970-01-12T21:42:34.472Z","id":"obj_123","livemode":true,"occurred_at":"1970-01-10T01:49:44.717Z","type":"registration_attempt"}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      account_activity = client.v2.signals.account_activities.retrieve("id_123")
+      assert_requested :get, "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_activities/id_123"
+    end
+    should "Test v2 signals account evaluation post (service)" do
+      stub_request(:post, "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_evaluations").to_return(
+        body: '{"object":"v2.signals.account_evaluation","account_details":{},"created":"1970-01-12T21:42:34.472Z","id":"obj_123","livemode":true,"pending_signals":["fraudulent_website"],"requested_signals":["user_multi_accounting"]}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      account_evaluation = client.v2.signals.account_evaluations.create({
+        account_details: {
+          account: "account",
+          customer: "customer",
+          data: {
+            contact_email: "contact_email",
+            defaults: {
+              profile: {
+                business_url: "business_url",
+                doing_business_as: "doing_business_as",
+                product_description: "product_description",
+              },
+            },
+            identity: { business_details: { registered_name: "registered_name" } },
+          },
+        },
+        requested_signals: ["user_multi_accounting"],
+      })
+      assert_requested :post, "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_evaluations"
+    end
+    should "Test v2 signals account evaluation get (service)" do
+      stub_request(
+        :get,
+        "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_evaluations/id_123"
+      ).to_return(
+        body: '{"object":"v2.signals.account_evaluation","account_details":{},"created":"1970-01-12T21:42:34.472Z","id":"obj_123","livemode":true,"pending_signals":["fraudulent_website"],"requested_signals":["user_multi_accounting"]}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      account_evaluation = client.v2.signals.account_evaluations.retrieve("id_123")
+      assert_requested :get, "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_evaluations/id_123"
+    end
+    should "Test v2 signals account signal get (service)" do
+      stub_request(
+        :get,
+        "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_signals?account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing"
+      ).to_return(
+        body: '{"data":[{"object":"v2.signals.account_signal","created":"1970-01-12T21:42:34.472Z","id":"obj_123","livemode":true,"type":"user_account_sharing"}],"next_page_url":null,"previous_page_url":null}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      account_signals = client.v2.signals.account_signals.list({
+        account_details: {
+          account: "account",
+          customer: "customer",
+        },
+        type: ["user_account_sharing"],
+      })
+      assert_requested :get, "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_signals?account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing"
+    end
+    should "Test v2 signals account signal get 2 (service)" do
+      stub_request(:get, "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_signals/id_123").to_return(
+        body: '{"object":"v2.signals.account_signal","created":"1970-01-12T21:42:34.472Z","id":"obj_123","livemode":true,"type":"user_account_sharing"}',
+        status: 200
+      )
+      client = Stripe::StripeClient.new("sk_test_123")
+
+      account_signal = client.v2.signals.account_signals.retrieve("id_123")
+      assert_requested :get, "#{Stripe::DEFAULT_API_BASE}/v2/signals/account_signals/id_123"
     end
     should "Test v2 test helpers money management post (service)" do
       stub_request(

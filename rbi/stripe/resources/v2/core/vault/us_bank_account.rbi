@@ -13,7 +13,7 @@ module Stripe
               # Time when microdeposits will expire and have to be re-sent.
               sig { returns(String) }
               def expires; end
-              # Microdeposit type can be amounts or descriptor_type.
+              # Microdeposit type can be `amounts` or `descriptor_code`.
               sig { returns(String) }
               def microdeposit_type; end
               # Time when microdeposits were sent.

@@ -144,6 +144,10 @@ module Stripe
         TaxRate.object_name => TaxRate,
         Terminal::Configuration.object_name => Terminal::Configuration,
         Terminal::ConnectionToken.object_name => Terminal::ConnectionToken,
+        Terminal::DeployPlan.object_name => Terminal::DeployPlan,
+        Terminal::DeviceAsset.object_name => Terminal::DeviceAsset,
+        Terminal::DeviceAssetVersion.object_name => Terminal::DeviceAssetVersion,
+        Terminal::DeviceDeployGroup.object_name => Terminal::DeviceDeployGroup,
         Terminal::Location.object_name => Terminal::Location,
         Terminal::OnboardingLink.object_name => Terminal::OnboardingLink,
         Terminal::Reader.object_name => Terminal::Reader,
@@ -206,6 +210,9 @@ module Stripe
         V2::MoneyManagement::RecipientVerification,
         V2::MoneyManagement::Transaction.object_name => V2::MoneyManagement::Transaction,
         V2::MoneyManagement::TransactionEntry.object_name => V2::MoneyManagement::TransactionEntry,
+        V2::Signals::AccountActivity.object_name => V2::Signals::AccountActivity,
+        V2::Signals::AccountEvaluation.object_name => V2::Signals::AccountEvaluation,
+        V2::Signals::AccountSignal.object_name => V2::Signals::AccountSignal,
         # v2 object classes: The end of the section generated from our OpenAPI spec
       }
     end

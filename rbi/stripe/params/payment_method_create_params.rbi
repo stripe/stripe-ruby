@@ -152,6 +152,37 @@ module Stripe
       def initialize(tax_id: nil); end
     end
     class Card < ::Stripe::RequestParams
+      class NetworkToken < ::Stripe::RequestParams
+        # Two-digit number representing the card's expiration month.
+        sig { returns(T.nilable(Integer)) }
+        def exp_month; end
+        sig { params(_exp_month: T.nilable(Integer)).returns(T.nilable(Integer)) }
+        def exp_month=(_exp_month); end
+        # Four-digit number representing the card's expiration year.
+        sig { returns(T.nilable(Integer)) }
+        def exp_year; end
+        sig { params(_exp_year: T.nilable(Integer)).returns(T.nilable(Integer)) }
+        def exp_year=(_exp_year); end
+        # The card number, as a string without any separators.
+        sig { returns(T.nilable(String)) }
+        def number; end
+        sig { params(_number: T.nilable(String)).returns(T.nilable(String)) }
+        def number=(_number); end
+        # Payment Account Reference
+        sig { returns(T.nilable(String)) }
+        def payment_account_reference; end
+        sig { params(_payment_account_reference: T.nilable(String)).returns(T.nilable(String)) }
+        def payment_account_reference=(_payment_account_reference); end
+        sig {
+          params(exp_month: T.nilable(Integer), exp_year: T.nilable(Integer), number: T.nilable(String), payment_account_reference: T.nilable(String)).void
+         }
+        def initialize(
+          exp_month: nil,
+          exp_year: nil,
+          number: nil,
+          payment_account_reference: nil
+        ); end
+      end
       class Networks < ::Stripe::RequestParams
         # The customer's preferred card network for co-branded cards. Supports `cartes_bancaires`, `mastercard`, or `visa`. Selection of a network that does not apply to the card will be stored as `invalid_preference` on the card.
         sig { returns(T.nilable(String)) }
@@ -176,6 +207,18 @@ module Stripe
       def exp_year; end
       sig { params(_exp_year: T.nilable(Integer)).returns(T.nilable(Integer)) }
       def exp_year=(_exp_year); end
+      # The last 4 digits of the underlying card. Required if `number` is not provided, since Stripe can't derive the last 4 digits from a network token alone.
+      sig { returns(T.nilable(String)) }
+      def last4; end
+      sig { params(_last4: T.nilable(String)).returns(T.nilable(String)) }
+      def last4=(_last4); end
+      # Credentials for an externally managed network token. If provided without `number`, this card is network token-only. If provided alongside `number`, Stripe can use the underlying card number, including as a fallback.
+      sig { returns(T.nilable(::Stripe::PaymentMethodCreateParams::Card::NetworkToken)) }
+      def network_token; end
+      sig {
+        params(_network_token: T.nilable(::Stripe::PaymentMethodCreateParams::Card::NetworkToken)).returns(T.nilable(::Stripe::PaymentMethodCreateParams::Card::NetworkToken))
+       }
+      def network_token=(_network_token); end
       # Contains information about card networks used to process the payment.
       sig { returns(T.nilable(::Stripe::PaymentMethodCreateParams::Card::Networks)) }
       def networks; end
@@ -194,12 +237,14 @@ module Stripe
       sig { params(_token: T.nilable(String)).returns(T.nilable(String)) }
       def token=(_token); end
       sig {
-        params(cvc: T.nilable(String), exp_month: T.nilable(Integer), exp_year: T.nilable(Integer), networks: T.nilable(::Stripe::PaymentMethodCreateParams::Card::Networks), number: T.nilable(String), token: T.nilable(String)).void
+        params(cvc: T.nilable(String), exp_month: T.nilable(Integer), exp_year: T.nilable(Integer), last4: T.nilable(String), network_token: T.nilable(::Stripe::PaymentMethodCreateParams::Card::NetworkToken), networks: T.nilable(::Stripe::PaymentMethodCreateParams::Card::Networks), number: T.nilable(String), token: T.nilable(String)).void
        }
       def initialize(
         cvc: nil,
         exp_month: nil,
         exp_year: nil,
+        last4: nil,
+        network_token: nil,
         networks: nil,
         number: nil,
         token: nil
@@ -568,8 +613,13 @@ module Stripe
       def routing_number; end
       sig { params(_routing_number: T.nilable(String)).returns(T.nilable(String)) }
       def routing_number=(_routing_number); end
+      # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+      sig { returns(T.nilable(String)) }
+      def token; end
+      sig { params(_token: T.nilable(String)).returns(T.nilable(String)) }
+      def token=(_token); end
       sig {
-        params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), external_token: T.nilable(::Stripe::PaymentMethodCreateParams::UsBankAccount::ExternalToken), financial_connections_account: T.nilable(String), routing_number: T.nilable(String)).void
+        params(account_holder_type: T.nilable(String), account_number: T.nilable(String), account_type: T.nilable(String), external_token: T.nilable(::Stripe::PaymentMethodCreateParams::UsBankAccount::ExternalToken), financial_connections_account: T.nilable(String), routing_number: T.nilable(String), token: T.nilable(String)).void
        }
       def initialize(
         account_holder_type: nil,
@@ -577,7 +627,8 @@ module Stripe
         account_type: nil,
         external_token: nil,
         financial_connections_account: nil,
-        routing_number: nil
+        routing_number: nil,
+        token: nil
       ); end
     end
     class Vipps < ::Stripe::RequestParams; end

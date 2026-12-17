@@ -221,11 +221,30 @@ module Stripe
         end
         # Verification checks performed on the card.
         attr_accessor :checks
+        # The merchant category code (MCC) for this payment attempt, as a four-digit string. For example, `5812`.
+        attr_accessor :mcc
+        # Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
+        attr_accessor :network
+        # Advice code from the card network for the failed payment.
+        attr_accessor :network_advice_code
+        # Decline code from the card network for the failed payment.
+        attr_accessor :network_decline_code
         # Populated if this transaction used 3D Secure authentication.
         attr_accessor :three_d_secure
 
-        def initialize(checks: nil, three_d_secure: nil)
+        def initialize(
+          checks: nil,
+          mcc: nil,
+          network: nil,
+          network_advice_code: nil,
+          network_decline_code: nil,
+          three_d_secure: nil
+        )
           @checks = checks
+          @mcc = mcc
+          @network = network
+          @network_advice_code = network_advice_code
+          @network_decline_code = network_decline_code
           @three_d_secure = three_d_secure
         end
       end

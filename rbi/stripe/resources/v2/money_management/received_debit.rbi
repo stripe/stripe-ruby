@@ -416,9 +416,6 @@ module Stripe
         # String representing the object's type. Objects of the same type share the same value of the object field.
         sig { returns(String) }
         def object; end
-        # A link to the Stripe-hosted receipt for this ReceivedDebit.
-        sig { returns(T.nilable(String)) }
-        def receipt_url; end
         # The time at which the scheduled ReceivedDebit is expected to settle.
         # Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
         # Only present when status is `scheduled`.

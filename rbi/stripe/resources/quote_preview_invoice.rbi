@@ -348,7 +348,7 @@ module Stripe
       #
       # Create a SetupIntent when you're ready to collect your customer's payment credentials.
       # Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
       # you through the setup process.
       #
       # Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -1453,7 +1453,7 @@ module Stripe
     # Extra information about an invoice for the customer's credit card statement.
     sig { returns(T.nilable(String)) }
     def statement_descriptor; end
-    # The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/billing/invoices/workflow#workflow-overview)
+    # The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/invoicing/overview#invoice-statuses)
     sig { returns(T.nilable(String)) }
     def status; end
     # Attribute for field status_details

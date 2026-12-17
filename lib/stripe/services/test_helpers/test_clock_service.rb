@@ -4,7 +4,7 @@
 module Stripe
   module TestHelpers
     class TestClockService < StripeService
-      # Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+      # Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
       def advance(test_clock, params = {}, opts = {})
         request(
           method: :post,

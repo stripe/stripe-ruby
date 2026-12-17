@@ -36,6 +36,26 @@ module Stripe
           end
         end
 
+        class EventFilters < ::Stripe::RequestParams
+          class Typescript < ::Stripe::RequestParams
+            # TypeScript expression evaluated against the thin event. Must return a boolean.
+            attr_accessor :source
+
+            def initialize(source: nil)
+              @source = source
+            end
+          end
+          # The language of the filter expression.
+          attr_accessor :language
+          # The TypeScript expression. Present when language is typescript.
+          attr_accessor :typescript
+
+          def initialize(language: nil, typescript: nil)
+            @language = language
+            @typescript = typescript
+          end
+        end
+
         class WebhookEndpoint < ::Stripe::RequestParams
           # The URL where Stripe sends matching events. Live mode requires HTTPS; sandbox mode also supports HTTP.
           attr_accessor :url
@@ -52,6 +72,13 @@ module Stripe
         attr_accessor :description
         # The list of event types enabled for delivery to this destination.
         attr_accessor :enabled_events
+        # Filters keyed by event type. Omit this field or pass an empty object to deliver every
+        # enabled event. Null is invalid.
+        attr_accessor :event_filters
+        # Stripe API version used to compile every filter. Defaults to the request Stripe-Version when
+        # omitted. Only released GA versions from 2026-03-25.dahlia through the latest released GA
+        # version are accepted.
+        attr_accessor :event_filters_api_version
         # Whether to deliver as snapshot or thin events.
         attr_accessor :event_payload
         # The account or organization scopes that can supply events. Use this with `enabled_events` to define the subscription.
@@ -68,6 +95,10 @@ module Stripe
         attr_accessor :name
         # For snapshot events only, the Stripe API version used to render event objects; do not provide this for thin events.
         attr_accessor :snapshot_api_version
+        # The initial status of the destination. Defaults to `enabled`. A destination created as
+        # `disabled` receives no delivery attempts until it is enabled. After creation, use the enable
+        # and disable actions to change the status.
+        attr_accessor :status
         # The delivery transport. Chosen when the destination is created and cannot be changed by update.
         attr_accessor :type
         # Delivery target for the webhook endpoint. Live mode requires HTTPS; sandbox mode also supports HTTP.
@@ -78,12 +109,15 @@ module Stripe
           azure_event_grid: nil,
           description: nil,
           enabled_events: nil,
+          event_filters: nil,
+          event_filters_api_version: nil,
           event_payload: nil,
           events_from: nil,
           include: nil,
           metadata: nil,
           name: nil,
           snapshot_api_version: nil,
+          status: nil,
           type: nil,
           webhook_endpoint: nil
         )
@@ -91,12 +125,15 @@ module Stripe
           @azure_event_grid = azure_event_grid
           @description = description
           @enabled_events = enabled_events
+          @event_filters = event_filters
+          @event_filters_api_version = event_filters_api_version
           @event_payload = event_payload
           @events_from = events_from
           @include = include
           @metadata = metadata
           @name = name
           @snapshot_api_version = snapshot_api_version
+          @status = status
           @type = type
           @webhook_endpoint = webhook_endpoint
         end

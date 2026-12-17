@@ -3,7 +3,7 @@
 
 module Stripe
   module Billing
-    # A credit grant is an API resource that documents the allocation of some billing credits to a customer.
+    # A credit grant is an API resource that documents the allocation of billing credits to a customer you invoice for a metered subscription.
     #
     # Related guide: [Billing credits](https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits)
     class CreditGrant < APIResource
@@ -63,7 +63,7 @@ module Stripe
         class Monetary < ::Stripe::StripeObject
           # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
           attr_reader :currency
-          # A positive integer representing the amount.
+          # A non-negative integer representing the amount.
           attr_reader :value
 
           def self.inner_class_types

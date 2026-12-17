@@ -297,6 +297,8 @@ module Stripe
         attr_reader :email
         # Customer’s individual name for this Checkout Session
         attr_reader :individual_name
+        # The PaymentMethod used to complete this Checkout Session. This can be a newly collected or saved PaymentMethod. This field is null until the Session is complete.
+        attr_reader :payment_method
         # Customer’s phone number for this Checkout Session
         attr_reader :phone
         # Shipping information for this Checkout Session.
@@ -3838,7 +3840,8 @@ module Stripe
       attr_reader :status
       # Describes the type of transaction being performed by Checkout in order to customize
       # relevant text on the page, such as the submit button. `submit_type` can only be
-      # specified on Checkout Sessions in `payment` mode. If blank or `auto`, `pay` is used.
+      # specified on Checkout Sessions in `payment` or `subscription` mode. If blank or `auto`,
+      # `pay` is used for `payment` mode sessions and `subscribe` for `subscription` mode sessions.
       attr_reader :submit_type
       # The ID of the [Subscription](https://docs.stripe.com/api/subscriptions) for Checkout Sessions in `subscription` mode.
       attr_reader :subscription

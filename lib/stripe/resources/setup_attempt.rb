@@ -145,6 +145,27 @@ module Stripe
           end
         end
 
+        class NetworkToken < ::Stripe::StripeObject
+          # Two-digit number representing the network token's expiration month.
+          attr_reader :exp_month
+          # Four-digit number representing the network token's expiration year.
+          attr_reader :exp_year
+          # Uniquely identifies this particular network token number.
+          attr_reader :fingerprint
+          # The last four digits of the network token.
+          attr_reader :last4
+          # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
+          attr_reader :used
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
         class ThreeDSecure < ::Stripe::StripeObject
           # For authenticated transactions: how the customer was authenticated by
           # the issuing bank.
@@ -235,13 +256,20 @@ module Stripe
         attr_reader :moto
         # Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
         attr_reader :network
+        # If this card has network token credentials, this contains the details of the network token credentials.
+        attr_reader :network_token
         # Populated if this authorization used 3D Secure authentication.
         attr_reader :three_d_secure
         # If this Card is part of a card wallet, this contains the details of the card wallet.
         attr_reader :wallet
 
         def self.inner_class_types
-          @inner_class_types = { checks: Checks, three_d_secure: ThreeDSecure, wallet: Wallet }
+          @inner_class_types = {
+            checks: Checks,
+            network_token: NetworkToken,
+            three_d_secure: ThreeDSecure,
+            wallet: Wallet,
+          }
         end
 
         def self.field_remappings
@@ -559,6 +587,16 @@ module Stripe
         end
       end
 
+      class Swish < ::Stripe::StripeObject
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class TossPay < ::Stripe::StripeObject
         # The buyer identifier provided by NICE for this Toss Pay account, when available.
         attr_reader :buyer_id
@@ -593,6 +631,16 @@ module Stripe
       end
 
       class UsBankAccount < ::Stripe::StripeObject
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
+      class Vipps < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -669,6 +717,8 @@ module Stripe
       attr_reader :sofort
       # Attribute for field stripe_balance
       attr_reader :stripe_balance
+      # Attribute for field swish
+      attr_reader :swish
       # Attribute for field toss_pay
       attr_reader :toss_pay
       # Attribute for field twint
@@ -679,6 +729,8 @@ module Stripe
       attr_reader :upi
       # Attribute for field us_bank_account
       attr_reader :us_bank_account
+      # Attribute for field vipps
+      attr_reader :vipps
 
       def self.inner_class_types
         @inner_class_types = {
@@ -716,10 +768,12 @@ module Stripe
           sepa_debit: SepaDebit,
           sofort: Sofort,
           stripe_balance: StripeBalance,
+          swish: Swish,
           toss_pay: TossPay,
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
         }
       end
 
@@ -778,7 +832,7 @@ module Stripe
       #
       # Create a SetupIntent when you're ready to collect your customer's payment credentials.
       # Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
       # you through the setup process.
       #
       # Successful SetupIntents result in payment credentials that are optimized for future payments.

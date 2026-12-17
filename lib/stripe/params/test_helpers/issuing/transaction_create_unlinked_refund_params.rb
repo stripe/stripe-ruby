@@ -5,6 +5,18 @@ module Stripe
   module TestHelpers
     module Issuing
       class TransactionCreateUnlinkedRefundParams < ::Stripe::RequestParams
+        class AtmData < ::Stripe::RequestParams
+          # The ATM location to simulate, such as a street address or branch descriptor.
+          attr_accessor :location_descriptor
+          # The ATM institution or operator name, label, or identifier to simulate.
+          attr_accessor :name_descriptor
+
+          def initialize(location_descriptor: nil, name_descriptor: nil)
+            @location_descriptor = location_descriptor
+            @name_descriptor = name_descriptor
+          end
+        end
+
         class MerchantData < ::Stripe::RequestParams
           # A categorization of the seller's type of business. See our [merchant categories guide](https://docs.stripe.com/issuing/merchant-categories) for a list of possible values.
           attr_accessor :category
@@ -385,6 +397,8 @@ module Stripe
         end
         # The total amount to attempt to refund. This amount is in the provided currency, or defaults to the cards currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
         attr_accessor :amount
+        # Details about ATM activity to simulate. Only allowed when `merchant_data.category` is `automated_cash_disburse`.
+        attr_accessor :atm_data
         # Card associated with this unlinked refund transaction.
         attr_accessor :card
         # The currency of the unlinked refund. If not provided, defaults to the currency of the card. Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
@@ -398,6 +412,7 @@ module Stripe
 
         def initialize(
           amount: nil,
+          atm_data: nil,
           card: nil,
           currency: nil,
           expand: nil,
@@ -405,6 +420,7 @@ module Stripe
           purchase_details: nil
         )
           @amount = amount
+          @atm_data = atm_data
           @card = card
           @currency = currency
           @expand = expand

@@ -555,6 +555,32 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class NetworkToken < ::Stripe::StripeObject
+        # Two-digit number representing the network token's expiration month.
+        sig { returns(T.nilable(Integer)) }
+        def exp_month; end
+        # Four-digit number representing the network token's expiration year.
+        sig { returns(T.nilable(Integer)) }
+        def exp_year; end
+        # Uniquely identifies this particular network token number.
+        sig { returns(T.nilable(String)) }
+        def fingerprint; end
+        # The last four digits of the network token.
+        sig { returns(T.nilable(String)) }
+        def last4; end
+        # The source integration type of the network token.
+        sig { returns(T.nilable(String)) }
+        def source; end
+        # The status of the network token.
+        sig { returns(T.nilable(String)) }
+        def status; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class Networks < ::Stripe::StripeObject
         # All networks available for selection via [payment_method_options.card.network](/api/payment_intents/confirm#confirm_payment_intent-payment_method_options-card-network).
         sig { returns(T::Array[String]) }
@@ -857,6 +883,9 @@ module Stripe
       # The last four digits of the card.
       sig { returns(String) }
       def last4; end
+      # If this card has a network token credential, this contains the details of the network token credential.
+      sig { returns(T.nilable(NetworkToken)) }
+      def network_token; end
       # Contains information about card networks that can be used to process the payment.
       sig { returns(T.nilable(Networks)) }
       def networks; end
@@ -874,6 +903,7 @@ module Stripe
           benefits: Benefits,
           checks: Checks,
           generated_from: GeneratedFrom,
+          network_token: NetworkToken,
           networks: Networks,
           three_d_secure_usage: ThreeDSecureUsage,
           wallet: Wallet,

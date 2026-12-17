@@ -15,7 +15,7 @@ module Stripe
         "entitlements.feature"
       end
 
-      # Inactive features cannot be attached to new products and will not be returned from the features list endpoint.
+      # Inactive features cannot be attached to new products. The features list endpoint returns them unless you set `archived` to `false`.
       attr_reader :active
       # Unique identifier for the object.
       attr_reader :id

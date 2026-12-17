@@ -24,6 +24,17 @@ module Stripe
         end
       end
       class Features < ::Stripe::StripeObject
+        class BrowserBinding < ::Stripe::StripeObject
+          # Whether the feature is enabled.
+          sig { returns(T::Boolean) }
+          def enabled; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class CustomerUpdate < ::Stripe::StripeObject
           # The types of customer updates that are supported. When empty, customers are not updateable.
           sig { returns(T::Array[String]) }
@@ -145,7 +156,7 @@ module Stripe
         class SubscriptionUpdate < ::Stripe::StripeObject
           class Product < ::Stripe::StripeObject
             class AdjustableQuantity < ::Stripe::StripeObject
-              # If true, the quantity can be adjusted to any non-negative integer.
+              # If true, the quantity can be adjusted to any integer between `minimum` and `maximum`.
               sig { returns(T::Boolean) }
               def enabled; end
               # The maximum quantity that can be set for the product.
@@ -227,6 +238,9 @@ module Stripe
             @field_remappings = {}
           end
         end
+        # Attribute for field browser_binding
+        sig { returns(T.nilable(BrowserBinding)) }
+        def browser_binding; end
         # Attribute for field customer_update
         sig { returns(CustomerUpdate) }
         def customer_update; end
@@ -247,6 +261,7 @@ module Stripe
         def subscription_update; end
         def self.inner_class_types
           @inner_class_types = {
+            browser_binding: BrowserBinding,
             customer_update: CustomerUpdate,
             invoice_history: InvoiceHistory,
             payment_method_update: PaymentMethodUpdate,

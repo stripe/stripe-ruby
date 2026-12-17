@@ -33,6 +33,35 @@ module Stripe
           )
         end
 
+        # Create an OutboundSetupIntent object.
+        #
+        # ** raises BlockedByStripeError
+        # ** raises QuotaExceededError
+        def create_from_financial_connections(params = {}, opts = {})
+          request(
+            method: :post,
+            path: "/v2/money_management/outbound_setup_intents/create_from_financial_connections",
+            params: params,
+            opts: opts,
+            base_address: :api
+          )
+        end
+
+        # Create an OutboundSetupIntent object from a bank account token.
+        #
+        # ** raises BlockedByStripeError
+        # ** raises InvalidPayoutMethodError
+        # ** raises QuotaExceededError
+        def create_from_token(params = {}, opts = {})
+          request(
+            method: :post,
+            path: "/v2/money_management/outbound_setup_intents/create_from_token",
+            params: params,
+            opts: opts,
+            base_address: :api
+          )
+        end
+
         # List the OutboundSetupIntent objects.
         def list(params = {}, opts = {})
           request(

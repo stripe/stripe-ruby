@@ -128,6 +128,29 @@ module Stripe
             @field_remappings = {}
           end
         end
+        class NetworkToken < ::Stripe::StripeObject
+          # Two-digit number representing the network token's expiration month.
+          sig { returns(T.nilable(Integer)) }
+          def exp_month; end
+          # Four-digit number representing the network token's expiration year.
+          sig { returns(T.nilable(Integer)) }
+          def exp_year; end
+          # Uniquely identifies this particular network token number.
+          sig { returns(T.nilable(String)) }
+          def fingerprint; end
+          # The last four digits of the network token.
+          sig { returns(T.nilable(String)) }
+          def last4; end
+          # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
+          sig { returns(T::Boolean) }
+          def used; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class ThreeDSecure < ::Stripe::StripeObject
           # For authenticated transactions: how the customer was authenticated by
           # the issuing bank.
@@ -232,6 +255,9 @@ module Stripe
         # Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
         sig { returns(T.nilable(String)) }
         def network; end
+        # If this card has network token credentials, this contains the details of the network token credentials.
+        sig { returns(T.nilable(NetworkToken)) }
+        def network_token; end
         # Populated if this authorization used 3D Secure authentication.
         sig { returns(T.nilable(ThreeDSecure)) }
         def three_d_secure; end
@@ -239,7 +265,12 @@ module Stripe
         sig { returns(T.nilable(Wallet)) }
         def wallet; end
         def self.inner_class_types
-          @inner_class_types = {checks: Checks, three_d_secure: ThreeDSecure, wallet: Wallet}
+          @inner_class_types = {
+            checks: Checks,
+            network_token: NetworkToken,
+            three_d_secure: ThreeDSecure,
+            wallet: Wallet,
+          }
         end
         def self.field_remappings
           @field_remappings = {}
@@ -523,6 +554,14 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class Swish < ::Stripe::StripeObject
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class TossPay < ::Stripe::StripeObject
         # The buyer identifier provided by NICE for this Toss Pay account, when available.
         sig { returns(T.nilable(String)) }
@@ -551,6 +590,14 @@ module Stripe
         end
       end
       class UsBankAccount < ::Stripe::StripeObject
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class Vipps < ::Stripe::StripeObject
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -660,6 +707,9 @@ module Stripe
       # Attribute for field stripe_balance
       sig { returns(T.nilable(StripeBalance)) }
       def stripe_balance; end
+      # Attribute for field swish
+      sig { returns(T.nilable(Swish)) }
+      def swish; end
       # Attribute for field toss_pay
       sig { returns(T.nilable(TossPay)) }
       def toss_pay; end
@@ -675,6 +725,9 @@ module Stripe
       # Attribute for field us_bank_account
       sig { returns(T.nilable(UsBankAccount)) }
       def us_bank_account; end
+      # Attribute for field vipps
+      sig { returns(T.nilable(Vipps)) }
+      def vipps; end
       def self.inner_class_types
         @inner_class_types = {
           acss_debit: AcssDebit,
@@ -711,10 +764,12 @@ module Stripe
           sepa_debit: SepaDebit,
           sofort: Sofort,
           stripe_balance: StripeBalance,
+          swish: Swish,
           toss_pay: TossPay,
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
         }
       end
       def self.field_remappings
@@ -785,7 +840,7 @@ module Stripe
       #
       # Create a SetupIntent when you're ready to collect your customer's payment credentials.
       # Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
       # you through the setup process.
       #
       # Successful SetupIntents result in payment credentials that are optimized for future payments.

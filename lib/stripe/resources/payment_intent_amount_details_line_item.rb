@@ -2,6 +2,7 @@
 # frozen_string_literal: true
 
 module Stripe
+  # A line item of a given PaymentIntent.
   class PaymentIntentAmountDetailsLineItem < APIResource
     OBJECT_NAME = "payment_intent_amount_details_line_item"
     def self.object_name

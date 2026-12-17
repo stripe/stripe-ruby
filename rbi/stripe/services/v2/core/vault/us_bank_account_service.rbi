@@ -69,7 +69,7 @@ module Stripe
            }
           def unarchive(id, params = {}, opts = {}); end
 
-          # Update a USBankAccount object. This is limited to supplying a previously empty routing_number field.
+          # Update a USBankAccount object. This is limited to supplying a previously empty `routing_number` or `fedwire_routing_number` field.
           #
           # ** raises BlockedByStripeError
           # ** raises InvalidPaymentMethodError

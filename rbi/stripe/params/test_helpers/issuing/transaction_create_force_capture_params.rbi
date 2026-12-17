@@ -6,6 +6,22 @@ module Stripe
   module TestHelpers
     module Issuing
       class TransactionCreateForceCaptureParams < ::Stripe::RequestParams
+        class AtmData < ::Stripe::RequestParams
+          # The ATM location to simulate, such as a street address or branch descriptor.
+          sig { returns(T.nilable(String)) }
+          def location_descriptor; end
+          sig { params(_location_descriptor: T.nilable(String)).returns(T.nilable(String)) }
+          def location_descriptor=(_location_descriptor); end
+          # The ATM institution or operator name, label, or identifier to simulate.
+          sig { returns(T.nilable(String)) }
+          def name_descriptor; end
+          sig { params(_name_descriptor: T.nilable(String)).returns(T.nilable(String)) }
+          def name_descriptor=(_name_descriptor); end
+          sig {
+            params(location_descriptor: T.nilable(String), name_descriptor: T.nilable(String)).void
+           }
+          def initialize(location_descriptor: nil, name_descriptor: nil); end
+        end
         class MerchantData < ::Stripe::RequestParams
           # A categorization of the seller's type of business. See our [merchant categories guide](https://docs.stripe.com/issuing/merchant-categories) for a list of possible values.
           sig { returns(T.nilable(String)) }
@@ -572,6 +588,15 @@ module Stripe
         def amount; end
         sig { params(_amount: Integer).returns(Integer) }
         def amount=(_amount); end
+        # Details about ATM activity to simulate. Only allowed when `merchant_data.category` is `automated_cash_disburse`.
+        sig {
+          returns(T.nilable(::Stripe::TestHelpers::Issuing::TransactionCreateForceCaptureParams::AtmData))
+         }
+        def atm_data; end
+        sig {
+          params(_atm_data: T.nilable(::Stripe::TestHelpers::Issuing::TransactionCreateForceCaptureParams::AtmData)).returns(T.nilable(::Stripe::TestHelpers::Issuing::TransactionCreateForceCaptureParams::AtmData))
+         }
+        def atm_data=(_atm_data); end
         # Card associated with this transaction.
         sig { returns(String) }
         def card; end
@@ -629,10 +654,11 @@ module Stripe
          }
         def settlement_details=(_settlement_details); end
         sig {
-          params(amount: Integer, card: String, currency: T.nilable(String), expand: T.nilable(T::Array[String]), merchant_amount_exchange_rate: T.nilable(Float), merchant_data: T.nilable(::Stripe::TestHelpers::Issuing::TransactionCreateForceCaptureParams::MerchantData), network_data: T.nilable(::Stripe::TestHelpers::Issuing::TransactionCreateForceCaptureParams::NetworkData), purchase_details: T.nilable(::Stripe::TestHelpers::Issuing::TransactionCreateForceCaptureParams::PurchaseDetails), settlement_details: T.nilable(::Stripe::TestHelpers::Issuing::TransactionCreateForceCaptureParams::SettlementDetails)).void
+          params(amount: Integer, atm_data: T.nilable(::Stripe::TestHelpers::Issuing::TransactionCreateForceCaptureParams::AtmData), card: String, currency: T.nilable(String), expand: T.nilable(T::Array[String]), merchant_amount_exchange_rate: T.nilable(Float), merchant_data: T.nilable(::Stripe::TestHelpers::Issuing::TransactionCreateForceCaptureParams::MerchantData), network_data: T.nilable(::Stripe::TestHelpers::Issuing::TransactionCreateForceCaptureParams::NetworkData), purchase_details: T.nilable(::Stripe::TestHelpers::Issuing::TransactionCreateForceCaptureParams::PurchaseDetails), settlement_details: T.nilable(::Stripe::TestHelpers::Issuing::TransactionCreateForceCaptureParams::SettlementDetails)).void
          }
         def initialize(
           amount: nil,
+          atm_data: nil,
           card: nil,
           currency: nil,
           expand: nil,

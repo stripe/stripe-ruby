@@ -118,6 +118,24 @@ module Stripe
     end
 
     class Card < ::Stripe::RequestParams
+      class NetworkToken < ::Stripe::RequestParams
+        # Two-digit number representing the card's expiration month.
+        attr_accessor :exp_month
+        # Four-digit number representing the card's expiration year.
+        attr_accessor :exp_year
+        # The card number, as a string without any separators.
+        attr_accessor :number
+        # Payment Account Reference
+        attr_accessor :payment_account_reference
+
+        def initialize(exp_month: nil, exp_year: nil, number: nil, payment_account_reference: nil)
+          @exp_month = exp_month
+          @exp_year = exp_year
+          @number = number
+          @payment_account_reference = payment_account_reference
+        end
+      end
+
       class Networks < ::Stripe::RequestParams
         # The customer's preferred card network for co-branded cards. Supports `cartes_bancaires`, `mastercard`, or `visa`. Selection of a network that does not apply to the card will be stored as `invalid_preference` on the card.
         attr_accessor :preferred
@@ -132,6 +150,10 @@ module Stripe
       attr_accessor :exp_month
       # Four-digit number representing the card's expiration year.
       attr_accessor :exp_year
+      # The last 4 digits of the underlying card. Required if `number` is not provided, since Stripe can't derive the last 4 digits from a network token alone.
+      attr_accessor :last4
+      # Credentials for an externally managed network token. If provided without `number`, this card is network token-only. If provided alongside `number`, Stripe can use the underlying card number, including as a fallback.
+      attr_accessor :network_token
       # Contains information about card networks used to process the payment.
       attr_accessor :networks
       # The card number, as a string without any separators.
@@ -143,6 +165,8 @@ module Stripe
         cvc: nil,
         exp_month: nil,
         exp_year: nil,
+        last4: nil,
+        network_token: nil,
         networks: nil,
         number: nil,
         token: nil
@@ -150,6 +174,8 @@ module Stripe
         @cvc = cvc
         @exp_month = exp_month
         @exp_year = exp_year
+        @last4 = last4
+        @network_token = network_token
         @networks = networks
         @number = number
         @token = token
@@ -462,6 +488,8 @@ module Stripe
       attr_accessor :financial_connections_account
       # Routing number of the bank account.
       attr_accessor :routing_number
+      # The ID of a bank account [Token](/api/tokens/object) to use as a payment method.
+      attr_accessor :token
 
       def initialize(
         account_holder_type: nil,
@@ -469,7 +497,8 @@ module Stripe
         account_type: nil,
         external_token: nil,
         financial_connections_account: nil,
-        routing_number: nil
+        routing_number: nil,
+        token: nil
       )
         @account_holder_type = account_holder_type
         @account_number = account_number
@@ -477,6 +506,7 @@ module Stripe
         @external_token = external_token
         @financial_connections_account = financial_connections_account
         @routing_number = routing_number
+        @token = token
       end
     end
 

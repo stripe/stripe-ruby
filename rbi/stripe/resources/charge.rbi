@@ -637,6 +637,18 @@ module Stripe
           end
         end
         class NetworkToken < ::Stripe::StripeObject
+          # Two-digit number representing the network token's expiration month.
+          sig { returns(T.nilable(Integer)) }
+          def exp_month; end
+          # Four-digit number representing the network token's expiration year.
+          sig { returns(T.nilable(Integer)) }
+          def exp_year; end
+          # Uniquely identifies this particular network token number.
+          sig { returns(T.nilable(String)) }
+          def fingerprint; end
+          # The last four digits of the network token.
+          sig { returns(T.nilable(String)) }
+          def last4; end
           # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
           sig { returns(T::Boolean) }
           def used; end
@@ -766,6 +778,18 @@ module Stripe
                   end
                 end
                 class NetworkToken < ::Stripe::StripeObject
+                  # Two-digit number representing the network token's expiration month.
+                  sig { returns(T.nilable(Integer)) }
+                  def exp_month; end
+                  # Four-digit number representing the network token's expiration year.
+                  sig { returns(T.nilable(Integer)) }
+                  def exp_year; end
+                  # Uniquely identifies this particular network token number.
+                  sig { returns(T.nilable(String)) }
+                  def fingerprint; end
+                  # The last four digits of the network token.
+                  sig { returns(T.nilable(String)) }
+                  def last4; end
                   # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
                   sig { returns(T::Boolean) }
                   def used; end
@@ -2007,6 +2031,18 @@ module Stripe
               end
             end
             class NetworkToken < ::Stripe::StripeObject
+              # Two-digit number representing the network token's expiration month.
+              sig { returns(T.nilable(Integer)) }
+              def exp_month; end
+              # Four-digit number representing the network token's expiration year.
+              sig { returns(T.nilable(Integer)) }
+              def exp_year; end
+              # Uniquely identifies this particular network token number.
+              sig { returns(T.nilable(String)) }
+              def fingerprint; end
+              # The last four digits of the network token.
+              sig { returns(T.nilable(String)) }
+              def last4; end
               # Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
               sig { returns(T::Boolean) }
               def used; end
@@ -2778,6 +2814,9 @@ module Stripe
         # ID of the [location](https://docs.stripe.com/api/terminal/locations) that this transaction's reader is assigned to.
         sig { returns(T.nilable(String)) }
         def location; end
+        # ID of the mandate used for this payment, if any.
+        sig { returns(T.nilable(String)) }
+        def mandate; end
         # Payer bank reference number for the payment
         sig { returns(T.nilable(String)) }
         def payment_reference; end
@@ -2871,6 +2910,60 @@ module Stripe
         def routing_number; end
         def self.inner_class_types
           @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class Vipps < ::Stripe::StripeObject
+        class Card < ::Stripe::StripeObject
+          # Brand of the card used in the transaction
+          sig { returns(T.nilable(String)) }
+          def brand; end
+          # Two-letter ISO code representing the country of the card
+          sig { returns(T.nilable(String)) }
+          def country; end
+          # Two digit number representing the card's expiration month
+          sig { returns(T.nilable(Integer)) }
+          def exp_month; end
+          # Two digit number representing the card's expiration year
+          sig { returns(T.nilable(Integer)) }
+          def exp_year; end
+          # The last 4 digits of the card
+          sig { returns(T.nilable(String)) }
+          def last4; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class Multicapture < ::Stripe::StripeObject
+          # Indicates whether multicapture is supported. Can be `available` or `unavailable`.
+          sig { returns(T.nilable(String)) }
+          def status; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Internal card details
+        sig { returns(T.nilable(Card)) }
+        def card; end
+        # ID of the multi-use Mandate created by, or used to make, this Vipps payment.
+        sig { returns(T.nilable(String)) }
+        def mandate; end
+        # Information about the multicapture capability of the payment method.
+        sig { returns(T.nilable(Multicapture)) }
+        def multicapture; end
+        # The order reference that will be displayed to customers in the Vipps application
+        sig { returns(T.nilable(String)) }
+        def reference; end
+        def self.inner_class_types
+          @inner_class_types = {card: Card, multicapture: Multicapture}
         end
         def self.field_remappings
           @field_remappings = {}
@@ -3151,6 +3244,9 @@ module Stripe
       # Attribute for field us_bank_account
       sig { returns(T.nilable(UsBankAccount)) }
       def us_bank_account; end
+      # Attribute for field vipps
+      sig { returns(T.nilable(Vipps)) }
+      def vipps; end
       # Attribute for field wechat
       sig { returns(T.nilable(Wechat)) }
       def wechat; end
@@ -3239,6 +3335,7 @@ module Stripe
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
           wechat: Wechat,
           wechat_pay: WechatPay,
           zip: Zip,

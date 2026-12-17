@@ -7,12 +7,12 @@ module Stripe
     module Billing
       module Contracts
         class TermListContractTermsParams < ::Stripe::RequestParams
-          # Maximum results per page.
+          # The maximum number of terms to return on one page.
           sig { returns(T.nilable(Integer)) }
           def limit; end
           sig { params(_limit: T.nilable(Integer)).returns(T.nilable(Integer)) }
           def limit=(_limit); end
-          # Filter terms by type.
+          # Only return terms of this type, for example `pricing_override`.
           sig { returns(T.nilable(String)) }
           def type; end
           sig { params(_type: T.nilable(String)).returns(T.nilable(String)) }

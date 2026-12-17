@@ -8,13 +8,14 @@ module Stripe
       module Contracts
         class TermService < StripeService
           attr_reader :quantity_changes
-          # List the terms on a contract, optionally filtered by type.
+          # Returns the terms of a contract. To list only one kind of term, set `type`. For example, set `type` to
+          # `pricing_override` to list only the pricing override terms.
           sig {
             params(contract_id: String, params: T.any(::Stripe::V2::Billing::Contracts::TermListContractTermsParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::ListObject)
            }
           def list_contract_terms(contract_id, params = {}, opts = {}); end
 
-          # Retrieve a term on a contract.
+          # Retrieves a term of a contract by its ID.
           sig {
             params(contract_id: String, id: String, params: T.any(::Stripe::V2::Billing::Contracts::TermRetrieveContractTermParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Billing::ContractTerm)
            }

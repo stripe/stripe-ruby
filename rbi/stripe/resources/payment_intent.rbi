@@ -391,7 +391,7 @@ module Stripe
       #
       # Create a SetupIntent when you're ready to collect your customer's payment credentials.
       # Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
       # you through the setup process.
       #
       # Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -1438,6 +1438,14 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class SwishAwaitAuthorization < ::Stripe::StripeObject
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class SwishHandleRedirectOrDisplayQrCode < ::Stripe::StripeObject
         class QrCode < ::Stripe::StripeObject
           # The raw data string used to generate QR code, it should be used together with QR code library.
@@ -1668,6 +1676,9 @@ module Stripe
       # Attribute for field redirect_to_url
       sig { returns(T.nilable(RedirectToUrl)) }
       def redirect_to_url; end
+      # Attribute for field swish_await_authorization
+      sig { returns(T.nilable(SwishAwaitAuthorization)) }
+      def swish_await_authorization; end
       # Attribute for field swish_handle_redirect_or_display_qr_code
       sig { returns(T.nilable(SwishHandleRedirectOrDisplayQrCode)) }
       def swish_handle_redirect_or_display_qr_code; end
@@ -1715,6 +1726,7 @@ module Stripe
           pix_display_qr_code: PixDisplayQrCode,
           promptpay_display_qr_code: PromptpayDisplayQrCode,
           redirect_to_url: RedirectToUrl,
+          swish_await_authorization: SwishAwaitAuthorization,
           swish_handle_redirect_or_display_qr_code: SwishHandleRedirectOrDisplayQrCode,
           upi_handle_redirect_or_display_qr_code: UpiHandleRedirectOrDisplayQrCode,
           verify_with_microdeposits: VerifyWithMicrodeposits,
@@ -5504,6 +5516,20 @@ module Stripe
         end
       end
       class Vipps < ::Stripe::StripeObject
+        class MandateOptions < ::Stripe::StripeObject
+          # HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+          sig { returns(T.nilable(String)) }
+          def management_url; end
+          # Product name displayed when the customer approves the agreement.
+          sig { returns(T.nilable(String)) }
+          def product_name; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class PaymentDetails < ::Stripe::StripeObject
           class MoneyServices < ::Stripe::StripeObject
             class AccountFunding < ::Stripe::StripeObject
@@ -5540,6 +5566,9 @@ module Stripe
         # Controls when the funds will be captured from the customer's account.
         sig { returns(T.nilable(String)) }
         def capture_method; end
+        # Attribute for field mandate_options
+        sig { returns(T.nilable(MandateOptions)) }
+        def mandate_options; end
         # Attribute for field payment_details
         sig { returns(T.nilable(PaymentDetails)) }
         def payment_details; end
@@ -5556,7 +5585,7 @@ module Stripe
         sig { returns(T.nilable(String)) }
         def setup_future_usage; end
         def self.inner_class_types
-          @inner_class_types = {payment_details: PaymentDetails}
+          @inner_class_types = {mandate_options: MandateOptions, payment_details: PaymentDetails}
         end
         def self.field_remappings
           @field_remappings = {}
@@ -5977,17 +6006,6 @@ module Stripe
         @field_remappings = {}
       end
     end
-    class RadarOptions < ::Stripe::StripeObject
-      # The value you provided for whether this transaction starts a free trial. This field is omitted if you haven't explicitly set it.
-      sig { returns(T.nilable(T::Boolean)) }
-      def is_free_trial_transaction; end
-      def self.inner_class_types
-        @inner_class_types = {}
-      end
-      def self.field_remappings
-        @field_remappings = {}
-      end
-    end
     class Redaction < ::Stripe::StripeObject
       # Indicates whether this object and its related objects have been redacted or not.
       sig { returns(String) }
@@ -6232,9 +6250,6 @@ module Stripe
     # If present, this property tells you about the processing state of the payment.
     sig { returns(T.nilable(Processing)) }
     def processing; end
-    # Options to configure Radar.
-    sig { returns(T.nilable(RadarOptions)) }
-    def radar_options; end
     # Email address that the receipt for the resulting payment will be sent to. If `receipt_email` is specified for a payment in live mode, a receipt will be sent regardless of your [email settings](https://dashboard.stripe.com/account/emails).
     sig { returns(T.nilable(String)) }
     def receipt_email; end
@@ -6272,7 +6287,7 @@ module Stripe
     # Provides information about a card charge. Concatenated to the account's [statement descriptor prefix](https://docs.stripe.com/get-started/account/statement-descriptors#static) to form the complete statement descriptor that appears on the customer's statement.
     sig { returns(T.nilable(String)) }
     def statement_descriptor_suffix; end
-    # Status of this PaymentIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `requires_capture`, `canceled`, or `succeeded`. Read more about each PaymentIntent [status](https://docs.stripe.com/payments/intents#intent-statuses).
+    # Status of this PaymentIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `requires_capture`, `canceled`, or `succeeded`. Read more about each PaymentIntent [status](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle).
     sig { returns(String) }
     def status; end
     # The data that automatically creates a Transfer after the payment finalizes. Learn more about the [use case for connected accounts](https://docs.stripe.com/payments/connected-accounts).

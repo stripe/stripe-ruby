@@ -325,7 +325,7 @@ module Stripe
         @field_remappings = {}
       end
     end
-    # Amount (in the `currency` specified) of the invoice item. This should always be equal to `unit_amount * quantity`.
+    # Amount (in the `currency` specified) of the invoice item.
     sig { returns(Integer) }
     def amount; end
     # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).

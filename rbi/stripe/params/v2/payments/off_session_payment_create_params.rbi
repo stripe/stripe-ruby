@@ -152,6 +152,201 @@ module Stripe
             tax: nil
           ); end
         end
+        class AutomaticTax < ::Stripe::RequestParams
+          # Whether to automatically calculate taxes for this OffSessionPayment.
+          sig { returns(T::Boolean) }
+          def enabled; end
+          sig { params(_enabled: T::Boolean).returns(T::Boolean) }
+          def enabled=(_enabled); end
+          sig { params(enabled: T::Boolean).void }
+          def initialize(enabled: nil); end
+        end
+        class Item < ::Stripe::RequestParams
+          class OneTimePrice < ::Stripe::RequestParams
+            class Item < ::Stripe::RequestParams
+              class PriceData < ::Stripe::RequestParams
+                class ProductData < ::Stripe::RequestParams
+                  class TaxDetails < ::Stripe::RequestParams
+                    # A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance),
+                    # this is required, optional, or not supported.
+                    sig { returns(T.nilable(String)) }
+                    def performance_location; end
+                    sig {
+                      params(_performance_location: T.nilable(String)).returns(T.nilable(String))
+                     }
+                    def performance_location=(_performance_location); end
+                    # A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
+                    sig { returns(T.nilable(String)) }
+                    def tax_code; end
+                    sig { params(_tax_code: T.nilable(String)).returns(T.nilable(String)) }
+                    def tax_code=(_tax_code); end
+                    sig {
+                      params(performance_location: T.nilable(String), tax_code: T.nilable(String)).void
+                     }
+                    def initialize(performance_location: nil, tax_code: nil); end
+                  end
+                  # The product's description, meant to be displayable to the customer.
+                  # Use this field to optionally store a long form explanation of the product being sold for your own rendering purposes.
+                  sig { returns(T.nilable(String)) }
+                  def description; end
+                  sig { params(_description: T.nilable(String)).returns(T.nilable(String)) }
+                  def description=(_description); end
+                  # A list of URLs of images for this product, meant to be displayable to the customer.
+                  sig { returns(T.nilable(T::Array[String])) }
+                  def images; end
+                  sig {
+                    params(_images: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String]))
+                   }
+                  def images=(_images); end
+                  # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to the product.
+                  # This can be useful for storing additional information about the product in a structured format.
+                  sig { returns(T.nilable(T::Hash[String, String])) }
+                  def metadata; end
+                  sig {
+                    params(_metadata: T.nilable(T::Hash[String, String])).returns(T.nilable(T::Hash[String, String]))
+                   }
+                  def metadata=(_metadata); end
+                  # The product's name, meant to be displayable to the customer.
+                  sig { returns(String) }
+                  def name; end
+                  sig { params(_name: String).returns(String) }
+                  def name=(_name); end
+                  # Tax details for this product, including the [tax code](https://docs.stripe.com/tax/tax-codes)
+                  # and an optional performance location.
+                  sig {
+                    returns(T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice::Item::PriceData::ProductData::TaxDetails))
+                   }
+                  def tax_details; end
+                  sig {
+                    params(_tax_details: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice::Item::PriceData::ProductData::TaxDetails)).returns(T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice::Item::PriceData::ProductData::TaxDetails))
+                   }
+                  def tax_details=(_tax_details); end
+                  # A label that represents units of this product, such as seats or licenses.
+                  sig { returns(T.nilable(String)) }
+                  def unit_label; end
+                  sig { params(_unit_label: T.nilable(String)).returns(T.nilable(String)) }
+                  def unit_label=(_unit_label); end
+                  sig {
+                    params(description: T.nilable(String), images: T.nilable(T::Array[String]), metadata: T.nilable(T::Hash[String, String]), name: String, tax_details: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice::Item::PriceData::ProductData::TaxDetails), unit_label: T.nilable(String)).void
+                   }
+                  def initialize(
+                    description: nil,
+                    images: nil,
+                    metadata: nil,
+                    name: nil,
+                    tax_details: nil,
+                    unit_label: nil
+                  ); end
+                end
+                # The ID of the [Product](https://docs.stripe.com/api/products) that this
+                # [Price](https://docs.stripe.com/api/prices) will belong to.
+                # Provide exactly one of `product` or `product_data`.
+                sig { returns(T.nilable(String)) }
+                def product; end
+                sig { params(_product: T.nilable(String)).returns(T.nilable(String)) }
+                def product=(_product); end
+                # Data used to generate a new [Product](https://docs.stripe.com/api/products) object inline.
+                # Provide exactly one of `product` or `product_data`.
+                sig {
+                  returns(T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice::Item::PriceData::ProductData))
+                 }
+                def product_data; end
+                sig {
+                  params(_product_data: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice::Item::PriceData::ProductData)).returns(T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice::Item::PriceData::ProductData))
+                 }
+                def product_data=(_product_data); end
+                # Specifies whether the price is considered inclusive of taxes or exclusive of taxes.
+                # One of `inclusive`, `exclusive`, or `unspecified`.
+                sig { returns(T.nilable(String)) }
+                def tax_behavior; end
+                sig { params(_tax_behavior: T.nilable(String)).returns(T.nilable(String)) }
+                def tax_behavior=(_tax_behavior); end
+                # The amount to charge per unit and its currency. Specify `value` as a non-negative integer in
+                # the currency's minor unit (for example, `100` for USD 1.00).
+                sig { returns(::Stripe::V2::Amount) }
+                def unit_amount; end
+                sig { params(_unit_amount: ::Stripe::V2::Amount).returns(::Stripe::V2::Amount) }
+                def unit_amount=(_unit_amount); end
+                sig {
+                  params(product: T.nilable(String), product_data: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice::Item::PriceData::ProductData), tax_behavior: T.nilable(String), unit_amount: ::Stripe::V2::Amount).void
+                 }
+                def initialize(
+                  product: nil,
+                  product_data: nil,
+                  tax_behavior: nil,
+                  unit_amount: nil
+                ); end
+              end
+              # The ID of an existing one-time [Price](https://docs.stripe.com/api/prices).
+              # Provide exactly one of `price` or `price_data`.
+              sig { returns(T.nilable(String)) }
+              def price; end
+              sig { params(_price: T.nilable(String)).returns(T.nilable(String)) }
+              def price=(_price); end
+              # Data used to generate a new one-time [Price](https://docs.stripe.com/api/prices) object inline.
+              # Provide exactly one of `price` or `price_data`.
+              sig {
+                returns(T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice::Item::PriceData))
+               }
+              def price_data; end
+              sig {
+                params(_price_data: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice::Item::PriceData)).returns(T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice::Item::PriceData))
+               }
+              def price_data=(_price_data); end
+              # Quantity for this item.
+              sig { returns(Integer) }
+              def quantity; end
+              sig { params(_quantity: Integer).returns(Integer) }
+              def quantity=(_quantity); end
+              sig {
+                params(price: T.nilable(String), price_data: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice::Item::PriceData), quantity: Integer).void
+               }
+              def initialize(price: nil, price_data: nil, quantity: nil); end
+            end
+            # A description of this item group.
+            sig { returns(T.nilable(String)) }
+            def description; end
+            sig { params(_description: T.nilable(String)).returns(T.nilable(String)) }
+            def description=(_description); end
+            # The list of one-time prices and quantities the customer will purchase. Contains 1 to 10 items.
+            sig {
+              returns(T::Array[::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice::Item])
+             }
+            def items; end
+            sig {
+              params(_items: T::Array[::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice::Item]).returns(T::Array[::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice::Item])
+             }
+            def items=(_items); end
+            # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to this item group.
+            # This can be useful for storing additional information about the item group in a structured format.
+            sig { returns(T.nilable(T::Hash[String, String])) }
+            def metadata; end
+            sig {
+              params(_metadata: T.nilable(T::Hash[String, String])).returns(T.nilable(T::Hash[String, String]))
+             }
+            def metadata=(_metadata); end
+            sig {
+              params(description: T.nilable(String), items: T::Array[::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice::Item], metadata: T.nilable(T::Hash[String, String])).void
+             }
+            def initialize(description: nil, items: nil, metadata: nil); end
+          end
+          # Configuration for the one-time price item.
+          sig { returns(::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice) }
+          def one_time_price; end
+          sig {
+            params(_one_time_price: ::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice).returns(::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice)
+           }
+          def one_time_price=(_one_time_price); end
+          # The type of item. Currently, only `one_time_price` is supported.
+          sig { returns(String) }
+          def type; end
+          sig { params(_type: String).returns(String) }
+          def type=(_type); end
+          sig {
+            params(one_time_price: ::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item::OneTimePrice, type: String).void
+           }
+          def initialize(one_time_price: nil, type: nil); end
+        end
         class PaymentDetails < ::Stripe::RequestParams
           # A unique value to identify the customer. This field is applicable only for card payments. For card payments, this field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks.
           sig { returns(T.nilable(String)) }
@@ -244,6 +439,37 @@ module Stripe
             def initialize(address: nil, email: nil, name: nil, phone: nil); end
           end
           class Card < ::Stripe::RequestParams
+            class NetworkToken < ::Stripe::RequestParams
+              # Two-digit number representing the network token's expiration month.
+              sig { returns(String) }
+              def exp_month; end
+              sig { params(_exp_month: String).returns(String) }
+              def exp_month=(_exp_month); end
+              # Four-digit number representing the network token's expiration year.
+              sig { returns(String) }
+              def exp_year; end
+              sig { params(_exp_year: String).returns(String) }
+              def exp_year=(_exp_year); end
+              # The full network token number.
+              sig { returns(String) }
+              def number; end
+              sig { params(_number: String).returns(String) }
+              def number=(_number); end
+              # The tokenization method used to generate the network token.
+              sig { returns(String) }
+              def tokenization_method; end
+              sig { params(_tokenization_method: String).returns(String) }
+              def tokenization_method=(_tokenization_method); end
+              sig {
+                params(exp_month: String, exp_year: String, number: String, tokenization_method: String).void
+               }
+              def initialize(
+                exp_month: nil,
+                exp_year: nil,
+                number: nil,
+                tokenization_method: nil
+              ); end
+            end
             # The card expiration month.
             sig { returns(String) }
             def exp_month; end
@@ -254,13 +480,35 @@ module Stripe
             def exp_year; end
             sig { params(_exp_year: String).returns(String) }
             def exp_year=(_exp_year); end
+            # The last four digits of the underlying card number.
+            sig { returns(T.nilable(String)) }
+            def last4; end
+            sig { params(_last4: T.nilable(String)).returns(T.nilable(String)) }
+            def last4=(_last4); end
+            # The network token credential to use with the card.
+            sig {
+              returns(T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::PaymentMethodData::Card::NetworkToken))
+             }
+            def network_token; end
+            sig {
+              params(_network_token: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::PaymentMethodData::Card::NetworkToken)).returns(T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::PaymentMethodData::Card::NetworkToken))
+             }
+            def network_token=(_network_token); end
             # The card number.
             sig { returns(T.nilable(String)) }
             def number; end
             sig { params(_number: T.nilable(String)).returns(T.nilable(String)) }
             def number=(_number); end
-            sig { params(exp_month: String, exp_year: String, number: T.nilable(String)).void }
-            def initialize(exp_month: nil, exp_year: nil, number: nil); end
+            sig {
+              params(exp_month: String, exp_year: String, last4: T.nilable(String), network_token: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::PaymentMethodData::Card::NetworkToken), number: T.nilable(String)).void
+             }
+            def initialize(
+              exp_month: nil,
+              exp_year: nil,
+              last4: nil,
+              network_token: nil,
+              number: nil
+            ); end
           end
           # Billing information associated with the payment method.
           sig {
@@ -307,8 +555,15 @@ module Stripe
             def network_transaction_id; end
             sig { params(_network_transaction_id: T.nilable(String)).returns(T.nilable(String)) }
             def network_transaction_id=(_network_transaction_id); end
-            sig { params(mcc: T.nilable(String), network_transaction_id: T.nilable(String)).void }
-            def initialize(mcc: nil, network_transaction_id: nil); end
+            # Indicates whether the saved card is used for a recurring or unscheduled payment.
+            sig { returns(String) }
+            def stored_credential_usage; end
+            sig { params(_stored_credential_usage: String).returns(String) }
+            def stored_credential_usage=(_stored_credential_usage); end
+            sig {
+              params(mcc: T.nilable(String), network_transaction_id: T.nilable(String), stored_credential_usage: String).void
+             }
+            def initialize(mcc: nil, network_transaction_id: nil, stored_credential_usage: nil); end
           end
           # Payment method options for the card payment type.
           sig {
@@ -333,19 +588,28 @@ module Stripe
           sig { params(enabled: T::Boolean).void }
           def initialize(enabled: nil); end
         end
-        class RetryDetails < ::Stripe::RequestParams
+        class RawAmount < ::Stripe::RequestParams
+          # The amount to collect and its currency.
+          sig { returns(::Stripe::V2::Amount) }
+          def amount; end
+          sig { params(_amount: ::Stripe::V2::Amount).returns(::Stripe::V2::Amount) }
+          def amount=(_amount); end
+          sig { params(amount: ::Stripe::V2::Amount).void }
+          def initialize(amount: nil); end
+        end
+        class Retries < ::Stripe::RequestParams
+          # Whether Stripe should retry failed payment attempts.
+          sig { returns(T::Boolean) }
+          def enabled; end
+          sig { params(_enabled: T::Boolean).returns(T::Boolean) }
+          def enabled=(_enabled); end
           # The pre-configured retry policy to use for the payment.
           sig { returns(T.nilable(String)) }
           def retry_policy; end
           sig { params(_retry_policy: T.nilable(String)).returns(T.nilable(String)) }
           def retry_policy=(_retry_policy); end
-          # Indicates the strategy for how you want Stripe to retry the payment.
-          sig { returns(T.nilable(String)) }
-          def retry_strategy; end
-          sig { params(_retry_strategy: T.nilable(String)).returns(T.nilable(String)) }
-          def retry_strategy=(_retry_strategy); end
-          sig { params(retry_policy: T.nilable(String), retry_strategy: T.nilable(String)).void }
-          def initialize(retry_policy: nil, retry_strategy: nil); end
+          sig { params(enabled: T::Boolean, retry_policy: T.nilable(String)).void }
+          def initialize(enabled: nil, retry_policy: nil); end
         end
         class TransferData < ::Stripe::RequestParams
           # The amount transferred to the destination account. This transfer will occur
@@ -368,11 +632,6 @@ module Stripe
           sig { params(amount: T.nilable(Integer), destination: String).void }
           def initialize(amount: nil, destination: nil); end
         end
-        # Amount intended to be collected by this payment.
-        sig { returns(::Stripe::V2::Amount) }
-        def amount; end
-        sig { params(_amount: ::Stripe::V2::Amount).returns(::Stripe::V2::Amount) }
-        def amount=(_amount); end
         # Provides industry-specific information about the amount.
         sig {
           returns(T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::AmountDetails))
@@ -390,26 +649,57 @@ module Stripe
           params(_application_fee_amount: T.nilable(::Stripe::V2::Amount)).returns(T.nilable(::Stripe::V2::Amount))
          }
         def application_fee_amount=(_application_fee_amount); end
-        # The frequency of the underlying payment.
-        sig { returns(String) }
-        def cadence; end
-        sig { params(_cadence: String).returns(String) }
-        def cadence=(_cadence); end
+        # Settings for automatic tax calculation. You can only use this parameter with `items`.
+        sig {
+          returns(T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::AutomaticTax))
+         }
+        def automatic_tax; end
+        sig {
+          params(_automatic_tax: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::AutomaticTax)).returns(T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::AutomaticTax))
+         }
+        def automatic_tax=(_automatic_tax); end
+        # Three-letter ISO currency code, in lowercase.
+        sig { returns(T.nilable(String)) }
+        def currency; end
+        sig { params(_currency: T.nilable(String)).returns(T.nilable(String)) }
+        def currency=(_currency); end
         # ID of the Customer to which this OffSessionPayment belongs.
-        sig { returns(String) }
+        # Provide exactly one of customer or customer_account.
+        sig { returns(T.nilable(String)) }
         def customer; end
-        sig { params(_customer: String).returns(String) }
+        sig { params(_customer: T.nilable(String)).returns(T.nilable(String)) }
         def customer=(_customer); end
+        # ID of the Account representing the customer to which this OffSessionPayment belongs.
+        # Provide exactly one of customer or customer_account.
+        # Payment methods attached to other Accounts cannot be used with this OffSessionPayment.
+        sig { returns(T.nilable(String)) }
+        def customer_account; end
+        sig { params(_customer_account: T.nilable(String)).returns(T.nilable(String)) }
+        def customer_account=(_customer_account); end
         # An arbitrary string attached to the object. Often useful for displaying to users.
         sig { returns(T.nilable(String)) }
         def description; end
         sig { params(_description: T.nilable(String)).returns(T.nilable(String)) }
         def description=(_description); end
+        # ID of the FuturePaymentContext associated with this OffSessionPayment. Provide `items` when you set this parameter.
+        sig { returns(T.nilable(String)) }
+        def future_payment_context; end
+        sig { params(_future_payment_context: T.nilable(String)).returns(T.nilable(String)) }
+        def future_payment_context=(_future_payment_context); end
         # Additional fields to include in the response.
         sig { returns(T.nilable(T::Array[String])) }
         def include; end
         sig { params(_include: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
         def include=(_include); end
+        # A list of items the customer will purchase. Provide exactly one of `raw_amount` or `items`.
+        sig {
+          returns(T.nilable(T::Array[::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item]))
+         }
+        def items; end
+        sig {
+          params(_items: T.nilable(T::Array[::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item])).returns(T.nilable(T::Array[::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item]))
+         }
+        def items=(_items); end
         # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can
         # attach to an object. This can be useful for storing additional information about
         # the object in a structured format. Learn more about
@@ -466,15 +756,20 @@ module Stripe
           params(_payments_orchestration: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::PaymentsOrchestration)).returns(T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::PaymentsOrchestration))
          }
         def payments_orchestration=(_payments_orchestration); end
-        # Details about the OffSessionPayment retries.
+        # The amount to collect without itemization. Provide exactly one of `raw_amount` or `items`.
+        sig { returns(T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::RawAmount)) }
+        def raw_amount; end
         sig {
-          returns(T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::RetryDetails))
+          params(_raw_amount: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::RawAmount)).returns(T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::RawAmount))
          }
-        def retry_details; end
+        def raw_amount=(_raw_amount); end
+        # Retry configuration for this OffSessionPayment.
+        sig { returns(::Stripe::V2::Payments::OffSessionPaymentCreateParams::Retries) }
+        def retries; end
         sig {
-          params(_retry_details: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::RetryDetails)).returns(T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::RetryDetails))
+          params(_retries: ::Stripe::V2::Payments::OffSessionPaymentCreateParams::Retries).returns(::Stripe::V2::Payments::OffSessionPaymentCreateParams::Retries)
          }
-        def retry_details=(_retry_details); end
+        def retries=(_retries); end
         # Text that appears on the customer's statement as the statement descriptor for a
         # non-card charge. This value overrides the account's default statement descriptor.
         # For information about requirements, including the 22-character limit, see the
@@ -510,16 +805,19 @@ module Stripe
          }
         def transfer_data=(_transfer_data); end
         sig {
-          params(amount: ::Stripe::V2::Amount, amount_details: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::AmountDetails), application_fee_amount: T.nilable(::Stripe::V2::Amount), cadence: String, customer: String, description: T.nilable(String), include: T.nilable(T::Array[String]), metadata: T.nilable(T::Hash[String, String]), on_behalf_of: T.nilable(String), payment_details: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::PaymentDetails), payment_method: T.nilable(String), payment_method_data: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::PaymentMethodData), payment_method_options: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::PaymentMethodOptions), payments_orchestration: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::PaymentsOrchestration), retry_details: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::RetryDetails), statement_descriptor: T.nilable(String), statement_descriptor_suffix: T.nilable(String), target_date: T.nilable(String), test_clock: T.nilable(String), transfer_data: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::TransferData)).void
+          params(amount_details: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::AmountDetails), application_fee_amount: T.nilable(::Stripe::V2::Amount), automatic_tax: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::AutomaticTax), currency: T.nilable(String), customer: T.nilable(String), customer_account: T.nilable(String), description: T.nilable(String), future_payment_context: T.nilable(String), include: T.nilable(T::Array[String]), items: T.nilable(T::Array[::Stripe::V2::Payments::OffSessionPaymentCreateParams::Item]), metadata: T.nilable(T::Hash[String, String]), on_behalf_of: T.nilable(String), payment_details: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::PaymentDetails), payment_method: T.nilable(String), payment_method_data: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::PaymentMethodData), payment_method_options: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::PaymentMethodOptions), payments_orchestration: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::PaymentsOrchestration), raw_amount: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::RawAmount), retries: ::Stripe::V2::Payments::OffSessionPaymentCreateParams::Retries, statement_descriptor: T.nilable(String), statement_descriptor_suffix: T.nilable(String), target_date: T.nilable(String), test_clock: T.nilable(String), transfer_data: T.nilable(::Stripe::V2::Payments::OffSessionPaymentCreateParams::TransferData)).void
          }
         def initialize(
-          amount: nil,
           amount_details: nil,
           application_fee_amount: nil,
-          cadence: nil,
+          automatic_tax: nil,
+          currency: nil,
           customer: nil,
+          customer_account: nil,
           description: nil,
+          future_payment_context: nil,
           include: nil,
+          items: nil,
           metadata: nil,
           on_behalf_of: nil,
           payment_details: nil,
@@ -527,7 +825,8 @@ module Stripe
           payment_method_data: nil,
           payment_method_options: nil,
           payments_orchestration: nil,
-          retry_details: nil,
+          raw_amount: nil,
+          retries: nil,
           statement_descriptor: nil,
           statement_descriptor_suffix: nil,
           target_date: nil,

@@ -9,7 +9,7 @@ module Stripe
   #
   # Create a SetupIntent when you're ready to collect your customer's payment credentials.
   # Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-  # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+  # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
   # you through the setup process.
   #
   # Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -105,7 +105,7 @@ module Stripe
       #
       # Create a SetupIntent when you're ready to collect your customer's payment credentials.
       # Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
       # you through the setup process.
       #
       # Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -228,6 +228,51 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class SwishAwaitAuthorization < ::Stripe::StripeObject
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class SwishHandleRedirectOrDisplayQrCode < ::Stripe::StripeObject
+        class QrCode < ::Stripe::StripeObject
+          # The raw data string used to generate QR code, it should be used together with QR code library.
+          sig { returns(String) }
+          def data; end
+          # The timestamp at which the QR code expires.
+          sig { returns(Integer) }
+          def expires_at; end
+          # The image_url_png string used to render QR code
+          sig { returns(String) }
+          def image_url_png; end
+          # The image_url_svg string used to render QR code
+          sig { returns(String) }
+          def image_url_svg; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # The URL to the hosted Swish instructions page, which allows customers to view the QR code.
+        sig { returns(String) }
+        def hosted_instructions_url; end
+        # The url for mobile redirect based auth (for internal use only and not typically available in standard API requests).
+        sig { returns(String) }
+        def mobile_auth_url; end
+        # Attribute for field qr_code
+        sig { returns(QrCode) }
+        def qr_code; end
+        def self.inner_class_types
+          @inner_class_types = {qr_code: QrCode}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class UpiHandleRedirectOrDisplayQrCode < ::Stripe::StripeObject
         class QrCode < ::Stripe::StripeObject
           # The date (unix timestamp) when the QR code expires.
@@ -299,6 +344,12 @@ module Stripe
       # Attribute for field redirect_to_url
       sig { returns(T.nilable(RedirectToUrl)) }
       def redirect_to_url; end
+      # Attribute for field swish_await_authorization
+      sig { returns(T.nilable(SwishAwaitAuthorization)) }
+      def swish_await_authorization; end
+      # Attribute for field swish_handle_redirect_or_display_qr_code
+      sig { returns(T.nilable(SwishHandleRedirectOrDisplayQrCode)) }
+      def swish_handle_redirect_or_display_qr_code; end
       # Type of the next action to perform. Refer to the other child attributes under `next_action` for available values. Examples include: `redirect_to_url`, `use_stripe_sdk`, `alipay_handle_redirect`, `oxxo_display_details`, or `verify_with_microdeposits`.
       sig { returns(String) }
       def type; end
@@ -320,6 +371,8 @@ module Stripe
           cashapp_handle_redirect_or_display_qr_code: CashappHandleRedirectOrDisplayQrCode,
           pix_display_qr_code: PixDisplayQrCode,
           redirect_to_url: RedirectToUrl,
+          swish_await_authorization: SwishAwaitAuthorization,
+          swish_handle_redirect_or_display_qr_code: SwishHandleRedirectOrDisplayQrCode,
           upi_handle_redirect_or_display_qr_code: UpiHandleRedirectOrDisplayQrCode,
           verify_with_microdeposits: VerifyWithMicrodeposits,
           wechat_pay_handle_app_redirect: WechatPayHandleAppRedirect,
@@ -812,6 +865,34 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class Vipps < ::Stripe::StripeObject
+        class MandateOptions < ::Stripe::StripeObject
+          # Three-letter ISO currency code for the agreement, in lowercase.
+          sig { returns(T.nilable(String)) }
+          def currency; end
+          # HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+          sig { returns(T.nilable(String)) }
+          def management_url; end
+          # Product name displayed when the customer approves the agreement.
+          sig { returns(T.nilable(String)) }
+          def product_name; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Attribute for field mandate_options
+        sig { returns(T.nilable(MandateOptions)) }
+        def mandate_options; end
+        def self.inner_class_types
+          @inner_class_types = {mandate_options: MandateOptions}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       # Attribute for field acss_debit
       sig { returns(T.nilable(AcssDebit)) }
       def acss_debit; end
@@ -860,6 +941,9 @@ module Stripe
       # Attribute for field us_bank_account
       sig { returns(T.nilable(UsBankAccount)) }
       def us_bank_account; end
+      # Attribute for field vipps
+      sig { returns(T.nilable(Vipps)) }
+      def vipps; end
       def self.inner_class_types
         @inner_class_types = {
           acss_debit: AcssDebit,
@@ -878,21 +962,8 @@ module Stripe
           stripe_balance: StripeBalance,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
         }
-      end
-      def self.field_remappings
-        @field_remappings = {}
-      end
-    end
-    class RadarOptions < ::Stripe::StripeObject
-      # The value you provided for whether this transaction starts a free trial. This field is omitted if you haven't explicitly set it.
-      sig { returns(T.nilable(T::Boolean)) }
-      def is_free_trial_transaction; end
-      # A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
-      sig { returns(T.nilable(String)) }
-      def session; end
-      def self.inner_class_types
-        @inner_class_types = {}
       end
       def self.field_remappings
         @field_remappings = {}
@@ -1036,9 +1107,6 @@ module Stripe
     # The list of payment method types (e.g. card) that this SetupIntent is allowed to set up. A list of valid payment method types can be found [here](https://docs.stripe.com/api/payment_methods/object#payment_method_object-type).
     sig { returns(T::Array[String]) }
     def payment_method_types; end
-    # Options to configure Radar.
-    sig { returns(T.nilable(RadarOptions)) }
-    def radar_options; end
     # Redaction status of this SetupIntent. If the SetupIntent isn't redacted, this field is null.
     sig { returns(T.nilable(Redaction)) }
     def redaction; end
@@ -1048,7 +1116,7 @@ module Stripe
     # ID of the single_use Mandate generated by the SetupIntent.
     sig { returns(T.nilable(T.any(String, ::Stripe::Mandate))) }
     def single_use_mandate; end
-    # [Status](https://docs.stripe.com/payments/intents#intent-statuses) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`.
+    # [Status](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`.
     sig { returns(String) }
     def status; end
     # Indicates how the payment method is intended to be used in the future.

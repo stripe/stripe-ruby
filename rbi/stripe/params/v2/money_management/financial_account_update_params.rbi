@@ -144,7 +144,8 @@ module Stripe
           params(_flow_settings: T.nilable(::Stripe::V2::MoneyManagement::FinancialAccountUpdateParams::FlowSettings)).returns(T.nilable(::Stripe::V2::MoneyManagement::FinancialAccountUpdateParams::FlowSettings))
          }
         def flow_settings=(_flow_settings); end
-        # Forwarding settings for a closed FinancialAccount. Post-close forwarding updates are not yet implemented.
+        # Forwarding settings to update after the FinancialAccount is closed.
+        # Settings omitted from the request retain their current values.
         sig {
           returns(T.nilable(::Stripe::V2::MoneyManagement::FinancialAccountUpdateParams::ForwardingSettings))
          }

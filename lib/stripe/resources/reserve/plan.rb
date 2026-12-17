@@ -53,6 +53,8 @@ module Stripe
           @field_remappings = {}
         end
       end
+      # The amount, in the smallest unit of the plan's currency, at or above which the plan pauses collection. Stripe compares the threshold with the amount in the plan's destination balance in that currency. The plan stays `active` and resumes collection when the balance falls below the threshold. Omitted if no threshold is set. The plan may briefly collect above the threshold while the collection status update propagates.
+      attr_reader :collection_threshold
       # Time at which the object was created. Measured in seconds since the Unix epoch.
       attr_reader :created
       # Indicates which party created this ReservePlan.

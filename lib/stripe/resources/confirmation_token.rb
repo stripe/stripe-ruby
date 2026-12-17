@@ -6,6 +6,8 @@ module Stripe
   # to your server for confirming a PaymentIntent or SetupIntent. If the confirmation
   # is successful, values present on the ConfirmationToken are written onto the Intent.
   #
+  # If unused, the ConfirmationToken expires 12 hours after creation.
+  #
   # To learn more about how to use ConfirmationToken, visit the related guides:
   # - [Finalize payments on the server](https://docs.stripe.com/payments/finalize-payments-on-the-server)
   # - [Build two-step confirmation](https://docs.stripe.com/payments/build-a-two-step-confirmation).
@@ -646,6 +648,29 @@ module Stripe
           end
         end
 
+        class NetworkToken < ::Stripe::StripeObject
+          # Two-digit number representing the network token's expiration month.
+          attr_reader :exp_month
+          # Four-digit number representing the network token's expiration year.
+          attr_reader :exp_year
+          # Uniquely identifies this particular network token number.
+          attr_reader :fingerprint
+          # The last four digits of the network token.
+          attr_reader :last4
+          # The source integration type of the network token.
+          attr_reader :source
+          # The status of the network token.
+          attr_reader :status
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
         class Networks < ::Stripe::StripeObject
           # All networks available for selection via [payment_method_options.card.network](/api/payment_intents/confirm#confirm_payment_intent-payment_method_options-card-network).
           attr_reader :available
@@ -923,6 +948,8 @@ module Stripe
         attr_reader :issuer
         # The last four digits of the card.
         attr_reader :last4
+        # If this card has a network token credential, this contains the details of the network token credential.
+        attr_reader :network_token
         # Contains information about card networks that can be used to process the payment.
         attr_reader :networks
         # Status of a card based on the card issuer.
@@ -937,6 +964,7 @@ module Stripe
             benefits: Benefits,
             checks: Checks,
             generated_from: GeneratedFrom,
+            network_token: NetworkToken,
             networks: Networks,
             three_d_secure_usage: ThreeDSecureUsage,
             wallet: Wallet,
@@ -2216,7 +2244,7 @@ module Stripe
     end
     # Time at which the object was created. Measured in seconds since the Unix epoch.
     attr_reader :created
-    # Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent.
+    # Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent. If unused, the ConfirmationToken expires 12 hours after creation.
     attr_reader :expires_at
     # Unique identifier for the object.
     attr_reader :id

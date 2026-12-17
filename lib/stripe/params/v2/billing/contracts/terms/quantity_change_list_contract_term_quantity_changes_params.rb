@@ -7,7 +7,7 @@ module Stripe
       module Contracts
         module Terms
           class QuantityChangeListContractTermQuantityChangesParams < ::Stripe::RequestParams
-            # Maximum results per page.
+            # The maximum number of quantity changes to return on one page.
             attr_accessor :limit
 
             def initialize(limit: nil)

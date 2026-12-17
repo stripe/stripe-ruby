@@ -76,11 +76,82 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class LineItems < ::Stripe::StripeObject
+        class Column < ::Stripe::StripeObject
+          class CustomPlainTextCel < ::Stripe::StripeObject
+            # The merchant's CEL expression for this column.
+            sig { returns(String) }
+            def cel_expression; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Attribute for field custom_plain_text_cel
+          sig { returns(T.nilable(CustomPlainTextCel)) }
+          def custom_plain_text_cel; end
+          # The stable key of this column within the template.
+          sig { returns(String) }
+          def key; end
+          # The merchant's column heading. Null uses the standard heading in the invoice's language.
+          sig { returns(T.nilable(String)) }
+          def label; end
+          # The type of column.
+          sig { returns(String) }
+          def type; end
+          # The column visibility mode. Tax defaults to auto, following invoice tax-display rules. Merchants can override it with visible or hidden; other columns use visible or hidden.
+          sig { returns(String) }
+          def visibility; end
+          def self.inner_class_types
+            @inner_class_types = {custom_plain_text_cel: CustomPlainTextCel}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class SummaryItem < ::Stripe::StripeObject
+          # Either `all` or `none`. For all summary items created from this policy, if `all`, every line item will be shown under the summary item header. If `none`, the line items will be hidden and only the summary item header will be shown.
+          sig { returns(T.nilable(String)) }
+          def display_items; end
+          # A CEL expression that takes in a line item and returns a boolean indicating whether the line item should be considered when grouping.
+          sig { returns(T.nilable(String)) }
+          def filter; end
+          # A CEL expression that takes in a line item and returns a string. Line items with the same string results are put in the same summary items. The string result will become the description of the summary item.
+          sig { returns(T.nilable(String)) }
+          def group_by; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # The ordered line item columns. Null uses the default columns.
+        sig { returns(T.nilable(T::Array[Column])) }
+        def columns; end
+        # The saved boolean CEL expression for hiding zero-amount lines. Null when unset.
+        sig { returns(T.nilable(String)) }
+        def hidden_if_zero; end
+        # The saved summary policies, applied in order. Null when unset.
+        sig { returns(T.nilable(T::Array[SummaryItem])) }
+        def summary_items; end
+        def self.inner_class_types
+          @inner_class_types = {columns: Column, summary_items: SummaryItem}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       # Attribute for field invoice_pdf
       sig { returns(InvoicePdf) }
       def invoice_pdf; end
+      # Rendering settings for invoice line items.
+      sig { returns(T.nilable(LineItems)) }
+      def line_items; end
       def self.inner_class_types
-        @inner_class_types = {invoice_pdf: InvoicePdf}
+        @inner_class_types = {invoice_pdf: InvoicePdf, line_items: LineItems}
       end
       def self.field_remappings
         @field_remappings = {}
@@ -109,7 +180,7 @@ module Stripe
     # Unique identifier for the object.
     sig { returns(String) }
     def id; end
-    # The policy that controls how individual line items are rendered
+    # Deprecated: use rendering_settings.line_items.hidden_if_zero. The policy that controls how individual line items are rendered
     sig { returns(T.nilable(LineItemPolicy)) }
     def line_item_policy; end
     # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
@@ -130,7 +201,7 @@ module Stripe
     # The status of the template, one of `active` or `archived`.
     sig { returns(String) }
     def status; end
-    # The policies that control how line items are grouped into summary items
+    # Deprecated: use rendering_settings.line_items.summary_items. The policies that control how line items are grouped into summary items
     sig { returns(T.nilable(T::Array[SummaryItemPolicy])) }
     def summary_item_policies; end
     # Version of this template; version increases by one when an update on the template changes any field that controls invoice rendering

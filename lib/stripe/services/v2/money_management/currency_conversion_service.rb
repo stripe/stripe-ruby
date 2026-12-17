@@ -8,7 +8,6 @@ module Stripe
         # Create a new Currency Conversion in a Financial Account or the payments balance.
         #
         # ** raises FxQuoteExpiredError
-        # ** raises FeatureNotEnabledError
         def create(params = {}, opts = {})
           request(
             method: :post,

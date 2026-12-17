@@ -894,6 +894,15 @@ module Stripe
         end
       end
 
+      class VippsPayments < ::Stripe::RequestParams
+        # Passing true requests the capability for the account, if it is not already requested. A requested capability may not immediately become active. Any requirements to activate the capability are returned in the `requirements` arrays.
+        attr_accessor :requested
+
+        def initialize(requested: nil)
+          @requested = requested
+        end
+      end
+
       class WeroPayments < ::Stripe::RequestParams
         # Passing true requests the capability for the account, if it is not already requested. A requested capability may not immediately become active. Any requirements to activate the capability are returned in the `requirements` arrays.
         attr_accessor :requested
@@ -1071,6 +1080,8 @@ module Stripe
       attr_accessor :us_bank_account_ach_payments
       # The us_bank_transfer_payments capability.
       attr_accessor :us_bank_transfer_payments
+      # The vipps_payments capability.
+      attr_accessor :vipps_payments
       # The wero_payments capability.
       attr_accessor :wero_payments
       # The zip_payments capability.
@@ -1157,6 +1168,7 @@ module Stripe
         upi_payments: nil,
         us_bank_account_ach_payments: nil,
         us_bank_transfer_payments: nil,
+        vipps_payments: nil,
         wero_payments: nil,
         zip_payments: nil
       )
@@ -1240,6 +1252,7 @@ module Stripe
         @upi_payments = upi_payments
         @us_bank_account_ach_payments = us_bank_account_ach_payments
         @us_bank_transfer_payments = us_bank_transfer_payments
+        @vipps_payments = vipps_payments
         @wero_payments = wero_payments
         @zip_payments = zip_payments
       end
@@ -2442,13 +2455,13 @@ module Stripe
           attr_accessor :delay_days
           # How frequently available funds are paid out. One of: `daily`, `manual`, `weekly`, or `monthly`. Default is `daily`.
           attr_accessor :interval
-          # The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly`.
+          # The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_payout_days` is not set.
           attr_accessor :monthly_anchor
           # The days of the month when available funds are paid out, specified as an array of numbers between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_anchor` is not set.
           attr_accessor :monthly_payout_days
-          # The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly`.
+          # The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly` and `weekly_payout_days` is not set.
           attr_accessor :weekly_anchor
-          # The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly`.
+          # The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly` and `weekly_anchor` is not set.
           attr_accessor :weekly_payout_days
 
           def initialize(
@@ -2469,7 +2482,7 @@ module Stripe
         end
         # A Boolean indicating whether Stripe should try to reclaim negative balances from an attached bank account. For details, see [Understanding Connect Account Balances](/connect/account-balances).
         attr_accessor :debit_negative_balances
-        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](/connect/bank-transfers#payout-information) documentation.
+        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](/connect/manage-payout-schedule).
         attr_accessor :schedule
         # The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard.
         attr_accessor :statement_descriptor

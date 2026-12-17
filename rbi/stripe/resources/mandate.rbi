@@ -384,6 +384,14 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class Swish < ::Stripe::StripeObject
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class TossPay < ::Stripe::StripeObject
         # The buyer identifier provided by NICE for this Toss Pay account, when available.
         sig { returns(T.nilable(String)) }
@@ -427,6 +435,20 @@ module Stripe
         # Mandate collection method
         sig { returns(T.nilable(String)) }
         def collection_method; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+      class Vipps < ::Stripe::StripeObject
+        # HTTPS URL where the customer can manage the agreement.
+        sig { returns(T.nilable(String)) }
+        def management_url; end
+        # Product name displayed when the customer approved the agreement.
+        sig { returns(String) }
+        def product_name; end
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -503,6 +525,9 @@ module Stripe
       # Attribute for field sepa_debit
       sig { returns(T.nilable(SepaDebit)) }
       def sepa_debit; end
+      # Attribute for field swish
+      sig { returns(T.nilable(Swish)) }
+      def swish; end
       # Attribute for field toss_pay
       sig { returns(T.nilable(TossPay)) }
       def toss_pay; end
@@ -518,6 +543,9 @@ module Stripe
       # Attribute for field us_bank_account
       sig { returns(T.nilable(UsBankAccount)) }
       def us_bank_account; end
+      # Attribute for field vipps
+      sig { returns(T.nilable(Vipps)) }
+      def vipps; end
       def self.inner_class_types
         @inner_class_types = {
           acss_debit: AcssDebit,
@@ -543,10 +571,12 @@ module Stripe
           rakuten_pay: RakutenPay,
           revolut_pay: RevolutPay,
           sepa_debit: SepaDebit,
+          swish: Swish,
           toss_pay: TossPay,
           twint: Twint,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
         }
       end
       def self.field_remappings

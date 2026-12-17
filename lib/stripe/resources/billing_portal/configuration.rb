@@ -32,6 +32,19 @@ module Stripe
       end
 
       class Features < ::Stripe::StripeObject
+        class BrowserBinding < ::Stripe::StripeObject
+          # Whether the feature is enabled.
+          attr_reader :enabled
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
         class CustomerUpdate < ::Stripe::StripeObject
           # The types of customer updates that are supported. When empty, customers are not updateable.
           attr_reader :allowed_updates
@@ -156,7 +169,7 @@ module Stripe
         class SubscriptionUpdate < ::Stripe::StripeObject
           class Product < ::Stripe::StripeObject
             class AdjustableQuantity < ::Stripe::StripeObject
-              # If true, the quantity can be adjusted to any non-negative integer.
+              # If true, the quantity can be adjusted to any integer between `minimum` and `maximum`.
               attr_reader :enabled
               # The maximum quantity that can be set for the product.
               attr_reader :maximum
@@ -234,6 +247,8 @@ module Stripe
             @field_remappings = {}
           end
         end
+        # Attribute for field browser_binding
+        attr_reader :browser_binding
         # Attribute for field customer_update
         attr_reader :customer_update
         # Attribute for field invoice_history
@@ -249,6 +264,7 @@ module Stripe
 
         def self.inner_class_types
           @inner_class_types = {
+            browser_binding: BrowserBinding,
             customer_update: CustomerUpdate,
             invoice_history: InvoiceHistory,
             payment_method_update: PaymentMethodUpdate,

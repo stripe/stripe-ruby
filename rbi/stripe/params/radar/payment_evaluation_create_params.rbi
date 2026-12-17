@@ -309,6 +309,46 @@ module Stripe
               number: nil
             ); end
           end
+          class Cashapp < ::Stripe::RequestParams
+            # A unique and immutable identifier assigned by Cash App to every buyer.
+            sig { returns(String) }
+            def buyer_id; end
+            sig { params(_buyer_id: String).returns(String) }
+            def buyer_id=(_buyer_id); end
+            # A public identifier for buyers using Cash App.
+            sig { returns(T.nilable(String)) }
+            def cashtag; end
+            sig { params(_cashtag: T.nilable(String)).returns(T.nilable(String)) }
+            def cashtag=(_cashtag); end
+            sig { params(buyer_id: String, cashtag: T.nilable(String)).void }
+            def initialize(buyer_id: nil, cashtag: nil); end
+          end
+          class Paypal < ::Stripe::RequestParams
+            # Two-letter ISO code representing the buyer's country.
+            sig { returns(T.nilable(String)) }
+            def country; end
+            sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
+            def country=(_country); end
+            # PayPal account owner's email.
+            sig { returns(String) }
+            def payer_email; end
+            sig { params(_payer_email: String).returns(String) }
+            def payer_email=(_payer_email); end
+            # PayPal account PayerID. This identifier uniquely identifies the PayPal customer.
+            sig { returns(String) }
+            def payer_id; end
+            sig { params(_payer_id: String).returns(String) }
+            def payer_id=(_payer_id); end
+            # PayPal account owner's full name.
+            sig { returns(T.nilable(String)) }
+            def payer_name; end
+            sig { params(_payer_name: T.nilable(String)).returns(T.nilable(String)) }
+            def payer_name=(_payer_name); end
+            sig {
+              params(country: T.nilable(String), payer_email: String, payer_id: String, payer_name: T.nilable(String)).void
+             }
+            def initialize(country: nil, payer_email: nil, payer_id: nil, payer_name: nil); end
+          end
           # Billing information associated with the payment evaluation.
           sig {
             returns(T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::BillingDetails))
@@ -327,15 +367,45 @@ module Stripe
             params(_card: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Card)).returns(T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Card))
            }
           def card=(_card); end
+          # Inline Cash App Pay details.
+          sig {
+            returns(T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Cashapp))
+           }
+          def cashapp; end
+          sig {
+            params(_cashapp: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Cashapp)).returns(T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Cashapp))
+           }
+          def cashapp=(_cashapp); end
           # ID of the payment method used in this payment evaluation.
           sig { returns(String) }
           def payment_method; end
           sig { params(_payment_method: String).returns(String) }
           def payment_method=(_payment_method); end
+          # Inline PayPal details.
           sig {
-            params(billing_details: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::BillingDetails), card: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Card), payment_method: String).void
+            returns(T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Paypal))
            }
-          def initialize(billing_details: nil, card: nil, payment_method: nil); end
+          def paypal; end
+          sig {
+            params(_paypal: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Paypal)).returns(T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Paypal))
+           }
+          def paypal=(_paypal); end
+          # Type of the inline payment method details. Required when `payment_method` is omitted.
+          sig { returns(T.nilable(String)) }
+          def type; end
+          sig { params(_type: T.nilable(String)).returns(T.nilable(String)) }
+          def type=(_type); end
+          sig {
+            params(billing_details: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::BillingDetails), card: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Card), cashapp: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Cashapp), payment_method: String, paypal: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Paypal), type: T.nilable(String)).void
+           }
+          def initialize(
+            billing_details: nil,
+            card: nil,
+            cashapp: nil,
+            payment_method: nil,
+            paypal: nil,
+            type: nil
+          ); end
         end
         class ShippingDetails < ::Stripe::RequestParams
           class Address < ::Stripe::RequestParams
@@ -500,7 +570,7 @@ module Stripe
         params(_payment_details: ::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails).returns(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails)
        }
       def payment_details=(_payment_details); end
-      # The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted for a tokenized card payment, the default signals are `fraudulent_payment`, `fraudulent_dispute`, and `early_fraud_warning`.
+      # The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted, defaults to requesting only `fraudulent_payment`.
       sig { returns(T.nilable(T::Array[String])) }
       def requested_signals; end
       sig {

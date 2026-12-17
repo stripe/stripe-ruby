@@ -5,6 +5,18 @@ module Stripe
   module TestHelpers
     module Issuing
       class AuthorizationCaptureParams < ::Stripe::RequestParams
+        class AtmData < ::Stripe::RequestParams
+          # The ATM location to simulate, such as a street address or branch descriptor.
+          attr_accessor :location_descriptor
+          # The ATM institution or operator name, label, or identifier to simulate.
+          attr_accessor :name_descriptor
+
+          def initialize(location_descriptor: nil, name_descriptor: nil)
+            @location_descriptor = location_descriptor
+            @name_descriptor = name_descriptor
+          end
+        end
+
         class NetworkData < ::Stripe::RequestParams
           # Optional. A test value to populate network_data.acquirer_reference_number on the resulting Issuing Transaction. Must contain only digits and be at most 23 characters long. This value is intended only for integration validation in a sandbox and doesn't need to correspond to a real network-assigned acquirer reference number.
           attr_accessor :acquirer_reference_number
@@ -356,6 +368,8 @@ module Stripe
             @exchange_rate = exchange_rate
           end
         end
+        # Details about ATM activity to simulate on the capture Transaction. Omitted or null fields fall back to the Authorization's `atm_data`. Only allowed when the Authorization's `merchant_data.category` is `automated_cash_disburse`.
+        attr_accessor :atm_data
         # The amount to capture from the authorization. If not provided, the full amount of the authorization will be captured. This amount is in the authorization currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
         attr_accessor :capture_amount
         # Whether to close the authorization after capture. Defaults to true. Set to false to enable multi-capture flows.
@@ -372,6 +386,7 @@ module Stripe
         attr_accessor :settlement_details
 
         def initialize(
+          atm_data: nil,
           capture_amount: nil,
           close_authorization: nil,
           expand: nil,
@@ -380,6 +395,7 @@ module Stripe
           purchase_details: nil,
           settlement_details: nil
         )
+          @atm_data = atm_data
           @capture_amount = capture_amount
           @close_authorization = close_authorization
           @expand = expand

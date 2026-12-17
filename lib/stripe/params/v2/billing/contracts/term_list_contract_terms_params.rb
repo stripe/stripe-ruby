@@ -6,9 +6,9 @@ module Stripe
     module Billing
       module Contracts
         class TermListContractTermsParams < ::Stripe::RequestParams
-          # Maximum results per page.
+          # The maximum number of terms to return on one page.
           attr_accessor :limit
-          # Filter terms by type.
+          # Only return terms of this type, for example `pricing_override`.
           attr_accessor :type
 
           def initialize(limit: nil, type: nil)

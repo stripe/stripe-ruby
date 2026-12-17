@@ -4,7 +4,7 @@
 module Stripe
   module SharedPayment
     class IssuedTokenService < StripeService
-      # Creates a new SharedPaymentIssuedToken object
+      # Creates a SharedPaymentIssuedToken.
       def create(params = {}, opts = {})
         request(
           method: :post,

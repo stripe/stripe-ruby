@@ -45,6 +45,35 @@ module Stripe
             azure_subscription_id: nil
           ); end
         end
+        class EventFilters < ::Stripe::RequestParams
+          class Typescript < ::Stripe::RequestParams
+            # TypeScript expression evaluated against the thin event. Must return a boolean.
+            sig { returns(String) }
+            def source; end
+            sig { params(_source: String).returns(String) }
+            def source=(_source); end
+            sig { params(source: String).void }
+            def initialize(source: nil); end
+          end
+          # The language of the filter expression.
+          sig { returns(String) }
+          def language; end
+          sig { params(_language: String).returns(String) }
+          def language=(_language); end
+          # The TypeScript expression. Present when language is typescript.
+          sig {
+            returns(::Stripe::V2::Core::EventDestinationCreateParams::EventFilters::Typescript)
+           }
+          def typescript; end
+          sig {
+            params(_typescript: ::Stripe::V2::Core::EventDestinationCreateParams::EventFilters::Typescript).returns(::Stripe::V2::Core::EventDestinationCreateParams::EventFilters::Typescript)
+           }
+          def typescript=(_typescript); end
+          sig {
+            params(language: String, typescript: ::Stripe::V2::Core::EventDestinationCreateParams::EventFilters::Typescript).void
+           }
+          def initialize(language: nil, typescript: nil); end
+        end
         class WebhookEndpoint < ::Stripe::RequestParams
           # The URL where Stripe sends matching events. Live mode requires HTTPS; sandbox mode also supports HTTP.
           sig { returns(String) }
@@ -80,6 +109,23 @@ module Stripe
         def enabled_events; end
         sig { params(_enabled_events: T::Array[String]).returns(T::Array[String]) }
         def enabled_events=(_enabled_events); end
+        # Filters keyed by event type. Omit this field or pass an empty object to deliver every
+        # enabled event. Null is invalid.
+        sig {
+          returns(T.nilable(T::Hash[String, ::Stripe::V2::Core::EventDestinationCreateParams::EventFilters]))
+         }
+        def event_filters; end
+        sig {
+          params(_event_filters: T.nilable(T::Hash[String, ::Stripe::V2::Core::EventDestinationCreateParams::EventFilters])).returns(T.nilable(T::Hash[String, ::Stripe::V2::Core::EventDestinationCreateParams::EventFilters]))
+         }
+        def event_filters=(_event_filters); end
+        # Stripe API version used to compile every filter. Defaults to the request Stripe-Version when
+        # omitted. Only released GA versions from 2026-03-25.dahlia through the latest released GA
+        # version are accepted.
+        sig { returns(T.nilable(String)) }
+        def event_filters_api_version; end
+        sig { params(_event_filters_api_version: T.nilable(String)).returns(T.nilable(String)) }
+        def event_filters_api_version=(_event_filters_api_version); end
         # Whether to deliver as snapshot or thin events.
         sig { returns(String) }
         def event_payload; end
@@ -118,6 +164,13 @@ module Stripe
         def snapshot_api_version; end
         sig { params(_snapshot_api_version: T.nilable(String)).returns(T.nilable(String)) }
         def snapshot_api_version=(_snapshot_api_version); end
+        # The initial status of the destination. Defaults to `enabled`. A destination created as
+        # `disabled` receives no delivery attempts until it is enabled. After creation, use the enable
+        # and disable actions to change the status.
+        sig { returns(T.nilable(String)) }
+        def status; end
+        sig { params(_status: T.nilable(String)).returns(T.nilable(String)) }
+        def status=(_status); end
         # The delivery transport. Chosen when the destination is created and cannot be changed by update.
         sig { returns(String) }
         def type; end
@@ -133,19 +186,22 @@ module Stripe
          }
         def webhook_endpoint=(_webhook_endpoint); end
         sig {
-          params(amazon_eventbridge: T.nilable(::Stripe::V2::Core::EventDestinationCreateParams::AmazonEventbridge), azure_event_grid: T.nilable(::Stripe::V2::Core::EventDestinationCreateParams::AzureEventGrid), description: T.nilable(String), enabled_events: T::Array[String], event_payload: String, events_from: T.nilable(T::Array[String]), include: T.nilable(T::Array[String]), metadata: T.nilable(T::Hash[String, String]), name: String, snapshot_api_version: T.nilable(String), type: String, webhook_endpoint: T.nilable(::Stripe::V2::Core::EventDestinationCreateParams::WebhookEndpoint)).void
+          params(amazon_eventbridge: T.nilable(::Stripe::V2::Core::EventDestinationCreateParams::AmazonEventbridge), azure_event_grid: T.nilable(::Stripe::V2::Core::EventDestinationCreateParams::AzureEventGrid), description: T.nilable(String), enabled_events: T::Array[String], event_filters: T.nilable(T::Hash[String, ::Stripe::V2::Core::EventDestinationCreateParams::EventFilters]), event_filters_api_version: T.nilable(String), event_payload: String, events_from: T.nilable(T::Array[String]), include: T.nilable(T::Array[String]), metadata: T.nilable(T::Hash[String, String]), name: String, snapshot_api_version: T.nilable(String), status: T.nilable(String), type: String, webhook_endpoint: T.nilable(::Stripe::V2::Core::EventDestinationCreateParams::WebhookEndpoint)).void
          }
         def initialize(
           amazon_eventbridge: nil,
           azure_event_grid: nil,
           description: nil,
           enabled_events: nil,
+          event_filters: nil,
+          event_filters_api_version: nil,
           event_payload: nil,
           events_from: nil,
           include: nil,
           metadata: nil,
           name: nil,
           snapshot_api_version: nil,
+          status: nil,
           type: nil,
           webhook_endpoint: nil
         ); end

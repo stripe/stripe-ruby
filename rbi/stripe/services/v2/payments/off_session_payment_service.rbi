@@ -6,7 +6,7 @@ module Stripe
   module V2
     module Payments
       class OffSessionPaymentService < StripeService
-        # Cancel an OffSessionPayment that has previously been created.
+        # Cancels an OffSessionPayment in `pending_initial_attempt`, `pending_retry`, or `paused` status.
         sig {
           params(id: String, params: T.any(::Stripe::V2::Payments::OffSessionPaymentCancelParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Payments::OffSessionPayment)
          }
@@ -41,6 +41,12 @@ module Stripe
           params(id: String, params: T.any(::Stripe::V2::Payments::OffSessionPaymentRetrieveParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Payments::OffSessionPayment)
          }
         def retrieve(id, params = {}, opts = {}); end
+
+        # Updates the metadata and description of an OffSessionPayment in any status.
+        sig {
+          params(id: String, params: T.any(::Stripe::V2::Payments::OffSessionPaymentUpdateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Payments::OffSessionPayment)
+         }
+        def update(id, params = {}, opts = {}); end
       end
     end
   end

@@ -292,6 +292,10 @@ module Stripe
   module Terminal
     autoload :ConfigurationService, "stripe/services/terminal/configuration_service"
     autoload :ConnectionTokenService, "stripe/services/terminal/connection_token_service"
+    autoload :DeployPlanService, "stripe/services/terminal/deploy_plan_service"
+    autoload :DeviceAssetService, "stripe/services/terminal/device_asset_service"
+    autoload :DeviceAssetVersionService, "stripe/services/terminal/device_asset_version_service"
+    autoload :DeviceDeployGroupService, "stripe/services/terminal/device_deploy_group_service"
     autoload :LocationService, "stripe/services/terminal/location_service"
     autoload :OnboardingLinkService, "stripe/services/terminal/onboarding_link_service"
     autoload :ReaderCollectedDataService, "stripe/services/terminal/reader_collected_data_service"
@@ -505,9 +509,14 @@ module Stripe
     end
 
     module Extend
+      autoload :ExtensionService, "stripe/services/v2/extend/extension_service"
       autoload :ObjectDefinitionService, "stripe/services/v2/extend/object_definition_service"
       autoload :WorkflowRunService, "stripe/services/v2/extend/workflow_run_service"
       autoload :WorkflowService, "stripe/services/v2/extend/workflow_service"
+
+      module Extensions
+        autoload :VersionService, "stripe/services/v2/extend/extensions/version_service"
+      end
 
       module ObjectDefinitions
         autoload :VersionService, "stripe/services/v2/extend/object_definitions/version_service"
@@ -841,6 +850,10 @@ module Stripe
     stripe/services/tax_service
     stripe/services/terminal/configuration_service
     stripe/services/terminal/connection_token_service
+    stripe/services/terminal/deploy_plan_service
+    stripe/services/terminal/device_asset_service
+    stripe/services/terminal/device_asset_version_service
+    stripe/services/terminal/device_deploy_group_service
     stripe/services/terminal/location_service
     stripe/services/terminal/onboarding_link_service
     stripe/services/terminal/reader_collected_data_service
@@ -961,6 +974,8 @@ module Stripe
     stripe/services/v2/data/reporting_service
     stripe/services/v2/data/schema_service
     stripe/services/v2/data_service
+    stripe/services/v2/extend/extension_service
+    stripe/services/v2/extend/extensions/version_service
     stripe/services/v2/extend/object_definition_service
     stripe/services/v2/extend/object_definitions/version_service
     stripe/services/v2/extend/workflow_run_service

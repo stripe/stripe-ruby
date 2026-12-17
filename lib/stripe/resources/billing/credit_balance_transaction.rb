@@ -60,7 +60,7 @@ module Stripe
           class Monetary < ::Stripe::StripeObject
             # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
             attr_reader :currency
-            # A positive integer representing the amount.
+            # A non-negative integer representing the amount.
             attr_reader :value
 
             def self.inner_class_types
@@ -191,7 +191,7 @@ module Stripe
           class Monetary < ::Stripe::StripeObject
             # Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
             attr_reader :currency
-            # A positive integer representing the amount.
+            # A non-negative integer representing the amount.
             attr_reader :value
 
             def self.inner_class_types

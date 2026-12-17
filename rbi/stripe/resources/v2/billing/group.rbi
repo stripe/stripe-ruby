@@ -607,7 +607,7 @@ module Stripe
         sig { returns(T.nilable(T::Hash[String, String])) }
         def metadata; end
         # The date when the billing group will next create a consolidated invoice.
-        sig { returns(String) }
+        sig { returns(T.nilable(String)) }
         def next_billing_date; end
         # String representing the object's type. Objects of the same type share the same value of the object field.
         sig { returns(String) }

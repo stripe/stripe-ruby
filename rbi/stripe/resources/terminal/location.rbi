@@ -107,6 +107,12 @@ module Stripe
       # Always true for a deleted object
       sig { returns(T.nilable(T::Boolean)) }
       def deleted; end
+      # A hash with key as device_type, value as ID of a device deploy group.
+      sig { returns(T.nilable(T::Hash[String, T.untyped])) }
+      def device_deploy_group_details; end
+      # An array of device deploy groups.
+      sig { returns(T.nilable(T::Array[String])) }
+      def device_deploy_groups; end
       # The display name of the location.
       sig { returns(String) }
       def display_name; end

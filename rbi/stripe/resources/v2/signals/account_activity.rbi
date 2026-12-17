@@ -5,7 +5,7 @@
 module Stripe
   module V2
     module Signals
-      # Account Activity resource for the Signals API.
+      # Account Activity resource for the Signals API. Account activities are available through the API for 180 days after creation.
       class AccountActivity < APIResource
         class AccountDetails < ::Stripe::StripeObject
           class Data < ::Stripe::StripeObject
@@ -37,39 +37,14 @@ module Stripe
                 @field_remappings = {}
               end
             end
-            class Identity < ::Stripe::StripeObject
-              class BusinessDetails < ::Stripe::StripeObject
-                # Registered business name.
-                sig { returns(T.nilable(String)) }
-                def registered_name; end
-                def self.inner_class_types
-                  @inner_class_types = {}
-                end
-                def self.field_remappings
-                  @field_remappings = {}
-                end
-              end
-              # Business details for identity data.
-              sig { returns(BusinessDetails) }
-              def business_details; end
-              def self.inner_class_types
-                @inner_class_types = {business_details: BusinessDetails}
-              end
-              def self.field_remappings
-                @field_remappings = {}
-              end
-            end
             # The account's contact email.
             sig { returns(T.nilable(String)) }
             def contact_email; end
             # Default account settings.
             sig { returns(T.nilable(Defaults)) }
             def defaults; end
-            # Identity data.
-            sig { returns(T.nilable(Identity)) }
-            def identity; end
             def self.inner_class_types
-              @inner_class_types = {defaults: Defaults, identity: Identity}
+              @inner_class_types = {defaults: Defaults}
             end
             def self.field_remappings
               @field_remappings = {}
@@ -81,7 +56,7 @@ module Stripe
           # The v1 customer ID of the account, for users not yet migrated to v2 accounts.
           sig { returns(T.nilable(String)) }
           def customer; end
-          # Inline account data to evaluate without creating a v2 account.
+          # Inline account data for the activity.
           sig { returns(T.nilable(Data)) }
           def data; end
           def self.inner_class_types

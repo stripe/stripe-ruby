@@ -8,7 +8,7 @@ module Stripe
   #
   # Create a SetupIntent when you're ready to collect your customer's payment credentials.
   # Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-  # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+  # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
   # you through the setup process.
   #
   # Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -100,7 +100,7 @@ module Stripe
       #
       # Create a SetupIntent when you're ready to collect your customer's payment credentials.
       # Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
       # you through the setup process.
       #
       # Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -223,6 +223,51 @@ module Stripe
         end
       end
 
+      class SwishAwaitAuthorization < ::Stripe::StripeObject
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
+      class SwishHandleRedirectOrDisplayQrCode < ::Stripe::StripeObject
+        class QrCode < ::Stripe::StripeObject
+          # The raw data string used to generate QR code, it should be used together with QR code library.
+          attr_reader :data
+          # The timestamp at which the QR code expires.
+          attr_reader :expires_at
+          # The image_url_png string used to render QR code
+          attr_reader :image_url_png
+          # The image_url_svg string used to render QR code
+          attr_reader :image_url_svg
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # The URL to the hosted Swish instructions page, which allows customers to view the QR code.
+        attr_reader :hosted_instructions_url
+        # The url for mobile redirect based auth (for internal use only and not typically available in standard API requests).
+        attr_reader :mobile_auth_url
+        # Attribute for field qr_code
+        attr_reader :qr_code
+
+        def self.inner_class_types
+          @inner_class_types = { qr_code: QrCode }
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class UpiHandleRedirectOrDisplayQrCode < ::Stripe::StripeObject
         class QrCode < ::Stripe::StripeObject
           # The date (unix timestamp) when the QR code expires.
@@ -291,6 +336,10 @@ module Stripe
       attr_reader :pix_display_qr_code
       # Attribute for field redirect_to_url
       attr_reader :redirect_to_url
+      # Attribute for field swish_await_authorization
+      attr_reader :swish_await_authorization
+      # Attribute for field swish_handle_redirect_or_display_qr_code
+      attr_reader :swish_handle_redirect_or_display_qr_code
       # Type of the next action to perform. Refer to the other child attributes under `next_action` for available values. Examples include: `redirect_to_url`, `use_stripe_sdk`, `alipay_handle_redirect`, `oxxo_display_details`, or `verify_with_microdeposits`.
       attr_reader :type
       # Attribute for field upi_handle_redirect_or_display_qr_code
@@ -308,6 +357,8 @@ module Stripe
           cashapp_handle_redirect_or_display_qr_code: CashappHandleRedirectOrDisplayQrCode,
           pix_display_qr_code: PixDisplayQrCode,
           redirect_to_url: RedirectToUrl,
+          swish_await_authorization: SwishAwaitAuthorization,
+          swish_handle_redirect_or_display_qr_code: SwishHandleRedirectOrDisplayQrCode,
           upi_handle_redirect_or_display_qr_code: UpiHandleRedirectOrDisplayQrCode,
           verify_with_microdeposits: VerifyWithMicrodeposits,
           wechat_pay_handle_app_redirect: WechatPayHandleAppRedirect,
@@ -804,6 +855,35 @@ module Stripe
           @field_remappings = {}
         end
       end
+
+      class Vipps < ::Stripe::StripeObject
+        class MandateOptions < ::Stripe::StripeObject
+          # Three-letter ISO currency code for the agreement, in lowercase.
+          attr_reader :currency
+          # HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+          attr_reader :management_url
+          # Product name displayed when the customer approves the agreement.
+          attr_reader :product_name
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        # Attribute for field mandate_options
+        attr_reader :mandate_options
+
+        def self.inner_class_types
+          @inner_class_types = { mandate_options: MandateOptions }
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       # Attribute for field acss_debit
       attr_reader :acss_debit
       # Attribute for field amazon_pay
@@ -836,6 +916,8 @@ module Stripe
       attr_reader :upi
       # Attribute for field us_bank_account
       attr_reader :us_bank_account
+      # Attribute for field vipps
+      attr_reader :vipps
 
       def self.inner_class_types
         @inner_class_types = {
@@ -855,22 +937,8 @@ module Stripe
           stripe_balance: StripeBalance,
           upi: Upi,
           us_bank_account: UsBankAccount,
+          vipps: Vipps,
         }
-      end
-
-      def self.field_remappings
-        @field_remappings = {}
-      end
-    end
-
-    class RadarOptions < ::Stripe::StripeObject
-      # The value you provided for whether this transaction starts a free trial. This field is omitted if you haven't explicitly set it.
-      attr_reader :is_free_trial_transaction
-      # A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
-      attr_reader :session
-
-      def self.inner_class_types
-        @inner_class_types = {}
       end
 
       def self.field_remappings
@@ -993,15 +1061,13 @@ module Stripe
     attr_reader :payment_method_options
     # The list of payment method types (e.g. card) that this SetupIntent is allowed to set up. A list of valid payment method types can be found [here](https://docs.stripe.com/api/payment_methods/object#payment_method_object-type).
     attr_reader :payment_method_types
-    # Options to configure Radar.
-    attr_reader :radar_options
     # Redaction status of this SetupIntent. If the SetupIntent isn't redacted, this field is null.
     attr_reader :redaction
     # Attribute for field setup_details
     attr_reader :setup_details
     # ID of the single_use Mandate generated by the SetupIntent.
     attr_reader :single_use_mandate
-    # [Status](https://docs.stripe.com/payments/intents#intent-statuses) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`.
+    # [Status](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`.
     attr_reader :status
     # Indicates how the payment method is intended to be used in the future.
     #
@@ -1129,7 +1195,6 @@ module Stripe
         next_action: NextAction,
         payment_method_configuration_details: PaymentMethodConfigurationDetails,
         payment_method_options: PaymentMethodOptions,
-        radar_options: RadarOptions,
         redaction: Redaction,
         setup_details: SetupDetails,
       }

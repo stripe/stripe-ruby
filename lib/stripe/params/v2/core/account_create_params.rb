@@ -1660,6 +1660,34 @@ module Stripe
                 end
               end
 
+              class MomoPayments < ::Stripe::RequestParams
+                class Protections < ::Stripe::RequestParams
+                  class PspMigration < ::Stripe::RequestParams
+                    # To request a protection, pass true.
+                    attr_accessor :requested
+
+                    def initialize(requested: nil)
+                      @requested = requested
+                    end
+                  end
+                  # Parameter to request psp_migration protection.
+                  attr_accessor :psp_migration
+
+                  def initialize(psp_migration: nil)
+                    @psp_migration = psp_migration
+                  end
+                end
+                # Protection types to request for this capability (e.g. "psp_migration").
+                attr_accessor :protections
+                # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                attr_accessor :requested
+
+                def initialize(protections: nil, requested: nil)
+                  @protections = protections
+                  @requested = requested
+                end
+              end
+
               class MultibancoPayments < ::Stripe::RequestParams
                 class Protections < ::Stripe::RequestParams
                   class PspMigration < ::Stripe::RequestParams
@@ -2617,6 +2645,8 @@ module Stripe
               attr_accessor :mb_way_payments
               # Allow the merchant to process MobilePay payments.
               attr_accessor :mobilepay_payments
+              # Allow the merchant to process Momo payments.
+              attr_accessor :momo_payments
               # Allow the merchant to process Multibanco payments.
               attr_accessor :multibanco_payments
               # Allow the merchant to process Mexican bank transfer payments.
@@ -2714,6 +2744,7 @@ module Stripe
                 link_payments: nil,
                 mb_way_payments: nil,
                 mobilepay_payments: nil,
+                momo_payments: nil,
                 multibanco_payments: nil,
                 mx_bank_transfer_payments: nil,
                 naver_pay_payments: nil,
@@ -2778,6 +2809,7 @@ module Stripe
                 @link_payments = link_payments
                 @mb_way_payments = mb_way_payments
                 @mobilepay_payments = mobilepay_payments
+                @momo_payments = momo_payments
                 @multibanco_payments = multibanco_payments
                 @mx_bank_transfer_payments = mx_bank_transfer_payments
                 @naver_pay_payments = naver_pay_payments
@@ -7234,11 +7266,11 @@ module Stripe
             end
 
             class PersonsProvided < ::Stripe::RequestParams
-              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+              # Whether the company’s directors have been provided. Set this Boolean to true after creating all the company’s directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               attr_accessor :directors
-              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+              # Whether the company’s executives have been provided. Set this Boolean to true after creating all the company’s executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               attr_accessor :executives
-              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+              # Whether the company’s owners have been provided. Set this Boolean to true after creating all the company’s owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
               attr_accessor :owners
               # Reason for why the company is exempt from providing ownership information.
               attr_accessor :ownership_exemption_reason

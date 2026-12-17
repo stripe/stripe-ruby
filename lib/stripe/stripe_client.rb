@@ -104,9 +104,6 @@ module Stripe
       cls.new(parsed, self)
     end
 
-    # Sends a request to any Stripe API endpoint and returns the
-    # `StripeResponse`. Pass the response to `deserialize` to get an object
-    # whose follow-up calls use this request's options.
     def raw_request(method, url, base_address: :api, params: {}, opts: {}, usage: nil)
       opts = Util.normalize_opts(opts)
       req_opts = RequestOptions.extract_opts_from_hash(opts)
@@ -115,8 +112,7 @@ module Stripe
       http_resp, merged_opts, record_metric = @requestor.send(:execute_request_internal, method, url, base_address, params, req_opts, usage: usage || ["raw_request"])
 
       resp = @requestor.interpret_response(http_resp, record_metric)
-      # Only GET params can become list filters. Other params can hold files
-      # and request data that the response shouldn't keep.
+      # Only GET params become list filters, and other params can hold files.
       resp.raw_request_scope = RawRequestScope.new(
         method == :get ? params : {},
         RequestOptions.persistable(RequestOptions.extract_opts_from_hash(merged_opts)),
@@ -125,14 +121,7 @@ module Stripe
       resp
     end
 
-    # Converts a `StripeResponse` from `raw_request`, a JSON string or a Hash
-    # into a `StripeObject`.
-    #
-    # Objects built from a `raw_request` response use that request's account,
-    # context and API key on follow-up calls, and lists keep its filters. Its
-    # API mode is inferred from the request path unless `api_mode` is given.
-    # Objects built from a string or Hash use the client's defaults, and
-    # `api_mode` defaults to `:v1`.
+    # Pass a `raw_request` response to keep that request's options on the object.
     def deserialize(data, api_mode: nil)
       if data.is_a?(StripeResponse)
         scope = data.raw_request_scope

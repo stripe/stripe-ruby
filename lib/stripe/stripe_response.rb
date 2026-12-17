@@ -74,11 +74,7 @@ module Stripe
     # The raw HTTP body of the response.
     attr_accessor :http_body
 
-    # The scope of the `StripeClient#raw_request` call that returned this
-    # response, or nil for responses from other calls.
-    #
-    # For internal use only. Does not provide a stable API and may be broken
-    # with future non-major changes.
+    # Set by `StripeClient#raw_request`. For internal use only.
     attr_accessor :raw_request_scope
 
     # Initializes a StripeResponse object from a Net::HTTP::HTTPResponse
@@ -92,14 +88,8 @@ module Stripe
     end
   end
 
-  # The params, persistable request options and API mode of a
-  # `StripeClient#raw_request` call. `StripeClient#deserialize` builds objects
-  # from the response with them, so that follow-up calls on those objects use
-  # the same account, context and API key as the original request, and list
-  # pages keep its filters.
-  #
-  # For internal use only. Does not provide a stable API and may be broken
-  # with future non-major changes.
+  # What `StripeClient#deserialize` needs from a `raw_request` call. For
+  # internal use only.
   class RawRequestScope
     attr_reader :params, :opts, :api_mode
 
@@ -109,8 +99,7 @@ module Stripe
       @api_mode = api_mode
     end
 
-    # The default inspect renders every instance variable, which would
-    # include the API key.
+    # The default inspect would show the API key.
     def inspect
       "#<#{self.class}:0x#{object_id.to_s(16)}>"
     end
@@ -120,9 +109,7 @@ module Stripe
       { "api_mode" => @api_mode.to_s }
     end
 
-    # Responses can land in caches and queues that aren't protected like
-    # secrets, so never write the API key out. As with a StripeObject, objects
-    # deserialized from a restored response need `reattach_api_key`.
+    # Never write the API key out, as with a StripeObject.
     def marshal_dump
       [@params, @opts.merge(api_key: RequestOptions::API_KEY_SERIALIZATION_CONSTANT), @api_mode]
     end
@@ -131,8 +118,7 @@ module Stripe
       @params, @opts, @api_mode = data
     end
 
-    # Without these, Psych dumps every instance variable, including the API
-    # key.
+    # Psych would otherwise dump the API key.
     def encode_with(coder)
       params, opts, api_mode = marshal_dump
       coder["params"] = params

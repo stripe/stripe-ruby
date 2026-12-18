@@ -5,6 +5,18 @@ module Stripe
   module V2
     module Billing
       class ContractCancelParams < ::Stripe::RequestParams
+        class EffectiveAt < ::Stripe::RequestParams
+          # The cancellation timestamp. Required only when `type` is `timestamp`.
+          attr_accessor :timestamp
+          # How to determine the cancellation timestamp.
+          attr_accessor :type
+
+          def initialize(timestamp: nil, type: nil)
+            @timestamp = timestamp
+            @type = type
+          end
+        end
+
         class Term < ::Stripe::RequestParams
           class Term < ::Stripe::RequestParams
             # The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
@@ -31,6 +43,12 @@ module Stripe
             @term = term
           end
         end
+        # Optional cancellation comment.
+        attr_accessor :comment
+        # When cancellation takes effect. Requests immediate cancellation if omitted.
+        attr_accessor :effective_at
+        # Optional cancellation feedback.
+        attr_accessor :feedback
         # Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
         # include them. For example, pass `include: ["terms"]` to get the terms.
         attr_accessor :include
@@ -42,7 +60,17 @@ module Stripe
         # example, set `proration_behavior: "none"` for a term to not give a credit for that term only.
         attr_accessor :terms
 
-        def initialize(include: nil, proration_behavior: nil, terms: nil)
+        def initialize(
+          comment: nil,
+          effective_at: nil,
+          feedback: nil,
+          include: nil,
+          proration_behavior: nil,
+          terms: nil
+        )
+          @comment = comment
+          @effective_at = effective_at
+          @feedback = feedback
           @include = include
           @proration_behavior = proration_behavior
           @terms = terms

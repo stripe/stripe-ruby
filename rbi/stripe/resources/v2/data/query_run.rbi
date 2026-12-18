@@ -5,8 +5,8 @@
 module Stripe
   module V2
     module Data
-      # The `QueryRun` resource represents an execution of ad-hoc SQL against a dataset. Once
-      # created, Stripe processes the query. When the query has finished running, the object
+      # The `QueryRun` resource represents an execution of ad-hoc SQL. Once created, Stripe
+      # processes the query. When the query has finished running, the object
       # provides a reference to the results. A `QueryRun` and its results are retained for 90 days
       # after the run completes. After that, Stripe deletes them and retrieving the `QueryRun`
       # returns a `404` error.
@@ -192,12 +192,47 @@ module Stripe
             @field_remappings = {}
           end
         end
+        class StatusTransitions < ::Stripe::StripeObject
+          # Time at which the run was canceled.
+          sig { returns(T.nilable(String)) }
+          def canceled_at; end
+          # Time at which the run failed.
+          sig { returns(T.nilable(String)) }
+          def failed_at; end
+          # Time at which the run succeeded.
+          sig { returns(T.nilable(String)) }
+          def succeeded_at; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class Usage < ::Stripe::StripeObject
+          # The number of usage units the run consumed. This is a non-negative integer. It is 0 for a run that
+          # failed or was canceled, and for a run that did no billable work, such as one served from the query
+          # engine's cache or one that returned no rows. It is independent of credits, trials, and rates.
+          sig { returns(Integer) }
+          def units; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+          def self.field_encodings
+            @field_encodings = {units: :int64_string}
+          end
+        end
         # Time at which the `QueryRun` was created.
         sig { returns(String) }
         def created; end
-        # The dataset that was queried.
-        sig { returns(String) }
-        def dataset; end
+        # Execution duration, rounded to the nearest second, including engine queuing and result streaming.
+        # Excludes time queued before submission to the query engine and subsequent result-file preparation.
+        # Null while running or when execution timing is unavailable.
+        sig { returns(T.nilable(Integer)) }
+        def execution_seconds; end
         # The file format of the result. Only applicable when the result is a file.
         sig { returns(String) }
         def format; end
@@ -228,6 +263,16 @@ module Stripe
         # Additional details about the current state of the `QueryRun`.
         sig { returns(T.nilable(StatusDetails)) }
         def status_details; end
+        # Timestamps of when the `QueryRun` entered each terminal status.
+        sig { returns(StatusTransitions) }
+        def status_transitions; end
+        # The usage the `QueryRun` consumed, for example `{"units": "2"}`. Populated only when you request
+        # `usage` with `include` on retrieve or list. Null when you omit the include, always null on create,
+        # and null while the run is queued or running. Also null, permanently, when usage is unavailable for
+        # the run, such as a run that finished before usage charging was active for your account. Units are
+        # independent of credits, trials, and rates.
+        sig { returns(T.nilable(Usage)) }
+        def usage; end
       end
     end
   end

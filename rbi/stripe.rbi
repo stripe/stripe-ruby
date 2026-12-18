@@ -982,6 +982,87 @@ module Stripe
             }
           end
         end
+        class TimeCommitment < ::Stripe::StripeObject
+          class EndsAt < ::Stripe::StripeObject
+            # The exclusive end time.
+            sig { returns(String) }
+            def timestamp; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          class NoticePeriod < ::Stripe::StripeObject
+            # The interval type of notice period commitment.
+            sig { returns(String) }
+            def interval; end
+            # The number of intervals in the notice period.
+            sig { returns(Integer) }
+            def interval_count; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          class RecurringInterval < ::Stripe::StripeObject
+            # The interval type of recurring interval commitment.
+            sig { returns(String) }
+            def interval; end
+            # The number of intervals in the recurring interval.
+            sig { returns(Integer) }
+            def interval_count; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          class StartsAt < ::Stripe::StripeObject
+            # The start timestamp.
+            sig { returns(T.nilable(String)) }
+            def timestamp; end
+            # The type of `starts_at`.
+            sig { returns(String) }
+            def type; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # When the commitment ends. `null` means the commitment has no end.
+          sig { returns(T.nilable(EndsAt)) }
+          def ends_at; end
+          # Present when `type` is `notice_period`.
+          sig { returns(T.nilable(NoticePeriod)) }
+          def notice_period; end
+          # Present when `type` is `recurring_interval`.
+          sig { returns(T.nilable(RecurringInterval)) }
+          def recurring_interval; end
+          # When the commitment starts.
+          sig { returns(StartsAt) }
+          def starts_at; end
+          # The type of cancellation restriction imposed by this commitment.
+          sig { returns(String) }
+          def type; end
+          def self.inner_class_types
+            @inner_class_types = {
+              ends_at: EndsAt,
+              notice_period: NoticePeriod,
+              recurring_interval: RecurringInterval,
+              starts_at: StartsAt,
+            }
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         # Unique identifier for the term, for example `ctrm_123`. The ID stays the same when you update the term.
         sig { returns(String) }
         def id; end
@@ -1007,6 +1088,9 @@ module Stripe
         # Details of the scheduled fee. Present when `type` is `scheduled_fee`.
         sig { returns(T.nilable(ScheduledFee)) }
         def scheduled_fee; end
+        # Present when `type` is `time_commitment`.
+        sig { returns(T.nilable(TimeCommitment)) }
+        def time_commitment; end
         # The kind of term. The attribute with the same name as the type holds the term's details. For example, if `type` is
         # `recurring_price`, then `recurring_price` holds the details of the term.
         sig { returns(String) }
@@ -1222,7 +1306,7 @@ module Stripe
               @field_remappings = {}
             end
           end
-          # Requested bank partner for this Financial Account
+          # Bank partner requested for this FinancialAccount's ABA FinancialAddress.
           sig { returns(T.nilable(String)) }
           def bank; end
           # Whether the FinancialAccount should have the Feature.
@@ -69048,6 +69132,51 @@ module Stripe
             @field_remappings = {}
           end
         end
+        class Cancellation < ::Stripe::StripeObject
+          class EffectiveAt < ::Stripe::StripeObject
+            # The effective timestamp.
+            sig { returns(String) }
+            def timestamp; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          class RequestedAt < ::Stripe::StripeObject
+            # The requested timestamp.
+            sig { returns(String) }
+            def timestamp; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Cancellation comment supplied by the user.
+          sig { returns(T.nilable(String)) }
+          def comment; end
+          # When cancellation takes effect.
+          sig { returns(T.nilable(EffectiveAt)) }
+          def effective_at; end
+          # Feedback supplied by the user.
+          sig { returns(T.nilable(String)) }
+          def feedback; end
+          # Why the contract was canceled or scheduled for cancellation.
+          sig { returns(T.nilable(String)) }
+          def reason; end
+          # When cancellation was requested.
+          sig { returns(T.nilable(RequestedAt)) }
+          def requested_at; end
+          def self.inner_class_types
+            @inner_class_types = {effective_at: EffectiveAt, requested_at: RequestedAt}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class CollectionStatusTransitions < ::Stripe::StripeObject
           # Time at which `collection_status` last changed to `blocked`, meaning that Stripe couldn't finalize an invoice, so
           # payment collection required a manual action.
@@ -69088,20 +69217,6 @@ module Stripe
             @field_remappings = {}
           end
         end
-        class Terms < ::Stripe::StripeObject
-          # The terms.
-          sig { returns(T::Array[::Stripe::V2::Billing::ContractTerm]) }
-          def data; end
-          # Whether the contract has more terms than this list includes. Use the List contract terms API to get more terms.
-          sig { returns(T::Boolean) }
-          def has_more; end
-          def self.inner_class_types
-            @inner_class_types = {}
-          end
-          def self.field_remappings
-            @field_remappings = {}
-          end
-        end
         # The reference time that sets the billing times of the contract's recurring prices. For example, a monthly price with
         # an anchor on the 15th bills on the 15th of each month. If this is empty, each recurring price term anchors to its
         # own start time.
@@ -69110,6 +69225,9 @@ module Stripe
         # How Stripe creates and collects the contract's invoices, such as the payment method and the tax settings.
         sig { returns(T.nilable(BillingSettings)) }
         def billing_settings; end
+        # Details around the contract's cancellation, if applicable.
+        sig { returns(Cancellation) }
+        def cancellation; end
         # Whether the customer is up to date with payments for the contract's invoices.
         sig { returns(String) }
         def collection_status; end
@@ -69152,7 +69270,7 @@ module Stripe
         # The terms of the contract. Each term is one part of the agreement, such as a recurring price or a pricing override.
         # Present only when you include `terms` in the `include` parameter. If the contract has more terms than the response
         # contains, use the List contract terms endpoint to get all terms.
-        sig { returns(T.nilable(Terms)) }
+        sig { returns(T.nilable(::Stripe::V2::ListObject)) }
         def terms; end
         # The test clock this contract's customer is attached to, if any.
         sig { returns(T.nilable(String)) }
@@ -70096,6 +70214,34 @@ module Stripe
                 end
               end
               class AuBecsDebitPayments < ::Stripe::StripeObject
+                class StatusDetail < ::Stripe::StripeObject
+                  # Machine-readable code explaining the reason for the Capability to be in its current status.
+                  sig { returns(String) }
+                  def code; end
+                  # Machine-readable code explaining how to make the Capability active.
+                  sig { returns(String) }
+                  def resolution; end
+                  def self.inner_class_types
+                    @inner_class_types = {}
+                  end
+                  def self.field_remappings
+                    @field_remappings = {}
+                  end
+                end
+                # The status of the Capability.
+                sig { returns(String) }
+                def status; end
+                # Additional details about the capability's status. This value is empty when `status` is `active`.
+                sig { returns(T::Array[StatusDetail]) }
+                def status_details; end
+                def self.inner_class_types
+                  @inner_class_types = {status_details: StatusDetail}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
+              class AutomaticIndirectTax < ::Stripe::StripeObject
                 class StatusDetail < ::Stripe::StripeObject
                   # Machine-readable code explaining the reason for the Capability to be in its current status.
                   sig { returns(String) }
@@ -71499,6 +71645,9 @@ module Stripe
               # Allow the merchant to process Australian BECS Direct Debit payments.
               sig { returns(T.nilable(AuBecsDebitPayments)) }
               def au_becs_debit_payments; end
+              # Allow the merchant to be a "tax-only" merchant, enabling a reduced set of KYC requirements strictly focused on enabling Stripe Tax.
+              sig { returns(T.nilable(AutomaticIndirectTax)) }
+              def automatic_indirect_tax; end
               # Allow the merchant to process BACS Direct Debit payments.
               sig { returns(T.nilable(BacsDebitPayments)) }
               def bacs_debit_payments; end
@@ -71652,6 +71801,7 @@ module Stripe
                   alma_payments: AlmaPayments,
                   amazon_pay_payments: AmazonPayPayments,
                   au_becs_debit_payments: AuBecsDebitPayments,
+                  automatic_indirect_tax: AutomaticIndirectTax,
                   bacs_debit_payments: BacsDebitPayments,
                   bancontact_payments: BancontactPayments,
                   billie_payments: BilliePayments,
@@ -72112,6 +72262,34 @@ module Stripe
                       @field_remappings = {}
                     end
                   end
+                  class Dkk < ::Stripe::StripeObject
+                    class StatusDetail < ::Stripe::StripeObject
+                      # Machine-readable code explaining the reason for the Capability to be in its current status.
+                      sig { returns(String) }
+                      def code; end
+                      # Machine-readable code explaining how to make the Capability active.
+                      sig { returns(String) }
+                      def resolution; end
+                      def self.inner_class_types
+                        @inner_class_types = {}
+                      end
+                      def self.field_remappings
+                        @field_remappings = {}
+                      end
+                    end
+                    # The status of the Capability.
+                    sig { returns(String) }
+                    def status; end
+                    # Additional details about the capability's status. This value is empty when `status` is `active`.
+                    sig { returns(T::Array[StatusDetail]) }
+                    def status_details; end
+                    def self.inner_class_types
+                      @inner_class_types = {status_details: StatusDetail}
+                    end
+                    def self.field_remappings
+                      @field_remappings = {}
+                    end
+                  end
                   class Eur < ::Stripe::StripeObject
                     class StatusDetail < ::Stripe::StripeObject
                       # Machine-readable code explaining the reason for the Capability to be in its current status.
@@ -72202,6 +72380,9 @@ module Stripe
                   # Can receive business storage-type funds on Stripe in CAD.
                   sig { returns(T.nilable(Cad)) }
                   def cad; end
+                  # Can receive business storage-type funds on Stripe in DKK.
+                  sig { returns(T.nilable(Dkk)) }
+                  def dkk; end
                   # Can receive business storage-type funds on Stripe in EUR.
                   sig { returns(T.nilable(Eur)) }
                   def eur; end
@@ -72212,7 +72393,14 @@ module Stripe
                   sig { returns(T.nilable(Usd)) }
                   def usd; end
                   def self.inner_class_types
-                    @inner_class_types = {aud: Aud, cad: Cad, eur: Eur, gbp: Gbp, usd: Usd}
+                    @inner_class_types = {
+                      aud: Aud,
+                      cad: Cad,
+                      dkk: Dkk,
+                      eur: Eur,
+                      gbp: Gbp,
+                      usd: Usd,
+                    }
                   end
                   def self.field_remappings
                     @field_remappings = {}
@@ -72248,6 +72436,34 @@ module Stripe
                     end
                   end
                   class Cad < ::Stripe::StripeObject
+                    class StatusDetail < ::Stripe::StripeObject
+                      # Machine-readable code explaining the reason for the Capability to be in its current status.
+                      sig { returns(String) }
+                      def code; end
+                      # Machine-readable code explaining how to make the Capability active.
+                      sig { returns(String) }
+                      def resolution; end
+                      def self.inner_class_types
+                        @inner_class_types = {}
+                      end
+                      def self.field_remappings
+                        @field_remappings = {}
+                      end
+                    end
+                    # The status of the Capability.
+                    sig { returns(String) }
+                    def status; end
+                    # Additional details about the capability's status. This value is empty when `status` is `active`.
+                    sig { returns(T::Array[StatusDetail]) }
+                    def status_details; end
+                    def self.inner_class_types
+                      @inner_class_types = {status_details: StatusDetail}
+                    end
+                    def self.field_remappings
+                      @field_remappings = {}
+                    end
+                  end
+                  class Dkk < ::Stripe::StripeObject
                     class StatusDetail < ::Stripe::StripeObject
                       # Machine-readable code explaining the reason for the Capability to be in its current status.
                       sig { returns(String) }
@@ -72365,6 +72581,9 @@ module Stripe
                   # Can send business storage-type funds on Stripe in CAD.
                   sig { returns(T.nilable(Cad)) }
                   def cad; end
+                  # Can send business storage-type funds on Stripe in DKK.
+                  sig { returns(T.nilable(Dkk)) }
+                  def dkk; end
                   # Can send business storage-type funds on Stripe in EUR.
                   sig { returns(T.nilable(Eur)) }
                   def eur; end
@@ -72375,7 +72594,14 @@ module Stripe
                   sig { returns(T.nilable(Usd)) }
                   def usd; end
                   def self.inner_class_types
-                    @inner_class_types = {aud: Aud, cad: Cad, eur: Eur, gbp: Gbp, usd: Usd}
+                    @inner_class_types = {
+                      aud: Aud,
+                      cad: Cad,
+                      dkk: Dkk,
+                      eur: Eur,
+                      gbp: Gbp,
+                      usd: Usd,
+                    }
                   end
                   def self.field_remappings
                     @field_remappings = {}
@@ -73117,7 +73343,7 @@ module Stripe
                 # Enables this Account to complete payouts from their Stripe Balance (/v1/balance).
                 sig { returns(T.nilable(Payouts)) }
                 def payouts; end
-                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
                 sig { returns(T.nilable(StripeTransfers)) }
                 def stripe_transfers; end
                 def self.inner_class_types
@@ -73173,7 +73399,7 @@ module Stripe
           # The Money Manager Configuration allows the Account to store and move funds using FinancialAccounts.
           sig { returns(T.nilable(MoneyManager)) }
           def money_manager; end
-          # The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+          # The Recipient Configuration allows the Account to receive funds from you.
           sig { returns(T.nilable(Recipient)) }
           def recipient; end
           def self.inner_class_types
@@ -74014,6 +74240,9 @@ module Stripe
               # Open Enum. The ID number type of a business entity.
               sig { returns(String) }
               def type; end
+              # The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+              sig { returns(T.nilable(String)) }
+              def value; end
               def self.inner_class_types
                 @inner_class_types = {}
               end
@@ -74122,6 +74351,17 @@ module Stripe
               end
             end
             class ScriptNames < ::Stripe::StripeObject
+              class Chinese < ::Stripe::StripeObject
+                # Registered name of the business.
+                sig { returns(T.nilable(String)) }
+                def registered_name; end
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
               class Kana < ::Stripe::StripeObject
                 # Registered name of the business.
                 sig { returns(T.nilable(String)) }
@@ -74144,6 +74384,9 @@ module Stripe
                   @field_remappings = {}
                 end
               end
+              # Chinese name. The registered name can't exceed 32 characters.
+              sig { returns(T.nilable(Chinese)) }
+              def chinese; end
               # Kana name.
               sig { returns(T.nilable(Kana)) }
               def kana; end
@@ -74151,7 +74394,7 @@ module Stripe
               sig { returns(T.nilable(Kanji)) }
               def kanji; end
               def self.inner_class_types
-                @inner_class_types = {kana: Kana, kanji: Kanji}
+                @inner_class_types = {chinese: Chinese, kana: Kana, kanji: Kanji}
               end
               def self.field_remappings
                 @field_remappings = {}
@@ -74471,6 +74714,9 @@ module Stripe
               # The ID number type of an individual.
               sig { returns(String) }
               def type; end
+              # The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+              sig { returns(T.nilable(String)) }
+              def value; end
               def self.inner_class_types
                 @inner_class_types = {}
               end
@@ -74586,6 +74832,20 @@ module Stripe
               end
             end
             class ScriptNames < ::Stripe::StripeObject
+              class Chinese < ::Stripe::StripeObject
+                # The person's first or given name.
+                sig { returns(T.nilable(String)) }
+                def given_name; end
+                # The person's last or family name.
+                sig { returns(T.nilable(String)) }
+                def surname; end
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
               class Kana < ::Stripe::StripeObject
                 # The person's first or given name.
                 sig { returns(T.nilable(String)) }
@@ -74614,6 +74874,9 @@ module Stripe
                   @field_remappings = {}
                 end
               end
+              # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+              sig { returns(T.nilable(Chinese)) }
+              def chinese; end
               # Persons name in kana script.
               sig { returns(T.nilable(Kana)) }
               def kana; end
@@ -74621,7 +74884,7 @@ module Stripe
               sig { returns(T.nilable(Kanji)) }
               def kanji; end
               def self.inner_class_types
-                @inner_class_types = {kana: Kana, kanji: Kanji}
+                @inner_class_types = {chinese: Chinese, kana: Kana, kanji: Kanji}
               end
               def self.field_remappings
                 @field_remappings = {}
@@ -74651,7 +74914,7 @@ module Stripe
             # Documents that may be submitted to satisfy various informational requests.
             sig { returns(T.nilable(Documents)) }
             def documents; end
-            # The individual's email address. You can only set this field when the Account is configured as a `merchant` or `recipient`. Use `contact_email` as the primary contact email for this Account.
+            # The individual's email address. Use `contact_email` as the primary contact email for this Account.
             sig { returns(T.nilable(String)) }
             def email; end
             # The individual's first name.
@@ -75404,6 +75667,9 @@ module Stripe
           # The ID number type of an individual.
           sig { returns(String) }
           def type; end
+          # The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+          sig { returns(T.nilable(String)) }
+          def value; end
           def self.inner_class_types
             @inner_class_types = {}
           end
@@ -75519,6 +75785,20 @@ module Stripe
           end
         end
         class ScriptNames < ::Stripe::StripeObject
+          class Chinese < ::Stripe::StripeObject
+            # The person's first or given name.
+            sig { returns(T.nilable(String)) }
+            def given_name; end
+            # The person's last or family name.
+            sig { returns(T.nilable(String)) }
+            def surname; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
           class Kana < ::Stripe::StripeObject
             # The person's first or given name.
             sig { returns(T.nilable(String)) }
@@ -75547,6 +75827,9 @@ module Stripe
               @field_remappings = {}
             end
           end
+          # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+          sig { returns(T.nilable(Chinese)) }
+          def chinese; end
           # Persons name in kana script.
           sig { returns(T.nilable(Kana)) }
           def kana; end
@@ -75554,7 +75837,7 @@ module Stripe
           sig { returns(T.nilable(Kanji)) }
           def kanji; end
           def self.inner_class_types
-            @inner_class_types = {kana: Kana, kanji: Kanji}
+            @inner_class_types = {chinese: Chinese, kana: Kana, kanji: Kanji}
           end
           def self.field_remappings
             @field_remappings = {}
@@ -77210,8 +77493,8 @@ end
 module Stripe
   module V2
     module Data
-      # The `QueryRun` resource represents an execution of ad-hoc SQL against a dataset. Once
-      # created, Stripe processes the query. When the query has finished running, the object
+      # The `QueryRun` resource represents an execution of ad-hoc SQL. Once created, Stripe
+      # processes the query. When the query has finished running, the object
       # provides a reference to the results. A `QueryRun` and its results are retained for 90 days
       # after the run completes. After that, Stripe deletes them and retrieving the `QueryRun`
       # returns a `404` error.
@@ -77397,12 +77680,47 @@ module Stripe
             @field_remappings = {}
           end
         end
+        class StatusTransitions < ::Stripe::StripeObject
+          # Time at which the run was canceled.
+          sig { returns(T.nilable(String)) }
+          def canceled_at; end
+          # Time at which the run failed.
+          sig { returns(T.nilable(String)) }
+          def failed_at; end
+          # Time at which the run succeeded.
+          sig { returns(T.nilable(String)) }
+          def succeeded_at; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class Usage < ::Stripe::StripeObject
+          # The number of usage units the run consumed. This is a non-negative integer. It is 0 for a run that
+          # failed or was canceled, and for a run that did no billable work, such as one served from the query
+          # engine's cache or one that returned no rows. It is independent of credits, trials, and rates.
+          sig { returns(Integer) }
+          def units; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+          def self.field_encodings
+            @field_encodings = {units: :int64_string}
+          end
+        end
         # Time at which the `QueryRun` was created.
         sig { returns(String) }
         def created; end
-        # The dataset that was queried.
-        sig { returns(String) }
-        def dataset; end
+        # Execution duration, rounded to the nearest second, including engine queuing and result streaming.
+        # Excludes time queued before submission to the query engine and subsequent result-file preparation.
+        # Null while running or when execution timing is unavailable.
+        sig { returns(T.nilable(Integer)) }
+        def execution_seconds; end
         # The file format of the result. Only applicable when the result is a file.
         sig { returns(String) }
         def format; end
@@ -77433,6 +77751,16 @@ module Stripe
         # Additional details about the current state of the `QueryRun`.
         sig { returns(T.nilable(StatusDetails)) }
         def status_details; end
+        # Timestamps of when the `QueryRun` entered each terminal status.
+        sig { returns(StatusTransitions) }
+        def status_transitions; end
+        # The usage the `QueryRun` consumed, for example `{"units": "2"}`. Populated only when you request
+        # `usage` with `include` on retrieve or list. Null when you omit the include, always null on create,
+        # and null while the run is queued or running. Also null, permanently, when usage is unavailable for
+        # the run, such as a run that finished before usage charging was active for your account. Units are
+        # independent of credits, trials, and rates.
+        sig { returns(T.nilable(Usage)) }
+        def usage; end
       end
     end
   end
@@ -77617,9 +77945,31 @@ module Stripe
             @field_remappings = {}
           end
         end
+        class StatusTransitions < ::Stripe::StripeObject
+          # Time at which the run was canceled.
+          sig { returns(T.nilable(String)) }
+          def canceled_at; end
+          # Time at which the run failed.
+          sig { returns(T.nilable(String)) }
+          def failed_at; end
+          # Time at which the run succeeded.
+          sig { returns(T.nilable(String)) }
+          def succeeded_at; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         # Time at which the `ReportRun` was created.
         sig { returns(String) }
         def created; end
+        # Execution duration, rounded to the nearest second, including engine queuing and result streaming.
+        # Excludes time queued before submission to the query engine and subsequent result-file preparation.
+        # Null while running or when execution timing is unavailable.
+        sig { returns(T.nilable(Integer)) }
+        def execution_seconds; end
         # The file format of the result.
         sig { returns(String) }
         def format; end
@@ -77660,6 +78010,9 @@ module Stripe
         # Additional details about the current state of the `ReportRun`.
         sig { returns(T.nilable(StatusDetails)) }
         def status_details; end
+        # Timestamps of when the `ReportRun` entered each terminal status.
+        sig { returns(StatusTransitions) }
+        def status_transitions; end
       end
     end
   end
@@ -77708,10 +78061,16 @@ module Stripe
                 @field_encodings = {size: :int64_string}
               end
             end
+            # The number of columns in the file.
+            sig { returns(T.nilable(Integer)) }
+            def col_count; end
             # Contains metadata about the file produced by the `ReportRun` or `QueryRun`, including
             # its content type, size, and a URL to download its contents.
             sig { returns(T.nilable(File)) }
             def file; end
+            # The number of data rows in the file, excluding the column header row.
+            sig { returns(T.nilable(Integer)) }
+            def row_count; end
             # The type of the `ReportRun` or `QueryRun` result.
             sig { returns(String) }
             def type; end
@@ -77722,7 +78081,11 @@ module Stripe
               @field_remappings = {}
             end
             def self.field_encodings
-              @field_encodings = {file: {kind: :object, fields: {size: :int64_string}}}
+              @field_encodings = {
+                col_count: :int64_string,
+                file: {kind: :object, fields: {size: :int64_string}},
+                row_count: :int64_string,
+              }
             end
           end
           class ResultOptions < ::Stripe::StripeObject
@@ -77971,9 +78334,6 @@ module Stripe
         # The columns of the table.
         sig { returns(T::Array[Column]) }
         def columns; end
-        # The dataset the table belongs to.
-        sig { returns(String) }
-        def dataset; end
         # A description of the table.
         sig { returns(String) }
         def description; end
@@ -78175,7 +78535,10 @@ module Stripe
               @field_remappings = {}
             end
           end
-          # The Workflow can be launched when Stripe emits a certain event.
+          # The Workflow can be launched when Stripe emits a certain event. The trigger payload is a
+          # snapshot of the event's object when the Workflow fired. To use the object's current state,
+          # such as after a wait step, or an object referenced only by ID, add an api step that
+          # retrieves it (for example, `stripe.v1.customers.retrieve`) and read that step's output.
           sig { returns(T.nilable(EventTrigger)) }
           def event_trigger; end
           # The Workflow can be launched through a direct call, using either the Dashboard or the Stripe API.
@@ -78234,6 +78597,17 @@ module Stripe
               @field_remappings = {}
             end
           end
+          class StripeAction < ::Stripe::StripeObject
+            # Public display name captured when the action occurs.
+            sig { returns(String) }
+            def display_name; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
           class User < ::Stripe::StripeObject
             # Email address of the user.
             sig { returns(String) }
@@ -78248,6 +78622,9 @@ module Stripe
           # Set when the actor is an API key.
           sig { returns(T.nilable(ApiKey)) }
           def api_key; end
+          # Set when a display name is available for an action performed by Stripe.
+          sig { returns(T.nilable(StripeAction)) }
+          def stripe_action; end
           # The type of actor.
           sig { returns(String) }
           def type; end
@@ -78255,7 +78632,7 @@ module Stripe
           sig { returns(T.nilable(User)) }
           def user; end
           def self.inner_class_types
-            @inner_class_types = {api_key: ApiKey, user: User}
+            @inner_class_types = {api_key: ApiKey, stripe_action: StripeAction, user: User}
           end
           def self.field_remappings
             @field_remappings = {}
@@ -78869,6 +79246,77 @@ module Stripe
               @field_remappings = {}
             end
           end
+          class StripeAccess < ::Stripe::StripeObject
+            class Reason < ::Stripe::StripeObject
+              class AccessRequest < ::Stripe::StripeObject
+                # Identifier of the access request.
+                sig { returns(String) }
+                def id; end
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
+              class SupportRelationship < ::Stripe::StripeObject
+                # Identifier of the support relationship.
+                sig { returns(String) }
+                def id; end
+                # Role of the support contact, when available.
+                sig { returns(T.nilable(String)) }
+                def role; end
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
+              class SupportTicket < ::Stripe::StripeObject
+                # Identifier of the support ticket.
+                sig { returns(String) }
+                def id; end
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
+              # Set when access is granted through an access request.
+              sig { returns(T.nilable(AccessRequest)) }
+              def access_request; end
+              # Set when access is granted through a support relationship.
+              sig { returns(T.nilable(SupportRelationship)) }
+              def support_relationship; end
+              # Set when access is granted through a support ticket.
+              sig { returns(T.nilable(SupportTicket)) }
+              def support_ticket; end
+              # The type of reason for granting access.
+              sig { returns(String) }
+              def type; end
+              def self.inner_class_types
+                @inner_class_types = {
+                  access_request: AccessRequest,
+                  support_relationship: SupportRelationship,
+                  support_ticket: SupportTicket,
+                }
+              end
+              def self.field_remappings
+                @field_remappings = {}
+              end
+            end
+            # The reason for granting Stripe access.
+            sig { returns(Reason) }
+            def reason; end
+            def self.inner_class_types
+              @inner_class_types = {reason: Reason}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
           class UserAccess < ::Stripe::StripeObject
             class DashboardClient < ::Stripe::StripeObject
               # User-Agent header for the user access action.
@@ -78937,6 +79385,9 @@ module Stripe
             # Dashboard client details for the user access action.
             sig { returns(T.nilable(DashboardClient)) }
             def dashboard_client; end
+            # Reason for denied user access. Only set for user_access_denied actions.
+            sig { returns(T.nilable(String)) }
+            def denial_reason; end
             # Timestamp when the user access expires.
             sig { returns(String) }
             def expires_at; end
@@ -79040,6 +79491,9 @@ module Stripe
           # Details of an SSO action.
           sig { returns(T.nilable(Sso)) }
           def sso; end
+          # Details of a Stripe access action.
+          sig { returns(T.nilable(StripeAccess)) }
+          def stripe_access; end
           # The action group type of the activity log entry.
           sig { returns(String) }
           def type; end
@@ -79066,6 +79520,7 @@ module Stripe
               radar: Radar,
               scim: Scim,
               sso: Sso,
+              stripe_access: StripeAccess,
               user_access: UserAccess,
               user_invite: UserInvite,
               user_profile: UserProfile,
@@ -79602,7 +80057,7 @@ module Stripe
         sig { returns(String) }
         def created; end
         # The ID of the FinancialAccount this FinancialAddress corresponds to.
-        sig { returns(String) }
+        sig { returns(T.nilable(String)) }
         def financial_account; end
         # The ID of the FinancialAddress.
         sig { returns(String) }
@@ -79613,7 +80068,7 @@ module Stripe
         # String representing the object's type. Objects of the same type share the same value of the object field.
         sig { returns(String) }
         def object; end
-        # Attribute for field settlement_currency
+        # Open Enum. The currency the FinancialAddress settles into the FinancialAccount.
         sig { returns(String) }
         def settlement_currency; end
         # Closed Enum. The status of the FinancialAddress.
@@ -79638,7 +80093,7 @@ module Stripe
             # The type of PaymentMethod used to create the InboundTransfer. Clients should tolerate future values.
             sig { returns(String) }
             def type; end
-            # The destination US bank account identifier. eg "usba_***".
+            # The ID of the US bank account credential debited for this InboundTransfer, for example `usba_...`.
             sig { returns(T.nilable(String)) }
             def us_bank_account; end
             def self.inner_class_types
@@ -80316,7 +80771,7 @@ module Stripe
         # An arbitrary string attached to the OutboundPayment. Often useful for displaying to users.
         sig { returns(T.nilable(String)) }
         def description; end
-        # The date when funds are expected to arrive in the payout method. This field is not set if the payout method is in a `failed`, `canceled`, or `returned` state.
+        # The date when funds are expected to arrive in the payout method. This field is not set if the OutboundPayment is in a `failed` or `returned` state.
         # Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
         sig { returns(T.nilable(String)) }
         def expected_arrival_date; end
@@ -80638,7 +81093,7 @@ module Stripe
         # An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users.
         sig { returns(T.nilable(String)) }
         def description; end
-        # The date when funds are expected to arrive in the payout method. This field is not set if the payout method is in a `failed`, `canceled`, or `returned` state.
+        # The date when funds are expected to arrive in the payout method. This field is not set if the OutboundTransfer is in a `failed` or `returned` state.
         # Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
         sig { returns(T.nilable(String)) }
         def expected_arrival_date; end
@@ -82037,6 +82492,9 @@ module Stripe
             # If applicable, the ID of the FeeBatch that created this Transaction.
             sig { returns(T.nilable(String)) }
             def fee_batch; end
+            # If applicable, the ID of the Hold that created this Transaction.
+            sig { returns(T.nilable(String)) }
+            def hold; end
             # If applicable, the ID of the InboundTransfer that created this Transaction.
             sig { returns(T.nilable(String)) }
             def inbound_transfer; end
@@ -82156,6 +82614,9 @@ module Stripe
           # If applicable, the ID of the FeeBatch that created this Transaction.
           sig { returns(T.nilable(String)) }
           def fee_batch; end
+          # If applicable, the ID of the Hold that created this Transaction.
+          sig { returns(T.nilable(String)) }
+          def hold; end
           # If applicable, the ID of the InboundTransfer that created this Transaction.
           sig { returns(T.nilable(String)) }
           def inbound_transfer; end
@@ -89400,6 +89861,7 @@ module Stripe
         # Create an Account that represents a company, individual, or other entity that your business interacts with. Accounts contain identifying information about the entity, and configurations that store the features an account has access to. An account can be configured as any or all of the following configurations: Customer, Merchant and/or Recipient.
         #
         # ** raises RateLimitError
+        # ** raises InactiveApiOperationConfirmationRequiredError
         sig {
           params(params: T.any(::Stripe::V2::Core::AccountCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Core::Account)
          }
@@ -89440,6 +89902,7 @@ module Stripe
         # Updates the details of an Account.
         #
         # ** raises RateLimitError
+        # ** raises InactiveApiOperationConfirmationRequiredError
         sig {
           params(id: String, params: T.any(::Stripe::V2::Core::AccountUpdateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Core::Account)
          }
@@ -89903,12 +90366,19 @@ module Stripe
   module V2
     module Data
       class QueryRunService < StripeService
-        # Submits a SQL query for execution against a dataset and returns a `QueryRun` object
-        # to track progress and retrieve results.
+        # Submits a SQL query for execution and returns a `QueryRun` object to track progress
+        # and retrieve results.
         sig {
           params(params: T.any(::Stripe::V2::Data::QueryRunCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Data::QueryRun)
          }
         def create(params = {}, opts = {}); end
+
+        # Returns a list of `QueryRun` objects created through the API, most recent first. Listed
+        # `QueryRun` objects don't include `result`. Retrieve a `QueryRun` to access its result.
+        sig {
+          params(params: T.any(::Stripe::V2::Data::QueryRunListParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::ListObject)
+         }
+        def list(params = {}, opts = {}); end
 
         # Retrieves the status and results of a previously created `QueryRun`. Returns a `404` error
         # if the `QueryRun` doesn't exist or its retention period has ended.
@@ -89954,6 +90424,13 @@ module Stripe
           params(params: T.any(::Stripe::V2::Data::ReportRunCreateParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::Data::ReportRun)
          }
         def create(params = {}, opts = {}); end
+
+        # Returns a list of `ReportRun` objects created through the API, most recent first. Listed
+        # `ReportRun` objects don't include `result` or `sql`. Retrieve a `ReportRun` to access them.
+        sig {
+          params(params: T.any(::Stripe::V2::Data::ReportRunListParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::V2::ListObject)
+         }
+        def list(params = {}, opts = {}); end
 
         # Fetches the current state and details of a previously created `ReportRun`. If the
         # `ReportRun` has succeeded, the endpoint provides details for how to retrieve the results.
@@ -225748,7 +226225,7 @@ module Stripe
         end
         class FinancialAddresses < ::Stripe::RequestParams
           class Aba < ::Stripe::RequestParams
-            # Requested bank partner
+            # Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
             sig { returns(T.nilable(String)) }
             def bank; end
             sig { params(_bank: T.nilable(String)).returns(T.nilable(String)) }
@@ -226065,7 +226542,7 @@ module Stripe
         end
         class FinancialAddresses < ::Stripe::RequestParams
           class Aba < ::Stripe::RequestParams
-            # Requested bank partner
+            # Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
             sig { returns(T.nilable(String)) }
             def bank; end
             sig { params(_bank: T.nilable(String)).returns(T.nilable(String)) }
@@ -226420,7 +226897,7 @@ module Stripe
       end
       class FinancialAddresses < ::Stripe::RequestParams
         class Aba < ::Stripe::RequestParams
-          # Requested bank partner
+          # Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
           sig { returns(T.nilable(String)) }
           def bank; end
           sig { params(_bank: T.nilable(String)).returns(T.nilable(String)) }
@@ -240225,7 +240702,7 @@ module Stripe
       end
       class FinancialAddresses < ::Stripe::RequestParams
         class Aba < ::Stripe::RequestParams
-          # Requested bank partner
+          # Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
           sig { returns(T.nilable(String)) }
           def bank; end
           sig { params(_bank: T.nilable(String)).returns(T.nilable(String)) }
@@ -241274,6 +241751,115 @@ module Stripe
               }
             end
           end
+          class TimeCommitment < ::Stripe::RequestParams
+            class EndsAt < ::Stripe::RequestParams
+              # The end timestamp. Required only when `type` is `timestamp`.
+              sig { returns(T.nilable(String)) }
+              def timestamp; end
+              sig { params(_timestamp: T.nilable(String)).returns(T.nilable(String)) }
+              def timestamp=(_timestamp); end
+              # The type of `ends_at`.
+              sig { returns(String) }
+              def type; end
+              sig { params(_type: String).returns(String) }
+              def type=(_type); end
+              sig { params(timestamp: T.nilable(String), type: String).void }
+              def initialize(timestamp: nil, type: nil); end
+            end
+            class NoticePeriod < ::Stripe::RequestParams
+              # The interval type of notice period commitment.
+              sig { returns(String) }
+              def interval; end
+              sig { params(_interval: String).returns(String) }
+              def interval=(_interval); end
+              # The number of intervals in the notice period. Defaults to 1 when omitted.
+              sig { returns(T.nilable(Integer)) }
+              def interval_count; end
+              sig { params(_interval_count: T.nilable(Integer)).returns(T.nilable(Integer)) }
+              def interval_count=(_interval_count); end
+              sig { params(interval: String, interval_count: T.nilable(Integer)).void }
+              def initialize(interval: nil, interval_count: nil); end
+            end
+            class RecurringInterval < ::Stripe::RequestParams
+              # The interval type of recurring interval commitment.
+              sig { returns(String) }
+              def interval; end
+              sig { params(_interval: String).returns(String) }
+              def interval=(_interval); end
+              # The number of intervals in the recurring interval. Defaults to 1 when omitted.
+              sig { returns(T.nilable(Integer)) }
+              def interval_count; end
+              sig { params(_interval_count: T.nilable(Integer)).returns(T.nilable(Integer)) }
+              def interval_count=(_interval_count); end
+              sig { params(interval: String, interval_count: T.nilable(Integer)).void }
+              def initialize(interval: nil, interval_count: nil); end
+            end
+            class StartsAt < ::Stripe::RequestParams
+              # The start timestamp. Required only when `type` is `timestamp`.
+              sig { returns(T.nilable(String)) }
+              def timestamp; end
+              sig { params(_timestamp: T.nilable(String)).returns(T.nilable(String)) }
+              def timestamp=(_timestamp); end
+              # The type of `starts_at`.
+              sig { returns(String) }
+              def type; end
+              sig { params(_type: String).returns(String) }
+              def type=(_type); end
+              sig { params(timestamp: T.nilable(String), type: String).void }
+              def initialize(timestamp: nil, type: nil); end
+            end
+            # When the commitment ends. Omission means no end.
+            sig {
+              returns(T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment::EndsAt))
+             }
+            def ends_at; end
+            sig {
+              params(_ends_at: T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment::EndsAt)).returns(T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment::EndsAt))
+             }
+            def ends_at=(_ends_at); end
+            # Required when `type` is `notice_period`.
+            sig {
+              returns(T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment::NoticePeriod))
+             }
+            def notice_period; end
+            sig {
+              params(_notice_period: T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment::NoticePeriod)).returns(T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment::NoticePeriod))
+             }
+            def notice_period=(_notice_period); end
+            # Required when `type` is `recurring_interval`.
+            sig {
+              returns(T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment::RecurringInterval))
+             }
+            def recurring_interval; end
+            sig {
+              params(_recurring_interval: T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment::RecurringInterval)).returns(T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment::RecurringInterval))
+             }
+            def recurring_interval=(_recurring_interval); end
+            # When the commitment starts.
+            sig {
+              returns(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment::StartsAt)
+             }
+            def starts_at; end
+            sig {
+              params(_starts_at: ::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment::StartsAt).returns(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment::StartsAt)
+             }
+            def starts_at=(_starts_at); end
+            # The type of cancellation restriction to impose.
+            sig { returns(String) }
+            def type; end
+            sig { params(_type: String).returns(String) }
+            def type=(_type); end
+            sig {
+              params(ends_at: T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment::EndsAt), notice_period: T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment::NoticePeriod), recurring_interval: T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment::RecurringInterval), starts_at: ::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment::StartsAt, type: String).void
+             }
+            def initialize(
+              ends_at: nil,
+              notice_period: nil,
+              recurring_interval: nil,
+              starts_at: nil,
+              type: nil
+            ); end
+          end
           # Your own unique name for the term, for example `platform_fee`. It must be unique among all terms on the contract.
           # You can use it instead of the term ID to refer to the term in later requests, such as in an `update_term` action or
           # in pricing override `criteria`. You can't change it after you create the term.
@@ -241315,6 +241901,15 @@ module Stripe
             params(_scheduled_fee: T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::ScheduledFee)).returns(T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::ScheduledFee))
            }
           def scheduled_fee=(_scheduled_fee); end
+          # Required when `type` is `time_commitment`.
+          sig {
+            returns(T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment))
+           }
+          def time_commitment; end
+          sig {
+            params(_time_commitment: T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment)).returns(T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment))
+           }
+          def time_commitment=(_time_commitment); end
           # The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
           # send `scheduled_fee`. You can't change it after you create the term.
           sig { returns(String) }
@@ -241322,7 +241917,7 @@ module Stripe
           sig { params(_type: String).returns(String) }
           def type=(_type); end
           sig {
-            params(lookup_key: T.nilable(String), metadata: T.nilable(T::Hash[String, String]), pricing_override: T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::PricingOverride), recurring_price: T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::RecurringPrice), scheduled_fee: T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::ScheduledFee), type: String).void
+            params(lookup_key: T.nilable(String), metadata: T.nilable(T::Hash[String, String]), pricing_override: T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::PricingOverride), recurring_price: T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::RecurringPrice), scheduled_fee: T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::ScheduledFee), time_commitment: T.nilable(::Stripe::V2::Billing::ContractCreateParams::Term::TimeCommitment), type: String).void
            }
           def initialize(
             lookup_key: nil,
@@ -241330,6 +241925,7 @@ module Stripe
             pricing_override: nil,
             recurring_price: nil,
             scheduled_fee: nil,
+            time_commitment: nil,
             type: nil
           ); end
           def self.field_encodings
@@ -241387,8 +241983,10 @@ module Stripe
           params(_billing_cycle_anchor: T.nilable(::Stripe::V2::Billing::ContractCreateParams::BillingCycleAnchor)).returns(T.nilable(::Stripe::V2::Billing::ContractCreateParams::BillingCycleAnchor))
          }
         def billing_cycle_anchor=(_billing_cycle_anchor); end
-        # The billing settings for the contract. In the flat format, omitting these settings
-        # or collection_method defaults collection_method to charge_automatically.
+        # Customize how Stripe calculates and collects the contract's invoices. All settings are optional. If you omit
+        # `collection_method`, Stripe charges the customer's payment method automatically (`charge_automatically`). Settings
+        # that you omit fall back to the defaults of the customer and your account, where they apply. If you omit `tax`,
+        # Stripe doesn't calculate tax (`off`).
         sig { returns(T.nilable(::Stripe::V2::Billing::ContractCreateParams::BillingSettings)) }
         def billing_settings; end
         sig {
@@ -242067,6 +242665,115 @@ module Stripe
                 }
               end
             end
+            class TimeCommitment < ::Stripe::RequestParams
+              class EndsAt < ::Stripe::RequestParams
+                # The end timestamp. Required only when `type` is `timestamp`.
+                sig { returns(T.nilable(String)) }
+                def timestamp; end
+                sig { params(_timestamp: T.nilable(String)).returns(T.nilable(String)) }
+                def timestamp=(_timestamp); end
+                # The type of `ends_at`.
+                sig { returns(String) }
+                def type; end
+                sig { params(_type: String).returns(String) }
+                def type=(_type); end
+                sig { params(timestamp: T.nilable(String), type: String).void }
+                def initialize(timestamp: nil, type: nil); end
+              end
+              class NoticePeriod < ::Stripe::RequestParams
+                # The interval type of notice period commitment.
+                sig { returns(String) }
+                def interval; end
+                sig { params(_interval: String).returns(String) }
+                def interval=(_interval); end
+                # The number of intervals in the notice period. Defaults to 1 when omitted.
+                sig { returns(T.nilable(Integer)) }
+                def interval_count; end
+                sig { params(_interval_count: T.nilable(Integer)).returns(T.nilable(Integer)) }
+                def interval_count=(_interval_count); end
+                sig { params(interval: String, interval_count: T.nilable(Integer)).void }
+                def initialize(interval: nil, interval_count: nil); end
+              end
+              class RecurringInterval < ::Stripe::RequestParams
+                # The interval type of recurring interval commitment.
+                sig { returns(String) }
+                def interval; end
+                sig { params(_interval: String).returns(String) }
+                def interval=(_interval); end
+                # The number of intervals in the recurring interval. Defaults to 1 when omitted.
+                sig { returns(T.nilable(Integer)) }
+                def interval_count; end
+                sig { params(_interval_count: T.nilable(Integer)).returns(T.nilable(Integer)) }
+                def interval_count=(_interval_count); end
+                sig { params(interval: String, interval_count: T.nilable(Integer)).void }
+                def initialize(interval: nil, interval_count: nil); end
+              end
+              class StartsAt < ::Stripe::RequestParams
+                # The start timestamp. Required only when `type` is `timestamp`.
+                sig { returns(T.nilable(String)) }
+                def timestamp; end
+                sig { params(_timestamp: T.nilable(String)).returns(T.nilable(String)) }
+                def timestamp=(_timestamp); end
+                # The type of `starts_at`.
+                sig { returns(String) }
+                def type; end
+                sig { params(_type: String).returns(String) }
+                def type=(_type); end
+                sig { params(timestamp: T.nilable(String), type: String).void }
+                def initialize(timestamp: nil, type: nil); end
+              end
+              # When the commitment ends. Omission means no end.
+              sig {
+                returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::EndsAt))
+               }
+              def ends_at; end
+              sig {
+                params(_ends_at: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::EndsAt)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::EndsAt))
+               }
+              def ends_at=(_ends_at); end
+              # Required when `type` is `notice_period`.
+              sig {
+                returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::NoticePeriod))
+               }
+              def notice_period; end
+              sig {
+                params(_notice_period: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::NoticePeriod)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::NoticePeriod))
+               }
+              def notice_period=(_notice_period); end
+              # Required when `type` is `recurring_interval`.
+              sig {
+                returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::RecurringInterval))
+               }
+              def recurring_interval; end
+              sig {
+                params(_recurring_interval: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::RecurringInterval)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::RecurringInterval))
+               }
+              def recurring_interval=(_recurring_interval); end
+              # When the commitment starts.
+              sig {
+                returns(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::StartsAt)
+               }
+              def starts_at; end
+              sig {
+                params(_starts_at: ::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::StartsAt).returns(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::StartsAt)
+               }
+              def starts_at=(_starts_at); end
+              # The type of cancellation restriction to impose.
+              sig { returns(String) }
+              def type; end
+              sig { params(_type: String).returns(String) }
+              def type=(_type); end
+              sig {
+                params(ends_at: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::EndsAt), notice_period: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::NoticePeriod), recurring_interval: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::RecurringInterval), starts_at: ::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::StartsAt, type: String).void
+               }
+              def initialize(
+                ends_at: nil,
+                notice_period: nil,
+                recurring_interval: nil,
+                starts_at: nil,
+                type: nil
+              ); end
+            end
             # Your own unique name for the term, for example `platform_fee`. It must be unique among all terms on the contract.
             # You can use it instead of the term ID to refer to the term in later requests, such as in an `update_term` action or
             # in pricing override `criteria`. You can't change it after you create the term.
@@ -242108,6 +242815,15 @@ module Stripe
               params(_scheduled_fee: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::ScheduledFee)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::ScheduledFee))
              }
             def scheduled_fee=(_scheduled_fee); end
+            # Required when `type` is `time_commitment`.
+            sig {
+              returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment))
+             }
+            def time_commitment; end
+            sig {
+              params(_time_commitment: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment))
+             }
+            def time_commitment=(_time_commitment); end
             # The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
             # send `scheduled_fee`. You can't change it after you create the term.
             sig { returns(String) }
@@ -242115,7 +242831,7 @@ module Stripe
             sig { params(_type: String).returns(String) }
             def type=(_type); end
             sig {
-              params(lookup_key: T.nilable(String), metadata: T.nilable(T::Hash[String, String]), pricing_override: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::PricingOverride), recurring_price: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::RecurringPrice), scheduled_fee: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::ScheduledFee), type: String).void
+              params(lookup_key: T.nilable(String), metadata: T.nilable(T::Hash[String, String]), pricing_override: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::PricingOverride), recurring_price: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::RecurringPrice), scheduled_fee: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::ScheduledFee), time_commitment: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment), type: String).void
              }
             def initialize(
               lookup_key: nil,
@@ -242123,6 +242839,7 @@ module Stripe
               pricing_override: nil,
               recurring_price: nil,
               scheduled_fee: nil,
+              time_commitment: nil,
               type: nil
             ); end
             def self.field_encodings
@@ -242522,6 +243239,109 @@ module Stripe
                }
               def initialize(id: nil, lookup_key: nil, type: nil); end
             end
+            class TimeCommitment < ::Stripe::RequestParams
+              class EndsAt < ::Stripe::RequestParams
+                # The end timestamp. Required only when `type` is `timestamp`.
+                sig { returns(T.nilable(String)) }
+                def timestamp; end
+                sig { params(_timestamp: T.nilable(String)).returns(T.nilable(String)) }
+                def timestamp=(_timestamp); end
+                # The type of `ends_at`.
+                sig { returns(String) }
+                def type; end
+                sig { params(_type: String).returns(String) }
+                def type=(_type); end
+                sig { params(timestamp: T.nilable(String), type: String).void }
+                def initialize(timestamp: nil, type: nil); end
+              end
+              class NoticePeriod < ::Stripe::RequestParams
+                # The interval type of notice period commitment.
+                sig { returns(String) }
+                def interval; end
+                sig { params(_interval: String).returns(String) }
+                def interval=(_interval); end
+                # The number of intervals in the notice period. Defaults to 1 when omitted.
+                sig { returns(T.nilable(Integer)) }
+                def interval_count; end
+                sig { params(_interval_count: T.nilable(Integer)).returns(T.nilable(Integer)) }
+                def interval_count=(_interval_count); end
+                sig { params(interval: String, interval_count: T.nilable(Integer)).void }
+                def initialize(interval: nil, interval_count: nil); end
+              end
+              class RecurringInterval < ::Stripe::RequestParams
+                # The interval type of recurring interval commitment.
+                sig { returns(String) }
+                def interval; end
+                sig { params(_interval: String).returns(String) }
+                def interval=(_interval); end
+                # The number of intervals in the recurring interval. Defaults to 1 when omitted.
+                sig { returns(T.nilable(Integer)) }
+                def interval_count; end
+                sig { params(_interval_count: T.nilable(Integer)).returns(T.nilable(Integer)) }
+                def interval_count=(_interval_count); end
+                sig { params(interval: String, interval_count: T.nilable(Integer)).void }
+                def initialize(interval: nil, interval_count: nil); end
+              end
+              class StartsAt < ::Stripe::RequestParams
+                # The start timestamp. Required only when `type` is `timestamp`.
+                sig { returns(T.nilable(String)) }
+                def timestamp; end
+                sig { params(_timestamp: T.nilable(String)).returns(T.nilable(String)) }
+                def timestamp=(_timestamp); end
+                # The type of `starts_at`.
+                sig { returns(String) }
+                def type; end
+                sig { params(_type: String).returns(String) }
+                def type=(_type); end
+                sig { params(timestamp: T.nilable(String), type: String).void }
+                def initialize(timestamp: nil, type: nil); end
+              end
+              # When the commitment ends. `null` means the commitment has no end.
+              sig {
+                returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::EndsAt))
+               }
+              def ends_at; end
+              sig {
+                params(_ends_at: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::EndsAt)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::EndsAt))
+               }
+              def ends_at=(_ends_at); end
+              # Update the `notice_period` commitment.
+              sig {
+                returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::NoticePeriod))
+               }
+              def notice_period; end
+              sig {
+                params(_notice_period: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::NoticePeriod)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::NoticePeriod))
+               }
+              def notice_period=(_notice_period); end
+              # Update the `recurring_interval` commitment.
+              sig {
+                returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::RecurringInterval))
+               }
+              def recurring_interval; end
+              sig {
+                params(_recurring_interval: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::RecurringInterval)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::RecurringInterval))
+               }
+              def recurring_interval=(_recurring_interval); end
+              # When the commitment starts.
+              sig {
+                returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::StartsAt))
+               }
+              def starts_at; end
+              sig {
+                params(_starts_at: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::StartsAt)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::StartsAt))
+               }
+              def starts_at=(_starts_at); end
+              sig {
+                params(ends_at: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::EndsAt), notice_period: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::NoticePeriod), recurring_interval: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::RecurringInterval), starts_at: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::StartsAt)).void
+               }
+              def initialize(
+                ends_at: nil,
+                notice_period: nil,
+                recurring_interval: nil,
+                starts_at: nil
+              ); end
+            end
             # Set of [key-value pairs](/docs/api/metadata) that you can attach to an object. To remove a key, set its value to `null`. Omitted keys stay unchanged.
             sig { returns(T.nilable(T::Hash[String, T.nilable(String)])) }
             def metadata; end
@@ -242565,15 +243385,25 @@ module Stripe
               params(_term: ::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::Term).returns(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::Term)
              }
             def term=(_term); end
+            # Must match the existing term's type. The time commitment type is immutable.
             sig {
-              params(metadata: T.nilable(T::Hash[String, T.nilable(String)]), pricing_override: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::PricingOverride), recurring_price: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::RecurringPrice), scheduled_fee: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::ScheduledFee), term: ::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::Term).void
+              returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment))
+             }
+            def time_commitment; end
+            sig {
+              params(_time_commitment: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment))
+             }
+            def time_commitment=(_time_commitment); end
+            sig {
+              params(metadata: T.nilable(T::Hash[String, T.nilable(String)]), pricing_override: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::PricingOverride), recurring_price: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::RecurringPrice), scheduled_fee: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::ScheduledFee), term: ::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::Term, time_commitment: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment)).void
              }
             def initialize(
               metadata: nil,
               pricing_override: nil,
               recurring_price: nil,
               scheduled_fee: nil,
-              term: nil
+              term: nil,
+              time_commitment: nil
             ); end
             def self.field_encodings
               @field_encodings = {
@@ -242794,6 +243624,30 @@ module Stripe
             tax: nil
           ); end
         end
+        class Cancellation < ::Stripe::RequestParams
+          class EffectiveAt < ::Stripe::RequestParams
+            # The cancellation update to apply.
+            sig { returns(String) }
+            def type; end
+            sig { params(_type: String).returns(String) }
+            def type=(_type); end
+            sig { params(type: String).void }
+            def initialize(type: nil); end
+          end
+          # Set `type` to `none` to remove a pending cancellation. Omission leaves it unchanged.
+          sig {
+            returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Cancellation::EffectiveAt))
+           }
+          def effective_at; end
+          sig {
+            params(_effective_at: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Cancellation::EffectiveAt)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Cancellation::EffectiveAt))
+           }
+          def effective_at=(_effective_at); end
+          sig {
+            params(effective_at: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Cancellation::EffectiveAt)).void
+           }
+          def initialize(effective_at: nil); end
+        end
         # Changes to the contract's terms. Stripe applies all actions together: if one action fails, Stripe applies none of
         # them. For example, to add 10 seats and end a pricing override term early in one request, send two `update_term`
         # actions: one that sets the seat term's `recurring_price.quantity` to the new total, and one that sets the pricing
@@ -242811,6 +243665,13 @@ module Stripe
           params(_billing_settings: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::BillingSettings)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::BillingSettings))
          }
         def billing_settings=(_billing_settings); end
+        # Update scheduled cancellation. Applies before term actions.
+        sig { returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Cancellation)) }
+        def cancellation; end
+        sig {
+          params(_cancellation: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Cancellation)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Cancellation))
+         }
+        def cancellation=(_cancellation); end
         # Your own reference number for the contract, for example `C-2026-0001`. You can change it only while the contract is
         # a `draft`. It must be unique among your `draft` and `active` contracts. Maximum length of 200 characters.
         sig { returns(T.nilable(String)) }
@@ -242831,11 +243692,12 @@ module Stripe
          }
         def metadata=(_metadata); end
         sig {
-          params(actions: T.nilable(T::Array[::Stripe::V2::Billing::ContractUpdateParams::Action]), billing_settings: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::BillingSettings), contract_number: T.nilable(String), include: T.nilable(T::Array[String]), metadata: T.nilable(T::Hash[String, T.nilable(String)])).void
+          params(actions: T.nilable(T::Array[::Stripe::V2::Billing::ContractUpdateParams::Action]), billing_settings: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::BillingSettings), cancellation: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Cancellation), contract_number: T.nilable(String), include: T.nilable(T::Array[String]), metadata: T.nilable(T::Hash[String, T.nilable(String)])).void
          }
         def initialize(
           actions: nil,
           billing_settings: nil,
+          cancellation: nil,
           contract_number: nil,
           include: nil,
           metadata: nil
@@ -242953,6 +243815,20 @@ module Stripe
   module V2
     module Billing
       class ContractCancelParams < ::Stripe::RequestParams
+        class EffectiveAt < ::Stripe::RequestParams
+          # The cancellation timestamp. Required only when `type` is `timestamp`.
+          sig { returns(T.nilable(String)) }
+          def timestamp; end
+          sig { params(_timestamp: T.nilable(String)).returns(T.nilable(String)) }
+          def timestamp=(_timestamp); end
+          # How to determine the cancellation timestamp.
+          sig { returns(String) }
+          def type; end
+          sig { params(_type: String).returns(String) }
+          def type=(_type); end
+          sig { params(timestamp: T.nilable(String), type: String).void }
+          def initialize(timestamp: nil, type: nil); end
+        end
         class Term < ::Stripe::RequestParams
           class Term < ::Stripe::RequestParams
             # The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
@@ -242991,6 +243867,23 @@ module Stripe
            }
           def initialize(proration_behavior: nil, term: nil); end
         end
+        # Optional cancellation comment.
+        sig { returns(T.nilable(String)) }
+        def comment; end
+        sig { params(_comment: T.nilable(String)).returns(T.nilable(String)) }
+        def comment=(_comment); end
+        # When cancellation takes effect. Requests immediate cancellation if omitted.
+        sig { returns(T.nilable(::Stripe::V2::Billing::ContractCancelParams::EffectiveAt)) }
+        def effective_at; end
+        sig {
+          params(_effective_at: T.nilable(::Stripe::V2::Billing::ContractCancelParams::EffectiveAt)).returns(T.nilable(::Stripe::V2::Billing::ContractCancelParams::EffectiveAt))
+         }
+        def effective_at=(_effective_at); end
+        # Optional cancellation feedback.
+        sig { returns(T.nilable(String)) }
+        def feedback; end
+        sig { params(_feedback: T.nilable(String)).returns(T.nilable(String)) }
+        def feedback=(_feedback); end
         # Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
         # include them. For example, pass `include: ["terms"]` to get the terms.
         sig { returns(T.nilable(T::Array[String])) }
@@ -243013,9 +243906,16 @@ module Stripe
          }
         def terms=(_terms); end
         sig {
-          params(include: T.nilable(T::Array[String]), proration_behavior: T.nilable(String), terms: T.nilable(T::Array[::Stripe::V2::Billing::ContractCancelParams::Term])).void
+          params(comment: T.nilable(String), effective_at: T.nilable(::Stripe::V2::Billing::ContractCancelParams::EffectiveAt), feedback: T.nilable(String), include: T.nilable(T::Array[String]), proration_behavior: T.nilable(String), terms: T.nilable(T::Array[::Stripe::V2::Billing::ContractCancelParams::Term])).void
          }
-        def initialize(include: nil, proration_behavior: nil, terms: nil); end
+        def initialize(
+          comment: nil,
+          effective_at: nil,
+          feedback: nil,
+          include: nil,
+          proration_behavior: nil,
+          terms: nil
+        ); end
       end
     end
   end
@@ -243294,16 +244194,20 @@ module Stripe
           sig { params(_feed_type: String).returns(String) }
           def feed_type=(_feed_type); end
           # Additional information about the import in a structured format.
-          sig { returns(T::Hash[String, String]) }
+          sig { returns(T.nilable(T::Hash[String, String])) }
           def metadata; end
-          sig { params(_metadata: T::Hash[String, String]).returns(T::Hash[String, String]) }
+          sig {
+            params(_metadata: T.nilable(T::Hash[String, String])).returns(T.nilable(T::Hash[String, String]))
+           }
           def metadata=(_metadata); end
           # The strategy for handling existing catalog data during import.
           sig { returns(String) }
           def mode; end
           sig { params(_mode: String).returns(String) }
           def mode=(_mode); end
-          sig { params(feed_type: String, metadata: T::Hash[String, String], mode: String).void }
+          sig {
+            params(feed_type: String, metadata: T.nilable(T::Hash[String, String]), mode: String).void
+           }
           def initialize(feed_type: nil, metadata: nil, mode: nil); end
         end
       end
@@ -243337,7 +244241,7 @@ module Stripe
         def closed; end
         sig { params(_closed: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
         def closed=(_closed); end
-        # The maximum number of items returned by the list request.
+        # The maximum number of items per page, from `1` to `20` inclusive. Defaults to `20`.
         sig { returns(T.nilable(Integer)) }
         def limit; end
         sig { params(_limit: T.nilable(Integer)).returns(T.nilable(Integer)) }
@@ -243704,6 +244608,15 @@ module Stripe
                 def initialize(requested: nil); end
               end
               class AuBecsDebitPayments < ::Stripe::RequestParams
+                # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                sig { returns(T::Boolean) }
+                def requested; end
+                sig { params(_requested: T::Boolean).returns(T::Boolean) }
+                def requested=(_requested); end
+                sig { params(requested: T::Boolean).void }
+                def initialize(requested: nil); end
+              end
+              class AutomaticIndirectTax < ::Stripe::RequestParams
                 # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                 sig { returns(T::Boolean) }
                 def requested; end
@@ -244198,6 +245111,15 @@ module Stripe
                 params(_au_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AuBecsDebitPayments)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AuBecsDebitPayments))
                }
               def au_becs_debit_payments=(_au_becs_debit_payments); end
+              # Allow the merchant to be a "tax-only" merchant, enabling a reduced set of KYC requirements strictly focused on enabling Stripe Tax.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AutomaticIndirectTax))
+               }
+              def automatic_indirect_tax; end
+              sig {
+                params(_automatic_indirect_tax: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AutomaticIndirectTax)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AutomaticIndirectTax))
+               }
+              def automatic_indirect_tax=(_automatic_indirect_tax); end
               # Allow the merchant to process BACS Direct Debit payments.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BacsDebitPayments))
@@ -244622,7 +245544,7 @@ module Stripe
                }
               def zip_payments=(_zip_payments); end
               sig {
-                params(ach_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AchDebitPayments), acss_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AcssDebitPayments), affirm_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AffirmPayments), afterpay_clearpay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AfterpayClearpayPayments), alma_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AlmaPayments), amazon_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AmazonPayPayments), au_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AuBecsDebitPayments), bacs_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BacsDebitPayments), bancontact_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BancontactPayments), billie_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BilliePayments), blik_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BlikPayments), blik_recurring_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BlikRecurringPayments), boleto_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BoletoPayments), card_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::CardPayments), cartes_bancaires_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::CartesBancairesPayments), cashapp_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::CashappPayments), eps_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::EpsPayments), fpx_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::FpxPayments), gb_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::GbBankTransferPayments), grabpay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::GrabpayPayments), ideal_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::IdealPayments), jcb_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::JcbPayments), jp_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::JpBankTransferPayments), kakao_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::KakaoPayPayments), klarna_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::KlarnaPayments), konbini_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::KonbiniPayments), kr_card_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::KrCardPayments), link_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::LinkPayments), mb_way_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::MbWayPayments), mobilepay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::MobilepayPayments), multibanco_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::MultibancoPayments), mx_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::MxBankTransferPayments), naver_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::NaverPayPayments), nz_bank_account_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::NzBankAccountBecsDebitPayments), oxxo_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::OxxoPayments), p24_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::P24Payments), pay_by_bank_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PayByBankPayments), payco_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PaycoPayments), paynow_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PaynowPayments), paypay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PaypayPayments), pix_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PixPayments), promptpay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PromptpayPayments), revolut_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::RevolutPayPayments), samsung_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SamsungPayPayments), satispay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SatispayPayments), sepa_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SepaBankTransferPayments), sepa_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SepaDebitPayments), sequra_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SequraPayments), sunbit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SunbitPayments), swish_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SwishPayments), twint_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::TwintPayments), us_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::UsBankTransferPayments), wero_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::WeroPayments), zip_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::ZipPayments)).void
+                params(ach_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AchDebitPayments), acss_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AcssDebitPayments), affirm_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AffirmPayments), afterpay_clearpay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AfterpayClearpayPayments), alma_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AlmaPayments), amazon_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AmazonPayPayments), au_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AuBecsDebitPayments), automatic_indirect_tax: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::AutomaticIndirectTax), bacs_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BacsDebitPayments), bancontact_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BancontactPayments), billie_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BilliePayments), blik_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BlikPayments), blik_recurring_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BlikRecurringPayments), boleto_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::BoletoPayments), card_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::CardPayments), cartes_bancaires_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::CartesBancairesPayments), cashapp_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::CashappPayments), eps_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::EpsPayments), fpx_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::FpxPayments), gb_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::GbBankTransferPayments), grabpay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::GrabpayPayments), ideal_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::IdealPayments), jcb_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::JcbPayments), jp_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::JpBankTransferPayments), kakao_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::KakaoPayPayments), klarna_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::KlarnaPayments), konbini_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::KonbiniPayments), kr_card_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::KrCardPayments), link_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::LinkPayments), mb_way_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::MbWayPayments), mobilepay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::MobilepayPayments), multibanco_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::MultibancoPayments), mx_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::MxBankTransferPayments), naver_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::NaverPayPayments), nz_bank_account_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::NzBankAccountBecsDebitPayments), oxxo_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::OxxoPayments), p24_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::P24Payments), pay_by_bank_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PayByBankPayments), payco_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PaycoPayments), paynow_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PaynowPayments), paypay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PaypayPayments), pix_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PixPayments), promptpay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::PromptpayPayments), revolut_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::RevolutPayPayments), samsung_pay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SamsungPayPayments), satispay_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SatispayPayments), sepa_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SepaBankTransferPayments), sepa_debit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SepaDebitPayments), sequra_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SequraPayments), sunbit_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SunbitPayments), swish_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::SwishPayments), twint_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::TwintPayments), us_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::UsBankTransferPayments), wero_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::WeroPayments), zip_payments: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Merchant::Capabilities::ZipPayments)).void
                }
               def initialize(
                 ach_debit_payments: nil,
@@ -244632,6 +245554,7 @@ module Stripe
                 alma_payments: nil,
                 amazon_pay_payments: nil,
                 au_becs_debit_payments: nil,
+                automatic_indirect_tax: nil,
                 bacs_debit_payments: nil,
                 bancontact_payments: nil,
                 billie_payments: nil,
@@ -244984,9 +245907,9 @@ module Stripe
                 sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
                 def city=(_city); end
                 # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-                sig { returns(String) }
+                sig { returns(T.nilable(String)) }
                 def country; end
-                sig { params(_country: String).returns(String) }
+                sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
                 def country=(_country); end
                 # Address line 1 (e.g., street, PO Box, or company name).
                 sig { returns(T.nilable(String)) }
@@ -245014,7 +245937,7 @@ module Stripe
                 sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
                 def town=(_town); end
                 sig {
-                  params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                  params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                  }
                 def initialize(
                   city: nil,
@@ -245199,6 +246122,15 @@ module Stripe
                     sig { params(requested: T::Boolean).void }
                     def initialize(requested: nil); end
                   end
+                  class Dkk < ::Stripe::RequestParams
+                    # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                    sig { returns(T::Boolean) }
+                    def requested; end
+                    sig { params(_requested: T::Boolean).returns(T::Boolean) }
+                    def requested=(_requested); end
+                    sig { params(requested: T::Boolean).void }
+                    def initialize(requested: nil); end
+                  end
                   class Eur < ::Stripe::RequestParams
                     # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                     sig { returns(T::Boolean) }
@@ -245244,6 +246176,15 @@ module Stripe
                     params(_cad: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Cad)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Cad))
                    }
                   def cad=(_cad); end
+                  # Can receive business storage-type funds on Stripe in DKK.
+                  sig {
+                    returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Dkk))
+                   }
+                  def dkk; end
+                  sig {
+                    params(_dkk: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Dkk)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Dkk))
+                   }
+                  def dkk=(_dkk); end
                   # Can receive business storage-type funds on Stripe in EUR.
                   sig {
                     returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Eur))
@@ -245272,9 +246213,9 @@ module Stripe
                    }
                   def usd=(_usd); end
                   sig {
-                    params(aud: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Aud), cad: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Cad), eur: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Eur), gbp: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Gbp), usd: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Usd)).void
+                    params(aud: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Aud), cad: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Cad), dkk: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Dkk), eur: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Eur), gbp: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Gbp), usd: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Usd)).void
                    }
-                  def initialize(aud: nil, cad: nil, eur: nil, gbp: nil, usd: nil); end
+                  def initialize(aud: nil, cad: nil, dkk: nil, eur: nil, gbp: nil, usd: nil); end
                 end
                 class Outbound < ::Stripe::RequestParams
                   class Aud < ::Stripe::RequestParams
@@ -245287,6 +246228,15 @@ module Stripe
                     def initialize(requested: nil); end
                   end
                   class Cad < ::Stripe::RequestParams
+                    # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                    sig { returns(T::Boolean) }
+                    def requested; end
+                    sig { params(_requested: T::Boolean).returns(T::Boolean) }
+                    def requested=(_requested); end
+                    sig { params(requested: T::Boolean).void }
+                    def initialize(requested: nil); end
+                  end
+                  class Dkk < ::Stripe::RequestParams
                     # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                     sig { returns(T::Boolean) }
                     def requested; end
@@ -245340,6 +246290,15 @@ module Stripe
                     params(_cad: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Cad)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Cad))
                    }
                   def cad=(_cad); end
+                  # Can send business storage-type funds on Stripe in DKK.
+                  sig {
+                    returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Dkk))
+                   }
+                  def dkk; end
+                  sig {
+                    params(_dkk: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Dkk)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Dkk))
+                   }
+                  def dkk=(_dkk); end
                   # Can send business storage-type funds on Stripe in EUR.
                   sig {
                     returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Eur))
@@ -245368,9 +246327,9 @@ module Stripe
                    }
                   def usd=(_usd); end
                   sig {
-                    params(aud: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Aud), cad: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Cad), eur: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Eur), gbp: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Gbp), usd: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Usd)).void
+                    params(aud: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Aud), cad: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Cad), dkk: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Dkk), eur: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Eur), gbp: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Gbp), usd: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Usd)).void
                    }
-                  def initialize(aud: nil, cad: nil, eur: nil, gbp: nil, usd: nil); end
+                  def initialize(aud: nil, cad: nil, dkk: nil, eur: nil, gbp: nil, usd: nil); end
                 end
                 # Can receive business storage-type funds on Stripe.
                 sig {
@@ -245838,7 +246797,7 @@ module Stripe
                   sig { params(requested: T::Boolean).void }
                   def initialize(requested: nil); end
                 end
-                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
                 sig {
                   returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient::Capabilities::StripeBalance::StripeTransfers))
                  }
@@ -245939,7 +246898,7 @@ module Stripe
             params(_money_manager: T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::MoneyManager))
            }
           def money_manager=(_money_manager); end
-          # The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+          # The Recipient Configuration allows the Account to receive funds from you.
           sig {
             returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Configuration::Recipient))
            }
@@ -246310,9 +247269,9 @@ module Stripe
               sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
               def city=(_city); end
               # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-              sig { returns(String) }
+              sig { returns(T.nilable(String)) }
               def country; end
-              sig { params(_country: String).returns(String) }
+              sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
               def country=(_country); end
               # Address line 1 (e.g., street, PO Box, or company name).
               sig { returns(T.nilable(String)) }
@@ -246340,7 +247299,7 @@ module Stripe
               sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
               def town=(_town); end
               sig {
-                params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                }
               def initialize(
                 city: nil,
@@ -246353,7 +247312,7 @@ module Stripe
               ); end
             end
             class AnnualRevenue < ::Stripe::RequestParams
-              # A non-negative integer representing the amount in the smallest currency unit.
+              # The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
               sig { returns(T.nilable(::Stripe::V2::Amount)) }
               def amount; end
               sig {
@@ -246723,7 +247682,7 @@ module Stripe
               def initialize(registrar: nil, type: nil, value: nil); end
             end
             class MonthlyEstimatedRevenue < ::Stripe::RequestParams
-              # A non-negative integer representing the amount in the smallest currency unit.
+              # The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
               sig { returns(T.nilable(::Stripe::V2::Amount)) }
               def amount; end
               sig {
@@ -246760,9 +247719,9 @@ module Stripe
                 sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
                 def city=(_city); end
                 # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-                sig { returns(String) }
+                sig { returns(T.nilable(String)) }
                 def country; end
-                sig { params(_country: String).returns(String) }
+                sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
                 def country=(_country); end
                 # Address line 1 (e.g., street, PO Box, or company name).
                 sig { returns(T.nilable(String)) }
@@ -246790,7 +247749,7 @@ module Stripe
                 sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
                 def town=(_town); end
                 sig {
-                  params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                  params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                  }
                 def initialize(
                   city: nil,
@@ -246809,9 +247768,9 @@ module Stripe
                 sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
                 def city=(_city); end
                 # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-                sig { returns(String) }
+                sig { returns(T.nilable(String)) }
                 def country; end
-                sig { params(_country: String).returns(String) }
+                sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
                 def country=(_country); end
                 # Address line 1 (e.g., street, PO Box, or company name).
                 sig { returns(T.nilable(String)) }
@@ -246839,7 +247798,7 @@ module Stripe
                 sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
                 def town=(_town); end
                 sig {
-                  params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                  params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                  }
                 def initialize(
                   city: nil,
@@ -246875,6 +247834,15 @@ module Stripe
               def initialize(kana: nil, kanji: nil); end
             end
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # Registered name of the business.
+                sig { returns(T.nilable(String)) }
+                def registered_name; end
+                sig { params(_registered_name: T.nilable(String)).returns(T.nilable(String)) }
+                def registered_name=(_registered_name); end
+                sig { params(registered_name: T.nilable(String)).void }
+                def initialize(registered_name: nil); end
+              end
               class Kana < ::Stripe::RequestParams
                 # Registered name of the business.
                 sig { returns(T.nilable(String)) }
@@ -246893,6 +247861,15 @@ module Stripe
                 sig { params(registered_name: T.nilable(String)).void }
                 def initialize(registered_name: nil); end
               end
+              # Chinese name. The registered name can't exceed 32 characters.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Chinese))
+               }
+              def chinese; end
+              sig {
+                params(_chinese: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Chinese))
+               }
+              def chinese=(_chinese); end
               # Kana name.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Kana))
@@ -246912,9 +247889,9 @@ module Stripe
                }
               def kanji=(_kanji); end
               sig {
-                params(kana: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Kanji)).void
+                params(chinese: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::ScriptNames::Kanji)).void
                }
-              def initialize(kana: nil, kanji: nil); end
+              def initialize(chinese: nil, kana: nil, kanji: nil); end
             end
             # Additional addresses associated with the business.
             sig {
@@ -246943,7 +247920,7 @@ module Stripe
               params(_annual_revenue: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::AnnualRevenue)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::AnnualRevenue))
              }
             def annual_revenue=(_annual_revenue); end
-            # A document verifying the business.
+            # Documents that may be submitted to satisfy various informational requests.
             sig {
               returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::BusinessDetails::Documents))
              }
@@ -247044,9 +248021,9 @@ module Stripe
               sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
               def city=(_city); end
               # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-              sig { returns(String) }
+              sig { returns(T.nilable(String)) }
               def country; end
-              sig { params(_country: String).returns(String) }
+              sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
               def country=(_country); end
               # Address line 1 (e.g., street, PO Box, or company name).
               sig { returns(T.nilable(String)) }
@@ -247079,7 +248056,7 @@ module Stripe
               sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
               def town=(_town); end
               sig {
-                params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), purpose: String, state: T.nilable(String), town: T.nilable(String)).void
+                params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), purpose: String, state: T.nilable(String), town: T.nilable(String)).void
                }
               def initialize(
                 city: nil,
@@ -247125,9 +248102,9 @@ module Stripe
               sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
               def city=(_city); end
               # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-              sig { returns(String) }
+              sig { returns(T.nilable(String)) }
               def country; end
-              sig { params(_country: String).returns(String) }
+              sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
               def country=(_country); end
               # Address line 1 (e.g., street, PO Box, or company name).
               sig { returns(T.nilable(String)) }
@@ -247155,7 +248132,7 @@ module Stripe
               sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
               def town=(_town); end
               sig {
-                params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                }
               def initialize(
                 city: nil,
@@ -247417,9 +248394,9 @@ module Stripe
                 sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
                 def city=(_city); end
                 # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-                sig { returns(String) }
+                sig { returns(T.nilable(String)) }
                 def country; end
-                sig { params(_country: String).returns(String) }
+                sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
                 def country=(_country); end
                 # Address line 1 (e.g., street, PO Box, or company name).
                 sig { returns(T.nilable(String)) }
@@ -247447,7 +248424,7 @@ module Stripe
                 sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
                 def town=(_town); end
                 sig {
-                  params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                  params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                  }
                 def initialize(
                   city: nil,
@@ -247466,9 +248443,9 @@ module Stripe
                 sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
                 def city=(_city); end
                 # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-                sig { returns(String) }
+                sig { returns(T.nilable(String)) }
                 def country; end
-                sig { params(_country: String).returns(String) }
+                sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
                 def country=(_country); end
                 # Address line 1 (e.g., street, PO Box, or company name).
                 sig { returns(T.nilable(String)) }
@@ -247496,7 +248473,7 @@ module Stripe
                 sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
                 def town=(_town); end
                 sig {
-                  params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                  params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                  }
                 def initialize(
                   city: nil,
@@ -247532,6 +248509,20 @@ module Stripe
               def initialize(kana: nil, kanji: nil); end
             end
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # The person's first or given name.
+                sig { returns(T.nilable(String)) }
+                def given_name; end
+                sig { params(_given_name: T.nilable(String)).returns(T.nilable(String)) }
+                def given_name=(_given_name); end
+                # The person's last or family name.
+                sig { returns(T.nilable(String)) }
+                def surname; end
+                sig { params(_surname: T.nilable(String)).returns(T.nilable(String)) }
+                def surname=(_surname); end
+                sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
+                def initialize(given_name: nil, surname: nil); end
+              end
               class Kana < ::Stripe::RequestParams
                 # The person's first or given name.
                 sig { returns(T.nilable(String)) }
@@ -247560,6 +248551,15 @@ module Stripe
                 sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
                 def initialize(given_name: nil, surname: nil); end
               end
+              # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Chinese))
+               }
+              def chinese; end
+              sig {
+                params(_chinese: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Chinese))
+               }
+              def chinese=(_chinese); end
               # Persons name in kana script.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Kana))
@@ -247579,9 +248579,9 @@ module Stripe
                }
               def kanji=(_kanji); end
               sig {
-                params(kana: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Kanji)).void
+                params(chinese: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::ScriptNames::Kanji)).void
                }
-              def initialize(kana: nil, kanji: nil); end
+              def initialize(chinese: nil, kana: nil, kanji: nil); end
             end
             # Additional addresses associated with the individual.
             sig {
@@ -247628,7 +248628,7 @@ module Stripe
               params(_documents: T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::Documents)).returns(T.nilable(::Stripe::V2::Core::AccountCreateParams::Identity::Individual::Documents))
              }
             def documents=(_documents); end
-            # The individual's email address. You can only set this field when the Account is configured as a `merchant` or `recipient`. Use `contact_email` as the primary contact email for this Account.
+            # The individual's email address. Use `contact_email` as the primary contact email for this Account.
             sig { returns(T.nilable(String)) }
             def email; end
             sig { params(_email: T.nilable(String)).returns(T.nilable(String)) }
@@ -248283,6 +249283,15 @@ module Stripe
                 sig { params(requested: T.nilable(T::Boolean)).void }
                 def initialize(requested: nil); end
               end
+              class AutomaticIndirectTax < ::Stripe::RequestParams
+                # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                sig { returns(T.nilable(T::Boolean)) }
+                def requested; end
+                sig { params(_requested: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
+                def requested=(_requested); end
+                sig { params(requested: T.nilable(T::Boolean)).void }
+                def initialize(requested: nil); end
+              end
               class BacsDebitPayments < ::Stripe::RequestParams
                 # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                 sig { returns(T.nilable(T::Boolean)) }
@@ -248769,6 +249778,15 @@ module Stripe
                 params(_au_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AuBecsDebitPayments)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AuBecsDebitPayments))
                }
               def au_becs_debit_payments=(_au_becs_debit_payments); end
+              # Allow the merchant to be a "tax-only" merchant, enabling a reduced set of KYC requirements strictly focused on enabling Stripe Tax.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AutomaticIndirectTax))
+               }
+              def automatic_indirect_tax; end
+              sig {
+                params(_automatic_indirect_tax: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AutomaticIndirectTax)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AutomaticIndirectTax))
+               }
+              def automatic_indirect_tax=(_automatic_indirect_tax); end
               # Allow the merchant to process BACS Direct Debit payments.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BacsDebitPayments))
@@ -249193,7 +250211,7 @@ module Stripe
                }
               def zip_payments=(_zip_payments); end
               sig {
-                params(ach_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AchDebitPayments), acss_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AcssDebitPayments), affirm_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AffirmPayments), afterpay_clearpay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AfterpayClearpayPayments), alma_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AlmaPayments), amazon_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AmazonPayPayments), au_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AuBecsDebitPayments), bacs_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BacsDebitPayments), bancontact_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BancontactPayments), billie_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BilliePayments), blik_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BlikPayments), blik_recurring_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BlikRecurringPayments), boleto_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BoletoPayments), card_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::CardPayments), cartes_bancaires_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::CartesBancairesPayments), cashapp_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::CashappPayments), eps_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::EpsPayments), fpx_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::FpxPayments), gb_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::GbBankTransferPayments), grabpay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::GrabpayPayments), ideal_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::IdealPayments), jcb_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::JcbPayments), jp_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::JpBankTransferPayments), kakao_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::KakaoPayPayments), klarna_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::KlarnaPayments), konbini_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::KonbiniPayments), kr_card_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::KrCardPayments), link_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::LinkPayments), mb_way_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::MbWayPayments), mobilepay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::MobilepayPayments), multibanco_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::MultibancoPayments), mx_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::MxBankTransferPayments), naver_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::NaverPayPayments), nz_bank_account_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::NzBankAccountBecsDebitPayments), oxxo_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::OxxoPayments), p24_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::P24Payments), pay_by_bank_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PayByBankPayments), payco_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PaycoPayments), paynow_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PaynowPayments), paypay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PaypayPayments), pix_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PixPayments), promptpay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PromptpayPayments), revolut_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::RevolutPayPayments), samsung_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SamsungPayPayments), satispay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SatispayPayments), sepa_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SepaBankTransferPayments), sepa_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SepaDebitPayments), sequra_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SequraPayments), sunbit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SunbitPayments), swish_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SwishPayments), twint_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::TwintPayments), us_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::UsBankTransferPayments), wero_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::WeroPayments), zip_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::ZipPayments)).void
+                params(ach_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AchDebitPayments), acss_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AcssDebitPayments), affirm_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AffirmPayments), afterpay_clearpay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AfterpayClearpayPayments), alma_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AlmaPayments), amazon_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AmazonPayPayments), au_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AuBecsDebitPayments), automatic_indirect_tax: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::AutomaticIndirectTax), bacs_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BacsDebitPayments), bancontact_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BancontactPayments), billie_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BilliePayments), blik_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BlikPayments), blik_recurring_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BlikRecurringPayments), boleto_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::BoletoPayments), card_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::CardPayments), cartes_bancaires_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::CartesBancairesPayments), cashapp_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::CashappPayments), eps_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::EpsPayments), fpx_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::FpxPayments), gb_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::GbBankTransferPayments), grabpay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::GrabpayPayments), ideal_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::IdealPayments), jcb_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::JcbPayments), jp_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::JpBankTransferPayments), kakao_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::KakaoPayPayments), klarna_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::KlarnaPayments), konbini_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::KonbiniPayments), kr_card_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::KrCardPayments), link_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::LinkPayments), mb_way_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::MbWayPayments), mobilepay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::MobilepayPayments), multibanco_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::MultibancoPayments), mx_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::MxBankTransferPayments), naver_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::NaverPayPayments), nz_bank_account_becs_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::NzBankAccountBecsDebitPayments), oxxo_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::OxxoPayments), p24_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::P24Payments), pay_by_bank_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PayByBankPayments), payco_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PaycoPayments), paynow_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PaynowPayments), paypay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PaypayPayments), pix_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PixPayments), promptpay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::PromptpayPayments), revolut_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::RevolutPayPayments), samsung_pay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SamsungPayPayments), satispay_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SatispayPayments), sepa_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SepaBankTransferPayments), sepa_debit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SepaDebitPayments), sequra_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SequraPayments), sunbit_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SunbitPayments), swish_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::SwishPayments), twint_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::TwintPayments), us_bank_transfer_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::UsBankTransferPayments), wero_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::WeroPayments), zip_payments: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Merchant::Capabilities::ZipPayments)).void
                }
               def initialize(
                 ach_debit_payments: nil,
@@ -249203,6 +250221,7 @@ module Stripe
                 alma_payments: nil,
                 amazon_pay_payments: nil,
                 au_becs_debit_payments: nil,
+                automatic_indirect_tax: nil,
                 bacs_debit_payments: nil,
                 bancontact_payments: nil,
                 billie_payments: nil,
@@ -249778,6 +250797,15 @@ module Stripe
                     sig { params(requested: T.nilable(T::Boolean)).void }
                     def initialize(requested: nil); end
                   end
+                  class Dkk < ::Stripe::RequestParams
+                    # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                    sig { returns(T.nilable(T::Boolean)) }
+                    def requested; end
+                    sig { params(_requested: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
+                    def requested=(_requested); end
+                    sig { params(requested: T.nilable(T::Boolean)).void }
+                    def initialize(requested: nil); end
+                  end
                   class Eur < ::Stripe::RequestParams
                     # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                     sig { returns(T.nilable(T::Boolean)) }
@@ -249823,6 +250851,15 @@ module Stripe
                     params(_cad: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Cad)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Cad))
                    }
                   def cad=(_cad); end
+                  # Can receive business storage-type funds on Stripe in DKK.
+                  sig {
+                    returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Dkk))
+                   }
+                  def dkk; end
+                  sig {
+                    params(_dkk: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Dkk)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Dkk))
+                   }
+                  def dkk=(_dkk); end
                   # Can receive business storage-type funds on Stripe in EUR.
                   sig {
                     returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Eur))
@@ -249851,9 +250888,9 @@ module Stripe
                    }
                   def usd=(_usd); end
                   sig {
-                    params(aud: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Aud), cad: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Cad), eur: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Eur), gbp: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Gbp), usd: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Usd)).void
+                    params(aud: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Aud), cad: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Cad), dkk: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Dkk), eur: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Eur), gbp: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Gbp), usd: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Inbound::Usd)).void
                    }
-                  def initialize(aud: nil, cad: nil, eur: nil, gbp: nil, usd: nil); end
+                  def initialize(aud: nil, cad: nil, dkk: nil, eur: nil, gbp: nil, usd: nil); end
                 end
                 class Outbound < ::Stripe::RequestParams
                   class Aud < ::Stripe::RequestParams
@@ -249866,6 +250903,15 @@ module Stripe
                     def initialize(requested: nil); end
                   end
                   class Cad < ::Stripe::RequestParams
+                    # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                    sig { returns(T.nilable(T::Boolean)) }
+                    def requested; end
+                    sig { params(_requested: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
+                    def requested=(_requested); end
+                    sig { params(requested: T.nilable(T::Boolean)).void }
+                    def initialize(requested: nil); end
+                  end
+                  class Dkk < ::Stripe::RequestParams
                     # To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                     sig { returns(T.nilable(T::Boolean)) }
                     def requested; end
@@ -249919,6 +250965,15 @@ module Stripe
                     params(_cad: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Cad)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Cad))
                    }
                   def cad=(_cad); end
+                  # Can send business storage-type funds on Stripe in DKK.
+                  sig {
+                    returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Dkk))
+                   }
+                  def dkk; end
+                  sig {
+                    params(_dkk: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Dkk)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Dkk))
+                   }
+                  def dkk=(_dkk); end
                   # Can send business storage-type funds on Stripe in EUR.
                   sig {
                     returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Eur))
@@ -249947,9 +251002,9 @@ module Stripe
                    }
                   def usd=(_usd); end
                   sig {
-                    params(aud: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Aud), cad: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Cad), eur: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Eur), gbp: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Gbp), usd: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Usd)).void
+                    params(aud: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Aud), cad: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Cad), dkk: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Dkk), eur: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Eur), gbp: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Gbp), usd: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager::Capabilities::BusinessStorage::Outbound::Usd)).void
                    }
-                  def initialize(aud: nil, cad: nil, eur: nil, gbp: nil, usd: nil); end
+                  def initialize(aud: nil, cad: nil, dkk: nil, eur: nil, gbp: nil, usd: nil); end
                 end
                 # Can receive business storage-type funds on Stripe.
                 sig {
@@ -250422,7 +251477,7 @@ module Stripe
                   sig { params(requested: T.nilable(T::Boolean)).void }
                   def initialize(requested: nil); end
                 end
-                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
                 sig {
                   returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient::Capabilities::StripeBalance::StripeTransfers))
                  }
@@ -250528,7 +251583,7 @@ module Stripe
             params(_money_manager: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::MoneyManager))
            }
           def money_manager=(_money_manager); end
-          # The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+          # The Recipient Configuration allows the Account to receive funds from you.
           sig {
             returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Configuration::Recipient))
            }
@@ -250769,6 +251824,27 @@ module Stripe
                  }
                 def initialize(date: nil, ip: nil, user_agent: nil); end
               end
+              class CryptoTransfersZerohashRecipient < ::Stripe::RequestParams
+                # The time when the Account's representative accepted the terms of service. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+                sig { returns(T.nilable(String)) }
+                def date; end
+                sig { params(_date: T.nilable(String)).returns(T.nilable(String)) }
+                def date=(_date); end
+                # The IP address from which the Account's representative accepted the terms of service.
+                sig { returns(T.nilable(String)) }
+                def ip; end
+                sig { params(_ip: T.nilable(String)).returns(T.nilable(String)) }
+                def ip=(_ip); end
+                # The user agent of the browser from which the Account's representative accepted the terms of service.
+                sig { returns(T.nilable(String)) }
+                def user_agent; end
+                sig { params(_user_agent: T.nilable(String)).returns(T.nilable(String)) }
+                def user_agent=(_user_agent); end
+                sig {
+                  params(date: T.nilable(String), ip: T.nilable(String), user_agent: T.nilable(String)).void
+                 }
+                def initialize(date: nil, ip: nil, user_agent: nil); end
+              end
               class MoneyManager < ::Stripe::RequestParams
                 # The time when the Account's representative accepted the terms of service. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
                 sig { returns(T.nilable(String)) }
@@ -250808,6 +251884,15 @@ module Stripe
                 params(_crypto_money_manager: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::CryptoMoneyManager)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::CryptoMoneyManager))
                }
               def crypto_money_manager=(_crypto_money_manager); end
+              # Details on the Account's acceptance of ZeroHash recipient-specific terms of service.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::CryptoTransfersZerohashRecipient))
+               }
+              def crypto_transfers_zerohash_recipient; end
+              sig {
+                params(_crypto_transfers_zerohash_recipient: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::CryptoTransfersZerohashRecipient)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::CryptoTransfersZerohashRecipient))
+               }
+              def crypto_transfers_zerohash_recipient=(_crypto_transfers_zerohash_recipient); end
               # Details on the Account's acceptance of Treasury-specific terms of service.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::MoneyManager))
@@ -250818,9 +251903,14 @@ module Stripe
                }
               def money_manager=(_money_manager); end
               sig {
-                params(account: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::Account), crypto_money_manager: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::CryptoMoneyManager), money_manager: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::MoneyManager)).void
+                params(account: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::Account), crypto_money_manager: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::CryptoMoneyManager), crypto_transfers_zerohash_recipient: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::CryptoTransfersZerohashRecipient), money_manager: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Attestations::TermsOfService::MoneyManager)).void
                }
-              def initialize(account: nil, crypto_money_manager: nil, money_manager: nil); end
+              def initialize(
+                account: nil,
+                crypto_money_manager: nil,
+                crypto_transfers_zerohash_recipient: nil,
+                money_manager: nil
+              ); end
             end
             # This hash is used to attest that the directors information provided to Stripe is both current and correct.
             sig {
@@ -250984,7 +252074,7 @@ module Stripe
               ); end
             end
             class AnnualRevenue < ::Stripe::RequestParams
-              # A non-negative integer representing the amount in the smallest currency unit.
+              # The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
               sig { returns(T.nilable(::Stripe::V2::Amount)) }
               def amount; end
               sig {
@@ -251297,7 +252387,7 @@ module Stripe
                 params(_proof_of_business_presence: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::Documents::ProofOfBusinessPresence)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::Documents::ProofOfBusinessPresence))
                }
               def proof_of_business_presence=(_proof_of_business_presence); end
-              # One or more documents that demonstrate proof of ultimate beneficial ownership.
+              # One or more documents showing the company's proof of registration with the national business registry.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::Documents::ProofOfRegistration))
                }
@@ -251354,7 +252444,7 @@ module Stripe
               def initialize(registrar: nil, type: nil, value: nil); end
             end
             class MonthlyEstimatedRevenue < ::Stripe::RequestParams
-              # A non-negative integer representing the amount in the smallest currency unit.
+              # The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
               sig { returns(T.nilable(::Stripe::V2::Amount)) }
               def amount; end
               sig {
@@ -251506,6 +252596,15 @@ module Stripe
               def initialize(kana: nil, kanji: nil); end
             end
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # Registered name of the business.
+                sig { returns(T.nilable(String)) }
+                def registered_name; end
+                sig { params(_registered_name: T.nilable(String)).returns(T.nilable(String)) }
+                def registered_name=(_registered_name); end
+                sig { params(registered_name: T.nilable(String)).void }
+                def initialize(registered_name: nil); end
+              end
               class Kana < ::Stripe::RequestParams
                 # Registered name of the business.
                 sig { returns(T.nilable(String)) }
@@ -251524,6 +252623,15 @@ module Stripe
                 sig { params(registered_name: T.nilable(String)).void }
                 def initialize(registered_name: nil); end
               end
+              # Chinese name. The registered name can't exceed 32 characters.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Chinese))
+               }
+              def chinese; end
+              sig {
+                params(_chinese: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Chinese))
+               }
+              def chinese=(_chinese); end
               # Kana name.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Kana))
@@ -251543,9 +252651,9 @@ module Stripe
                }
               def kanji=(_kanji); end
               sig {
-                params(kana: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Kanji)).void
+                params(chinese: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::ScriptNames::Kanji)).void
                }
-              def initialize(kana: nil, kanji: nil); end
+              def initialize(chinese: nil, kana: nil, kanji: nil); end
             end
             # Additional addresses associated with the business.
             sig {
@@ -251574,7 +252682,7 @@ module Stripe
               params(_annual_revenue: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::AnnualRevenue)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::AnnualRevenue))
              }
             def annual_revenue=(_annual_revenue); end
-            # A document verifying the business.
+            # Documents that may be submitted to satisfy various informational requests.
             sig {
               returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::BusinessDetails::Documents))
              }
@@ -252163,6 +253271,20 @@ module Stripe
               def initialize(kana: nil, kanji: nil); end
             end
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # The person's first or given name.
+                sig { returns(T.nilable(String)) }
+                def given_name; end
+                sig { params(_given_name: T.nilable(String)).returns(T.nilable(String)) }
+                def given_name=(_given_name); end
+                # The person's last or family name.
+                sig { returns(T.nilable(String)) }
+                def surname; end
+                sig { params(_surname: T.nilable(String)).returns(T.nilable(String)) }
+                def surname=(_surname); end
+                sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
+                def initialize(given_name: nil, surname: nil); end
+              end
               class Kana < ::Stripe::RequestParams
                 # The person's first or given name.
                 sig { returns(T.nilable(String)) }
@@ -252191,6 +253313,15 @@ module Stripe
                 sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
                 def initialize(given_name: nil, surname: nil); end
               end
+              # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Chinese))
+               }
+              def chinese; end
+              sig {
+                params(_chinese: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Chinese))
+               }
+              def chinese=(_chinese); end
               # Persons name in kana script.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Kana))
@@ -252210,9 +253341,9 @@ module Stripe
                }
               def kanji=(_kanji); end
               sig {
-                params(kana: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Kanji)).void
+                params(chinese: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::ScriptNames::Kanji)).void
                }
-              def initialize(kana: nil, kanji: nil); end
+              def initialize(chinese: nil, kana: nil, kanji: nil); end
             end
             # Additional addresses associated with the individual.
             sig {
@@ -252259,7 +253390,7 @@ module Stripe
               params(_documents: T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::Documents)).returns(T.nilable(::Stripe::V2::Core::AccountUpdateParams::Identity::Individual::Documents))
              }
             def documents=(_documents); end
-            # The individual's email address. You can only set this field when the Account is configured as a `merchant` or `recipient`. Use `contact_email` as the primary contact email for this Account.
+            # The individual's email address. Use `contact_email` as the primary contact email for this Account.
             sig { returns(T.nilable(String)) }
             def email; end
             sig { params(_email: T.nilable(String)).returns(T.nilable(String)) }
@@ -252588,7 +253719,7 @@ module Stripe
     module Core
       module Accounts
         class PersonListParams < ::Stripe::RequestParams
-          # The maximum number of items returned by the list request.
+          # The maximum number of items per page, from `1` to `20` inclusive. Defaults to `20`.
           sig { returns(T.nilable(Integer)) }
           def limit; end
           sig { params(_limit: T.nilable(Integer)).returns(T.nilable(Integer)) }
@@ -252613,9 +253744,9 @@ module Stripe
             sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
             def city=(_city); end
             # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-            sig { returns(String) }
+            sig { returns(T.nilable(String)) }
             def country; end
-            sig { params(_country: String).returns(String) }
+            sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
             def country=(_country); end
             # Address line 1 (e.g., street, PO Box, or company name).
             sig { returns(T.nilable(String)) }
@@ -252648,7 +253779,7 @@ module Stripe
             sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
             def town=(_town); end
             sig {
-              params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), purpose: String, state: T.nilable(String), town: T.nilable(String)).void
+              params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), purpose: String, state: T.nilable(String), town: T.nilable(String)).void
              }
             def initialize(
               city: nil,
@@ -252728,9 +253859,9 @@ module Stripe
             sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
             def city=(_city); end
             # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-            sig { returns(String) }
+            sig { returns(T.nilable(String)) }
             def country; end
-            sig { params(_country: String).returns(String) }
+            sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
             def country=(_country); end
             # Address line 1 (e.g., street, PO Box, or company name).
             sig { returns(T.nilable(String)) }
@@ -252758,7 +253889,7 @@ module Stripe
             sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
             def town=(_town); end
             sig {
-              params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+              params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
              }
             def initialize(
               city: nil,
@@ -253036,9 +254167,9 @@ module Stripe
               sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
               def city=(_city); end
               # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-              sig { returns(String) }
+              sig { returns(T.nilable(String)) }
               def country; end
-              sig { params(_country: String).returns(String) }
+              sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
               def country=(_country); end
               # Address line 1 (e.g., street, PO Box, or company name).
               sig { returns(T.nilable(String)) }
@@ -253066,7 +254197,7 @@ module Stripe
               sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
               def town=(_town); end
               sig {
-                params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                }
               def initialize(
                 city: nil,
@@ -253085,9 +254216,9 @@ module Stripe
               sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
               def city=(_city); end
               # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-              sig { returns(String) }
+              sig { returns(T.nilable(String)) }
               def country; end
-              sig { params(_country: String).returns(String) }
+              sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
               def country=(_country); end
               # Address line 1 (e.g., street, PO Box, or company name).
               sig { returns(T.nilable(String)) }
@@ -253115,7 +254246,7 @@ module Stripe
               sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
               def town=(_town); end
               sig {
-                params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                }
               def initialize(
                 city: nil,
@@ -253151,6 +254282,20 @@ module Stripe
             def initialize(kana: nil, kanji: nil); end
           end
           class ScriptNames < ::Stripe::RequestParams
+            class Chinese < ::Stripe::RequestParams
+              # The person's first or given name.
+              sig { returns(T.nilable(String)) }
+              def given_name; end
+              sig { params(_given_name: T.nilable(String)).returns(T.nilable(String)) }
+              def given_name=(_given_name); end
+              # The person's last or family name.
+              sig { returns(T.nilable(String)) }
+              def surname; end
+              sig { params(_surname: T.nilable(String)).returns(T.nilable(String)) }
+              def surname=(_surname); end
+              sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
+              def initialize(given_name: nil, surname: nil); end
+            end
             class Kana < ::Stripe::RequestParams
               # The person's first or given name.
               sig { returns(T.nilable(String)) }
@@ -253179,6 +254324,15 @@ module Stripe
               sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
               def initialize(given_name: nil, surname: nil); end
             end
+            # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+            sig {
+              returns(T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Chinese))
+             }
+            def chinese; end
+            sig {
+              params(_chinese: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Chinese))
+             }
+            def chinese=(_chinese); end
             # Persons name in kana script.
             sig {
               returns(T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Kana))
@@ -253198,9 +254352,9 @@ module Stripe
              }
             def kanji=(_kanji); end
             sig {
-              params(kana: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Kanji)).void
+              params(chinese: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Kanji)).void
              }
-            def initialize(kana: nil, kanji: nil); end
+            def initialize(chinese: nil, kana: nil, kanji: nil); end
           end
           # Additional addresses associated with the person.
           sig {
@@ -253938,6 +255092,20 @@ module Stripe
             def initialize(kana: nil, kanji: nil); end
           end
           class ScriptNames < ::Stripe::RequestParams
+            class Chinese < ::Stripe::RequestParams
+              # The person's first or given name.
+              sig { returns(T.nilable(String)) }
+              def given_name; end
+              sig { params(_given_name: T.nilable(String)).returns(T.nilable(String)) }
+              def given_name=(_given_name); end
+              # The person's last or family name.
+              sig { returns(T.nilable(String)) }
+              def surname; end
+              sig { params(_surname: T.nilable(String)).returns(T.nilable(String)) }
+              def surname=(_surname); end
+              sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
+              def initialize(given_name: nil, surname: nil); end
+            end
             class Kana < ::Stripe::RequestParams
               # The person's first or given name.
               sig { returns(T.nilable(String)) }
@@ -253966,6 +255134,15 @@ module Stripe
               sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
               def initialize(given_name: nil, surname: nil); end
             end
+            # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+            sig {
+              returns(T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Chinese))
+             }
+            def chinese; end
+            sig {
+              params(_chinese: T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Chinese))
+             }
+            def chinese=(_chinese); end
             # Persons name in kana script.
             sig {
               returns(T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Kana))
@@ -253985,9 +255162,9 @@ module Stripe
              }
             def kanji=(_kanji); end
             sig {
-              params(kana: T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Kanji)).void
+              params(chinese: T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::Accounts::PersonUpdateParams::ScriptNames::Kanji)).void
              }
-            def initialize(kana: nil, kanji: nil); end
+            def initialize(chinese: nil, kana: nil, kanji: nil); end
           end
           # Additional addresses associated with the person.
           sig {
@@ -254251,7 +255428,7 @@ module Stripe
               sig { params(shown_and_accepted: T.nilable(T::Boolean)).void }
               def initialize(shown_and_accepted: nil); end
             end
-            # Details on the Person's acceptance of the [Stripe Services Agreement]; IP, date, and User Agent are expanded by Stripe.
+            # Details on the Person's acceptance of the [Stripe Services Agreement](/connect/updating-service-agreements#tos-acceptance); IP, date, and User Agent are expanded by Stripe.
             sig {
               returns(T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::AdditionalTermsOfService::Account))
              }
@@ -254695,6 +255872,20 @@ module Stripe
             def initialize(kana: nil, kanji: nil); end
           end
           class ScriptNames < ::Stripe::RequestParams
+            class Chinese < ::Stripe::RequestParams
+              # The person's first or given name.
+              sig { returns(T.nilable(String)) }
+              def given_name; end
+              sig { params(_given_name: T.nilable(String)).returns(T.nilable(String)) }
+              def given_name=(_given_name); end
+              # The person's last or family name.
+              sig { returns(T.nilable(String)) }
+              def surname; end
+              sig { params(_surname: T.nilable(String)).returns(T.nilable(String)) }
+              def surname=(_surname); end
+              sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
+              def initialize(given_name: nil, surname: nil); end
+            end
             class Kana < ::Stripe::RequestParams
               # The person's first or given name.
               sig { returns(T.nilable(String)) }
@@ -254723,6 +255914,15 @@ module Stripe
               sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
               def initialize(given_name: nil, surname: nil); end
             end
+            # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+            sig {
+              returns(T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Chinese))
+             }
+            def chinese; end
+            sig {
+              params(_chinese: T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Chinese))
+             }
+            def chinese=(_chinese); end
             # Persons name in kana script.
             sig {
               returns(T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Kana))
@@ -254742,9 +255942,9 @@ module Stripe
              }
             def kanji=(_kanji); end
             sig {
-              params(kana: T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Kanji)).void
+              params(chinese: T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::Accounts::PersonTokenCreateParams::ScriptNames::Kanji)).void
              }
-            def initialize(kana: nil, kanji: nil); end
+            def initialize(chinese: nil, kana: nil, kanji: nil); end
           end
           # Additional addresses associated with the person.
           sig {
@@ -255062,9 +256262,10 @@ module Stripe
         def account; end
         sig { params(_account: String).returns(String) }
         def account=(_account); end
-        # Specifies the Stripe-hosted flow for this Account Link. Set `type` and the matching options hash—for example,
-        # `account_onboarding`—to configure the flow, including which Account configurations to collect information for and
-        # any flow-specific collection or redirect options.
+        # What the account owner can do with the link, such as complete onboarding or update account information.
+        # Set `type` to `account_onboarding` to collect the information Stripe needs for the configurations
+        # already on the account. By default, Stripe asks only for information that's due now. Use
+        # `collection_options` to also ask for information that's due later.
         sig { returns(::Stripe::V2::Core::AccountLinkCreateParams::UseCase) }
         def use_case; end
         sig {
@@ -255169,7 +256370,7 @@ module Stripe
                 sig { params(shown_and_accepted: T.nilable(T::Boolean)).void }
                 def initialize(shown_and_accepted: nil); end
               end
-              # Details on the Account's acceptance of the [Stripe Services Agreement]; IP, date, and User Agent are expanded by Stripe.
+              # Details on the Account's acceptance of the [Stripe Services Agreement](/connect/updating-service-agreements#tos-acceptance); IP, date, and User Agent are expanded by Stripe.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Attestations::TermsOfService::Account))
                }
@@ -255354,7 +256555,7 @@ module Stripe
               ); end
             end
             class AnnualRevenue < ::Stripe::RequestParams
-              # A non-negative integer representing the amount in the smallest currency unit.
+              # The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
               sig { returns(T.nilable(::Stripe::V2::Amount)) }
               def amount; end
               sig {
@@ -255667,7 +256868,7 @@ module Stripe
                 params(_proof_of_business_presence: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::Documents::ProofOfBusinessPresence)).returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::Documents::ProofOfBusinessPresence))
                }
               def proof_of_business_presence=(_proof_of_business_presence); end
-              # One or more documents that demonstrate proof of ultimate beneficial ownership.
+              # One or more documents showing the company's proof of registration with the national business registry.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::Documents::ProofOfRegistration))
                }
@@ -255724,7 +256925,7 @@ module Stripe
               def initialize(registrar: nil, type: nil, value: nil); end
             end
             class MonthlyEstimatedRevenue < ::Stripe::RequestParams
-              # A non-negative integer representing the amount in the smallest currency unit.
+              # The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
               sig { returns(T.nilable(::Stripe::V2::Amount)) }
               def amount; end
               sig {
@@ -255876,6 +257077,15 @@ module Stripe
               def initialize(kana: nil, kanji: nil); end
             end
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # Registered name of the business.
+                sig { returns(T.nilable(String)) }
+                def registered_name; end
+                sig { params(_registered_name: T.nilable(String)).returns(T.nilable(String)) }
+                def registered_name=(_registered_name); end
+                sig { params(registered_name: T.nilable(String)).void }
+                def initialize(registered_name: nil); end
+              end
               class Kana < ::Stripe::RequestParams
                 # Registered name of the business.
                 sig { returns(T.nilable(String)) }
@@ -255894,6 +257104,15 @@ module Stripe
                 sig { params(registered_name: T.nilable(String)).void }
                 def initialize(registered_name: nil); end
               end
+              # Chinese name. The registered name can't exceed 32 characters.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Chinese))
+               }
+              def chinese; end
+              sig {
+                params(_chinese: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Chinese))
+               }
+              def chinese=(_chinese); end
               # Kana name.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Kana))
@@ -255913,9 +257132,9 @@ module Stripe
                }
               def kanji=(_kanji); end
               sig {
-                params(kana: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Kanji)).void
+                params(chinese: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Kanji)).void
                }
-              def initialize(kana: nil, kanji: nil); end
+              def initialize(chinese: nil, kana: nil, kanji: nil); end
             end
             # Additional addresses associated with the business.
             sig {
@@ -255944,7 +257163,7 @@ module Stripe
               params(_annual_revenue: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::AnnualRevenue)).returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::AnnualRevenue))
              }
             def annual_revenue=(_annual_revenue); end
-            # A document verifying the business.
+            # Documents that may be submitted to satisfy various informational requests.
             sig {
               returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::Documents))
              }
@@ -256533,6 +257752,20 @@ module Stripe
               def initialize(kana: nil, kanji: nil); end
             end
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # The person's first or given name.
+                sig { returns(T.nilable(String)) }
+                def given_name; end
+                sig { params(_given_name: T.nilable(String)).returns(T.nilable(String)) }
+                def given_name=(_given_name); end
+                # The person's last or family name.
+                sig { returns(T.nilable(String)) }
+                def surname; end
+                sig { params(_surname: T.nilable(String)).returns(T.nilable(String)) }
+                def surname=(_surname); end
+                sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
+                def initialize(given_name: nil, surname: nil); end
+              end
               class Kana < ::Stripe::RequestParams
                 # The person's first or given name.
                 sig { returns(T.nilable(String)) }
@@ -256561,6 +257794,15 @@ module Stripe
                 sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
                 def initialize(given_name: nil, surname: nil); end
               end
+              # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Chinese))
+               }
+              def chinese; end
+              sig {
+                params(_chinese: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Chinese))
+               }
+              def chinese=(_chinese); end
               # Persons name in kana script.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Kana))
@@ -256580,9 +257822,9 @@ module Stripe
                }
               def kanji=(_kanji); end
               sig {
-                params(kana: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Kanji)).void
+                params(chinese: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Kanji)).void
                }
-              def initialize(kana: nil, kanji: nil); end
+              def initialize(chinese: nil, kana: nil, kanji: nil); end
             end
             # Additional addresses associated with the individual.
             sig {
@@ -256629,7 +257871,7 @@ module Stripe
               params(_documents: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::Documents)).returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::Documents))
              }
             def documents=(_documents); end
-            # The individual's email address. You can only set this field when the Account is configured as a `merchant` or `recipient`. Use `contact_email` as the primary contact email for this Account.
+            # The individual's email address. Use `contact_email` as the primary contact email for this Account.
             sig { returns(T.nilable(String)) }
             def email; end
             sig { params(_email: T.nilable(String)).returns(T.nilable(String)) }
@@ -257832,6 +259074,67 @@ end
 module Stripe
   module V2
     module Data
+      class QueryRunListParams < ::Stripe::RequestParams
+        class Created < ::Stripe::RequestParams
+          # Only return runs created after this time.
+          sig { returns(T.nilable(String)) }
+          def gt; end
+          sig { params(_gt: T.nilable(String)).returns(T.nilable(String)) }
+          def gt=(_gt); end
+          # Only return runs created at or after this time.
+          sig { returns(T.nilable(String)) }
+          def gte; end
+          sig { params(_gte: T.nilable(String)).returns(T.nilable(String)) }
+          def gte=(_gte); end
+          # Only return runs created before this time.
+          sig { returns(T.nilable(String)) }
+          def lt; end
+          sig { params(_lt: T.nilable(String)).returns(T.nilable(String)) }
+          def lt=(_lt); end
+          # Only return runs created at or before this time.
+          sig { returns(T.nilable(String)) }
+          def lte; end
+          sig { params(_lte: T.nilable(String)).returns(T.nilable(String)) }
+          def lte=(_lte); end
+          sig {
+            params(gt: T.nilable(String), gte: T.nilable(String), lt: T.nilable(String), lte: T.nilable(String)).void
+           }
+          def initialize(gt: nil, gte: nil, lt: nil, lte: nil); end
+        end
+        # If supplied, only return query runs created within this time range.
+        sig { returns(T.nilable(::Stripe::V2::Data::QueryRunListParams::Created)) }
+        def created; end
+        sig {
+          params(_created: T.nilable(::Stripe::V2::Data::QueryRunListParams::Created)).returns(T.nilable(::Stripe::V2::Data::QueryRunListParams::Created))
+         }
+        def created=(_created); end
+        # Any optional includes (see [include-dependent response values](https://docs.stripe.com/api-includable-response-values)).
+        sig { returns(T.nilable(T::Array[String])) }
+        def include; end
+        sig { params(_include: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+        def include=(_include); end
+        # The maximum number of results per page. Defaults to 10. Maximum is 100.
+        sig { returns(T.nilable(Integer)) }
+        def limit; end
+        sig { params(_limit: T.nilable(Integer)).returns(T.nilable(Integer)) }
+        def limit=(_limit); end
+        # If supplied, only return query runs that have any of these statuses.
+        sig { returns(T.nilable(T::Array[String])) }
+        def statuses; end
+        sig { params(_statuses: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+        def statuses=(_statuses); end
+        sig {
+          params(created: T.nilable(::Stripe::V2::Data::QueryRunListParams::Created), include: T.nilable(T::Array[String]), limit: T.nilable(Integer), statuses: T.nilable(T::Array[String])).void
+         }
+        def initialize(created: nil, include: nil, limit: nil, statuses: nil); end
+      end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    module Data
       class QueryRunCreateParams < ::Stripe::RequestParams
         class Query < ::Stripe::RequestParams
           # Ad-hoc SQL to execute. The maximum length is 100,000 characters.
@@ -257852,11 +259155,6 @@ module Stripe
           sig { params(compression: T.nilable(String)).void }
           def initialize(compression: nil); end
         end
-        # The dataset to query.
-        sig { returns(String) }
-        def dataset; end
-        sig { params(_dataset: String).returns(String) }
-        def dataset=(_dataset); end
         # The file format for the result.
         sig { returns(String) }
         def format; end
@@ -257887,15 +259185,9 @@ module Stripe
          }
         def result_options=(_result_options); end
         sig {
-          params(dataset: String, format: String, parameters: T.nilable(T::Hash[String, T.untyped]), query: ::Stripe::V2::Data::QueryRunCreateParams::Query, result_options: T.nilable(::Stripe::V2::Data::QueryRunCreateParams::ResultOptions)).void
+          params(format: String, parameters: T.nilable(T::Hash[String, T.untyped]), query: ::Stripe::V2::Data::QueryRunCreateParams::Query, result_options: T.nilable(::Stripe::V2::Data::QueryRunCreateParams::ResultOptions)).void
          }
-        def initialize(
-          dataset: nil,
-          format: nil,
-          parameters: nil,
-          query: nil,
-          result_options: nil
-        ); end
+        def initialize(format: nil, parameters: nil, query: nil, result_options: nil); end
       end
     end
   end
@@ -257968,6 +259260,67 @@ module Stripe
         def include=(_include); end
         sig { params(include: T.nilable(T::Array[String])).void }
         def initialize(include: nil); end
+      end
+    end
+  end
+end
+# typed: true
+module Stripe
+  module V2
+    module Data
+      class ReportRunListParams < ::Stripe::RequestParams
+        class Created < ::Stripe::RequestParams
+          # Only return runs created after this time.
+          sig { returns(T.nilable(String)) }
+          def gt; end
+          sig { params(_gt: T.nilable(String)).returns(T.nilable(String)) }
+          def gt=(_gt); end
+          # Only return runs created at or after this time.
+          sig { returns(T.nilable(String)) }
+          def gte; end
+          sig { params(_gte: T.nilable(String)).returns(T.nilable(String)) }
+          def gte=(_gte); end
+          # Only return runs created before this time.
+          sig { returns(T.nilable(String)) }
+          def lt; end
+          sig { params(_lt: T.nilable(String)).returns(T.nilable(String)) }
+          def lt=(_lt); end
+          # Only return runs created at or before this time.
+          sig { returns(T.nilable(String)) }
+          def lte; end
+          sig { params(_lte: T.nilable(String)).returns(T.nilable(String)) }
+          def lte=(_lte); end
+          sig {
+            params(gt: T.nilable(String), gte: T.nilable(String), lt: T.nilable(String), lte: T.nilable(String)).void
+           }
+          def initialize(gt: nil, gte: nil, lt: nil, lte: nil); end
+        end
+        # If supplied, only return report runs created within this time range.
+        sig { returns(T.nilable(::Stripe::V2::Data::ReportRunListParams::Created)) }
+        def created; end
+        sig {
+          params(_created: T.nilable(::Stripe::V2::Data::ReportRunListParams::Created)).returns(T.nilable(::Stripe::V2::Data::ReportRunListParams::Created))
+         }
+        def created=(_created); end
+        # The maximum number of results per page. Defaults to 10. Maximum is 100.
+        sig { returns(T.nilable(Integer)) }
+        def limit; end
+        sig { params(_limit: T.nilable(Integer)).returns(T.nilable(Integer)) }
+        def limit=(_limit); end
+        # If supplied, only return report runs of the `Report` with this ID.
+        sig { returns(T.nilable(String)) }
+        def report; end
+        sig { params(_report: T.nilable(String)).returns(T.nilable(String)) }
+        def report=(_report); end
+        # If supplied, only return report runs that have any of these statuses.
+        sig { returns(T.nilable(T::Array[String])) }
+        def statuses; end
+        sig { params(_statuses: T.nilable(T::Array[String])).returns(T.nilable(T::Array[String])) }
+        def statuses=(_statuses); end
+        sig {
+          params(created: T.nilable(::Stripe::V2::Data::ReportRunListParams::Created), limit: T.nilable(Integer), report: T.nilable(String), statuses: T.nilable(T::Array[String])).void
+         }
+        def initialize(created: nil, limit: nil, report: nil, statuses: nil); end
       end
     end
   end
@@ -258116,11 +259469,6 @@ module Stripe
   module V2
     module Data
       class SchemaListParams < ::Stripe::RequestParams
-        # If supplied, only return schemas belonging to this dataset.
-        sig { returns(T.nilable(String)) }
-        def dataset; end
-        sig { params(_dataset: T.nilable(String)).returns(T.nilable(String)) }
-        def dataset=(_dataset); end
         # Any optional includes (see https://docs.stripe.com/api-includable-response-values).
         sig { returns(T.nilable(T::Array[String])) }
         def include; end
@@ -258137,9 +259485,9 @@ module Stripe
         sig { params(_name: T.nilable(String)).returns(T.nilable(String)) }
         def name=(_name); end
         sig {
-          params(dataset: T.nilable(String), include: T.nilable(T::Array[String]), limit: T.nilable(Integer), name: T.nilable(String)).void
+          params(include: T.nilable(T::Array[String]), limit: T.nilable(Integer), name: T.nilable(String)).void
          }
-        def initialize(dataset: nil, include: nil, limit: nil, name: nil); end
+        def initialize(include: nil, limit: nil, name: nil); end
       end
     end
   end
@@ -258729,17 +260077,17 @@ module Stripe
          }
         def bank_account=(_bank_account); end
         # The ID of the FinancialAccount the new FinancialAddress should be associated with.
-        sig { returns(String) }
+        sig { returns(T.nilable(String)) }
         def financial_account; end
-        sig { params(_financial_account: String).returns(String) }
+        sig { params(_financial_account: T.nilable(String)).returns(T.nilable(String)) }
         def financial_account=(_financial_account); end
-        # The type of FinancialAddress to create. Must agree with which branch of financial_address_type_properties is set.
+        # The type of FinancialAddress to create: bank_account or crypto_wallet. Must agree with which branch of financial_address_type_properties is set. Cash FinancialAddresses are managed by FundingIntents and cannot be created through this endpoint.
         sig { returns(String) }
         def type; end
         sig { params(_type: String).returns(String) }
         def type=(_type); end
         sig {
-          params(bank_account: T.nilable(::Stripe::V2::MoneyManagement::FinancialAddressCreateParams::BankAccount), financial_account: String, type: String).void
+          params(bank_account: T.nilable(::Stripe::V2::MoneyManagement::FinancialAddressCreateParams::BankAccount), financial_account: T.nilable(String), type: String).void
          }
         def initialize(bank_account: nil, financial_account: nil, type: nil); end
       end
@@ -259120,7 +260468,7 @@ module Stripe
           params(_delivery_options: T.nilable(::Stripe::V2::MoneyManagement::OutboundPaymentCreateParams::DeliveryOptions)).returns(T.nilable(::Stripe::V2::MoneyManagement::OutboundPaymentCreateParams::DeliveryOptions))
          }
         def delivery_options=(_delivery_options); end
-        # An arbitrary string attached to the OutboundPayment. Often useful for displaying to users.
+        # An arbitrary string attached to the OutboundPayment. Often useful for displaying to users. The description can not be longer than 100 characters and can only contain basic Latin characters and spaces. The following special characters are not allowed: <>\'"* .
         sig { returns(T.nilable(String)) }
         def description; end
         sig { params(_description: T.nilable(String)).returns(T.nilable(String)) }
@@ -259962,7 +261310,7 @@ module Stripe
           params(_delivery_options: T.nilable(::Stripe::V2::MoneyManagement::OutboundTransferCreateParams::DeliveryOptions)).returns(T.nilable(::Stripe::V2::MoneyManagement::OutboundTransferCreateParams::DeliveryOptions))
          }
         def delivery_options=(_delivery_options); end
-        # An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users.
+        # An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users. The description can not be longer than 100 characters and can only contain basic Latin characters and spaces. The following special characters are not allowed: <>\'"* .
         sig { returns(T.nilable(String)) }
         def description; end
         sig { params(_description: T.nilable(String)).returns(T.nilable(String)) }

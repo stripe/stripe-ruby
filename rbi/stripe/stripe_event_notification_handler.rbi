@@ -142,6 +142,24 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AppsInstallCreatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_apps_install_created(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AppsInstallDeletedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_apps_install_deleted(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1AppsInstallUpdatedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v1_apps_install_updated(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1BalanceAvailableEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_balance_available(&blk);
@@ -1297,12 +1315,6 @@ module Stripe
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingAuthorizationExpiredEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v1_issuing_authorization_expired(&blk);
-    end
-    
-    sig do
-      params(blk: T.proc.params(event_notification: ::Stripe::Events::V1IssuingAuthorizationRequestEventNotification, client: ::Stripe::StripeClient).void).void
-    end
-    def on_v1_issuing_authorization_request(&blk);
     end
     
     sig do
@@ -2506,6 +2518,18 @@ module Stripe
     end
     
     sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractCancellationScheduledEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_cancellation_scheduled(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractCancellationUnscheduledEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_cancellation_unscheduled(&blk);
+    end
+    
+    sig do
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractCollectionBlockedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v2_billing_contract_collection_blocked(&blk);
@@ -2593,6 +2617,24 @@ module Stripe
       params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification, client: ::Stripe::StripeClient).void).void
     end
     def on_v2_billing_contract_term_scheduled_fee_service_period_started(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractTermTimeCommitmentEndedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_term_time_commitment_ended(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractTermTimeCommitmentRenewedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_term_time_commitment_renewed(&blk);
+    end
+    
+    sig do
+      params(blk: T.proc.params(event_notification: ::Stripe::Events::V2BillingContractTermTimeCommitmentStartedEventNotification, client: ::Stripe::StripeClient).void).void
+    end
+    def on_v2_billing_contract_term_time_commitment_started(&blk);
     end
     
     sig do

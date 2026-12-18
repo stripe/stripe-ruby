@@ -16,7 +16,7 @@ module Stripe
           class PaymentMethod < ::Stripe::StripeObject
             # The type of PaymentMethod used to create the InboundTransfer. Clients should tolerate future values.
             attr_reader :type
-            # The destination US bank account identifier. eg "usba_***".
+            # The ID of the US bank account credential debited for this InboundTransfer, for example `usba_...`.
             attr_reader :us_bank_account
 
             def self.inner_class_types

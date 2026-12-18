@@ -381,6 +381,18 @@ module Stripe
           end
 
           class ScriptNames < ::Stripe::RequestParams
+            class Chinese < ::Stripe::RequestParams
+              # The person's first or given name.
+              attr_accessor :given_name
+              # The person's last or family name.
+              attr_accessor :surname
+
+              def initialize(given_name: nil, surname: nil)
+                @given_name = given_name
+                @surname = surname
+              end
+            end
+
             class Kana < ::Stripe::RequestParams
               # The person's first or given name.
               attr_accessor :given_name
@@ -404,12 +416,15 @@ module Stripe
                 @surname = surname
               end
             end
+            # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+            attr_accessor :chinese
             # Persons name in kana script.
             attr_accessor :kana
             # Persons name in kanji script.
             attr_accessor :kanji
 
-            def initialize(kana: nil, kanji: nil)
+            def initialize(chinese: nil, kana: nil, kanji: nil)
+              @chinese = chinese
               @kana = kana
               @kanji = kanji
             end

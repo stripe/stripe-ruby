@@ -2074,7 +2074,9 @@ This release changes the pinned API version to `2025-10-29.preview`.
 ## <a id="17-1-0-alpha-1"></a>17.1.0-alpha.1 - 2025-10-09
 * [#1689](https://github.com/stripe/stripe-ruby/pull/1689) Update CHANGELOG.md to point to right API version <!-- .hark/changes/2025-10-01_ramya_update-changelog-md.change.md -->
 * [#1692](https://github.com/stripe/stripe-ruby/pull/1692) Update changelog for private preview <!-- .hark/changes/2025-10-06_ramya_update-changelog-private.change.md -->
-* Contains a breaking bug fix and other improvements from [v17.0.0](https://github.com/stripe/stripe-ruby/releases/tag/v17.0.0). <!-- .hark/changes/2025-10-09_unknown_contains-breaking-bug.change.md -->
+* Contains a breaking bug fix and other improvements from v17.0.0. <!-- .hark/changes/2025-10-09_unknown_contains-breaking-bug.change.md -->
+
+  See [v17.0.0](https://github.com/stripe/stripe-ruby/releases/tag/v17.0.0).
 * [#1697](https://github.com/stripe/stripe-ruby/pull/1697) Update generated code for private-preview <!-- .hark/changes/2025-10-09_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `PaymentMethodBalance`
   * Add support for `check_balance` method on resource `PaymentMethod`

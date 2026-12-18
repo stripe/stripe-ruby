@@ -74,6 +74,9 @@ module Stripe
     # The raw HTTP body of the response.
     attr_accessor :http_body
 
+    # Set by `StripeClient#raw_request`. For internal use only.
+    attr_accessor :raw_request_scope
+
     # Initializes a StripeResponse object from a Net::HTTP::HTTPResponse
     # object.
     def self.from_net_http(http_resp)
@@ -82,6 +85,93 @@ module Stripe
       resp.http_body = http_resp.body
       StripeResponseBase.populate_for_net_http(resp, http_resp)
       resp
+    end
+  end
+
+  # What `StripeClient#deserialize` needs from a `raw_request` call. For
+  # internal use only.
+  class RawRequestScope
+    attr_reader :params, :opts, :authorization, :api_mode
+
+    # Builds the scope from the options a request was sent with.
+    def self.from_request(url, params, sent_opts, data)
+      api_mode = Util.get_api_mode(url)
+      opts = RequestOptions.persistable(sent_opts)
+      headers = sent_opts[:headers] || {}
+      # Header-form options replace these selectors on the wire. Absent
+      # selectors are kept too, so that another client's defaults aren't added.
+      authorization = {
+        stripe_account: headers["Stripe-Account"] || opts[:stripe_account],
+        stripe_context: headers["Stripe-Context"] || opts[:stripe_context],
+      }
+      new(paging_params(url, params, data, api_mode), opts.merge(authorization.compact), authorization, api_mode)
+    end
+
+    # Only lists and search results reuse params, as the filters for later
+    # pages. Other params can hold files and data the response shouldn't keep.
+    private_class_method def self.paging_params(url, params, data, api_mode)
+      return {} unless data.is_a?(Hash)
+
+      paged = if api_mode == :v2
+                data.key?(:next_page_url)
+              else
+                [ListObject::OBJECT_NAME, SearchResultObject::OBJECT_NAME].include?(data[:object])
+              end
+      return {} unless paged
+
+      # Merged the same way as the request merges a query in the URL.
+      query = URI.parse(url).query
+      (query ? URI.decode_www_form(query).to_h : {}).merge(params || {})
+    end
+
+    # Copies its inputs, so that the caller changing them later can't change
+    # the scope of the objects deserialized from the response.
+    def initialize(params, opts, authorization, api_mode)
+      @params = copy_params(params)
+      @opts = RequestOptions.snapshot_authorization_selectors(opts)
+      @authorization = RequestOptions.snapshot_authorization_selectors(authorization)
+      @api_mode = api_mode
+    end
+
+    private def copy_params(value)
+      case value
+      when Hash then value.transform_values { |v| copy_params(v) }
+      when Array then value.map { |v| copy_params(v) }
+      when String then value.dup
+      else value
+      end
+    end
+
+    # The default inspect would show the API key.
+    def inspect
+      "#<#{self.class}:0x#{object_id.to_s(16)}>"
+    end
+
+    # Keep the API key out of JSON diagnostics.
+    def as_json(*)
+      { "api_mode" => @api_mode.to_s }
+    end
+
+    # Never write the API key out, as with a StripeObject.
+    def marshal_dump
+      [@params, @opts.merge(api_key: RequestOptions::API_KEY_SERIALIZATION_CONSTANT), @authorization, @api_mode]
+    end
+
+    def marshal_load(data)
+      @params, @opts, @authorization, @api_mode = data
+    end
+
+    # Psych would otherwise dump the API key.
+    def encode_with(coder)
+      params, opts, authorization, api_mode = marshal_dump
+      coder["params"] = params
+      coder["opts"] = opts
+      coder["authorization"] = authorization
+      coder["api_mode"] = api_mode
+    end
+
+    def init_with(coder)
+      marshal_load([coder["params"], coder["opts"], coder["authorization"], coder["api_mode"]])
     end
   end
 

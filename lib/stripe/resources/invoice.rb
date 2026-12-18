@@ -272,7 +272,7 @@ module Stripe
       #
       # Create a SetupIntent when you're ready to collect your customer's payment credentials.
       # Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+      # The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
       # you through the setup process.
       #
       # Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -1088,7 +1088,7 @@ module Stripe
     attr_reader :latest_revision
     # The individual line items that make up the invoice. `lines` is sorted as follows: (1) pending invoice items (including prorations) in reverse chronological order, (2) subscription items in reverse chronological order, and (3) invoice items added after invoice creation in chronological order.
     attr_reader :lines
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     attr_reader :livemode
     # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
     attr_reader :metadata
@@ -1126,7 +1126,7 @@ module Stripe
     attr_reader :starting_balance
     # Extra information about an invoice for the customer's credit card statement.
     attr_reader :statement_descriptor
-    # The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/billing/invoices/workflow#workflow-overview)
+    # The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/invoicing/overview#invoice-statuses)
     attr_reader :status
     # Attribute for field status_details
     attr_reader :status_details
@@ -1349,7 +1349,7 @@ module Stripe
 
     # Stripe will automatically send invoices to customers according to your [subscriptions settings](https://dashboard.stripe.com/account/billing/automatic). However, if you'd like to manually send an invoice to your customer out of the normal schedule, you can do so. When sending invoices that have already been paid, there will be no reference to the payment in the email.
     #
-    # Requests made in test-mode result in no emails being sent, despite sending an invoice.sent event.
+    # Requests made in a sandbox result in no emails being sent, despite sending an invoice.sent event.
     def send_invoice(params = {}, opts = {})
       request_stripe_object(
         method: :post,
@@ -1361,7 +1361,7 @@ module Stripe
 
     # Stripe will automatically send invoices to customers according to your [subscriptions settings](https://dashboard.stripe.com/account/billing/automatic). However, if you'd like to manually send an invoice to your customer out of the normal schedule, you can do so. When sending invoices that have already been paid, there will be no reference to the payment in the email.
     #
-    # Requests made in test-mode result in no emails being sent, despite sending an invoice.sent event.
+    # Requests made in a sandbox result in no emails being sent, despite sending an invoice.sent event.
     def self.send_invoice(invoice, params = {}, opts = {})
       request_stripe_object(
         method: :post,
@@ -1371,7 +1371,7 @@ module Stripe
       )
     end
 
-    # Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/billing/invoices/workflow#finalized),
+    # Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/invoicing/integration/workflow-transitions#finalized),
     # you can no longer change most of its details, including monetary values and collection_method. For most invoices,
     # this also includes description.
     #

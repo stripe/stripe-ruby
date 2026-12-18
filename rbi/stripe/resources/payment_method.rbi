@@ -1470,6 +1470,14 @@ module Stripe
         @field_remappings = {}
       end
     end
+    class Wero < ::Stripe::StripeObject
+      def self.inner_class_types
+        @inner_class_types = {}
+      end
+      def self.field_remappings
+        @field_remappings = {}
+      end
+    end
     class Zip < ::Stripe::StripeObject
       def self.inner_class_types
         @inner_class_types = {}
@@ -1586,7 +1594,7 @@ module Stripe
     # Attribute for field link
     sig { returns(T.nilable(Link)) }
     def link; end
-    # If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     sig { returns(T::Boolean) }
     def livemode; end
     # Attribute for field mb_way
@@ -1685,6 +1693,9 @@ module Stripe
     # Attribute for field wechat_pay
     sig { returns(T.nilable(WechatPay)) }
     def wechat_pay; end
+    # Attribute for field wero
+    sig { returns(T.nilable(Wero)) }
+    def wero; end
     # Attribute for field zip
     sig { returns(T.nilable(Zip)) }
     def zip; end

@@ -50,7 +50,7 @@ module Stripe
         attr_reader :automatic_transfer_rules_by_currency
         # The minimum balance amount to retain per currency after automatic payouts. Only funds that exceed these amounts are paid out. Learn more about the [minimum balances for automatic payouts](/payouts/minimum-balances-for-automatic-payouts).
         attr_reader :minimum_balance_by_currency
-        # Details on when funds from charges are available, and when they are paid out to an external account. See our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation for details.
+        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
         attr_reader :schedule
         # The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard.
         attr_reader :statement_descriptor
@@ -103,8 +103,12 @@ module Stripe
       end
       # A Boolean indicating if Stripe should try to reclaim negative balances from an attached bank account. See [Understanding Connect account balances](/connect/account-balances) for details. The default value is `false` when [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts, otherwise `true`.
       attr_reader :debit_negative_balances
+      # The default settlement currency for the account.
+      attr_reader :default_settlement_currency
       # Settings specific to the account's payouts.
       attr_reader :payouts
+      # A hash of settlement currencies and their states. Each key is an ISO 4217 currency code, and the value is one of `enabled`, `disabled`, or `restricted_by_application`.
+      attr_reader :settlement_currencies
       # Attribute for field settlement_timing
       attr_reader :settlement_timing
 

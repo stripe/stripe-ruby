@@ -18,7 +18,7 @@ module Stripe
          }
         def create_unlinked_refund(params = {}, opts = {}); end
 
-        # Refund a test-mode Transaction.
+        # Refund a Transaction in a sandbox.
         sig {
           params(transaction: String, params: T.any(::Stripe::TestHelpers::Issuing::TransactionRefundParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::Issuing::Transaction)
          }

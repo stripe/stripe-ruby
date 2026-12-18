@@ -4,7 +4,7 @@
 # typed: true
 module Stripe
   class PaymentIntentRetrieveParams < ::Stripe::RequestParams
-    # The client secret of the PaymentIntent. We require it if you use a publishable key to retrieve the source.
+    # The client secret of the PaymentIntent. We require it if you use a publishable key to retrieve the PaymentIntent.
     sig { returns(T.nilable(String)) }
     def client_secret; end
     sig { params(_client_secret: T.nilable(String)).returns(T.nilable(String)) }

@@ -12,7 +12,7 @@ module Stripe
         end
 
         class BankAccount < ::Stripe::StripeObject
-          # The type of bank account (checking or savings).
+          # The type of bank account. `futsu` and `toza` are Japan-specific types.
           attr_reader :bank_account_type
           # The name of the bank this bank account is in. This field is populated automatically by Stripe.
           attr_reader :bank_name

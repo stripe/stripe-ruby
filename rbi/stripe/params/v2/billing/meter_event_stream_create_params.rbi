@@ -23,7 +23,7 @@ module Stripe
           # `customer_mapping.event_payload_key` (default is `stripe_customer_id`) and
           # `value_settings.event_payload_key` (default is `value`). Read more about
           # the
-          # [payload](https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage#payload-key-overrides).
+          # [payload](https://docs.stripe.com/billing/subscriptions/usage-based/meters/configure#meter-configuration-attributes).
           sig { returns(T::Hash[String, String]) }
           def payload; end
           sig { params(_payload: T::Hash[String, String]).returns(T::Hash[String, String]) }

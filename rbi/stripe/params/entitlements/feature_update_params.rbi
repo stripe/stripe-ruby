@@ -5,7 +5,7 @@
 module Stripe
   module Entitlements
     class FeatureUpdateParams < ::Stripe::RequestParams
-      # Inactive features cannot be attached to new products and will not be returned from the features list endpoint.
+      # Inactive features cannot be attached to new products. The features list endpoint returns them unless you set `archived` to `false`.
       sig { returns(T.nilable(T::Boolean)) }
       def active; end
       sig { params(_active: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }

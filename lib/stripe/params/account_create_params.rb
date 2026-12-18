@@ -767,6 +767,15 @@ module Stripe
         end
       end
 
+      class VippsPayments < ::Stripe::RequestParams
+        # Passing true requests the capability for the account, if it is not already requested. A requested capability may not immediately become active. Any requirements to activate the capability are returned in the `requirements` arrays.
+        attr_accessor :requested
+
+        def initialize(requested: nil)
+          @requested = requested
+        end
+      end
+
       class WeroPayments < ::Stripe::RequestParams
         # Passing true requests the capability for the account, if it is not already requested. A requested capability may not immediately become active. Any requirements to activate the capability are returned in the `requirements` arrays.
         attr_accessor :requested
@@ -920,6 +929,8 @@ module Stripe
       attr_accessor :us_bank_account_ach_payments
       # The us_bank_transfer_payments capability.
       attr_accessor :us_bank_transfer_payments
+      # The vipps_payments capability.
+      attr_accessor :vipps_payments
       # The wero_payments capability.
       attr_accessor :wero_payments
       # The zip_payments capability.
@@ -994,6 +1005,7 @@ module Stripe
         upi_payments: nil,
         us_bank_account_ach_payments: nil,
         us_bank_transfer_payments: nil,
+        vipps_payments: nil,
         wero_payments: nil,
         zip_payments: nil
       )
@@ -1065,6 +1077,7 @@ module Stripe
         @upi_payments = upi_payments
         @us_bank_account_ach_payments = us_bank_account_ach_payments
         @us_bank_transfer_payments = us_bank_transfer_payments
+        @vipps_payments = vipps_payments
         @wero_payments = wero_payments
         @zip_payments = zip_payments
       end
@@ -1569,7 +1582,7 @@ module Stripe
       attr_accessor :fees
       # A hash of configuration for products that have negative balance liability, and whether Stripe or a Connect application is responsible for them.
       attr_accessor :losses
-      # A value indicating responsibility for collecting updated information when requirements on the account are due or change. Defaults to `stripe`.
+      # Who collects updated information when the account's requirements are due or change. Defaults to `stripe`. Setting this to `application` can require you to acknowledge responsibility for collecting requirements in your [Platform profile](https://dashboard.stripe.com/settings/connect/platform-profile) before you create the account.
       attr_accessor :requirement_collection
       # A hash of configuration for Stripe-hosted dashboards.
       attr_accessor :stripe_dashboard
@@ -1655,6 +1668,26 @@ module Stripe
         end
       end
 
+      class ProofOfRegistration < ::Stripe::RequestParams
+        class Signer < ::Stripe::RequestParams
+          # The token of the person signing the document, if applicable.
+          attr_accessor :person
+
+          def initialize(person: nil)
+            @person = person
+          end
+        end
+        # One or more document ids returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `account_requirement`.
+        attr_accessor :files
+        # Information regarding the person signing the document if applicable.
+        attr_accessor :signer
+
+        def initialize(files: nil, signer: nil)
+          @files = files
+          @signer = signer
+        end
+      end
+
       class ProofOfUltimateBeneficialOwnership < ::Stripe::RequestParams
         class Signer < ::Stripe::RequestParams
           # The token of the person signing the document, if applicable.
@@ -1690,6 +1723,8 @@ module Stripe
       attr_accessor :proof_of_address
       # One or more documents that demonstrate proof of business presence.
       attr_accessor :proof_of_business_presence
+      # One or more documents showing the company’s proof of registration with the national business registry.
+      attr_accessor :proof_of_registration
       # One or more documents that demonstrate proof of ultimate beneficial ownership.
       attr_accessor :proof_of_ultimate_beneficial_ownership
 
@@ -1702,6 +1737,7 @@ module Stripe
         company_tax_id_verification: nil,
         proof_of_address: nil,
         proof_of_business_presence: nil,
+        proof_of_registration: nil,
         proof_of_ultimate_beneficial_ownership: nil
       )
         @bank_account_ownership_verification = bank_account_ownership_verification
@@ -1712,6 +1748,7 @@ module Stripe
         @company_tax_id_verification = company_tax_id_verification
         @proof_of_address = proof_of_address
         @proof_of_business_presence = proof_of_business_presence
+        @proof_of_registration = proof_of_registration
         @proof_of_ultimate_beneficial_ownership = proof_of_ultimate_beneficial_ownership
       end
     end
@@ -2151,13 +2188,13 @@ module Stripe
           attr_accessor :delay_days
           # How frequently available funds are paid out. One of: `daily`, `manual`, `weekly`, or `monthly`. Default is `daily`.
           attr_accessor :interval
-          # The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly`.
+          # The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_payout_days` is not set.
           attr_accessor :monthly_anchor
           # The days of the month when available funds are paid out, specified as an array of numbers between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_anchor` is not set.
           attr_accessor :monthly_payout_days
-          # The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly`.
+          # The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly` and `weekly_payout_days` is not set.
           attr_accessor :weekly_anchor
-          # The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly`.
+          # The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly` and `weekly_anchor` is not set.
           attr_accessor :weekly_payout_days
 
           def initialize(
@@ -2178,7 +2215,7 @@ module Stripe
         end
         # A Boolean indicating whether Stripe should try to reclaim negative balances from an attached bank account. For details, see [Understanding Connect Account Balances](/connect/account-balances).
         attr_accessor :debit_negative_balances
-        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](/connect/bank-transfers#payout-information) documentation.
+        # Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](/connect/manage-payout-schedule).
         attr_accessor :schedule
         # The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard.
         attr_accessor :statement_descriptor

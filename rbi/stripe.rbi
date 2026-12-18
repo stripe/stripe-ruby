@@ -1536,7 +1536,7 @@ module Stripe
               @field_remappings = {}
             end
           end
-          # Requested bank partner for this Financial Account
+          # Bank partner requested for this FinancialAccount's ABA FinancialAddress.
           sig { returns(T.nilable(String)) }
           def bank; end
           # Whether the FinancialAccount should have the Feature.
@@ -12863,6 +12863,9 @@ module Stripe
         # ID of the mandate used to make this payment.
         sig { returns(T.nilable(String)) }
         def mandate; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         # Transit number of the bank account.
         sig { returns(T.nilable(String)) }
         def transit_number; end
@@ -13027,6 +13030,9 @@ module Stripe
         # ID of the mandate used to make this payment.
         sig { returns(T.nilable(String)) }
         def mandate; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -13055,6 +13061,9 @@ module Stripe
         # ID of the mandate used to make this payment.
         sig { returns(T.nilable(String)) }
         def mandate; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         # Sort code of the bank account. (e.g., `10-20-30`)
         sig { returns(T.nilable(String)) }
         def sort_code; end
@@ -14927,6 +14936,9 @@ module Stripe
         # Last four digits of the bank account number.
         sig { returns(String) }
         def last4; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         # The suffix of the bank account number.
         sig { returns(T.nilable(String)) }
         def suffix; end
@@ -15343,6 +15355,9 @@ module Stripe
         # Find the ID of the mandate used for this payment under the [payment_method_details.sepa_debit.mandate](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-sepa_debit-mandate) property on the Charge. Use this mandate ID to [retrieve the Mandate](https://docs.stripe.com/api/mandates/retrieve).
         sig { returns(T.nilable(String)) }
         def mandate; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -15542,6 +15557,9 @@ module Stripe
         # Reference number to locate ACH payments with customer's bank.
         sig { returns(T.nilable(String)) }
         def payment_reference; end
+        # Reference number of the ACH return entry sent by the customer's bank when this payment was returned.
+        sig { returns(T.nilable(String)) }
+        def return_reference; end
         # Routing number of the bank account.
         sig { returns(T.nilable(String)) }
         def routing_number; end
@@ -39832,6 +39850,9 @@ module Stripe
         # ID of the mandate used to make this payment.
         sig { returns(T.nilable(String)) }
         def mandate; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         # Transit number of the bank account.
         sig { returns(T.nilable(String)) }
         def transit_number; end
@@ -39996,6 +40017,9 @@ module Stripe
         # ID of the mandate used to make this payment.
         sig { returns(T.nilable(String)) }
         def mandate; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -40024,6 +40048,9 @@ module Stripe
         # ID of the mandate used to make this payment.
         sig { returns(T.nilable(String)) }
         def mandate; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         # Sort code of the bank account. (e.g., `10-20-30`)
         sig { returns(T.nilable(String)) }
         def sort_code; end
@@ -41390,6 +41417,9 @@ module Stripe
         # Last four digits of the bank account number.
         sig { returns(String) }
         def last4; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         # The suffix of the bank account number.
         sig { returns(T.nilable(String)) }
         def suffix; end
@@ -41801,6 +41831,9 @@ module Stripe
         # Find the ID of the mandate used for this payment under the [payment_method_details.sepa_debit.mandate](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-sepa_debit-mandate) property on the Charge. Use this mandate ID to [retrieve the Mandate](https://docs.stripe.com/api/mandates/retrieve).
         sig { returns(T.nilable(String)) }
         def mandate; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -56203,6 +56236,9 @@ module Stripe
         # ID of the mandate used to make this payment.
         sig { returns(T.nilable(String)) }
         def mandate; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         # Transit number of the bank account.
         sig { returns(T.nilable(String)) }
         def transit_number; end
@@ -56367,6 +56403,9 @@ module Stripe
         # ID of the mandate used to make this payment.
         sig { returns(T.nilable(String)) }
         def mandate; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -56395,6 +56434,9 @@ module Stripe
         # ID of the mandate used to make this payment.
         sig { returns(T.nilable(String)) }
         def mandate; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         # Sort code of the bank account. (e.g., `10-20-30`)
         sig { returns(T.nilable(String)) }
         def sort_code; end
@@ -57761,6 +57803,9 @@ module Stripe
         # Last four digits of the bank account number.
         sig { returns(String) }
         def last4; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         # The suffix of the bank account number.
         sig { returns(T.nilable(String)) }
         def suffix; end
@@ -58172,6 +58217,9 @@ module Stripe
         # Find the ID of the mandate used for this payment under the [payment_method_details.sepa_debit.mandate](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-sepa_debit-mandate) property on the Charge. Use this mandate ID to [retrieve the Mandate](https://docs.stripe.com/api/mandates/retrieve).
         sig { returns(T.nilable(String)) }
         def mandate; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -59256,7 +59304,7 @@ module Stripe
     # A value that generates from the beneficiary's bank that allows users to track payouts with their bank. Banks might call this a "reference number" or something similar.
     sig { returns(T.nilable(TraceId)) }
     def trace_id; end
-    # Can be `bank_account` or `card`.
+    # Can be `bank_account`, `card`, or `payout_method`.
     sig { returns(String) }
     def type; end
     # You can cancel a previously created payout if its status is pending. Stripe refunds the funds to your available balance. You can't cancel automatic Stripe payouts.
@@ -142789,7 +142837,7 @@ module Stripe
           # Number of authorization attempts so far.
           sig { returns(Integer) }
           def attempts; end
-          # Whether retries are enabled for this OffSessionPayment.
+          # Whether Stripe retries this payment if an attempt fails, following the retry settings in your Dashboard. If `false`, the payment fails after a single unsuccessful attempt.
           sig { returns(T::Boolean) }
           def enabled; end
           # The pre-configured retry policy to use for the payment.
@@ -155799,7 +155847,7 @@ module Stripe
          }
         def create_from_financial_connections(params = {}, opts = {}); end
 
-        # Create an OutboundSetupIntent object from a bank account token.
+        # Create an Outbound Setup Intent object from a token.
         #
         # ** raises BlockedByStripeError
         # ** raises InvalidPayoutMethodError
@@ -315448,7 +315496,7 @@ module Stripe
         end
         class FinancialAddresses < ::Stripe::RequestParams
           class Aba < ::Stripe::RequestParams
-            # Requested bank partner
+            # Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
             sig { returns(T.nilable(String)) }
             def bank; end
             sig { params(_bank: T.nilable(String)).returns(T.nilable(String)) }
@@ -315765,7 +315813,7 @@ module Stripe
         end
         class FinancialAddresses < ::Stripe::RequestParams
           class Aba < ::Stripe::RequestParams
-            # Requested bank partner
+            # Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
             sig { returns(T.nilable(String)) }
             def bank; end
             sig { params(_bank: T.nilable(String)).returns(T.nilable(String)) }
@@ -316120,7 +316168,7 @@ module Stripe
       end
       class FinancialAddresses < ::Stripe::RequestParams
         class Aba < ::Stripe::RequestParams
-          # Requested bank partner
+          # Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
           sig { returns(T.nilable(String)) }
           def bank; end
           sig { params(_bank: T.nilable(String)).returns(T.nilable(String)) }
@@ -331664,7 +331712,7 @@ module Stripe
       end
       class FinancialAddresses < ::Stripe::RequestParams
         class Aba < ::Stripe::RequestParams
-          # Requested bank partner
+          # Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
           sig { returns(T.nilable(String)) }
           def bank; end
           sig { params(_bank: T.nilable(String)).returns(T.nilable(String)) }
@@ -389618,7 +389666,7 @@ module Stripe
           def initialize(amount: nil); end
         end
         class Retries < ::Stripe::RequestParams
-          # Whether Stripe should retry failed payment attempts.
+          # Whether Stripe retries this payment if an attempt fails. If `true`, Stripe follows the retry settings [configured in your Dashboard](https://dashboard.stripe.com/settings/payment-retries). If `false`, Stripe makes a single attempt and the payment fails if that attempt is unsuccessful.
           sig { returns(T::Boolean) }
           def enabled; end
           sig { params(_enabled: T::Boolean).returns(T::Boolean) }

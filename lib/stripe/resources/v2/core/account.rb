@@ -2702,7 +2702,7 @@ module Stripe
                 end
                 # Enables this Account to complete payouts from their Stripe Balance (/v1/balance).
                 attr_reader :payouts
-                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
                 attr_reader :stripe_transfers
 
                 def self.inner_class_types
@@ -2749,7 +2749,7 @@ module Stripe
           attr_reader :customer
           # Enables the Account to act as a connected account and collect payments facilitated by a Connect platform. You must onboard your platform to Connect before you can add this configuration to your connected accounts. Utilize this configuration when the Account will be the Merchant of Record, like with Direct charges or Destination Charges with on_behalf_of set.
           attr_reader :merchant
-          # The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+          # The Recipient Configuration allows the Account to receive funds from you.
           attr_reader :recipient
 
           def self.inner_class_types
@@ -3533,6 +3533,8 @@ module Stripe
               attr_reader :registrar
               # Open Enum. The ID number type of a business entity.
               attr_reader :type
+              # The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+              attr_reader :value
 
               def self.inner_class_types
                 @inner_class_types = {}
@@ -3638,6 +3640,19 @@ module Stripe
             end
 
             class ScriptNames < ::Stripe::StripeObject
+              class Chinese < ::Stripe::StripeObject
+                # Registered name of the business.
+                attr_reader :registered_name
+
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
+
               class Kana < ::Stripe::StripeObject
                 # Registered name of the business.
                 attr_reader :registered_name
@@ -3663,13 +3678,15 @@ module Stripe
                   @field_remappings = {}
                 end
               end
+              # Chinese name. The registered name can't exceed 32 characters.
+              attr_reader :chinese
               # Kana name.
               attr_reader :kana
               # Kanji name.
               attr_reader :kanji
 
               def self.inner_class_types
-                @inner_class_types = { kana: Kana, kanji: Kanji }
+                @inner_class_types = { chinese: Chinese, kana: Kana, kanji: Kanji }
               end
 
               def self.field_remappings
@@ -3972,6 +3989,8 @@ module Stripe
             class IdNumber < ::Stripe::StripeObject
               # The ID number type of an individual.
               attr_reader :type
+              # The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+              attr_reader :value
 
               def self.inner_class_types
                 @inner_class_types = {}
@@ -4078,6 +4097,21 @@ module Stripe
             end
 
             class ScriptNames < ::Stripe::StripeObject
+              class Chinese < ::Stripe::StripeObject
+                # The person's first or given name.
+                attr_reader :given_name
+                # The person's last or family name.
+                attr_reader :surname
+
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
+
               class Kana < ::Stripe::StripeObject
                 # The person's first or given name.
                 attr_reader :given_name
@@ -4107,13 +4141,15 @@ module Stripe
                   @field_remappings = {}
                 end
               end
+              # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+              attr_reader :chinese
               # Persons name in kana script.
               attr_reader :kana
               # Persons name in kanji script.
               attr_reader :kanji
 
               def self.inner_class_types
-                @inner_class_types = { kana: Kana, kanji: Kanji }
+                @inner_class_types = { chinese: Chinese, kana: Kana, kanji: Kanji }
               end
 
               def self.field_remappings
@@ -4136,7 +4172,7 @@ module Stripe
             attr_reader :date_of_birth
             # Documents that may be submitted to satisfy various informational requests.
             attr_reader :documents
-            # The individual's email address. You can only set this field when the Account is configured as a `merchant` or `recipient`. Use `contact_email` as the primary contact email for this Account.
+            # The individual's email address. Use `contact_email` as the primary contact email for this Account.
             attr_reader :email
             # The individual's first name.
             attr_reader :given_name

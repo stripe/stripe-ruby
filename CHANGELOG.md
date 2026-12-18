@@ -326,7 +326,7 @@ This release changes the pinned API version to `2026-08-26.dahlia`.
   - We've been putting a lot of time into rethinking the event handling experience in the SDKs. This new class is the culmination [of that effort](https://stripe.dev/blog/event-notification-handlers-thin-events).
   - They're designed for a tight coupling with both `StripeClient` and the fully-typed nature of [thin events](https://docs.stripe.com/events/how-events-work#thin-events). This delivers painless event destination upgrades, in-editor checks for common mistakes, and better code modularity.
   - Now that we've released [thin event notifications for v1 objects](https://docs.stripe.com/changelog#2026-08-26.dahlia), these new handlers are our recommended path for all integrations using thin event notifications.
-  - See more detailed docs here: https://docs.stripe.com/webhooks/event-notification-handlers
+  - See more detailed docs here: https://docs.stripe.com/events/manage-webhook-endpoints#event-notification-handlers
 * [#1923](https://github.com/stripe/stripe-ruby/pull/1923) Support discriminated unions in the V2 runtime <!-- .hark/changes/2026-08-25_jar_support-discriminate-unions.change.md -->
   - Adds support for discriminated union (polymorphic) parameters and response fields in the V2 runtime. 
   - Serializing a discriminated union parameter whose discriminator is missing, or not a String or Symbol, raises `ArgumentError` rather than sending the value uncoerced. Callers building a union parameter as a plain Hash must include the discriminator.

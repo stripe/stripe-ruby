@@ -519,7 +519,7 @@ Please review details for the breaking changes and alternatives in the [Stripe A
     - Request params on **Invoice**, **Product**, **Quote**, **Subscription**, **SubscriptionItem**, **SubscriptionSchedule**, **PaymentLink**: `unit_amount_decimal`, `flat_amount_decimal`, `quantity_decimal` (where applicable)
 
 ### ⚠️ Breaking changes due to changes in the Stripe API
-* ⚠️ Generated changes from [#1804](https://github.com/stripe/stripe-ruby/pull/1804), [#1834](https://github.com/stripe/stripe-ruby/pull/1834), [#1831](https://github.com/stripe/stripe-ruby/pull/1831), [#1830](https://github.com/stripe/stripe-ruby/pull/1830) <!-- .hark/changes/2026-03-25_unknown_generated-changes-1804.change.md -->
+* ⚠️ Generated changes from #1804, #1834, #1831, #1830 <!-- .hark/changes/2026-03-25_unknown_generated-changes-1804.change.md -->
   * Add support for `upi_payments` on `Account::Capability`, `AccountCreateParams::Capability`, and `AccountUpdateParams::Capability`
   * Add support for `upi` on `Charge::PaymentMethodDetail`, `Checkout::Session::PaymentMethodOption`, `Checkout::SessionCreateParams::PaymentMethodOption`, `ConfirmationToken::PaymentMethodPreview`, `ConfirmationTokenCreateParams::PaymentMethodDatum`, `Mandate::PaymentMethodDetail`, `PaymentAttemptRecord::PaymentMethodDetail`, `PaymentIntent::PaymentMethodOption`, `PaymentIntentConfirmParams::PaymentMethodDatum`, `PaymentIntentConfirmParams::PaymentMethodOption`, `PaymentIntentCreateParams::PaymentMethodDatum`, `PaymentIntentCreateParams::PaymentMethodOption`, `PaymentIntentUpdateParams::PaymentMethodDatum`, `PaymentIntentUpdateParams::PaymentMethodOption`, `PaymentMethodConfigurationCreateParams`, `PaymentMethodConfigurationUpdateParams`, `PaymentMethodConfiguration`, `PaymentMethodCreateParams`, `PaymentMethod`, `PaymentRecord::PaymentMethodDetail`, `SetupAttempt::PaymentMethodDetail`, `SetupIntent::PaymentMethodOption`, `SetupIntentConfirmParams::PaymentMethodDatum`, `SetupIntentConfirmParams::PaymentMethodOption`, `SetupIntentCreateParams::PaymentMethodDatum`, `SetupIntentCreateParams::PaymentMethodOption`, `SetupIntentUpdateParams::PaymentMethodDatum`, and `SetupIntentUpdateParams::PaymentMethodOption`
   * Add support for `integration_identifier` on `Checkout::SessionCreateParams` and `Checkout::Session`
@@ -750,7 +750,7 @@ This release contains breaking changes (prefixed with ⚠️ below)
   * ⚠️ Resource and service request parameter types have been moved to the top-level and are shared.
     * For example, `Stripe::Account::CreateParams` and `Stripe::AccountService::CreateParams` have moved to `Stripe::AccountCreateParams`
     * This change only affects users who use Sorbet types for parameters
-* ⚠️ [#1643](https://github.com/stripe/stripe-ruby/pull/1643) , [#1667](https://github.com/stripe/stripe-ruby/pull/1667), [#1680](https://github.com/stripe/stripe-ruby/pull/1680), [#1678](https://github.com/stripe/stripe-ruby/pull/1678) Update generated code based on incoming API changes in the `2025-09-30.clover` API version. <!-- .hark/changes/2025-09-23_stripe-openapi_1667-1680-1678.change.md -->
+* ⚠️ [#1643](https://github.com/stripe/stripe-ruby/pull/1643) Update generated code based on incoming API changes in the `2025-09-30.clover` API version. <!-- .hark/changes/2025-09-23_stripe-openapi_1667-1680-1678.change.md -->
   * ⚠️ Remove support for `balance_report` and `payout_reconciliation_report` on `AccountSession::Component` and `AccountSession::CreateParams::Component`
   * Change `Invoice.id` to be required (i.e. not nilable).
   * Add support for new resource `BalanceSettings`
@@ -1142,11 +1142,13 @@ This release changes the pinned API version to `2024-09-30.acacia`.
 This release changes the pinned API version to `2024-06-20`.
 
 * [#1418](https://github.com/stripe/stripe-ruby/pull/1418) Add missing static method for verify on BankAccount <!-- .hark/changes/2024-06-18_ramya_add-missing-static.change.md -->
-* [#1419](https://github.com/stripe/stripe-ruby/pull/1419) Please read the [API Changelog](https://docs.stripe.com/changelog/2024-06-20) and carefully review the API changes before upgrading. <!-- .hark/changes/2024-06-24_stripe-openapi_please-read-api.change.md -->
+* [#1419](https://github.com/stripe/stripe-ruby/pull/1419) Please read the API Changelog and carefully review the API changes before upgrading. <!-- .hark/changes/2024-06-24_stripe-openapi_please-read-api.change.md -->
 
   ### Additions
 
   * Add support for `finalize_amount` test helper method on resource `Issuing.Authorization`
+
+  See [API Changelog](https://docs.stripe.com/changelog/2024-06-20).
 
 ## <a id="11-7-0"></a>11.7.0 - 2024-06-13
 * [#1415](https://github.com/stripe/stripe-ruby/pull/1415) Deprecate StripeClient#request <!-- .hark/changes/2024-06-12_anniel_deprecate-stripeclient-request.change.md -->
@@ -1250,7 +1252,7 @@ This release changes the pinned API version to `2024-04-10`.
 * [#1322](https://github.com/stripe/stripe-ruby/pull/1322) Update generated code <!-- .hark/changes/2024-02-08_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="10-7-1"></a>10.7.1 - 2024-02-05
-* [#1320](https://github.com/stripe/stripe-ruby/pull/1320) Remove spurious _search deprecation messages (https://github.com/stripe/stripe-ruby/issues/1319) <!-- .hark/changes/2024-02-05_anniel_remove-spurious-search.change.md -->
+* [#1320](https://github.com/stripe/stripe-ruby/pull/1320) Remove spurious _search deprecation messages <!-- .hark/changes/2024-02-05_anniel_remove-spurious-search.change.md -->
 
 ## <a id="10-7-0"></a>10.7.0 - 2024-02-01
 * [#1311](https://github.com/stripe/stripe-ruby/pull/1311) Use the deprecation gem in search and clean up usage of the gem <!-- .hark/changes/2024-01-19_helenye_use-deprecation-gem.change.md -->
@@ -1294,11 +1296,13 @@ This release changes the pinned API version to `2024-04-10`.
 ## <a id="10-0-0"></a>10.0.0 - 2023-10-16
 This release changes the pinned API version to `2023-10-16`.
 
-* Please read the [API Changelog](https://docs.stripe.com/changelog/2023-10-16) and carefully review the API changes before upgrading `stripe-ruby`. <!-- .hark/changes/2023-10-16_unknown_please-read-api.change.md -->
 * [#1283](https://github.com/stripe/stripe-ruby/pull/1283) Update generated code <!-- .hark/changes/2023-10-16_stripe-openapi_update-generated-code.change.md -->
   - Updated pinned API version
 * [#1281](https://github.com/stripe/stripe-ruby/pull/1281) Update generated code <!-- .hark/changes/2023-10-16_stripe-openapi_update-generated-code2.change.md -->
   * Documentation only changes
+* Please read the API Changelog and carefully review the API changes before upgrading `stripe-ruby`. <!-- .hark/changes/2023-10-16_unknown_please-read-api.change.md -->
+
+  See [API Changelog](https://docs.stripe.com/changelog/2023-10-16).
 
 ## <a id="9-4-0"></a>9.4.0 - 2023-10-05
 * [#1277](https://github.com/stripe/stripe-ruby/pull/1277) Update generated code <!-- .hark/changes/2023-10-05_stripe-openapi_update-generated-code.change.md -->
@@ -1329,7 +1333,7 @@ This release changes the pinned API version to `2023-08-16`.
 
 **⚠️ ACTION REQUIRED: the breaking change in this release likely affects you ⚠️**
 
-* [#1253](https://github.com/stripe/stripe-ruby/pull/1253) [#1260](https://github.com/stripe/stripe-ruby/pull/1260) Pin latest API version as the default <!-- .hark/changes/2023-08-16_anniel_1260-pin-latest.change.md -->
+* [#1253](https://github.com/stripe/stripe-ruby/pull/1253) Pin latest API version as the default <!-- .hark/changes/2023-08-16_anniel_1260-pin-latest.change.md -->
 
   In this release, Stripe API Version `2023-08-16` (the latest at time of release) will be sent by default on all requests. This is a significant change with wide ramifications. The API version affects the properties you see on responses, the parameters you are allowed to send on requests, and so on. The previous default was to use your [Stripe account's default API version](https://stripe.com/docs/development/dashboard/request-logs#view-your-default-api-version).
 
@@ -1477,8 +1481,10 @@ Breaking changes that arose during code generation of the library that we postpo
 * ⚠️ Remove `cancel` method from `Transfer` resource. The method was deprecated. <!-- .hark/changes/2022-08-02_unknown_remove-cancel-method.change.md -->
 * ⚠️ Remove `create` method from `ReportType` resource. The method was not supported. <!-- .hark/changes/2022-08-02_unknown_remove-create-method.change.md -->
 * ⚠️ Remove `details` method from `Issuing.Card` resource. The method was not supported. <!-- .hark/changes/2022-08-02_unknown_remove-details-method.change.md -->
-* ⚠️ Remove `Issuing.CardDetails` resource. Read more at https://stripe.com/docs/issuing/cards/virtual. <!-- .hark/changes/2022-08-02_unknown_remove-issuing-carddetails.change.md -->
 * ⚠️ Remove `usage_record_summaries` method from `SubscriptionItem` resource. Please use `list_usage_record_summaries` method instead. <!-- .hark/changes/2022-08-02_unknown_remove-usagerecords-method.change.md -->
+* ⚠️ Remove `Issuing.CardDetails` resource. <!-- .hark/changes/2022-08-02_unknown_remove-issuing-carddetails.change.md -->
+
+  Read more at https://stripe.com/docs/issuing/cards/virtual.
 
 ## <a id="6-5-0"></a>6.5.0 - 2022-06-29
 * [#1076](https://github.com/stripe/stripe-ruby/pull/1076) fix: Update logging to coerce ASCII-8BIT into UTF-8. <!-- .hark/changes/2022-06-21_dcr_fix-update-logging.change.md -->
@@ -1534,7 +1540,7 @@ Breaking changes that arose during code generation of the library that we postpo
   * Add support for `expire` test helper method on resource `Refund`
 
 ## <a id="5-52-0"></a>5.52.0 - 2022-04-18
-* [#1046](https://github.com/stripe/stripe-ruby/pull/1046) [#1047](https://github.com/stripe/stripe-ruby/pull/1047) API Updates <!-- .hark/changes/2022-04-15_richardm_1047-api-updates.change.md -->
+* [#1046](https://github.com/stripe/stripe-ruby/pull/1046) API Updates <!-- .hark/changes/2022-04-15_richardm_1047-api-updates.change.md -->
   * Add support for new resources `FundingInstructions` and `Terminal.Configuration`
 
 ## <a id="5-51-0"></a>5.51.0 - 2022-04-15

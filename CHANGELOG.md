@@ -524,7 +524,9 @@ This release changes the pinned API version to `2025-10-29.preview`.
 ## <a id="17-1-0-beta-2"></a>17.1.0-beta.2 - 2025-10-16
 
 ## <a id="17-1-0-beta-1"></a>17.1.0-beta.1 - 2025-10-09
-* Contains a breaking bug fix and other improvements from [v17.0.0](https://github.com/stripe/stripe-ruby/releases/tag/v17.0.0). <!-- .hark/changes/2025-10-09_unknown_contains-breaking-bug.change.md -->
+* Contains a breaking bug fix and other improvements from v17.0.0. <!-- .hark/changes/2025-10-09_unknown_contains-breaking-bug.change.md -->
+
+  See [v17.0.0](https://github.com/stripe/stripe-ruby/releases/tag/v17.0.0).
 
 ## <a id="16-1-0-beta-1"></a>16.1.0-beta.1 - 2025-09-30
 This release changes the pinned API version to `2025-09-30.preview`.
@@ -777,7 +779,7 @@ This release changes the pinned API version to `2025-03-31.preview`.
 
 * [#1557](https://github.com/stripe/stripe-ruby/pull/1557) Update Stripe.add_beta_version <!-- .hark/changes/2025-03-27_mbroshi_update-stripe-addbetaversi.change.md -->
   * `stripe.add_beta_version` will use the highest version number used for a beta feature instead of raising an `Error` on a conflict as it had done previously.
-* [#1563](https://github.com/stripe/stripe-ruby/pull/1563) , [#1558](https://github.com/stripe/stripe-ruby/pull/1558), [#1547](https://github.com/stripe/stripe-ruby/pull/1547) Update generated code for beta <!-- .hark/changes/2025-04-01_stripe-openapi_1558-1547-update.change.md -->
+* [#1563](https://github.com/stripe/stripe-ruby/pull/1563) Update generated code for beta <!-- .hark/changes/2025-04-01_stripe-openapi_1558-1547-update.change.md -->
 
   This release changes the pinned API version to `2025-03-31.preview`
 
@@ -1151,7 +1153,7 @@ This release changes the pinned API version to `2023-08-16`.
   - Add support for `subscribe` and `unsubscribe` methods on resource `FinancialConnections.Account`
 
 ## <a id="8-6-0-beta-3"></a>8.6.0-beta.3 - 2023-04-17
-* [#1210](https://github.com/stripe/stripe-ruby/pull/1210) , [#1212](https://github.com/stripe/stripe-ruby/pull/1212), [#1213](https://github.com/stripe/stripe-ruby/pull/1213) Add support for request signing <!-- .hark/changes/2023-04-14_anniel_1212-1213-add.change.md -->
+* [#1210](https://github.com/stripe/stripe-ruby/pull/1210) Add support for request signing <!-- .hark/changes/2023-04-14_anniel_1212-1213-add.change.md -->
 * [#1211](https://github.com/stripe/stripe-ruby/pull/1211) Update generated code for beta <!-- .hark/changes/2023-04-17_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="8-6-0-beta-2"></a>8.6.0-beta.2 - 2023-04-13

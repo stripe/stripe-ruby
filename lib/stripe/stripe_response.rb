@@ -177,6 +177,7 @@ module Stripe
       marshal_load([coder["params"], coder["opts"], coder["authorization"], coder["api_mode"]])
     end
   end
+  private_constant :RawRequestScope
 
   # We have to alias StripeResponseHeaders to StripeResponse::Headers, as this
   # class used to be embedded within StripeResponse and we want to be backwards

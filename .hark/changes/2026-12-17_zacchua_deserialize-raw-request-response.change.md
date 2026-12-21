@@ -5,4 +5,4 @@ jira_tickets_closed:
 - RUN_DEVSDK-3792
 ---
 
-Pass `resp` instead of `resp.http_body` so that follow-up calls on the object use the request's `stripe_account`, `stripe_context` and `api_key`, and list pages keep its filters. Deserializing a string or Hash is unchanged. `deserialize` now raises `ArgumentError` for a `StripeResponse` that didn't come from `raw_request`.
+`client.deserialize(resp)`, where `resp` comes from `client.raw_request`, returns an object whose follow-up calls use the request's `stripe_account`, `stripe_context` and `api_key`, and whose list pages keep its filters. Strings and Hashes, such as `resp.http_body`, still use the client's defaults. Any other `StripeResponse` raises `ArgumentError`.

@@ -112,6 +112,9 @@ module Stripe
     private_class_method def self.paging_params(url, params, data, api_mode)
       return {} unless data.is_a?(Hash)
 
+      # V2 lists have no `object` (see the API_SERVICES-3167 note in
+      # Util.convert_to_stripe_object_with_params), but every paged V2 response
+      # has a `next_page_url`, so this check doesn't depend on that workaround.
       paged = if api_mode == :v2
                 data.key?(:next_page_url)
               else

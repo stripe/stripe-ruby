@@ -112,14 +112,29 @@ module Stripe
       req_opts = RequestOptions.extract_opts_from_hash(opts)
 
       params = params.to_h if params.is_a?(Stripe::RequestParams)
-      resp, _, record_metric = @requestor.send(:execute_request_internal, method, url, base_address, params, req_opts, usage: usage || ["raw_request"])
+      http_resp, merged_opts, record_metric = @requestor.send(:execute_request_internal, method, url, base_address, params, req_opts, usage: usage || ["raw_request"])
 
-      @requestor.interpret_response(resp, record_metric)
+      resp = @requestor.interpret_response(http_resp, record_metric)
+      resp.raw_request_scope = RawRequestScope.from_request(url, params, merged_opts, resp.data)
+      resp
     end
 
-    def deserialize(data, api_mode: :v1)
+    # Pass a `raw_request` response to keep that request's options on the object.
+    def deserialize(data, api_mode: nil)
+      if data.is_a?(StripeResponse)
+        scope = data.raw_request_scope
+        if scope.nil?
+          raise ArgumentError,
+                "Only a StripeResponse returned by StripeClient#raw_request can be deserialized."
+        end
+
+        return Util.convert_to_stripe_object_with_params(data.data, scope.params, scope.opts, data,
+                                                         api_mode: api_mode || scope.api_mode,
+                                                         requestor: @requestor.with_authorization_scope(scope.authorization))
+      end
+
       data = JSON.parse(data) if data.is_a?(String)
-      Util.convert_to_stripe_object(data, {}, api_mode: api_mode, requestor: @requestor)
+      Util.convert_to_stripe_object(data, {}, api_mode: api_mode || :v1, requestor: @requestor)
     end
 
     # Returns a new StripeClient with the same configuration as this one, but

@@ -122,15 +122,15 @@ This release changes the pinned API version to `2026-12-16.endive`.
 ## <a id="21-1-0"></a>21.1.0 - 2026-11-18
 This release changes the pinned API version to `2026-11-18.endive`.
 
-* Fixes ListObject#next_page/#previous_page and SearchResultObject#next_search_result_page using the global requestor instead of the client that retrieved the page <!-- .hark/changes/2026-11-06_jar_list-pagination-requestor.change.md -->
-* Preserve resource authorization scope across Marshal round-trips and event-related requests <!-- .hark/changes/2026-11-09_jar_persist-stripe-context-on-opts.change.md -->
+* [#2023](https://github.com/stripe/stripe-ruby/pull/2023) Fixes ListObject#next_page/#previous_page and SearchResultObject#next_search_result_page using the global requestor instead of the client that retrieved the page <!-- .hark/changes/2026-11-06_jar_list-pagination-requestor.change.md -->
+* [#2026](https://github.com/stripe/stripe-ruby/pull/2026) Preserve resource authorization scope across Marshal round-trips and event-related requests <!-- .hark/changes/2026-11-09_jar_persist-stripe-context-on-opts.change.md -->
 
   Resources retain their account and context when restored from a new `Marshal.dump`, including resources fetched from thin event notifications. Restoring an unscoped resource clears the loading process's account and context defaults. Full events bind to their payload's context when constructed, so related-object requests and subsequent mutations use that scope.
 
   Resources copy account and context selectors so mutating caller-provided strings cannot change their retained scope.
 
   Existing Marshal cache entries continue to load using the legacy behavior. Their original scope may already be missing, so clear cached SDK objects and re-fetch them after upgrading to benefit from this fix. Caching resource IDs together with their explicit context and reconstructing them through a scoped client is also supported.
-* Keep API keys out of the inspect output of clients and event notifications <!-- .hark/changes/2026-11-10_zacchua_redact-client-inspect.change.md -->
+* [#2031](https://github.com/stripe/stripe-ruby/pull/2031) Keep API keys out of the inspect output of clients and event notifications <!-- .hark/changes/2026-11-10_zacchua_redact-client-inspect.change.md -->
 
   `inspect` on `StripeClient`, `StripeConfiguration`, `APIRequestor`, event notification handlers, and `EventNotification` no longer includes API keys, webhook secrets, or proxy credentials, so passing these objects to `Logger`, `p`, or `pp` doesn't write credentials to logs.
 * [#2026](https://github.com/stripe/stripe-ruby/pull/2026) Reuse connections across account and context scopes <!-- .hark/changes/2026-11-11_jar_reuse-connections-across-authorization-scopes.change.md -->
@@ -138,8 +138,8 @@ This release changes the pinned API version to `2026-11-18.endive`.
   Account and context selectors no longer create separate connection pools when other configuration matches. Requests retain their own authorization headers, while proxy, TLS, certificate, and timeout differences still select separate pools.
 * [#2026](https://github.com/stripe/stripe-ruby/pull/2026) Support nested request blocks and track responses across requestors <!-- .hark/changes/2026-11-11_jar_track-nested-request-block-responses.change.md -->
 
-  Request blocks return the last response produced in that block, including requests through another client or a resource bound to a different requestor. Nested blocks track their own responses, including when they use the same requestor. Request routing continues to use each resource or client’s configured credentials and scope.
-* Keep API keys out of YAML dumps of clients and event notifications <!-- .hark/changes/2026-11-12_zacchua_omit-api-keys-from-client-yaml.change.md -->
+  Request blocks return the last response produced in that block, including requests through another client or a resource bound to a different requestor. Nested blocks track their own responses, including when they use the same requestor. Request routing continues to use each resource or client's configured credentials and scope.
+* [#2036](https://github.com/stripe/stripe-ruby/pull/2036) Keep API keys out of YAML dumps of clients and event notifications <!-- .hark/changes/2026-11-12_zacchua_omit-api-keys-from-client-yaml.change.md -->
 
   `YAML.dump` of an `EventNotification`, `StripeClient`, or `APIRequestor` no longer includes API keys or proxy credentials. A notification restored from YAML keeps its fields but has no client, so `fetch_event` and `fetch_related_object` raise `Stripe::AuthenticationError`. Parse the original payload with `StripeClient#parse_event_notification` to make requests.
 * [#2024](https://github.com/stripe/stripe-ruby/pull/2024) Update generated code <!-- .hark/changes/2026-11-19_stripe-openapi_90abcc73.change.md -->
@@ -169,11 +169,11 @@ This release changes the pinned API version to `2026-11-18.endive`.
   * Add support for event notifications `V2CoreClaimableSandboxClaimedEvent`, `V2CoreClaimableSandboxCreatedEvent`, `V2CoreClaimableSandboxExpiredEvent`, `V2CoreClaimableSandboxExpiringEvent`, and `V2CoreClaimableSandboxUpdatedEvent` with related object `V2::Core::ClaimableSandbox`
 
 ## <a id="21-0-0"></a>21.0.0 - 2026-11-11
-* Improve webhook signature verification error messages <!-- .hark/changes/2026-10-12_orrc_webhook-signature-diagnostics.change.md -->
+* [#1995](https://github.com/stripe/stripe-ruby/pull/1995) Improve webhook signature verification error messages <!-- .hark/changes/2026-10-12_orrc_webhook-signature-diagnostics.change.md -->
   - When diagnostic metadata is present in the `Stripe-Signature` header, errors help identify an incorrect signing secret or altered request body.
 * [#2011](https://github.com/stripe/stripe-ruby/pull/2011) Accept binary webhook payloads with non-ASCII characters <!-- .hark/changes/2026-10-28_zacchua_fix-binary-webhook-payloads.change.md -->
   - Parse UTF-8 webhook payloads tagged as binary in `construct_event_without_verification` and `parse_event_notification_without_verification`.
-* ⚠️ Omit API keys from Marshal and YAML dumps of StripeObjects <!-- .hark/changes/2026-11-05_zacchua_omit-serialized-api-keys.change.md -->
+* ⚠️ [#2021](https://github.com/stripe/stripe-ruby/pull/2021) Omit API keys from Marshal and YAML dumps of StripeObjects <!-- .hark/changes/2026-11-05_zacchua_omit-serialized-api-keys.change.md -->
 
   Marshal and YAML dumps of StripeObjects no longer preserve API keys. Before making requests through a restored object, call `reattach_api_key(api_key)`. This also reattaches API keys to nested objects.
 
@@ -191,7 +191,7 @@ This release changes the pinned API version to `2026-10-28.endive`.
 * [#1989](https://github.com/stripe/stripe-ruby/pull/1989) Add API v2 Search support <!-- .hark/changes/2026-10-08_jar_v2-search-support.change.md -->
 
   Adds `Stripe::V2::SearchResultObject` and support for auto pagination of search results.
-* Preserve event context on fetched related objects <!-- .hark/changes/2026-10-27_zacchua_preserve-event-context.change.md -->
+* [#2009](https://github.com/stripe/stripe-ruby/pull/2009) Preserve event context on fetched related objects <!-- .hark/changes/2026-10-27_zacchua_preserve-event-context.change.md -->
 * [#2010](https://github.com/stripe/stripe-ruby/pull/2010) Update the bundled CA certificates <!-- .hark/changes/2026-10-27_zacchua_update-bundled-ca-certificates.change.md -->
 
   Remove compromised, expired, revoked, and distrusted certificates and add the current root certificates trusted by Stripe.
@@ -269,7 +269,7 @@ This release changes the pinned API version to `2026-09-30.endive`.
   - Fix API errors when using an event notification handler with a client configured with a Stripe account.
 * ⚠️ [#1971](https://github.com/stripe/stripe-ruby/pull/1971) Rename `Stripe::Reversal` to `Stripe::TransferReversal` <!-- .hark/changes/2026-09-17_zacchua_rename-reversal-transferreversal.change.md -->
   - Rename the `Stripe::Reversal` resource class to `Stripe::TransferReversal`. Update references and Sorbet type annotations to use `Stripe::TransferReversal`.
-* ⚠️ Drop support for Ruby 2.7 <!-- .hark/changes/2026-09-25_unknown_drop-support-ruby-2-7.change.md -->
+* ⚠️ [#1978](https://github.com/stripe/stripe-ruby/pull/1978) Drop support for Ruby 2.7 <!-- .hark/changes/2026-09-25_unknown_drop-support-ruby-2-7.change.md -->
 * ⚠️ [#1958](https://github.com/stripe/stripe-ruby/pull/1958) Update generated code <!-- .hark/changes/2026-09-30_stripe-openapi_6992ee55.change.md -->
   * Add support for new resources `Apps::Install`, `ProductCatalog::TrialOffer`, `Tax::Location`, and `ThreeDSecure::Authentication`
   * Add support for `create`, `list`, `retrieve`, `uninstall`, and `update` methods on resource `Apps::Install`
@@ -411,9 +411,9 @@ This release changes the pinned API version to `2026-08-26.dahlia`.
   - Fixes V2 `int64_string` response fields so they return `Integer` (to match the field's Sorbet type) instead of `String`
 * [#1937](https://github.com/stripe/stripe-ruby/pull/1937) Add new `EventNotificationHandler` class for better thin event management <!-- .hark/changes/2026-08-19_xavdid_add-new-eventnotific.change.md -->
   - We've been putting a lot of time into rethinking the event handling experience in the SDKs. This new class is the culmination [of that effort](https://stripe.dev/blog/event-notification-handlers-thin-events).
-  - They're designed for a tight coupling with both `StripeClient` and the fully-typed nature of [thin events](https://docs.stripe.com/event-destinations#thin-events). This delivers painless event destination upgrades, in-editor checks for common mistakes, and better code modularity.
+  - They're designed for a tight coupling with both `StripeClient` and the fully-typed nature of [thin events](https://docs.stripe.com/events/how-events-work#thin-events). This delivers painless event destination upgrades, in-editor checks for common mistakes, and better code modularity.
   - Now that we've released [thin event notifications for v1 objects](https://docs.stripe.com/changelog#2026-08-26.dahlia), these new handlers are our recommended path for all integrations using thin event notifications.
-  - See more detailed docs here: https://docs.stripe.com/webhooks/event-notification-handlers
+  - See more detailed docs here: https://docs.stripe.com/events/manage-webhook-endpoints#event-notification-handlers
 * [#1923](https://github.com/stripe/stripe-ruby/pull/1923) Support discriminated unions in the V2 runtime <!-- .hark/changes/2026-08-25_jar_support-discriminate-unions.change.md -->
   - Adds support for discriminated union (polymorphic) parameters and response fields in the V2 runtime. 
   - Serializing a discriminated union parameter whose discriminator is missing, or not a String or Symbol, raises `ArgumentError` rather than sending the value uncoerced. Callers building a union parameter as a plain Hash must include the discriminator.
@@ -606,7 +606,7 @@ Please review details for the breaking changes and alternatives in the [Stripe A
     - Request params on **Invoice**, **Product**, **Quote**, **Subscription**, **SubscriptionItem**, **SubscriptionSchedule**, **PaymentLink**: `unit_amount_decimal`, `flat_amount_decimal`, `quantity_decimal` (where applicable)
 
 ### ⚠️ Breaking changes due to changes in the Stripe API
-* ⚠️ Generated changes from [#1804](https://github.com/stripe/stripe-ruby/pull/1804), [#1834](https://github.com/stripe/stripe-ruby/pull/1834), [#1831](https://github.com/stripe/stripe-ruby/pull/1831), [#1830](https://github.com/stripe/stripe-ruby/pull/1830) <!-- .hark/changes/2026-03-25_unknown_generated-changes-1804.change.md -->
+* ⚠️ Generated changes from #1804, #1834, #1831, #1830 <!-- .hark/changes/2026-03-25_unknown_generated-changes-1804.change.md -->
   * Add support for `upi_payments` on `Account::Capability`, `AccountCreateParams::Capability`, and `AccountUpdateParams::Capability`
   * Add support for `upi` on `Charge::PaymentMethodDetail`, `Checkout::Session::PaymentMethodOption`, `Checkout::SessionCreateParams::PaymentMethodOption`, `ConfirmationToken::PaymentMethodPreview`, `ConfirmationTokenCreateParams::PaymentMethodDatum`, `Mandate::PaymentMethodDetail`, `PaymentAttemptRecord::PaymentMethodDetail`, `PaymentIntent::PaymentMethodOption`, `PaymentIntentConfirmParams::PaymentMethodDatum`, `PaymentIntentConfirmParams::PaymentMethodOption`, `PaymentIntentCreateParams::PaymentMethodDatum`, `PaymentIntentCreateParams::PaymentMethodOption`, `PaymentIntentUpdateParams::PaymentMethodDatum`, `PaymentIntentUpdateParams::PaymentMethodOption`, `PaymentMethodConfigurationCreateParams`, `PaymentMethodConfigurationUpdateParams`, `PaymentMethodConfiguration`, `PaymentMethodCreateParams`, `PaymentMethod`, `PaymentRecord::PaymentMethodDetail`, `SetupAttempt::PaymentMethodDetail`, `SetupIntent::PaymentMethodOption`, `SetupIntentConfirmParams::PaymentMethodDatum`, `SetupIntentConfirmParams::PaymentMethodOption`, `SetupIntentCreateParams::PaymentMethodDatum`, `SetupIntentCreateParams::PaymentMethodOption`, `SetupIntentUpdateParams::PaymentMethodDatum`, and `SetupIntentUpdateParams::PaymentMethodOption`
   * Add support for `integration_identifier` on `Checkout::SessionCreateParams` and `Checkout::Session`
@@ -837,7 +837,7 @@ This release contains breaking changes (prefixed with ⚠️ below)
   * ⚠️ Resource and service request parameter types have been moved to the top-level and are shared.
     * For example, `Stripe::Account::CreateParams` and `Stripe::AccountService::CreateParams` have moved to `Stripe::AccountCreateParams`
     * This change only affects users who use Sorbet types for parameters
-* ⚠️ [#1643](https://github.com/stripe/stripe-ruby/pull/1643) , [#1667](https://github.com/stripe/stripe-ruby/pull/1667), [#1680](https://github.com/stripe/stripe-ruby/pull/1680), [#1678](https://github.com/stripe/stripe-ruby/pull/1678) Update generated code based on incoming API changes in the `2025-09-30.clover` API version. <!-- .hark/changes/2025-09-23_stripe-openapi_1667-1680-1678.change.md -->
+* ⚠️ [#1643](https://github.com/stripe/stripe-ruby/pull/1643) Update generated code based on incoming API changes in the `2025-09-30.clover` API version. <!-- .hark/changes/2025-09-23_stripe-openapi_1667-1680-1678.change.md -->
   * ⚠️ Remove support for `balance_report` and `payout_reconciliation_report` on `AccountSession::Component` and `AccountSession::CreateParams::Component`
   * Change `Invoice.id` to be required (i.e. not nilable).
   * Add support for new resource `BalanceSettings`
@@ -1021,7 +1021,6 @@ This release changes the pinned API version to `2025-03-31.basil`.
 
 * [#1559](https://github.com/stripe/stripe-ruby/pull/1559) Add RBI annotations for fields and params <!-- .hark/changes/2025-03-31_helenye_add-rbi-annotations.change.md -->
   * Adds explicit field types for resources and parameters for methods, and add RBI static annotations for all resources and services
-  ![image](https://github.com/user-attachments/assets/1b6cd994-d3ea-4f47-8487-f5c7b9ebf885)
   * See [the wiki](https://github.com/stripe/stripe-ruby/wiki/Static-Type-Annotations) for more details
 * ⚠️ [#1543](https://github.com/stripe/stripe-ruby/pull/1543) Support for APIs in the new API version 2025-03-31.basil <!-- .hark/changes/2025-03-31_stripe-openapi_support-apis-new.change.md -->
 
@@ -1182,8 +1181,8 @@ This release changes the pinned API version to `2024-09-30.acacia`.
 
 
   ### Additions
-  * Add support for new Usage Billing APIs `Billing.MeterEvent`, `Billing.MeterEventAdjustments`, `Billing.MeterEventSession`, `Billing.MeterEventStream` and the new Events API `Core.Events` in the [v2 namespace ](https://docs.corp.stripe.com/api-v2-overview)
-  * Add method `parse_thin_event()` on the `StripeClient` class to parse [thin events](https://docs.corp.stripe.com/event-destinations#events-overview).
+  * Add support for new Usage Billing APIs `Billing.MeterEvent`, `Billing.MeterEventAdjustments`, `Billing.MeterEventSession`, `Billing.MeterEventStream` and the new Events API `Core.Events` in the [v2 namespace ](https://docs.stripe.com/api-v2-overview)
+  * Add method `parse_thin_event()` on the `StripeClient` class to parse [thin events](https://docs.stripe.com/events/how-events-work#thin-events).
 
 ## <a id="12-6-0"></a>12.6.0 - 2024-09-12
 * [#1443](https://github.com/stripe/stripe-ruby/pull/1443) Removed v1/files override <!-- .hark/changes/2024-08-29_prathmesh_removed-v1-files.change.md -->
@@ -1230,11 +1229,13 @@ This release changes the pinned API version to `2024-09-30.acacia`.
 This release changes the pinned API version to `2024-06-20`.
 
 * [#1418](https://github.com/stripe/stripe-ruby/pull/1418) Add missing static method for verify on BankAccount <!-- .hark/changes/2024-06-18_ramya_add-missing-static.change.md -->
-* [#1419](https://github.com/stripe/stripe-ruby/pull/1419) Please read the [API Changelog](https://docs.stripe.com/changelog/2024-06-20) and carefully review the API changes before upgrading. <!-- .hark/changes/2024-06-24_stripe-openapi_please-read-api.change.md -->
+* [#1419](https://github.com/stripe/stripe-ruby/pull/1419) Please read the API Changelog and carefully review the API changes before upgrading. <!-- .hark/changes/2024-06-24_stripe-openapi_please-read-api.change.md -->
 
   ### Additions
 
   * Add support for `finalize_amount` test helper method on resource `Issuing.Authorization`
+
+  See [API Changelog](https://docs.stripe.com/changelog/2024-06-20).
 
 ## <a id="11-7-0"></a>11.7.0 - 2024-06-13
 * [#1415](https://github.com/stripe/stripe-ruby/pull/1415) Deprecate StripeClient#request <!-- .hark/changes/2024-06-12_anniel_deprecate-stripeclient-request.change.md -->
@@ -1338,7 +1339,7 @@ This release changes the pinned API version to `2024-04-10`.
 * [#1322](https://github.com/stripe/stripe-ruby/pull/1322) Update generated code <!-- .hark/changes/2024-02-08_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="10-7-1"></a>10.7.1 - 2024-02-05
-* [#1320](https://github.com/stripe/stripe-ruby/pull/1320) Remove spurious _search deprecation messages (https://github.com/stripe/stripe-ruby/issues/1319) <!-- .hark/changes/2024-02-05_anniel_remove-spurious-search.change.md -->
+* [#1320](https://github.com/stripe/stripe-ruby/pull/1320) Remove spurious _search deprecation messages <!-- .hark/changes/2024-02-05_anniel_remove-spurious-search.change.md -->
 
 ## <a id="10-7-0"></a>10.7.0 - 2024-02-01
 * [#1311](https://github.com/stripe/stripe-ruby/pull/1311) Use the deprecation gem in search and clean up usage of the gem <!-- .hark/changes/2024-01-19_helenye_use-deprecation-gem.change.md -->
@@ -1382,11 +1383,13 @@ This release changes the pinned API version to `2024-04-10`.
 ## <a id="10-0-0"></a>10.0.0 - 2023-10-16
 This release changes the pinned API version to `2023-10-16`.
 
-* Please read the [API Changelog](https://docs.stripe.com/changelog/2023-10-16) and carefully review the API changes before upgrading `stripe-ruby`. <!-- .hark/changes/2023-10-16_unknown_please-read-api.change.md -->
 * [#1283](https://github.com/stripe/stripe-ruby/pull/1283) Update generated code <!-- .hark/changes/2023-10-16_stripe-openapi_update-generated-code.change.md -->
   - Updated pinned API version
 * [#1281](https://github.com/stripe/stripe-ruby/pull/1281) Update generated code <!-- .hark/changes/2023-10-16_stripe-openapi_update-generated-code2.change.md -->
   * Documentation only changes
+* Please read the API Changelog and carefully review the API changes before upgrading `stripe-ruby`. <!-- .hark/changes/2023-10-16_unknown_please-read-api.change.md -->
+
+  See [API Changelog](https://docs.stripe.com/changelog/2023-10-16).
 
 ## <a id="9-4-0"></a>9.4.0 - 2023-10-05
 * [#1277](https://github.com/stripe/stripe-ruby/pull/1277) Update generated code <!-- .hark/changes/2023-10-05_stripe-openapi_update-generated-code.change.md -->
@@ -1417,7 +1420,7 @@ This release changes the pinned API version to `2023-08-16`.
 
 **⚠️ ACTION REQUIRED: the breaking change in this release likely affects you ⚠️**
 
-* [#1253](https://github.com/stripe/stripe-ruby/pull/1253) [#1260](https://github.com/stripe/stripe-ruby/pull/1260) Pin latest API version as the default <!-- .hark/changes/2023-08-16_anniel_1260-pin-latest.change.md -->
+* [#1253](https://github.com/stripe/stripe-ruby/pull/1253) Pin latest API version as the default <!-- .hark/changes/2023-08-16_anniel_1260-pin-latest.change.md -->
 
   In this release, Stripe API Version `2023-08-16` (the latest at time of release) will be sent by default on all requests. This is a significant change with wide ramifications. The API version affects the properties you see on responses, the parameters you are allowed to send on requests, and so on. The previous default was to use your [Stripe account's default API version](https://stripe.com/docs/development/dashboard/request-logs#view-your-default-api-version).
 
@@ -1565,8 +1568,10 @@ Breaking changes that arose during code generation of the library that we postpo
 * ⚠️ Remove `cancel` method from `Transfer` resource. The method was deprecated. <!-- .hark/changes/2022-08-02_unknown_remove-cancel-method.change.md -->
 * ⚠️ Remove `create` method from `ReportType` resource. The method was not supported. <!-- .hark/changes/2022-08-02_unknown_remove-create-method.change.md -->
 * ⚠️ Remove `details` method from `Issuing.Card` resource. The method was not supported. <!-- .hark/changes/2022-08-02_unknown_remove-details-method.change.md -->
-* ⚠️ Remove `Issuing.CardDetails` resource. Read more at https://stripe.com/docs/issuing/cards/virtual. <!-- .hark/changes/2022-08-02_unknown_remove-issuing-carddetails.change.md -->
 * ⚠️ Remove `usage_record_summaries` method from `SubscriptionItem` resource. Please use `list_usage_record_summaries` method instead. <!-- .hark/changes/2022-08-02_unknown_remove-usagerecords-method.change.md -->
+* ⚠️ Remove `Issuing.CardDetails` resource. <!-- .hark/changes/2022-08-02_unknown_remove-issuing-carddetails.change.md -->
+
+  Read more at https://stripe.com/docs/issuing/cards/virtual.
 
 ## <a id="6-5-0"></a>6.5.0 - 2022-06-29
 * [#1076](https://github.com/stripe/stripe-ruby/pull/1076) fix: Update logging to coerce ASCII-8BIT into UTF-8. <!-- .hark/changes/2022-06-21_dcr_fix-update-logging.change.md -->
@@ -1622,7 +1627,7 @@ Breaking changes that arose during code generation of the library that we postpo
   * Add support for `expire` test helper method on resource `Refund`
 
 ## <a id="5-52-0"></a>5.52.0 - 2022-04-18
-* [#1046](https://github.com/stripe/stripe-ruby/pull/1046) [#1047](https://github.com/stripe/stripe-ruby/pull/1047) API Updates <!-- .hark/changes/2022-04-15_richardm_1047-api-updates.change.md -->
+* [#1046](https://github.com/stripe/stripe-ruby/pull/1046) API Updates <!-- .hark/changes/2022-04-15_richardm_1047-api-updates.change.md -->
   * Add support for new resources `FundingInstructions` and `Terminal.Configuration`
 
 ## <a id="5-51-0"></a>5.51.0 - 2022-04-15

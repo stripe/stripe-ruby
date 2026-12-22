@@ -1,5 +1,6 @@
 ---
 title: Omit API keys from Marshal and YAML dumps of StripeObjects
+pr_url: https://github.com/stripe/stripe-ruby/pull/2021
 semver_level: major
 released_in_version: 21.0.0
 ---

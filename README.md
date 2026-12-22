@@ -397,8 +397,9 @@ you can now use the `raw_request` method on `StripeClient`.
 client = Stripe::StripeClient.new('sk_test_...')
 resp = client.raw_request(:post, "/v1/beta_endpoint", params: {param: 123}, opts: {stripe_version: "2022-11-15; feature_beta=v3"})
 
-# (Optional) resp is a StripeResponse. You can use `Stripe.deserialize` to get a StripeObject.
-deserialized_resp = client.deserialize(resp.http_body)
+# (Optional) resp is a StripeResponse. Pass it to `client.deserialize` to get a StripeObject
+# whose follow-up calls use the same options as this request.
+deserialized_resp = client.deserialize(resp)
 ```
 
 ## Support

@@ -78,7 +78,11 @@ module Stripe
         params(_shared_metadata: T.nilable(T::Hash[String, String])).returns(T.nilable(T::Hash[String, String]))
        }
       def shared_metadata=(_shared_metadata); end
+      # {% if $features.spt_issuer_scoped_creation_lifecycle %}
+      # Limits on how this SharedPaymentToken can be used. Tokens created without usage limits expire after 10 minutes. You can't resolve these tokens.
+      # {% else /%}
       # Limits on how this SharedPaymentToken can be used.
+      # {% /if %}
       sig { returns(::Stripe::SharedPayment::IssuedTokenCreateParams::UsageLimits) }
       def usage_limits; end
       sig {

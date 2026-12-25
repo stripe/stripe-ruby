@@ -179,6 +179,18 @@ module Stripe
       register("v1.application_fee.refunded", &callback)
     end
 
+    def on_v1_apps_install_created(&callback)
+      register("v1.apps.install.created", &callback)
+    end
+
+    def on_v1_apps_install_deleted(&callback)
+      register("v1.apps.install.deleted", &callback)
+    end
+
+    def on_v1_apps_install_updated(&callback)
+      register("v1.apps.install.updated", &callback)
+    end
+
     def on_v1_balance_available(&callback)
       register("v1.balance.available", &callback)
     end
@@ -949,10 +961,6 @@ module Stripe
 
     def on_v1_issuing_authorization_expired(&callback)
       register("v1.issuing_authorization.expired", &callback)
-    end
-
-    def on_v1_issuing_authorization_request(&callback)
-      register("v1.issuing_authorization.request", &callback)
     end
 
     def on_v1_issuing_authorization_reversed(&callback)
@@ -1755,6 +1763,14 @@ module Stripe
       register("v2.billing.contract.canceled", &callback)
     end
 
+    def on_v2_billing_contract_cancellation_scheduled(&callback)
+      register("v2.billing.contract.cancellation_scheduled", &callback)
+    end
+
+    def on_v2_billing_contract_cancellation_unscheduled(&callback)
+      register("v2.billing.contract.cancellation_unscheduled", &callback)
+    end
+
     def on_v2_billing_contract_collection_blocked(&callback)
       register("v2.billing.contract.collection_blocked", &callback)
     end
@@ -1813,6 +1829,18 @@ module Stripe
 
     def on_v2_billing_contract_term_scheduled_fee_service_period_started(&callback)
       register("v2.billing.contract_term.scheduled_fee_service_period_started", &callback)
+    end
+
+    def on_v2_billing_contract_term_time_commitment_ended(&callback)
+      register("v2.billing.contract_term.time_commitment_ended", &callback)
+    end
+
+    def on_v2_billing_contract_term_time_commitment_renewed(&callback)
+      register("v2.billing.contract_term.time_commitment_renewed", &callback)
+    end
+
+    def on_v2_billing_contract_term_time_commitment_started(&callback)
+      register("v2.billing.contract_term.time_commitment_started", &callback)
     end
 
     def on_v2_billing_contract_term_updated(&callback)

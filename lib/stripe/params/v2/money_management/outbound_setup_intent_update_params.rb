@@ -17,6 +17,8 @@ module Stripe
             attr_accessor :country
             # The currency of the bank account.
             attr_accessor :currency
+            # The SWIFT code of the intermediary bank, if present.
+            attr_accessor :intermediary_swift_code
             # The routing number of the bank account, if present.
             attr_accessor :routing_number
             # The swift code of the bank account, if present.
@@ -28,6 +30,7 @@ module Stripe
               branch_number: nil,
               country: nil,
               currency: nil,
+              intermediary_swift_code: nil,
               routing_number: nil,
               swift_code: nil
             )
@@ -36,6 +39,7 @@ module Stripe
               @branch_number = branch_number
               @country = country
               @currency = currency
+              @intermediary_swift_code = intermediary_swift_code
               @routing_number = routing_number
               @swift_code = swift_code
             end

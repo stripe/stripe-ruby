@@ -477,6 +477,80 @@ module Stripe
               }
             end
           end
+
+          class TimeCommitment < ::Stripe::RequestParams
+            class EndsAt < ::Stripe::RequestParams
+              # The end timestamp. Required only when `type` is `timestamp`.
+              attr_accessor :timestamp
+              # The type of `ends_at`.
+              attr_accessor :type
+
+              def initialize(timestamp: nil, type: nil)
+                @timestamp = timestamp
+                @type = type
+              end
+            end
+
+            class NoticePeriod < ::Stripe::RequestParams
+              # The interval type of notice period commitment.
+              attr_accessor :interval
+              # The number of intervals in the notice period. Defaults to 1 when omitted.
+              attr_accessor :interval_count
+
+              def initialize(interval: nil, interval_count: nil)
+                @interval = interval
+                @interval_count = interval_count
+              end
+            end
+
+            class RecurringInterval < ::Stripe::RequestParams
+              # The interval type of recurring interval commitment.
+              attr_accessor :interval
+              # The number of intervals in the recurring interval. Defaults to 1 when omitted.
+              attr_accessor :interval_count
+
+              def initialize(interval: nil, interval_count: nil)
+                @interval = interval
+                @interval_count = interval_count
+              end
+            end
+
+            class StartsAt < ::Stripe::RequestParams
+              # The start timestamp. Required only when `type` is `timestamp`.
+              attr_accessor :timestamp
+              # The type of `starts_at`.
+              attr_accessor :type
+
+              def initialize(timestamp: nil, type: nil)
+                @timestamp = timestamp
+                @type = type
+              end
+            end
+            # When the commitment ends. Omission means no end.
+            attr_accessor :ends_at
+            # Required when `type` is `notice_period`.
+            attr_accessor :notice_period
+            # Required when `type` is `recurring_interval`.
+            attr_accessor :recurring_interval
+            # When the commitment starts.
+            attr_accessor :starts_at
+            # The type of cancellation restriction to impose.
+            attr_accessor :type
+
+            def initialize(
+              ends_at: nil,
+              notice_period: nil,
+              recurring_interval: nil,
+              starts_at: nil,
+              type: nil
+            )
+              @ends_at = ends_at
+              @notice_period = notice_period
+              @recurring_interval = recurring_interval
+              @starts_at = starts_at
+              @type = type
+            end
+          end
           # Your own unique name for the term, for example `platform_fee`. It must be unique among all terms on the contract.
           # You can use it instead of the term ID to refer to the term in later requests, such as in an `update_term` action or
           # in pricing override `criteria`. You can't change it after you create the term.
@@ -489,6 +563,8 @@ module Stripe
           attr_accessor :recurring_price
           # Details of the scheduled fee. Required when `type` is `scheduled_fee`.
           attr_accessor :scheduled_fee
+          # Required when `type` is `time_commitment`.
+          attr_accessor :time_commitment
           # The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
           # send `scheduled_fee`. You can't change it after you create the term.
           attr_accessor :type
@@ -499,6 +575,7 @@ module Stripe
             pricing_override: nil,
             recurring_price: nil,
             scheduled_fee: nil,
+            time_commitment: nil,
             type: nil
           )
             @lookup_key = lookup_key
@@ -506,6 +583,7 @@ module Stripe
             @pricing_override = pricing_override
             @recurring_price = recurring_price
             @scheduled_fee = scheduled_fee
+            @time_commitment = time_commitment
             @type = type
           end
 
@@ -559,8 +637,10 @@ module Stripe
         # "config", config: {day_of_month: 1}}` to bill on the first day of each month. If you omit it, each recurring price
         # term bills from its own start time. The anchor applies to all `recurring_price` terms of the contract.
         attr_accessor :billing_cycle_anchor
-        # The billing settings for the contract. In the flat format, omitting these settings
-        # or collection_method defaults collection_method to charge_automatically.
+        # Customize how Stripe calculates and collects the contract's invoices. All settings are optional. If you omit
+        # `collection_method`, Stripe charges the customer's payment method automatically (`charge_automatically`). Settings
+        # that you omit fall back to the defaults of the customer and your account, where they apply. If you omit `tax`,
+        # Stripe doesn't calculate tax (`off`).
         attr_accessor :billing_settings
         # Your own reference number for the contract, for example `C-2026-0001`. It must be unique among your `draft` and
         # `active` contracts. When a contract ends or is canceled, you can use its number again. Maximum length of 200

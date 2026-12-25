@@ -37,6 +37,9 @@ module Stripe
         Events::V1ApplicationFeeRefundUpdatedEvent.lookup_type =>
         Events::V1ApplicationFeeRefundUpdatedEvent,
         Events::V1ApplicationFeeRefundedEvent.lookup_type => Events::V1ApplicationFeeRefundedEvent,
+        Events::V1AppsInstallCreatedEvent.lookup_type => Events::V1AppsInstallCreatedEvent,
+        Events::V1AppsInstallDeletedEvent.lookup_type => Events::V1AppsInstallDeletedEvent,
+        Events::V1AppsInstallUpdatedEvent.lookup_type => Events::V1AppsInstallUpdatedEvent,
         Events::V1BalanceAvailableEvent.lookup_type => Events::V1BalanceAvailableEvent,
         Events::V1BalanceSettingsUpdatedEvent.lookup_type => Events::V1BalanceSettingsUpdatedEvent,
         Events::V1BillingAlertTriggeredEvent.lookup_type => Events::V1BillingAlertTriggeredEvent,
@@ -321,8 +324,6 @@ module Stripe
         Events::V1IssuingAuthorizationCreatedEvent,
         Events::V1IssuingAuthorizationExpiredEvent.lookup_type =>
         Events::V1IssuingAuthorizationExpiredEvent,
-        Events::V1IssuingAuthorizationRequestEvent.lookup_type =>
-        Events::V1IssuingAuthorizationRequestEvent,
         Events::V1IssuingAuthorizationReversedEvent.lookup_type =>
         Events::V1IssuingAuthorizationReversedEvent,
         Events::V1IssuingAuthorizationUpdatedEvent.lookup_type =>
@@ -595,6 +596,10 @@ module Stripe
         Events::V1TreasuryReceivedDebitSucceededEvent,
         Events::V2BillingContractActivatedEvent.lookup_type => Events::V2BillingContractActivatedEvent,
         Events::V2BillingContractCanceledEvent.lookup_type => Events::V2BillingContractCanceledEvent,
+        Events::V2BillingContractCancellationScheduledEvent.lookup_type =>
+        Events::V2BillingContractCancellationScheduledEvent,
+        Events::V2BillingContractCancellationUnscheduledEvent.lookup_type =>
+        Events::V2BillingContractCancellationUnscheduledEvent,
         Events::V2BillingContractCollectionBlockedEvent.lookup_type =>
         Events::V2BillingContractCollectionBlockedEvent,
         Events::V2BillingContractCollectionCurrentEvent.lookup_type =>
@@ -619,6 +624,12 @@ module Stripe
         Events::V2BillingContractTermScheduledFeeServicePeriodEndedEvent,
         Events::V2BillingContractTermScheduledFeeServicePeriodStartedEvent.lookup_type =>
         Events::V2BillingContractTermScheduledFeeServicePeriodStartedEvent,
+        Events::V2BillingContractTermTimeCommitmentEndedEvent.lookup_type =>
+        Events::V2BillingContractTermTimeCommitmentEndedEvent,
+        Events::V2BillingContractTermTimeCommitmentRenewedEvent.lookup_type =>
+        Events::V2BillingContractTermTimeCommitmentRenewedEvent,
+        Events::V2BillingContractTermTimeCommitmentStartedEvent.lookup_type =>
+        Events::V2BillingContractTermTimeCommitmentStartedEvent,
         Events::V2BillingContractTermUpdatedEvent.lookup_type => Events::V2BillingContractTermUpdatedEvent,
         Events::V2BillingContractUpdatedEvent.lookup_type => Events::V2BillingContractUpdatedEvent,
         Events::V2CommerceProductCatalogImportsFailedEvent.lookup_type =>
@@ -890,6 +901,12 @@ module Stripe
         Events::V1ApplicationFeeRefundUpdatedEventNotification,
         Events::V1ApplicationFeeRefundedEventNotification.lookup_type =>
         Events::V1ApplicationFeeRefundedEventNotification,
+        Events::V1AppsInstallCreatedEventNotification.lookup_type =>
+        Events::V1AppsInstallCreatedEventNotification,
+        Events::V1AppsInstallDeletedEventNotification.lookup_type =>
+        Events::V1AppsInstallDeletedEventNotification,
+        Events::V1AppsInstallUpdatedEventNotification.lookup_type =>
+        Events::V1AppsInstallUpdatedEventNotification,
         Events::V1BalanceAvailableEventNotification.lookup_type =>
         Events::V1BalanceAvailableEventNotification,
         Events::V1BalanceSettingsUpdatedEventNotification.lookup_type =>
@@ -1258,8 +1275,6 @@ module Stripe
         Events::V1IssuingAuthorizationCreatedEventNotification,
         Events::V1IssuingAuthorizationExpiredEventNotification.lookup_type =>
         Events::V1IssuingAuthorizationExpiredEventNotification,
-        Events::V1IssuingAuthorizationRequestEventNotification.lookup_type =>
-        Events::V1IssuingAuthorizationRequestEventNotification,
         Events::V1IssuingAuthorizationReversedEventNotification.lookup_type =>
         Events::V1IssuingAuthorizationReversedEventNotification,
         Events::V1IssuingAuthorizationUpdatedEventNotification.lookup_type =>
@@ -1616,6 +1631,10 @@ module Stripe
         Events::V2BillingContractActivatedEventNotification,
         Events::V2BillingContractCanceledEventNotification.lookup_type =>
         Events::V2BillingContractCanceledEventNotification,
+        Events::V2BillingContractCancellationScheduledEventNotification.lookup_type =>
+        Events::V2BillingContractCancellationScheduledEventNotification,
+        Events::V2BillingContractCancellationUnscheduledEventNotification.lookup_type =>
+        Events::V2BillingContractCancellationUnscheduledEventNotification,
         Events::V2BillingContractCollectionBlockedEventNotification.lookup_type =>
         Events::V2BillingContractCollectionBlockedEventNotification,
         Events::V2BillingContractCollectionCurrentEventNotification.lookup_type =>
@@ -1644,6 +1663,12 @@ module Stripe
         Events::V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification,
         Events::V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification.lookup_type =>
         Events::V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification,
+        Events::V2BillingContractTermTimeCommitmentEndedEventNotification.lookup_type =>
+        Events::V2BillingContractTermTimeCommitmentEndedEventNotification,
+        Events::V2BillingContractTermTimeCommitmentRenewedEventNotification.lookup_type =>
+        Events::V2BillingContractTermTimeCommitmentRenewedEventNotification,
+        Events::V2BillingContractTermTimeCommitmentStartedEventNotification.lookup_type =>
+        Events::V2BillingContractTermTimeCommitmentStartedEventNotification,
         Events::V2BillingContractTermUpdatedEventNotification.lookup_type =>
         Events::V2BillingContractTermUpdatedEventNotification,
         Events::V2BillingContractUpdatedEventNotification.lookup_type =>

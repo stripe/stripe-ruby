@@ -937,10 +937,12 @@ module Stripe
 
     module Data
       autoload :QueryRunCreateParams, "stripe/params/v2/data/query_run_create_params"
+      autoload :QueryRunListParams, "stripe/params/v2/data/query_run_list_params"
       autoload :QueryRunRetrieveParams, "stripe/params/v2/data/query_run_retrieve_params"
       autoload :ReportListParams, "stripe/params/v2/data/report_list_params"
       autoload :ReportRetrieveParams, "stripe/params/v2/data/report_retrieve_params"
       autoload :ReportRunCreateParams, "stripe/params/v2/data/report_run_create_params"
+      autoload :ReportRunListParams, "stripe/params/v2/data/report_run_list_params"
       autoload :ReportRunRetrieveParams, "stripe/params/v2/data/report_run_retrieve_params"
       autoload :SchemaListParams, "stripe/params/v2/data/schema_list_params"
       autoload :SchemaRetrieveParams, "stripe/params/v2/data/schema_retrieve_params"
@@ -1879,10 +1881,12 @@ module Stripe
     stripe/params/v2/core/vault/us_bank_account_unarchive_params
     stripe/params/v2/core/vault/us_bank_account_update_params
     stripe/params/v2/data/query_run_create_params
+    stripe/params/v2/data/query_run_list_params
     stripe/params/v2/data/query_run_retrieve_params
     stripe/params/v2/data/report_list_params
     stripe/params/v2/data/report_retrieve_params
     stripe/params/v2/data/report_run_create_params
+    stripe/params/v2/data/report_run_list_params
     stripe/params/v2/data/report_run_retrieve_params
     stripe/params/v2/data/reporting/query_run_create_params
     stripe/params/v2/data/reporting/query_run_retrieve_params

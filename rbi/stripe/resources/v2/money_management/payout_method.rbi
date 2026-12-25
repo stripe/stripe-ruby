@@ -71,6 +71,9 @@ module Stripe
           # recipients who've signed up with you are using the same bank account, for example.
           sig { returns(T.nilable(String)) }
           def fingerprint; end
+          # The SWIFT code of the intermediary bank, if present.
+          sig { returns(T.nilable(String)) }
+          def intermediary_swift_code; end
           # The last 4 digits of the account number.
           sig { returns(String) }
           def last4; end

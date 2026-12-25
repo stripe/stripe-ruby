@@ -87,6 +87,52 @@ module Stripe
           end
         end
 
+        class Cancellation < ::Stripe::StripeObject
+          class EffectiveAt < ::Stripe::StripeObject
+            # The effective timestamp.
+            attr_reader :timestamp
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+
+          class RequestedAt < ::Stripe::StripeObject
+            # The requested timestamp.
+            attr_reader :timestamp
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Cancellation comment supplied by the user.
+          attr_reader :comment
+          # When cancellation takes effect.
+          attr_reader :effective_at
+          # Feedback supplied by the user.
+          attr_reader :feedback
+          # Why the contract was canceled or scheduled for cancellation.
+          attr_reader :reason
+          # When cancellation was requested.
+          attr_reader :requested_at
+
+          def self.inner_class_types
+            @inner_class_types = { effective_at: EffectiveAt, requested_at: RequestedAt }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
         class CollectionStatusTransitions < ::Stripe::StripeObject
           # Time at which `collection_status` last changed to `blocked`, meaning that Stripe couldn't finalize an invoice, so
           # payment collection required a manual action.
@@ -125,27 +171,14 @@ module Stripe
             @field_remappings = {}
           end
         end
-
-        class Terms < ::Stripe::StripeObject
-          # The terms.
-          attr_reader :data
-          # Whether the contract has more terms than this list includes. Use the List contract terms API to get more terms.
-          attr_reader :has_more
-
-          def self.inner_class_types
-            @inner_class_types = {}
-          end
-
-          def self.field_remappings
-            @field_remappings = {}
-          end
-        end
         # The reference time that sets the billing times of the contract's recurring prices. For example, a monthly price with
         # an anchor on the 15th bills on the 15th of each month. If this is empty, each recurring price term anchors to its
         # own start time.
         attr_reader :billing_cycle_anchor
         # How Stripe creates and collects the contract's invoices, such as the payment method and the tax settings.
         attr_reader :billing_settings
+        # Details around the contract's cancellation, if applicable.
+        attr_reader :cancellation
         # Whether the customer is up to date with payments for the contract's invoices.
         attr_reader :collection_status
         # The times at which `collection_status` last changed to each value.
@@ -184,9 +217,9 @@ module Stripe
           @inner_class_types = {
             billing_cycle_anchor: BillingCycleAnchor,
             billing_settings: BillingSettings,
+            cancellation: Cancellation,
             collection_status_transitions: CollectionStatusTransitions,
             status_transitions: StatusTransitions,
-            terms: Terms,
           }
         end
 

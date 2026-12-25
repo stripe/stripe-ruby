@@ -33,6 +33,11 @@ module Stripe
             def currency; end
             sig { params(_currency: String).returns(String) }
             def currency=(_currency); end
+            # The SWIFT code of the intermediary bank, if present.
+            sig { returns(T.nilable(String)) }
+            def intermediary_swift_code; end
+            sig { params(_intermediary_swift_code: T.nilable(String)).returns(T.nilable(String)) }
+            def intermediary_swift_code=(_intermediary_swift_code); end
             # The routing number of the bank account, if present.
             sig { returns(T.nilable(String)) }
             def routing_number; end
@@ -44,7 +49,7 @@ module Stripe
             sig { params(_swift_code: T.nilable(String)).returns(T.nilable(String)) }
             def swift_code=(_swift_code); end
             sig {
-              params(account_number: String, bank_account_type: T.nilable(String), branch_number: T.nilable(String), country: String, currency: String, routing_number: T.nilable(String), swift_code: T.nilable(String)).void
+              params(account_number: String, bank_account_type: T.nilable(String), branch_number: T.nilable(String), country: String, currency: String, intermediary_swift_code: T.nilable(String), routing_number: T.nilable(String), swift_code: T.nilable(String)).void
              }
             def initialize(
               account_number: nil,
@@ -52,6 +57,7 @@ module Stripe
               branch_number: nil,
               country: nil,
               currency: nil,
+              intermediary_swift_code: nil,
               routing_number: nil,
               swift_code: nil
             ); end

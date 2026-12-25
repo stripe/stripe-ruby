@@ -379,7 +379,7 @@ module Stripe
         # Attribute for field dropdown
         sig { returns(T.nilable(Dropdown)) }
         def dropdown; end
-        # String of your choice that your integration can use to reconcile this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+        # String of your choice that your integration can use to reconcile this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200 characters.
         sig { returns(String) }
         def key; end
         # Attribute for field label
@@ -2419,7 +2419,7 @@ module Stripe
       # Details on the state of invoice creation for the Checkout Session.
       sig { returns(T.nilable(InvoiceCreation)) }
       def invoice_creation; end
-      # The line items purchased by the customer.
+      # The line items purchased by the customer. When expanded, this list includes only the first 10 items. Check `has_more` and use the [list line items endpoint](/api/checkout/sessions/line_items) to retrieve the remaining items.
       sig { returns(T.nilable(::Stripe::ListObject)) }
       def line_items; end
       # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
@@ -2569,13 +2569,13 @@ module Stripe
        }
       def self.list(params = {}, opts = {}); end
 
-      # When retrieving a Checkout Session, there is an includable line_items property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+      # When retrieving a Checkout Session, expanding line_items includes only the first 10 items. Check has_more and use this endpoint to retrieve the remaining items with pagination.
       sig {
         params(params: T.any(::Stripe::Checkout::SessionListLineItemsParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::ListObject)
        }
       def list_line_items(params = {}, opts = {}); end
 
-      # When retrieving a Checkout Session, there is an includable line_items property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+      # When retrieving a Checkout Session, expanding line_items includes only the first 10 items. Check has_more and use this endpoint to retrieve the remaining items with pagination.
       sig {
         params(session: String, params: T.any(::Stripe::Checkout::SessionListLineItemsParams, T::Hash[T.untyped, T.untyped]), opts: T.untyped).returns(::Stripe::ListObject)
        }

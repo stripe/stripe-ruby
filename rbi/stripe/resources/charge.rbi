@@ -243,6 +243,9 @@ module Stripe
         # ID of the mandate used to make this payment.
         sig { returns(T.nilable(String)) }
         def mandate; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         # Transit number of the bank account.
         sig { returns(T.nilable(String)) }
         def transit_number; end
@@ -396,6 +399,9 @@ module Stripe
         # ID of the mandate used to make this payment.
         sig { returns(T.nilable(String)) }
         def mandate; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -416,6 +422,9 @@ module Stripe
         # ID of the mandate used to make this payment.
         sig { returns(T.nilable(String)) }
         def mandate; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         # Sort code of the bank account. (e.g., `10-20-30`)
         sig { returns(T.nilable(String)) }
         def sort_code; end
@@ -1915,6 +1924,9 @@ module Stripe
         # Last four digits of the bank account number.
         sig { returns(String) }
         def last4; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         # The suffix of the bank account number.
         sig { returns(T.nilable(String)) }
         def suffix; end
@@ -2224,6 +2236,9 @@ module Stripe
         # Find the ID of the mandate used for this payment under the [payment_method_details.sepa_debit.mandate](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-sepa_debit-mandate) property on the Charge. Use this mandate ID to [retrieve the Mandate](https://docs.stripe.com/api/mandates/retrieve).
         sig { returns(T.nilable(String)) }
         def mandate; end
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        sig { returns(T.nilable(String)) }
+        def payment_reference; end
         def self.inner_class_types
           @inner_class_types = {}
         end
@@ -2362,6 +2377,9 @@ module Stripe
         # Reference number to locate ACH payments with customer's bank.
         sig { returns(T.nilable(String)) }
         def payment_reference; end
+        # Reference number of the ACH return entry sent by the customer's bank when this payment was returned.
+        sig { returns(T.nilable(String)) }
+        def return_reference; end
         # Routing number of the bank account.
         sig { returns(T.nilable(String)) }
         def routing_number; end

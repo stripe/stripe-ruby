@@ -37,6 +37,9 @@ module Stripe
         Events::V1ApplicationFeeRefundUpdatedEvent.lookup_type =>
         Events::V1ApplicationFeeRefundUpdatedEvent,
         Events::V1ApplicationFeeRefundedEvent.lookup_type => Events::V1ApplicationFeeRefundedEvent,
+        Events::V1AppsInstallCreatedEvent.lookup_type => Events::V1AppsInstallCreatedEvent,
+        Events::V1AppsInstallDeletedEvent.lookup_type => Events::V1AppsInstallDeletedEvent,
+        Events::V1AppsInstallUpdatedEvent.lookup_type => Events::V1AppsInstallUpdatedEvent,
         Events::V1BalanceAvailableEvent.lookup_type => Events::V1BalanceAvailableEvent,
         Events::V1BalanceSettingsUpdatedEvent.lookup_type => Events::V1BalanceSettingsUpdatedEvent,
         Events::V1BillingAlertTriggeredEvent.lookup_type => Events::V1BillingAlertTriggeredEvent,
@@ -321,8 +324,6 @@ module Stripe
         Events::V1IssuingAuthorizationCreatedEvent,
         Events::V1IssuingAuthorizationExpiredEvent.lookup_type =>
         Events::V1IssuingAuthorizationExpiredEvent,
-        Events::V1IssuingAuthorizationRequestEvent.lookup_type =>
-        Events::V1IssuingAuthorizationRequestEvent,
         Events::V1IssuingAuthorizationReversedEvent.lookup_type =>
         Events::V1IssuingAuthorizationReversedEvent,
         Events::V1IssuingAuthorizationUpdatedEvent.lookup_type =>
@@ -761,6 +762,12 @@ module Stripe
         Events::V1ApplicationFeeRefundUpdatedEventNotification,
         Events::V1ApplicationFeeRefundedEventNotification.lookup_type =>
         Events::V1ApplicationFeeRefundedEventNotification,
+        Events::V1AppsInstallCreatedEventNotification.lookup_type =>
+        Events::V1AppsInstallCreatedEventNotification,
+        Events::V1AppsInstallDeletedEventNotification.lookup_type =>
+        Events::V1AppsInstallDeletedEventNotification,
+        Events::V1AppsInstallUpdatedEventNotification.lookup_type =>
+        Events::V1AppsInstallUpdatedEventNotification,
         Events::V1BalanceAvailableEventNotification.lookup_type =>
         Events::V1BalanceAvailableEventNotification,
         Events::V1BalanceSettingsUpdatedEventNotification.lookup_type =>
@@ -1129,8 +1136,6 @@ module Stripe
         Events::V1IssuingAuthorizationCreatedEventNotification,
         Events::V1IssuingAuthorizationExpiredEventNotification.lookup_type =>
         Events::V1IssuingAuthorizationExpiredEventNotification,
-        Events::V1IssuingAuthorizationRequestEventNotification.lookup_type =>
-        Events::V1IssuingAuthorizationRequestEventNotification,
         Events::V1IssuingAuthorizationReversedEventNotification.lookup_type =>
         Events::V1IssuingAuthorizationReversedEventNotification,
         Events::V1IssuingAuthorizationUpdatedEventNotification.lookup_type =>

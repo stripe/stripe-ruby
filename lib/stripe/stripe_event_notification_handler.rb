@@ -179,6 +179,18 @@ module Stripe
       register("v1.application_fee.refunded", &callback)
     end
 
+    def on_v1_apps_install_created(&callback)
+      register("v1.apps.install.created", &callback)
+    end
+
+    def on_v1_apps_install_deleted(&callback)
+      register("v1.apps.install.deleted", &callback)
+    end
+
+    def on_v1_apps_install_updated(&callback)
+      register("v1.apps.install.updated", &callback)
+    end
+
     def on_v1_balance_available(&callback)
       register("v1.balance.available", &callback)
     end
@@ -949,10 +961,6 @@ module Stripe
 
     def on_v1_issuing_authorization_expired(&callback)
       register("v1.issuing_authorization.expired", &callback)
-    end
-
-    def on_v1_issuing_authorization_request(&callback)
-      register("v1.issuing_authorization.request", &callback)
     end
 
     def on_v1_issuing_authorization_reversed(&callback)

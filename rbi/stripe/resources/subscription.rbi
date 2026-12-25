@@ -943,7 +943,7 @@ module Stripe
       # Unix timestamp representing the end of the trial period the customer will get before being charged for the first time, if the update is applied.
       sig { returns(T.nilable(Integer)) }
       def trial_end; end
-      # Indicates if a plan's `trial_period_days` should be applied to the subscription. Setting `trial_end` per subscription is preferred, and this defaults to `false`. Setting this flag to `true` together with `trial_end` is not allowed. See [Using trial periods on subscriptions](https://docs.stripe.com/billing/subscriptions/trials/free-trials) to learn more.
+      # Indicates whether the subscription inherits a plan's `trial_period_days` or the trial period of a price specified in `items[].price`. Setting `trial_end` per subscription is preferred, and this defaults to `false`. Setting this flag to `true` together with `trial_end` is not allowed. See [Using trial periods on subscriptions](https://docs.stripe.com/billing/subscriptions/trials/free-trials) to learn more.
       sig { returns(T.nilable(T::Boolean)) }
       def trial_from_plan; end
       def self.inner_class_types
@@ -1155,6 +1155,8 @@ module Stripe
     sig { returns(T.nilable(LastPriceMigrationError)) }
     def last_price_migration_error; end
     # The most recent invoice this subscription has generated over its lifecycle (for example, when it cycles or is updated).
+    #
+    # If the latest invoice is revised using invoice revisions, then the revised invoice will be attached as the latest invoice when it is finalized.
     sig { returns(T.nilable(T.any(String, ::Stripe::Invoice))) }
     def latest_invoice; end
     # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.

@@ -485,7 +485,7 @@ module Stripe
           params(_dropdown: T.nilable(::Stripe::Checkout::SessionCreateParams::CustomField::Dropdown)).returns(T.nilable(::Stripe::Checkout::SessionCreateParams::CustomField::Dropdown))
          }
         def dropdown=(_dropdown); end
-        # String of your choice that your integration can use to reconcile this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+        # String of your choice that your integration can use to reconcile this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200 characters.
         sig { returns(String) }
         def key; end
         sig { params(_key: String).returns(String) }
@@ -5703,7 +5703,7 @@ module Stripe
         params(_adaptive_pricing: T.nilable(::Stripe::Checkout::SessionCreateParams::AdaptivePricing)).returns(T.nilable(::Stripe::Checkout::SessionCreateParams::AdaptivePricing))
        }
       def adaptive_pricing=(_adaptive_pricing); end
-      # Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements`.
+      # Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements` or `form`.
       sig { returns(T.nilable(::Stripe::Checkout::SessionCreateParams::AfterExpiration)) }
       def after_expiration; end
       sig {
@@ -5905,6 +5905,9 @@ module Stripe
       sig { params(_integration_identifier: T.nilable(String)).returns(T.nilable(String)) }
       def integration_identifier=(_integration_identifier); end
       # Generate a post-purchase Invoice for one-time payments.
+      #
+      # You can't use `invoice_creation` with manual capture. If you set `payment_intent_data.capture_method` to `manual`, omit `invoice_creation`.
+      # For supported payment methods, [capture the Session's PaymentIntent](https://docs.stripe.com/api/payment_intents/capture) when its status is `requires_capture` and before the authorization expires.
       sig { returns(T.nilable(::Stripe::Checkout::SessionCreateParams::InvoiceCreation)) }
       def invoice_creation; end
       sig {

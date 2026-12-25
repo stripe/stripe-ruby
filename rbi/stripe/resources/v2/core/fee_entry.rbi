@@ -36,7 +36,19 @@ module Stripe
             end
           end
           class Network < ::Stripe::StripeObject
-            # Human-readable product name, e.g. "Card payments - Stripe fee".
+            # The card brand for this network cost, e.g. `visa`, `mastercard`, `amex`,
+            # `cartes_bancaires` or `unknown`. The list of values is non-exhaustive. Null for network
+            # fees that aren't tied to a card brand.
+            sig { returns(T.nilable(String)) }
+            def card_brand; end
+            # The human-readable network plan name, matching the Cost+ IC+ report. This is a display
+            # string, not a stable identifier.
+            sig { returns(T.nilable(String)) }
+            def cost_plan_name; end
+            # The category of network cost. Currently populated only for IC+ network costs.
+            sig { returns(T.nilable(String)) }
+            def cost_type; end
+            # Human-readable product name, e.g. "Card payments - Network fee".
             sig { returns(T.nilable(String)) }
             def feature_name; end
             def self.inner_class_types

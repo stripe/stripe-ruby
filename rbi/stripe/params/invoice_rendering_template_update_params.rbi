@@ -16,6 +16,27 @@ module Stripe
     class RenderingSettings < ::Stripe::RequestParams
       class InvoicePdf < ::Stripe::RequestParams
         class Block < ::Stripe::RequestParams
+          class CustomHtmlCel < ::Stripe::RequestParams
+            # A CEL expression that returns an HTML string, at most 5,000 characters. Required when `type` is `code_snippet`; rejected otherwise.
+            sig { returns(T.nilable(String)) }
+            def code_snippet; end
+            sig { params(_code_snippet: T.nilable(String)).returns(T.nilable(String)) }
+            def code_snippet=(_code_snippet); end
+            # ID of a File containing one CEL expression that returns an HTML string, as UTF-8 text. Required when `type` is `file`; rejected otherwise.
+            sig { returns(T.nilable(String)) }
+            def file; end
+            sig { params(_file: T.nilable(String)).returns(T.nilable(String)) }
+            def file=(_file); end
+            # How the CEL expression is supplied.
+            sig { returns(String) }
+            def type; end
+            sig { params(_type: String).returns(String) }
+            def type=(_type); end
+            sig {
+              params(code_snippet: T.nilable(String), file: T.nilable(String), type: String).void
+             }
+            def initialize(code_snippet: nil, file: nil, type: nil); end
+          end
           class CustomPlainText < ::Stripe::RequestParams
             # Literal text to render, preserving whitespace and newlines. Required, at most 10,000 characters; an empty string renders no text.
             sig { returns(String) }
@@ -34,6 +55,15 @@ module Stripe
             sig { params(cel_expression: String).void }
             def initialize(cel_expression: nil); end
           end
+          # Configuration for a repeatable block whose HTML comes from a CEL expression. Omit this hash on a keyed update to retain the saved expression; supply it to replace the expression.
+          sig {
+            returns(T.nilable(::Stripe::InvoiceRenderingTemplateUpdateParams::RenderingSettings::InvoicePdf::Block::CustomHtmlCel))
+           }
+          def custom_html_cel; end
+          sig {
+            params(_custom_html_cel: T.nilable(::Stripe::InvoiceRenderingTemplateUpdateParams::RenderingSettings::InvoicePdf::Block::CustomHtmlCel)).returns(T.nilable(::Stripe::InvoiceRenderingTemplateUpdateParams::RenderingSettings::InvoicePdf::Block::CustomHtmlCel))
+           }
+          def custom_html_cel=(_custom_html_cel); end
           # Configuration for a repeatable literal text block. Omit this hash on a keyed update to retain saved text; supply it to replace the text.
           sig {
             returns(T.nilable(::Stripe::InvoiceRenderingTemplateUpdateParams::RenderingSettings::InvoicePdf::Block::CustomPlainText))
@@ -63,9 +93,10 @@ module Stripe
           sig { params(_type: T.nilable(String)).returns(T.nilable(String)) }
           def type=(_type); end
           sig {
-            params(custom_plain_text: T.nilable(::Stripe::InvoiceRenderingTemplateUpdateParams::RenderingSettings::InvoicePdf::Block::CustomPlainText), custom_plain_text_cel: T.nilable(::Stripe::InvoiceRenderingTemplateUpdateParams::RenderingSettings::InvoicePdf::Block::CustomPlainTextCel), key: T.nilable(String), type: T.nilable(String)).void
+            params(custom_html_cel: T.nilable(::Stripe::InvoiceRenderingTemplateUpdateParams::RenderingSettings::InvoicePdf::Block::CustomHtmlCel), custom_plain_text: T.nilable(::Stripe::InvoiceRenderingTemplateUpdateParams::RenderingSettings::InvoicePdf::Block::CustomPlainText), custom_plain_text_cel: T.nilable(::Stripe::InvoiceRenderingTemplateUpdateParams::RenderingSettings::InvoicePdf::Block::CustomPlainTextCel), key: T.nilable(String), type: T.nilable(String)).void
            }
           def initialize(
+            custom_html_cel: nil,
             custom_plain_text: nil,
             custom_plain_text_cel: nil,
             key: nil,

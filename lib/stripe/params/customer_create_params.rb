@@ -260,7 +260,7 @@ module Stripe
     attr_accessor :tax_exempt
     # The customer's tax IDs.
     attr_accessor :tax_id_data
-    # ID of the test clock to attach to the customer.
+    # ID of the test clock to attach to the customer. By default, you can attach up to three customers to each test clock. See [test clock limits](/billing/testing/test-clocks/api-advanced-usage#restrictions).
     attr_accessor :test_clock
     # Attribute for param field validate
     attr_accessor :validate

@@ -261,6 +261,8 @@ module Stripe
         attr_reader :last4
         # ID of the mandate used to make this payment.
         attr_reader :mandate
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        attr_reader :payment_reference
         # Transit number of the bank account.
         attr_reader :transit_number
 
@@ -423,6 +425,8 @@ module Stripe
         attr_reader :last4
         # ID of the mandate used to make this payment.
         attr_reader :mandate
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        attr_reader :payment_reference
 
         def self.inner_class_types
           @inner_class_types = {}
@@ -452,6 +456,8 @@ module Stripe
         attr_reader :last4
         # ID of the mandate used to make this payment.
         attr_reader :mandate
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        attr_reader :payment_reference
         # Sort code of the bank account. (e.g., `10-20-30`)
         attr_reader :sort_code
 
@@ -1726,6 +1732,8 @@ module Stripe
         attr_reader :expected_debit_date
         # Last four digits of the bank account number.
         attr_reader :last4
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        attr_reader :payment_reference
         # The suffix of the bank account number.
         attr_reader :suffix
 
@@ -2134,6 +2142,8 @@ module Stripe
         attr_reader :last4
         # Find the ID of the mandate used for this payment under the [payment_method_details.sepa_debit.mandate](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-sepa_debit-mandate) property on the Charge. Use this mandate ID to [retrieve the Mandate](https://docs.stripe.com/api/mandates/retrieve).
         attr_reader :mandate
+        # The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+        attr_reader :payment_reference
 
         def self.inner_class_types
           @inner_class_types = {}

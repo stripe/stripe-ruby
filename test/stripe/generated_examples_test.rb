@@ -9848,7 +9848,7 @@ module Stripe
     end
     should "Test v2 core vault outbound route get (service)" do
       stub_request(:get, "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/outbound_routes").to_return(
-        body: '{"data":[{"object":"v2.core.vault.outbound_route","content_type":"FORM_URLENCODED","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}],"next_page_url":null,"previous_page_url":null}',
+        body: '{"data":[{"object":"v2.core.vault.outbound_route","content_type":"JSON","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}],"next_page_url":null,"previous_page_url":null}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -9858,13 +9858,13 @@ module Stripe
     end
     should "Test v2 core vault outbound route post (service)" do
       stub_request(:post, "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/outbound_routes").to_return(
-        body: '{"object":"v2.core.vault.outbound_route","content_type":"FORM_URLENCODED","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}',
+        body: '{"object":"v2.core.vault.outbound_route","content_type":"JSON","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
 
       outbound_route = client.v2.core.vault.outbound_routes.create({
-        content_type: "FORM_URLENCODED",
+        content_type: "JSON",
         host: "host",
         name: "name",
         operation: { type: "POST" },
@@ -9886,7 +9886,7 @@ module Stripe
         :get,
         "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/outbound_routes/id_123"
       ).to_return(
-        body: '{"object":"v2.core.vault.outbound_route","content_type":"FORM_URLENCODED","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}',
+        body: '{"object":"v2.core.vault.outbound_route","content_type":"JSON","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")
@@ -9899,7 +9899,7 @@ module Stripe
         :post,
         "#{Stripe::DEFAULT_API_BASE}/v2/core/vault/outbound_routes/id_123"
       ).to_return(
-        body: '{"object":"v2.core.vault.outbound_route","content_type":"FORM_URLENCODED","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}',
+        body: '{"object":"v2.core.vault.outbound_route","content_type":"JSON","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}',
         status: 200
       )
       client = Stripe::StripeClient.new("sk_test_123")

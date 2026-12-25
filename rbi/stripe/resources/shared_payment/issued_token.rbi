@@ -11,6 +11,45 @@ module Stripe
     # {% /if %}
     class IssuedToken < APIResource
       class NextAction < ::Stripe::StripeObject
+        class ConfirmOtp < ::Stripe::StripeObject
+          # The selected authentication method ID.
+          sig { returns(String) }
+          def auth_method_id; end
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+        class InitiateOtp < ::Stripe::StripeObject
+          class AuthMethod < ::Stripe::StripeObject
+            # The opaque partner authentication method ID.
+            sig { returns(String) }
+            def id; end
+            # The masked phone number or email address supplied by the issuer.
+            sig { returns(T.nilable(String)) }
+            def masked_destination; end
+            # The verification code delivery channel.
+            sig { returns(String) }
+            def type; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # The available issuer-provided methods for receiving a verification code.
+          sig { returns(T::Array[AuthMethod]) }
+          def auth_methods; end
+          def self.inner_class_types
+            @inner_class_types = {auth_methods: AuthMethod}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class RedirectToUrl < ::Stripe::StripeObject
           # If the customer does not exit their browser while authenticating, they will be redirected to this specified URL after completion.
           sig { returns(String) }
@@ -36,6 +75,12 @@ module Stripe
             @field_remappings = {}
           end
         end
+        # The selected verification method when `next_action.type` is `confirm_otp`.
+        sig { returns(T.nilable(ConfirmOtp)) }
+        def confirm_otp; end
+        # Available verification methods when `next_action.type` is `initiate_otp`.
+        sig { returns(T.nilable(InitiateOtp)) }
+        def initiate_otp; end
         # Contains details for handling the next action by redirecting the customer. Present when `next_action.type` is `redirect_to_url`.
         sig { returns(T.nilable(RedirectToUrl)) }
         def redirect_to_url; end
@@ -46,7 +91,12 @@ module Stripe
         sig { returns(T.nilable(UseStripeSdk)) }
         def use_stripe_sdk; end
         def self.inner_class_types
-          @inner_class_types = {redirect_to_url: RedirectToUrl, use_stripe_sdk: UseStripeSdk}
+          @inner_class_types = {
+            confirm_otp: ConfirmOtp,
+            initiate_otp: InitiateOtp,
+            redirect_to_url: RedirectToUrl,
+            use_stripe_sdk: UseStripeSdk,
+          }
         end
         def self.field_remappings
           @field_remappings = {}

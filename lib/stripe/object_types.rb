@@ -145,6 +145,8 @@ module Stripe
         Price.object_name => Price,
         PricingExperiment.object_name => PricingExperiment,
         PricingExperimentAssignment.object_name => PricingExperimentAssignment,
+        PricingGroup.object_name => PricingGroup,
+        PricingGroupMembership.object_name => PricingGroupMembership,
         Privacy::RedactionJob.object_name => Privacy::RedactionJob,
         Privacy::RedactionJobValidationError.object_name => Privacy::RedactionJobValidationError,
         Product.object_name => Product,

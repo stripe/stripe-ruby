@@ -63,11 +63,11 @@ module Stripe
     end
     class Refunded < ::Stripe::RequestParams
       # When the reported refund completed. Measured in seconds since the Unix epoch.
-      sig { returns(Integer) }
+      sig { returns(T.nilable(Integer)) }
       def refunded_at; end
-      sig { params(_refunded_at: Integer).returns(Integer) }
+      sig { params(_refunded_at: T.nilable(Integer)).returns(T.nilable(Integer)) }
       def refunded_at=(_refunded_at); end
-      sig { params(refunded_at: Integer).void }
+      sig { params(refunded_at: T.nilable(Integer)).void }
       def initialize(refunded_at: nil); end
     end
     # The amount to refund, as an object with `currency` and a positive integer `value` in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). Can refund only up to the remaining, unrefunded amount of the payment.

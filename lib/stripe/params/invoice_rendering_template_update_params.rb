@@ -15,6 +15,21 @@ module Stripe
     class RenderingSettings < ::Stripe::RequestParams
       class InvoicePdf < ::Stripe::RequestParams
         class Block < ::Stripe::RequestParams
+          class CustomHtmlCel < ::Stripe::RequestParams
+            # A CEL expression that returns an HTML string, at most 5,000 characters. Required when `type` is `code_snippet`; rejected otherwise.
+            attr_accessor :code_snippet
+            # ID of a File containing one CEL expression that returns an HTML string, as UTF-8 text. Required when `type` is `file`; rejected otherwise.
+            attr_accessor :file
+            # How the CEL expression is supplied.
+            attr_accessor :type
+
+            def initialize(code_snippet: nil, file: nil, type: nil)
+              @code_snippet = code_snippet
+              @file = file
+              @type = type
+            end
+          end
+
           class CustomPlainText < ::Stripe::RequestParams
             # Literal text to render, preserving whitespace and newlines. Required, at most 10,000 characters; an empty string renders no text.
             attr_accessor :plain_text
@@ -32,6 +47,8 @@ module Stripe
               @cel_expression = cel_expression
             end
           end
+          # Configuration for a repeatable block whose HTML comes from a CEL expression. Omit this hash on a keyed update to retain the saved expression; supply it to replace the expression.
+          attr_accessor :custom_html_cel
           # Configuration for a repeatable literal text block. Omit this hash on a keyed update to retain saved text; supply it to replace the text.
           attr_accessor :custom_plain_text
           # Configuration for a custom CEL text block.
@@ -41,7 +58,14 @@ module Stripe
           # The type of content block. Required when updating a block without a key matching an existing block in the current template version. For a matching key, omit type to retain the existing type; if supplied, it must match.
           attr_accessor :type
 
-          def initialize(custom_plain_text: nil, custom_plain_text_cel: nil, key: nil, type: nil)
+          def initialize(
+            custom_html_cel: nil,
+            custom_plain_text: nil,
+            custom_plain_text_cel: nil,
+            key: nil,
+            type: nil
+          )
+            @custom_html_cel = custom_html_cel
             @custom_plain_text = custom_plain_text
             @custom_plain_text_cel = custom_plain_text_cel
             @key = key

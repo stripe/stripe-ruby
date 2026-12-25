@@ -330,7 +330,7 @@ module Stripe
         end
         # Configuration for `type=dropdown` fields.
         attr_accessor :dropdown
-        # String of your choice that your integration can use to reconcile this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+        # String of your choice that your integration can use to reconcile this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200 characters.
         attr_accessor :key
         # The label for the field, displayed to the customer.
         attr_accessor :label
@@ -3841,7 +3841,7 @@ module Stripe
       end
       # Settings for price localization with [Adaptive Pricing](https://docs.stripe.com/payments/checkout/adaptive-pricing).
       attr_accessor :adaptive_pricing
-      # Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements`.
+      # Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements` or `form`.
       attr_accessor :after_expiration
       # Enables user redeemable promotion codes.
       attr_accessor :allow_promotion_codes
@@ -3932,6 +3932,9 @@ module Stripe
       # The integration identifier for this Checkout Session. Multiple Checkout Sessions can have the same integration identifier.
       attr_accessor :integration_identifier
       # Generate a post-purchase Invoice for one-time payments.
+      #
+      # You can't use `invoice_creation` with manual capture. If you set `payment_intent_data.capture_method` to `manual`, omit `invoice_creation`.
+      # For supported payment methods, [capture the Session's PaymentIntent](https://docs.stripe.com/api/payment_intents/capture) when its status is `requires_capture` and before the authorization expires.
       attr_accessor :invoice_creation
       # A list of items the customer will purchase.
       attr_accessor :items

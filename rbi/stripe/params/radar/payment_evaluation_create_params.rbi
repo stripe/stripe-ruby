@@ -55,12 +55,12 @@ module Stripe
          }
         def data=(_data); end
         # ID for the Radar Session to associate with the payment evaluation. A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
-        sig { returns(String) }
+        sig { returns(T.nilable(String)) }
         def radar_session; end
-        sig { params(_radar_session: String).returns(String) }
+        sig { params(_radar_session: T.nilable(String)).returns(T.nilable(String)) }
         def radar_session=(_radar_session); end
         sig {
-          params(data: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::ClientDeviceMetadataDetails::Data), radar_session: String).void
+          params(data: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::ClientDeviceMetadataDetails::Data), radar_session: T.nilable(String)).void
          }
         def initialize(data: nil, radar_session: nil); end
       end
@@ -377,9 +377,9 @@ module Stripe
            }
           def cashapp=(_cashapp); end
           # ID of the payment method used in this payment evaluation.
-          sig { returns(String) }
+          sig { returns(T.nilable(String)) }
           def payment_method; end
-          sig { params(_payment_method: String).returns(String) }
+          sig { params(_payment_method: T.nilable(String)).returns(T.nilable(String)) }
           def payment_method=(_payment_method); end
           # Inline PayPal details.
           sig {
@@ -396,7 +396,7 @@ module Stripe
           sig { params(_type: T.nilable(String)).returns(T.nilable(String)) }
           def type=(_type); end
           sig {
-            params(billing_details: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::BillingDetails), card: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Card), cashapp: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Cashapp), payment_method: String, paypal: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Paypal), type: T.nilable(String)).void
+            params(billing_details: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::BillingDetails), card: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Card), cashapp: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Cashapp), payment_method: T.nilable(String), paypal: T.nilable(::Stripe::Radar::PaymentEvaluationCreateParams::PaymentDetails::PaymentMethodDetails::Paypal), type: T.nilable(String)).void
            }
           def initialize(
             billing_details: nil,

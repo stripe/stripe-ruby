@@ -6,9 +6,9 @@ module Stripe
   class PaymentRecordReportPaymentAttemptParams < ::Stripe::RequestParams
     class Canceled < ::Stripe::RequestParams
       # When the reported payment was canceled. Measured in seconds since the Unix epoch.
-      sig { returns(Integer) }
+      sig { returns(T.nilable(Integer)) }
       def canceled_at; end
-      sig { params(_canceled_at: Integer).returns(Integer) }
+      sig { params(_canceled_at: T.nilable(Integer)).returns(T.nilable(Integer)) }
       def canceled_at=(_canceled_at); end
       # Payment evaluations associated with this reported payment.
       sig { returns(T.nilable(T::Array[String])) }
@@ -23,7 +23,7 @@ module Stripe
       sig { params(_reason: T.nilable(String)).returns(T.nilable(String)) }
       def reason=(_reason); end
       sig {
-        params(canceled_at: Integer, payment_evaluations: T.nilable(T::Array[String]), reason: T.nilable(String)).void
+        params(canceled_at: T.nilable(Integer), payment_evaluations: T.nilable(T::Array[String]), reason: T.nilable(String)).void
        }
       def initialize(canceled_at: nil, payment_evaluations: nil, reason: nil); end
     end
@@ -58,9 +58,9 @@ module Stripe
         def initialize(custom: nil, type: nil); end
       end
       # When the reported payment failed. Measured in seconds since the Unix epoch.
-      sig { returns(Integer) }
+      sig { returns(T.nilable(Integer)) }
       def failed_at; end
-      sig { params(_failed_at: Integer).returns(Integer) }
+      sig { params(_failed_at: T.nilable(Integer)).returns(T.nilable(Integer)) }
       def failed_at=(_failed_at); end
       # The failure code for this payment attempt. Must be one of `payment_method_customer_decline`, `payment_method_provider_unknown_outcome`, `authentication_failure`, `expired_payment_method`, `incorrect_cvc`, `incorrect_number`, `incorrect_postal_code`, `insufficient_funds`, `processing_error`, or `payment_method_restricted`.
       sig { returns(T.nilable(String)) }
@@ -84,7 +84,7 @@ module Stripe
        }
       def processor_details=(_processor_details); end
       sig {
-        params(failed_at: Integer, failure_code: T.nilable(String), payment_evaluations: T.nilable(T::Array[String]), processor_details: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::Failed::ProcessorDetails)).void
+        params(failed_at: T.nilable(Integer), failure_code: T.nilable(String), payment_evaluations: T.nilable(T::Array[String]), processor_details: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::Failed::ProcessorDetails)).void
        }
       def initialize(
         failed_at: nil,
@@ -124,9 +124,9 @@ module Stripe
         def initialize(custom: nil, type: nil); end
       end
       # When the reported payment was guaranteed. Measured in seconds since the Unix epoch.
-      sig { returns(Integer) }
+      sig { returns(T.nilable(Integer)) }
       def guaranteed_at; end
-      sig { params(_guaranteed_at: Integer).returns(Integer) }
+      sig { params(_guaranteed_at: T.nilable(Integer)).returns(T.nilable(Integer)) }
       def guaranteed_at=(_guaranteed_at); end
       # Payment evaluations associated with this reported payment.
       sig { returns(T.nilable(T::Array[String])) }
@@ -145,7 +145,7 @@ module Stripe
        }
       def processor_details=(_processor_details); end
       sig {
-        params(guaranteed_at: Integer, payment_evaluations: T.nilable(T::Array[String]), processor_details: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::Guaranteed::ProcessorDetails)).void
+        params(guaranteed_at: T.nilable(Integer), payment_evaluations: T.nilable(T::Array[String]), processor_details: T.nilable(::Stripe::PaymentRecordReportPaymentAttemptParams::Guaranteed::ProcessorDetails)).void
        }
       def initialize(guaranteed_at: nil, payment_evaluations: nil, processor_details: nil); end
     end

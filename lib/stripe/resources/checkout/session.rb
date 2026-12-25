@@ -762,7 +762,7 @@ module Stripe
         end
         # Attribute for field dropdown
         attr_reader :dropdown
-        # String of your choice that your integration can use to reconcile this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+        # String of your choice that your integration can use to reconcile this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200 characters.
         attr_reader :key
         # Attribute for field label
         attr_reader :label
@@ -3760,7 +3760,7 @@ module Stripe
       attr_reader :invoice_creation
       # The items to be purchased by the customer.
       attr_reader :items
-      # The line items purchased by the customer.
+      # The line items purchased by the customer. When expanded, this list includes only the first 10 items. Check `has_more` and use the [list line items endpoint](/api/checkout/sessions/line_items) to retrieve the remaining items.
       attr_reader :line_items
       # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
       attr_reader :livemode
@@ -3928,7 +3928,7 @@ module Stripe
         )
       end
 
-      # When retrieving a Checkout Session, there is an includable line_items property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+      # When retrieving a Checkout Session, expanding line_items includes only the first 10 items. Check has_more and use this endpoint to retrieve the remaining items with pagination.
       def list_line_items(params = {}, opts = {})
         request_stripe_object(
           method: :get,
@@ -3938,7 +3938,7 @@ module Stripe
         )
       end
 
-      # When retrieving a Checkout Session, there is an includable line_items property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+      # When retrieving a Checkout Session, expanding line_items includes only the first 10 items. Check has_more and use this endpoint to retrieve the remaining items with pagination.
       def self.list_line_items(session, params = {}, opts = {})
         request_stripe_object(
           method: :get,

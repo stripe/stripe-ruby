@@ -443,7 +443,7 @@ module Stripe
       params(_tax_id_data: T.nilable(T::Array[::Stripe::CustomerCreateParams::TaxIdDatum])).returns(T.nilable(T::Array[::Stripe::CustomerCreateParams::TaxIdDatum]))
      }
     def tax_id_data=(_tax_id_data); end
-    # ID of the test clock to attach to the customer.
+    # ID of the test clock to attach to the customer. By default, you can attach up to three customers to each test clock. See [test clock limits](/billing/testing/test-clocks/api-advanced-usage#restrictions).
     sig { returns(T.nilable(String)) }
     def test_clock; end
     sig { params(_test_clock: T.nilable(String)).returns(T.nilable(String)) }

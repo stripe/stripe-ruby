@@ -253,6 +253,8 @@ module Stripe
         attr_reader :last_attempted_at
         # Time at which the next transaction refresh can be initiated. This value will be `null` when `status` is `pending`. Measured in seconds since the Unix epoch.
         attr_reader :next_refresh_available_at
+        # The lookback mode configured for the platform when this refresh was requested: `extended` or `standard`. This is not a guarantee of the transaction history range actually retrieved.
+        attr_reader :requested_lookback
         # The status of the last refresh attempt.
         attr_reader :status
 

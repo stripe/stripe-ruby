@@ -456,6 +456,35 @@ module Stripe
                 end
               end
 
+              class AutomaticIndirectTax < ::Stripe::StripeObject
+                class StatusDetail < ::Stripe::StripeObject
+                  # Machine-readable code explaining the reason for the Capability to be in its current status.
+                  attr_reader :code
+                  # Machine-readable code explaining how to make the Capability active.
+                  attr_reader :resolution
+
+                  def self.inner_class_types
+                    @inner_class_types = {}
+                  end
+
+                  def self.field_remappings
+                    @field_remappings = {}
+                  end
+                end
+                # The status of the Capability.
+                attr_reader :status
+                # Additional details about the capability's status. This value is empty when `status` is `active`.
+                attr_reader :status_details
+
+                def self.inner_class_types
+                  @inner_class_types = { status_details: StatusDetail }
+                end
+
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
+
               class BacsDebitPayments < ::Stripe::StripeObject
                 class StatusDetail < ::Stripe::StripeObject
                   # Machine-readable code explaining the reason for the Capability to be in its current status.
@@ -1873,6 +1902,8 @@ module Stripe
               attr_reader :amazon_pay_payments
               # Allow the merchant to process Australian BECS Direct Debit payments.
               attr_reader :au_becs_debit_payments
+              # Allow the merchant to be a "tax-only" merchant, enabling a reduced set of KYC requirements strictly focused on enabling Stripe Tax.
+              attr_reader :automatic_indirect_tax
               # Allow the merchant to process BACS Direct Debit payments.
               attr_reader :bacs_debit_payments
               # Allow the merchant to process Bancontact payments.
@@ -1979,6 +2010,7 @@ module Stripe
                   alma_payments: AlmaPayments,
                   amazon_pay_payments: AmazonPayPayments,
                   au_becs_debit_payments: AuBecsDebitPayments,
+                  automatic_indirect_tax: AutomaticIndirectTax,
                   bacs_debit_payments: BacsDebitPayments,
                   bancontact_payments: BancontactPayments,
                   billie_payments: BilliePayments,
@@ -2436,6 +2468,35 @@ module Stripe
                     end
                   end
 
+                  class Dkk < ::Stripe::StripeObject
+                    class StatusDetail < ::Stripe::StripeObject
+                      # Machine-readable code explaining the reason for the Capability to be in its current status.
+                      attr_reader :code
+                      # Machine-readable code explaining how to make the Capability active.
+                      attr_reader :resolution
+
+                      def self.inner_class_types
+                        @inner_class_types = {}
+                      end
+
+                      def self.field_remappings
+                        @field_remappings = {}
+                      end
+                    end
+                    # The status of the Capability.
+                    attr_reader :status
+                    # Additional details about the capability's status. This value is empty when `status` is `active`.
+                    attr_reader :status_details
+
+                    def self.inner_class_types
+                      @inner_class_types = { status_details: StatusDetail }
+                    end
+
+                    def self.field_remappings
+                      @field_remappings = {}
+                    end
+                  end
+
                   class Eur < ::Stripe::StripeObject
                     class StatusDetail < ::Stripe::StripeObject
                       # Machine-readable code explaining the reason for the Capability to be in its current status.
@@ -2526,6 +2587,8 @@ module Stripe
                   attr_reader :aud
                   # Can receive business storage-type funds on Stripe in CAD.
                   attr_reader :cad
+                  # Can receive business storage-type funds on Stripe in DKK.
+                  attr_reader :dkk
                   # Can receive business storage-type funds on Stripe in EUR.
                   attr_reader :eur
                   # Can receive business storage-type funds on Stripe in GBP.
@@ -2534,7 +2597,14 @@ module Stripe
                   attr_reader :usd
 
                   def self.inner_class_types
-                    @inner_class_types = { aud: Aud, cad: Cad, eur: Eur, gbp: Gbp, usd: Usd }
+                    @inner_class_types = {
+                      aud: Aud,
+                      cad: Cad,
+                      dkk: Dkk,
+                      eur: Eur,
+                      gbp: Gbp,
+                      usd: Usd,
+                    }
                   end
 
                   def self.field_remappings
@@ -2573,6 +2643,35 @@ module Stripe
                   end
 
                   class Cad < ::Stripe::StripeObject
+                    class StatusDetail < ::Stripe::StripeObject
+                      # Machine-readable code explaining the reason for the Capability to be in its current status.
+                      attr_reader :code
+                      # Machine-readable code explaining how to make the Capability active.
+                      attr_reader :resolution
+
+                      def self.inner_class_types
+                        @inner_class_types = {}
+                      end
+
+                      def self.field_remappings
+                        @field_remappings = {}
+                      end
+                    end
+                    # The status of the Capability.
+                    attr_reader :status
+                    # Additional details about the capability's status. This value is empty when `status` is `active`.
+                    attr_reader :status_details
+
+                    def self.inner_class_types
+                      @inner_class_types = { status_details: StatusDetail }
+                    end
+
+                    def self.field_remappings
+                      @field_remappings = {}
+                    end
+                  end
+
+                  class Dkk < ::Stripe::StripeObject
                     class StatusDetail < ::Stripe::StripeObject
                       # Machine-readable code explaining the reason for the Capability to be in its current status.
                       attr_reader :code
@@ -2691,6 +2790,8 @@ module Stripe
                   attr_reader :aud
                   # Can send business storage-type funds on Stripe in CAD.
                   attr_reader :cad
+                  # Can send business storage-type funds on Stripe in DKK.
+                  attr_reader :dkk
                   # Can send business storage-type funds on Stripe in EUR.
                   attr_reader :eur
                   # Can send business storage-type funds on Stripe in GBP.
@@ -2699,7 +2800,14 @@ module Stripe
                   attr_reader :usd
 
                   def self.inner_class_types
-                    @inner_class_types = { aud: Aud, cad: Cad, eur: Eur, gbp: Gbp, usd: Usd }
+                    @inner_class_types = {
+                      aud: Aud,
+                      cad: Cad,
+                      dkk: Dkk,
+                      eur: Eur,
+                      gbp: Gbp,
+                      usd: Usd,
+                    }
                   end
 
                   def self.field_remappings
@@ -3453,7 +3561,7 @@ module Stripe
                 end
                 # Enables this Account to complete payouts from their Stripe Balance (/v1/balance).
                 attr_reader :payouts
-                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+                # Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
                 attr_reader :stripe_transfers
 
                 def self.inner_class_types
@@ -3505,7 +3613,7 @@ module Stripe
           attr_reader :merchant
           # The Money Manager Configuration allows the Account to store and move funds using FinancialAccounts.
           attr_reader :money_manager
-          # The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+          # The Recipient Configuration allows the Account to receive funds from you.
           attr_reader :recipient
 
           def self.inner_class_types
@@ -4333,6 +4441,8 @@ module Stripe
               attr_reader :registrar
               # Open Enum. The ID number type of a business entity.
               attr_reader :type
+              # The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+              attr_reader :value
 
               def self.inner_class_types
                 @inner_class_types = {}
@@ -4438,6 +4548,19 @@ module Stripe
             end
 
             class ScriptNames < ::Stripe::StripeObject
+              class Chinese < ::Stripe::StripeObject
+                # Registered name of the business.
+                attr_reader :registered_name
+
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
+
               class Kana < ::Stripe::StripeObject
                 # Registered name of the business.
                 attr_reader :registered_name
@@ -4463,13 +4586,15 @@ module Stripe
                   @field_remappings = {}
                 end
               end
+              # Chinese name. The registered name can't exceed 32 characters.
+              attr_reader :chinese
               # Kana name.
               attr_reader :kana
               # Kanji name.
               attr_reader :kanji
 
               def self.inner_class_types
-                @inner_class_types = { kana: Kana, kanji: Kanji }
+                @inner_class_types = { chinese: Chinese, kana: Kana, kanji: Kanji }
               end
 
               def self.field_remappings
@@ -4772,6 +4897,8 @@ module Stripe
             class IdNumber < ::Stripe::StripeObject
               # The ID number type of an individual.
               attr_reader :type
+              # The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+              attr_reader :value
 
               def self.inner_class_types
                 @inner_class_types = {}
@@ -4878,6 +5005,21 @@ module Stripe
             end
 
             class ScriptNames < ::Stripe::StripeObject
+              class Chinese < ::Stripe::StripeObject
+                # The person's first or given name.
+                attr_reader :given_name
+                # The person's last or family name.
+                attr_reader :surname
+
+                def self.inner_class_types
+                  @inner_class_types = {}
+                end
+
+                def self.field_remappings
+                  @field_remappings = {}
+                end
+              end
+
               class Kana < ::Stripe::StripeObject
                 # The person's first or given name.
                 attr_reader :given_name
@@ -4907,13 +5049,15 @@ module Stripe
                   @field_remappings = {}
                 end
               end
+              # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+              attr_reader :chinese
               # Persons name in kana script.
               attr_reader :kana
               # Persons name in kanji script.
               attr_reader :kanji
 
               def self.inner_class_types
-                @inner_class_types = { kana: Kana, kanji: Kanji }
+                @inner_class_types = { chinese: Chinese, kana: Kana, kanji: Kanji }
               end
 
               def self.field_remappings
@@ -4936,7 +5080,7 @@ module Stripe
             attr_reader :date_of_birth
             # Documents that may be submitted to satisfy various informational requests.
             attr_reader :documents
-            # The individual's email address. You can only set this field when the Account is configured as a `merchant` or `recipient`. Use `contact_email` as the primary contact email for this Account.
+            # The individual's email address. Use `contact_email` as the primary contact email for this Account.
             attr_reader :email
             # The individual's first name.
             attr_reader :given_name

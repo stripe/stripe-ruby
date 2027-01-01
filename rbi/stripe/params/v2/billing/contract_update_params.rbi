@@ -533,6 +533,115 @@ module Stripe
                 }
               end
             end
+            class TimeCommitment < ::Stripe::RequestParams
+              class EndsAt < ::Stripe::RequestParams
+                # The end timestamp. Required only when `type` is `timestamp`.
+                sig { returns(T.nilable(String)) }
+                def timestamp; end
+                sig { params(_timestamp: T.nilable(String)).returns(T.nilable(String)) }
+                def timestamp=(_timestamp); end
+                # The type of `ends_at`.
+                sig { returns(String) }
+                def type; end
+                sig { params(_type: String).returns(String) }
+                def type=(_type); end
+                sig { params(timestamp: T.nilable(String), type: String).void }
+                def initialize(timestamp: nil, type: nil); end
+              end
+              class NoticePeriod < ::Stripe::RequestParams
+                # The interval type of notice period commitment.
+                sig { returns(String) }
+                def interval; end
+                sig { params(_interval: String).returns(String) }
+                def interval=(_interval); end
+                # The number of intervals in the notice period. Defaults to 1 when omitted.
+                sig { returns(T.nilable(Integer)) }
+                def interval_count; end
+                sig { params(_interval_count: T.nilable(Integer)).returns(T.nilable(Integer)) }
+                def interval_count=(_interval_count); end
+                sig { params(interval: String, interval_count: T.nilable(Integer)).void }
+                def initialize(interval: nil, interval_count: nil); end
+              end
+              class RecurringInterval < ::Stripe::RequestParams
+                # The interval type of recurring interval commitment.
+                sig { returns(String) }
+                def interval; end
+                sig { params(_interval: String).returns(String) }
+                def interval=(_interval); end
+                # The number of intervals in the recurring interval. Defaults to 1 when omitted.
+                sig { returns(T.nilable(Integer)) }
+                def interval_count; end
+                sig { params(_interval_count: T.nilable(Integer)).returns(T.nilable(Integer)) }
+                def interval_count=(_interval_count); end
+                sig { params(interval: String, interval_count: T.nilable(Integer)).void }
+                def initialize(interval: nil, interval_count: nil); end
+              end
+              class StartsAt < ::Stripe::RequestParams
+                # The start timestamp. Required only when `type` is `timestamp`.
+                sig { returns(T.nilable(String)) }
+                def timestamp; end
+                sig { params(_timestamp: T.nilable(String)).returns(T.nilable(String)) }
+                def timestamp=(_timestamp); end
+                # The type of `starts_at`.
+                sig { returns(String) }
+                def type; end
+                sig { params(_type: String).returns(String) }
+                def type=(_type); end
+                sig { params(timestamp: T.nilable(String), type: String).void }
+                def initialize(timestamp: nil, type: nil); end
+              end
+              # When the commitment ends. Omission means no end.
+              sig {
+                returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::EndsAt))
+               }
+              def ends_at; end
+              sig {
+                params(_ends_at: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::EndsAt)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::EndsAt))
+               }
+              def ends_at=(_ends_at); end
+              # Required when `type` is `notice_period`.
+              sig {
+                returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::NoticePeriod))
+               }
+              def notice_period; end
+              sig {
+                params(_notice_period: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::NoticePeriod)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::NoticePeriod))
+               }
+              def notice_period=(_notice_period); end
+              # Required when `type` is `recurring_interval`.
+              sig {
+                returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::RecurringInterval))
+               }
+              def recurring_interval; end
+              sig {
+                params(_recurring_interval: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::RecurringInterval)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::RecurringInterval))
+               }
+              def recurring_interval=(_recurring_interval); end
+              # When the commitment starts.
+              sig {
+                returns(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::StartsAt)
+               }
+              def starts_at; end
+              sig {
+                params(_starts_at: ::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::StartsAt).returns(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::StartsAt)
+               }
+              def starts_at=(_starts_at); end
+              # The type of cancellation restriction to impose.
+              sig { returns(String) }
+              def type; end
+              sig { params(_type: String).returns(String) }
+              def type=(_type); end
+              sig {
+                params(ends_at: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::EndsAt), notice_period: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::NoticePeriod), recurring_interval: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::RecurringInterval), starts_at: ::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment::StartsAt, type: String).void
+               }
+              def initialize(
+                ends_at: nil,
+                notice_period: nil,
+                recurring_interval: nil,
+                starts_at: nil,
+                type: nil
+              ); end
+            end
             # Your own unique name for the term, for example `platform_fee`. It must be unique among all terms on the contract.
             # You can use it instead of the term ID to refer to the term in later requests, such as in an `update_term` action or
             # in pricing override `criteria`. You can't change it after you create the term.
@@ -574,6 +683,15 @@ module Stripe
               params(_scheduled_fee: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::ScheduledFee)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::ScheduledFee))
              }
             def scheduled_fee=(_scheduled_fee); end
+            # Required when `type` is `time_commitment`.
+            sig {
+              returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment))
+             }
+            def time_commitment; end
+            sig {
+              params(_time_commitment: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment))
+             }
+            def time_commitment=(_time_commitment); end
             # The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
             # send `scheduled_fee`. You can't change it after you create the term.
             sig { returns(String) }
@@ -581,7 +699,7 @@ module Stripe
             sig { params(_type: String).returns(String) }
             def type=(_type); end
             sig {
-              params(lookup_key: T.nilable(String), metadata: T.nilable(T::Hash[String, String]), pricing_override: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::PricingOverride), recurring_price: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::RecurringPrice), scheduled_fee: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::ScheduledFee), type: String).void
+              params(lookup_key: T.nilable(String), metadata: T.nilable(T::Hash[String, String]), pricing_override: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::PricingOverride), recurring_price: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::RecurringPrice), scheduled_fee: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::ScheduledFee), time_commitment: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::AddTerm::TimeCommitment), type: String).void
              }
             def initialize(
               lookup_key: nil,
@@ -589,6 +707,7 @@ module Stripe
               pricing_override: nil,
               recurring_price: nil,
               scheduled_fee: nil,
+              time_commitment: nil,
               type: nil
             ); end
             def self.field_encodings
@@ -988,6 +1107,109 @@ module Stripe
                }
               def initialize(id: nil, lookup_key: nil, type: nil); end
             end
+            class TimeCommitment < ::Stripe::RequestParams
+              class EndsAt < ::Stripe::RequestParams
+                # The end timestamp. Required only when `type` is `timestamp`.
+                sig { returns(T.nilable(String)) }
+                def timestamp; end
+                sig { params(_timestamp: T.nilable(String)).returns(T.nilable(String)) }
+                def timestamp=(_timestamp); end
+                # The type of `ends_at`.
+                sig { returns(String) }
+                def type; end
+                sig { params(_type: String).returns(String) }
+                def type=(_type); end
+                sig { params(timestamp: T.nilable(String), type: String).void }
+                def initialize(timestamp: nil, type: nil); end
+              end
+              class NoticePeriod < ::Stripe::RequestParams
+                # The interval type of notice period commitment.
+                sig { returns(String) }
+                def interval; end
+                sig { params(_interval: String).returns(String) }
+                def interval=(_interval); end
+                # The number of intervals in the notice period. Defaults to 1 when omitted.
+                sig { returns(T.nilable(Integer)) }
+                def interval_count; end
+                sig { params(_interval_count: T.nilable(Integer)).returns(T.nilable(Integer)) }
+                def interval_count=(_interval_count); end
+                sig { params(interval: String, interval_count: T.nilable(Integer)).void }
+                def initialize(interval: nil, interval_count: nil); end
+              end
+              class RecurringInterval < ::Stripe::RequestParams
+                # The interval type of recurring interval commitment.
+                sig { returns(String) }
+                def interval; end
+                sig { params(_interval: String).returns(String) }
+                def interval=(_interval); end
+                # The number of intervals in the recurring interval. Defaults to 1 when omitted.
+                sig { returns(T.nilable(Integer)) }
+                def interval_count; end
+                sig { params(_interval_count: T.nilable(Integer)).returns(T.nilable(Integer)) }
+                def interval_count=(_interval_count); end
+                sig { params(interval: String, interval_count: T.nilable(Integer)).void }
+                def initialize(interval: nil, interval_count: nil); end
+              end
+              class StartsAt < ::Stripe::RequestParams
+                # The start timestamp. Required only when `type` is `timestamp`.
+                sig { returns(T.nilable(String)) }
+                def timestamp; end
+                sig { params(_timestamp: T.nilable(String)).returns(T.nilable(String)) }
+                def timestamp=(_timestamp); end
+                # The type of `starts_at`.
+                sig { returns(String) }
+                def type; end
+                sig { params(_type: String).returns(String) }
+                def type=(_type); end
+                sig { params(timestamp: T.nilable(String), type: String).void }
+                def initialize(timestamp: nil, type: nil); end
+              end
+              # When the commitment ends. `null` means the commitment has no end.
+              sig {
+                returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::EndsAt))
+               }
+              def ends_at; end
+              sig {
+                params(_ends_at: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::EndsAt)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::EndsAt))
+               }
+              def ends_at=(_ends_at); end
+              # Update the `notice_period` commitment.
+              sig {
+                returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::NoticePeriod))
+               }
+              def notice_period; end
+              sig {
+                params(_notice_period: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::NoticePeriod)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::NoticePeriod))
+               }
+              def notice_period=(_notice_period); end
+              # Update the `recurring_interval` commitment.
+              sig {
+                returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::RecurringInterval))
+               }
+              def recurring_interval; end
+              sig {
+                params(_recurring_interval: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::RecurringInterval)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::RecurringInterval))
+               }
+              def recurring_interval=(_recurring_interval); end
+              # When the commitment starts.
+              sig {
+                returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::StartsAt))
+               }
+              def starts_at; end
+              sig {
+                params(_starts_at: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::StartsAt)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::StartsAt))
+               }
+              def starts_at=(_starts_at); end
+              sig {
+                params(ends_at: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::EndsAt), notice_period: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::NoticePeriod), recurring_interval: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::RecurringInterval), starts_at: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment::StartsAt)).void
+               }
+              def initialize(
+                ends_at: nil,
+                notice_period: nil,
+                recurring_interval: nil,
+                starts_at: nil
+              ); end
+            end
             # Set of [key-value pairs](/docs/api/metadata) that you can attach to an object. To remove a key, set its value to `null`. Omitted keys stay unchanged.
             sig { returns(T.nilable(T::Hash[String, T.nilable(String)])) }
             def metadata; end
@@ -1031,15 +1253,25 @@ module Stripe
               params(_term: ::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::Term).returns(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::Term)
              }
             def term=(_term); end
+            # Must match the existing term's type. The time commitment type is immutable.
             sig {
-              params(metadata: T.nilable(T::Hash[String, T.nilable(String)]), pricing_override: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::PricingOverride), recurring_price: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::RecurringPrice), scheduled_fee: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::ScheduledFee), term: ::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::Term).void
+              returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment))
+             }
+            def time_commitment; end
+            sig {
+              params(_time_commitment: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment))
+             }
+            def time_commitment=(_time_commitment); end
+            sig {
+              params(metadata: T.nilable(T::Hash[String, T.nilable(String)]), pricing_override: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::PricingOverride), recurring_price: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::RecurringPrice), scheduled_fee: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::ScheduledFee), term: ::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::Term, time_commitment: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Action::UpdateTerm::TimeCommitment)).void
              }
             def initialize(
               metadata: nil,
               pricing_override: nil,
               recurring_price: nil,
               scheduled_fee: nil,
-              term: nil
+              term: nil,
+              time_commitment: nil
             ); end
             def self.field_encodings
               @field_encodings = {
@@ -1260,6 +1492,30 @@ module Stripe
             tax: nil
           ); end
         end
+        class Cancellation < ::Stripe::RequestParams
+          class EffectiveAt < ::Stripe::RequestParams
+            # The cancellation update to apply.
+            sig { returns(String) }
+            def type; end
+            sig { params(_type: String).returns(String) }
+            def type=(_type); end
+            sig { params(type: String).void }
+            def initialize(type: nil); end
+          end
+          # Set `type` to `none` to remove a pending cancellation. Omission leaves it unchanged.
+          sig {
+            returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Cancellation::EffectiveAt))
+           }
+          def effective_at; end
+          sig {
+            params(_effective_at: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Cancellation::EffectiveAt)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Cancellation::EffectiveAt))
+           }
+          def effective_at=(_effective_at); end
+          sig {
+            params(effective_at: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Cancellation::EffectiveAt)).void
+           }
+          def initialize(effective_at: nil); end
+        end
         # Changes to the contract's terms. Stripe applies all actions together: if one action fails, Stripe applies none of
         # them. For example, to add 10 seats and end a pricing override term early in one request, send two `update_term`
         # actions: one that sets the seat term's `recurring_price.quantity` to the new total, and one that sets the pricing
@@ -1277,6 +1533,13 @@ module Stripe
           params(_billing_settings: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::BillingSettings)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::BillingSettings))
          }
         def billing_settings=(_billing_settings); end
+        # Update scheduled cancellation. Applies before term actions.
+        sig { returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Cancellation)) }
+        def cancellation; end
+        sig {
+          params(_cancellation: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Cancellation)).returns(T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Cancellation))
+         }
+        def cancellation=(_cancellation); end
         # Your own reference number for the contract, for example `C-2026-0001`. You can change it only while the contract is
         # a `draft`. It must be unique among your `draft` and `active` contracts. Maximum length of 200 characters.
         sig { returns(T.nilable(String)) }
@@ -1297,11 +1560,12 @@ module Stripe
          }
         def metadata=(_metadata); end
         sig {
-          params(actions: T.nilable(T::Array[::Stripe::V2::Billing::ContractUpdateParams::Action]), billing_settings: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::BillingSettings), contract_number: T.nilable(String), include: T.nilable(T::Array[String]), metadata: T.nilable(T::Hash[String, T.nilable(String)])).void
+          params(actions: T.nilable(T::Array[::Stripe::V2::Billing::ContractUpdateParams::Action]), billing_settings: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::BillingSettings), cancellation: T.nilable(::Stripe::V2::Billing::ContractUpdateParams::Cancellation), contract_number: T.nilable(String), include: T.nilable(T::Array[String]), metadata: T.nilable(T::Hash[String, T.nilable(String)])).void
          }
         def initialize(
           actions: nil,
           billing_settings: nil,
+          cancellation: nil,
           contract_number: nil,
           include: nil,
           metadata: nil

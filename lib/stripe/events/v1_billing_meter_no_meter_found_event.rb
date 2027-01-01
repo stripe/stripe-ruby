@@ -66,7 +66,7 @@ module Stripe
             @field_remappings = {}
           end
         end
-        # Extra field included in the event's `data` when fetched from /v2/events.
+        # Extra field included in the event's `data` when fetched from /v2/core/events.
         attr_reader :developer_message_summary
         # This contains information about why meter error happens.
         attr_reader :reason

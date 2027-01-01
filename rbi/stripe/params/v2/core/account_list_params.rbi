@@ -18,7 +18,7 @@ module Stripe
         def closed; end
         sig { params(_closed: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
         def closed=(_closed); end
-        # The maximum number of items returned by the list request.
+        # The maximum number of items per page, from `1` to `20` inclusive. Defaults to `20`.
         sig { returns(T.nilable(Integer)) }
         def limit; end
         sig { params(_limit: T.nilable(Integer)).returns(T.nilable(Integer)) }

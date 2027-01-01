@@ -193,6 +193,12 @@ module Stripe
     autoload :V1ApplicationFeeRefundedEventNotification, "stripe/events/v1_application_fee_refunded_event"
     autoload :V1ApplicationFeeRefundUpdatedEvent, "stripe/events/v1_application_fee_refund_updated_event"
     autoload :V1ApplicationFeeRefundUpdatedEventNotification, "stripe/events/v1_application_fee_refund_updated_event"
+    autoload :V1AppsInstallCreatedEvent, "stripe/events/v1_apps_install_created_event"
+    autoload :V1AppsInstallCreatedEventNotification, "stripe/events/v1_apps_install_created_event"
+    autoload :V1AppsInstallDeletedEvent, "stripe/events/v1_apps_install_deleted_event"
+    autoload :V1AppsInstallDeletedEventNotification, "stripe/events/v1_apps_install_deleted_event"
+    autoload :V1AppsInstallUpdatedEvent, "stripe/events/v1_apps_install_updated_event"
+    autoload :V1AppsInstallUpdatedEventNotification, "stripe/events/v1_apps_install_updated_event"
     autoload :V1BalanceAvailableEvent, "stripe/events/v1_balance_available_event"
     autoload :V1BalanceAvailableEventNotification, "stripe/events/v1_balance_available_event"
     autoload :V1BalanceSettingsUpdatedEvent, "stripe/events/v1_balance_settings_updated_event"
@@ -704,8 +710,6 @@ module Stripe
     autoload :V1IssuingAuthorizationCreatedEventNotification, "stripe/events/v1_issuing_authorization_created_event"
     autoload :V1IssuingAuthorizationExpiredEvent, "stripe/events/v1_issuing_authorization_expired_event"
     autoload :V1IssuingAuthorizationExpiredEventNotification, "stripe/events/v1_issuing_authorization_expired_event"
-    autoload :V1IssuingAuthorizationRequestEvent, "stripe/events/v1_issuing_authorization_request_event"
-    autoload :V1IssuingAuthorizationRequestEventNotification, "stripe/events/v1_issuing_authorization_request_event"
     autoload :V1IssuingAuthorizationReversedEvent, "stripe/events/v1_issuing_authorization_reversed_event"
     autoload :V1IssuingAuthorizationReversedEventNotification, "stripe/events/v1_issuing_authorization_reversed_event"
     autoload :V1IssuingAuthorizationUpdatedEvent, "stripe/events/v1_issuing_authorization_updated_event"
@@ -1180,6 +1184,14 @@ module Stripe
     autoload :V2BillingContractActivatedEventNotification, "stripe/events/v2_billing_contract_activated_event"
     autoload :V2BillingContractCanceledEvent, "stripe/events/v2_billing_contract_canceled_event"
     autoload :V2BillingContractCanceledEventNotification, "stripe/events/v2_billing_contract_canceled_event"
+    autoload :V2BillingContractCancellationScheduledEvent,
+             "stripe/events/v2_billing_contract_cancellation_scheduled_event"
+    autoload :V2BillingContractCancellationScheduledEventNotification,
+             "stripe/events/v2_billing_contract_cancellation_scheduled_event"
+    autoload :V2BillingContractCancellationUnscheduledEvent,
+             "stripe/events/v2_billing_contract_cancellation_unscheduled_event"
+    autoload :V2BillingContractCancellationUnscheduledEventNotification,
+             "stripe/events/v2_billing_contract_cancellation_unscheduled_event"
     autoload :V2BillingContractCollectionBlockedEvent, "stripe/events/v2_billing_contract_collection_blocked_event"
     autoload :V2BillingContractCollectionBlockedEventNotification,
              "stripe/events/v2_billing_contract_collection_blocked_event"
@@ -1224,6 +1236,18 @@ module Stripe
              "stripe/events/v2_billing_contract_term_scheduled_fee_service_period_started_event"
     autoload :V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification,
              "stripe/events/v2_billing_contract_term_scheduled_fee_service_period_started_event"
+    autoload :V2BillingContractTermTimeCommitmentEndedEvent,
+             "stripe/events/v2_billing_contract_term_time_commitment_ended_event"
+    autoload :V2BillingContractTermTimeCommitmentEndedEventNotification,
+             "stripe/events/v2_billing_contract_term_time_commitment_ended_event"
+    autoload :V2BillingContractTermTimeCommitmentRenewedEvent,
+             "stripe/events/v2_billing_contract_term_time_commitment_renewed_event"
+    autoload :V2BillingContractTermTimeCommitmentRenewedEventNotification,
+             "stripe/events/v2_billing_contract_term_time_commitment_renewed_event"
+    autoload :V2BillingContractTermTimeCommitmentStartedEvent,
+             "stripe/events/v2_billing_contract_term_time_commitment_started_event"
+    autoload :V2BillingContractTermTimeCommitmentStartedEventNotification,
+             "stripe/events/v2_billing_contract_term_time_commitment_started_event"
     autoload :V2BillingContractTermUpdatedEvent, "stripe/events/v2_billing_contract_term_updated_event"
     autoload :V2BillingContractTermUpdatedEventNotification, "stripe/events/v2_billing_contract_term_updated_event"
     autoload :V2BillingContractUpdatedEvent, "stripe/events/v2_billing_contract_updated_event"
@@ -2124,6 +2148,9 @@ module Stripe
     stripe/events/v1_application_fee_created_event
     stripe/events/v1_application_fee_refund_updated_event
     stripe/events/v1_application_fee_refunded_event
+    stripe/events/v1_apps_install_created_event
+    stripe/events/v1_apps_install_deleted_event
+    stripe/events/v1_apps_install_updated_event
     stripe/events/v1_balance_available_event
     stripe/events/v1_balance_settings_updated_event
     stripe/events/v1_billing_alert_triggered_event
@@ -2317,7 +2344,6 @@ module Stripe
     stripe/events/v1_issuing_authorization_closed_event
     stripe/events/v1_issuing_authorization_created_event
     stripe/events/v1_issuing_authorization_expired_event
-    stripe/events/v1_issuing_authorization_request_event
     stripe/events/v1_issuing_authorization_reversed_event
     stripe/events/v1_issuing_authorization_updated_event
     stripe/events/v1_issuing_card_activated_event
@@ -2518,6 +2544,8 @@ module Stripe
     stripe/events/v1_treasury_received_debit_succeeded_event
     stripe/events/v2_billing_contract_activated_event
     stripe/events/v2_billing_contract_canceled_event
+    stripe/events/v2_billing_contract_cancellation_scheduled_event
+    stripe/events/v2_billing_contract_cancellation_unscheduled_event
     stripe/events/v2_billing_contract_collection_blocked_event
     stripe/events/v2_billing_contract_collection_current_event
     stripe/events/v2_billing_contract_collection_past_due_event
@@ -2532,6 +2560,9 @@ module Stripe
     stripe/events/v2_billing_contract_term_recurring_price_started_event
     stripe/events/v2_billing_contract_term_scheduled_fee_service_period_ended_event
     stripe/events/v2_billing_contract_term_scheduled_fee_service_period_started_event
+    stripe/events/v2_billing_contract_term_time_commitment_ended_event
+    stripe/events/v2_billing_contract_term_time_commitment_renewed_event
+    stripe/events/v2_billing_contract_term_time_commitment_started_event
     stripe/events/v2_billing_contract_term_updated_event
     stripe/events/v2_billing_contract_updated_event
     stripe/events/v2_commerce_product_catalog_imports_failed_event

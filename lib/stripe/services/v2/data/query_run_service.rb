@@ -5,11 +5,23 @@ module Stripe
   module V2
     module Data
       class QueryRunService < StripeService
-        # Submits a SQL query for execution against a dataset and returns a `QueryRun` object
-        # to track progress and retrieve results.
+        # Submits a SQL query for execution and returns a `QueryRun` object to track progress
+        # and retrieve results.
         def create(params = {}, opts = {})
           request(
             method: :post,
+            path: "/v2/data/query_runs",
+            params: params,
+            opts: opts,
+            base_address: :api
+          )
+        end
+
+        # Returns a list of `QueryRun` objects created through the API, most recent first. Listed
+        # `QueryRun` objects don't include `result`. Retrieve a `QueryRun` to access its result.
+        def list(params = {}, opts = {})
+          request(
+            method: :get,
             path: "/v2/data/query_runs",
             params: params,
             opts: opts,

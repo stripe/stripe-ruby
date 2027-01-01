@@ -75,7 +75,7 @@ module Stripe
                   @shown_and_accepted = shown_and_accepted
                 end
               end
-              # Details on the Account's acceptance of the [Stripe Services Agreement]; IP, date, and User Agent are expanded by Stripe.
+              # Details on the Account's acceptance of the [Stripe Services Agreement](/connect/updating-service-agreements#tos-acceptance); IP, date, and User Agent are expanded by Stripe.
               attr_accessor :account
               # Details on the Account's acceptance of Treasury-specific terms of service; IP, date, and User Agent are expanded by Stripe.
               attr_accessor :money_manager
@@ -187,7 +187,7 @@ module Stripe
             end
 
             class AnnualRevenue < ::Stripe::RequestParams
-              # A non-negative integer representing the amount in the smallest currency unit.
+              # The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
               attr_accessor :amount
               # The close-out date of the preceding fiscal year in ISO 8601 format. E.g. 2023-12-31 for the 31st of December, 2023.
               attr_accessor :fiscal_year_end
@@ -381,7 +381,7 @@ module Stripe
               attr_accessor :proof_of_address
               # One or more documents that demonstrate proof of business presence.
               attr_accessor :proof_of_business_presence
-              # One or more documents that demonstrate proof of ultimate beneficial ownership.
+              # One or more documents showing the company's proof of registration with the national business registry.
               attr_accessor :proof_of_registration
               # One or more documents that demonstrate proof of ultimate beneficial ownership.
               attr_accessor :proof_of_ultimate_beneficial_ownership
@@ -429,7 +429,7 @@ module Stripe
             end
 
             class MonthlyEstimatedRevenue < ::Stripe::RequestParams
-              # A non-negative integer representing the amount in the smallest currency unit.
+              # The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
               attr_accessor :amount
 
               def initialize(amount: nil)
@@ -534,6 +534,15 @@ module Stripe
             end
 
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # Registered name of the business.
+                attr_accessor :registered_name
+
+                def initialize(registered_name: nil)
+                  @registered_name = registered_name
+                end
+              end
+
               class Kana < ::Stripe::RequestParams
                 # Registered name of the business.
                 attr_accessor :registered_name
@@ -551,12 +560,15 @@ module Stripe
                   @registered_name = registered_name
                 end
               end
+              # Chinese name. The registered name can't exceed 32 characters.
+              attr_accessor :chinese
               # Kana name.
               attr_accessor :kana
               # Kanji name.
               attr_accessor :kanji
 
-              def initialize(kana: nil, kanji: nil)
+              def initialize(chinese: nil, kana: nil, kanji: nil)
+                @chinese = chinese
                 @kana = kana
                 @kanji = kanji
               end
@@ -567,7 +579,7 @@ module Stripe
             attr_accessor :address
             # The business gross annual revenue for its preceding fiscal year.
             attr_accessor :annual_revenue
-            # A document verifying the business.
+            # Documents that may be submitted to satisfy various informational requests.
             attr_accessor :documents
             # Estimated maximum number of workers currently engaged by the business (including employees, contractors, and vendors).
             attr_accessor :estimated_worker_count
@@ -960,6 +972,18 @@ module Stripe
             end
 
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # The person's first or given name.
+                attr_accessor :given_name
+                # The person's last or family name.
+                attr_accessor :surname
+
+                def initialize(given_name: nil, surname: nil)
+                  @given_name = given_name
+                  @surname = surname
+                end
+              end
+
               class Kana < ::Stripe::RequestParams
                 # The person's first or given name.
                 attr_accessor :given_name
@@ -983,12 +1007,15 @@ module Stripe
                   @surname = surname
                 end
               end
+              # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+              attr_accessor :chinese
               # Persons name in kana script.
               attr_accessor :kana
               # Persons name in kanji script.
               attr_accessor :kanji
 
-              def initialize(kana: nil, kanji: nil)
+              def initialize(chinese: nil, kana: nil, kanji: nil)
+                @chinese = chinese
                 @kana = kana
                 @kanji = kanji
               end
@@ -1003,7 +1030,7 @@ module Stripe
             attr_accessor :date_of_birth
             # Documents that may be submitted to satisfy various informational requests.
             attr_accessor :documents
-            # The individual's email address. You can only set this field when the Account is configured as a `merchant` or `recipient`. Use `contact_email` as the primary contact email for this Account.
+            # The individual's email address. Use `contact_email` as the primary contact email for this Account.
             attr_accessor :email
             # The individual's first name.
             attr_accessor :given_name

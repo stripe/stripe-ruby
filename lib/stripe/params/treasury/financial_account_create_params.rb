@@ -25,7 +25,7 @@ module Stripe
 
         class FinancialAddresses < ::Stripe::RequestParams
           class Aba < ::Stripe::RequestParams
-            # Requested bank partner
+            # Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
             attr_accessor :bank
             # Whether the FinancialAccount should have the Feature.
             attr_accessor :requested

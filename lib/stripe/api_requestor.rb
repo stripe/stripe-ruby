@@ -959,6 +959,8 @@ module Stripe
         FxQuoteExpiredError.new(error_data[:message], **opts)
       when "fx_quote_needs_refresh"
         FxQuoteNeedsRefreshError.new(error_data[:message], **opts)
+      when "inactive_api_operation_confirmation_required"
+        InactiveApiOperationConfirmationRequiredError.new(error_data[:message], **opts)
       when "insufficient_funds"
         InsufficientFundsError.new(error_data[:message], **opts)
       when "invalid_payment_method"

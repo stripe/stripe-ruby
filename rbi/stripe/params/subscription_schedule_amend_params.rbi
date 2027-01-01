@@ -348,9 +348,9 @@ module Stripe
            }
           def metadata=(_metadata); end
           # The ID of the price object.
-          sig { returns(String) }
+          sig { returns(T.nilable(String)) }
           def price; end
-          sig { params(_price: String).returns(String) }
+          sig { params(_price: T.nilable(String)).returns(T.nilable(String)) }
           def price=(_price); end
           # Quantity for this item.
           sig { returns(T.nilable(Integer)) }
@@ -379,7 +379,7 @@ module Stripe
           sig { params(_trial_offer: T.nilable(String)).returns(T.nilable(String)) }
           def trial_offer=(_trial_offer); end
           sig {
-            params(discounts: T.nilable(T::Array[::Stripe::SubscriptionScheduleAmendParams::Amendment::ItemAction::Add::Discount]), metadata: T.nilable(T::Hash[String, String]), price: String, quantity: T.nilable(Integer), tax_rates: T.nilable(T::Array[String]), trial: T.nilable(::Stripe::SubscriptionScheduleAmendParams::Amendment::ItemAction::Add::Trial), trial_offer: T.nilable(String)).void
+            params(discounts: T.nilable(T::Array[::Stripe::SubscriptionScheduleAmendParams::Amendment::ItemAction::Add::Discount]), metadata: T.nilable(T::Hash[String, String]), price: T.nilable(String), quantity: T.nilable(Integer), tax_rates: T.nilable(T::Array[String]), trial: T.nilable(::Stripe::SubscriptionScheduleAmendParams::Amendment::ItemAction::Add::Trial), trial_offer: T.nilable(String)).void
            }
           def initialize(
             discounts: nil,
@@ -503,9 +503,9 @@ module Stripe
            }
           def metadata=(_metadata); end
           # The ID of the price object.
-          sig { returns(String) }
+          sig { returns(T.nilable(String)) }
           def price; end
-          sig { params(_price: String).returns(String) }
+          sig { params(_price: T.nilable(String)).returns(T.nilable(String)) }
           def price=(_price); end
           # If an item with the `price` already exists, passing this will override the quantity on the subscription item that matches that price. Otherwise, the `items` array is cleared and a single new item is added with the supplied `quantity`.
           sig { returns(T.nilable(Integer)) }
@@ -534,7 +534,7 @@ module Stripe
           sig { params(_trial_offer: T.nilable(String)).returns(T.nilable(String)) }
           def trial_offer=(_trial_offer); end
           sig {
-            params(discounts: T.nilable(T::Array[::Stripe::SubscriptionScheduleAmendParams::Amendment::ItemAction::Set::Discount]), metadata: T.nilable(T::Hash[String, String]), price: String, quantity: T.nilable(Integer), tax_rates: T.nilable(T::Array[String]), trial: T.nilable(::Stripe::SubscriptionScheduleAmendParams::Amendment::ItemAction::Set::Trial), trial_offer: T.nilable(String)).void
+            params(discounts: T.nilable(T::Array[::Stripe::SubscriptionScheduleAmendParams::Amendment::ItemAction::Set::Discount]), metadata: T.nilable(T::Hash[String, String]), price: T.nilable(String), quantity: T.nilable(Integer), tax_rates: T.nilable(T::Array[String]), trial: T.nilable(::Stripe::SubscriptionScheduleAmendParams::Amendment::ItemAction::Set::Trial), trial_offer: T.nilable(String)).void
            }
           def initialize(
             discounts: nil,

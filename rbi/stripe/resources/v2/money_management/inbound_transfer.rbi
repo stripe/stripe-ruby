@@ -13,7 +13,7 @@ module Stripe
             # The type of PaymentMethod used to create the InboundTransfer. Clients should tolerate future values.
             sig { returns(String) }
             def type; end
-            # The destination US bank account identifier. eg "usba_***".
+            # The ID of the US bank account credential debited for this InboundTransfer, for example `usba_...`.
             sig { returns(T.nilable(String)) }
             def us_bank_account; end
             def self.inner_class_types

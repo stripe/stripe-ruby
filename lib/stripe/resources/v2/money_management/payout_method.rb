@@ -66,6 +66,8 @@ module Stripe
           # Uniquely identifies this particular bank account. You can use this attribute to check whether two
           # recipients who've signed up with you are using the same bank account, for example.
           attr_reader :fingerprint
+          # The SWIFT code of the intermediary bank, if present.
+          attr_reader :intermediary_swift_code
           # The last 4 digits of the account number.
           attr_reader :last4
           # The routing number of the bank account, if present.

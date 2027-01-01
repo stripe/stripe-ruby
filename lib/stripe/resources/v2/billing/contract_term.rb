@@ -386,6 +386,89 @@ module Stripe
             }
           end
         end
+
+        class TimeCommitment < ::Stripe::StripeObject
+          class EndsAt < ::Stripe::StripeObject
+            # The exclusive end time.
+            attr_reader :timestamp
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+
+          class NoticePeriod < ::Stripe::StripeObject
+            # The interval type of notice period commitment.
+            attr_reader :interval
+            # The number of intervals in the notice period.
+            attr_reader :interval_count
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+
+          class RecurringInterval < ::Stripe::StripeObject
+            # The interval type of recurring interval commitment.
+            attr_reader :interval
+            # The number of intervals in the recurring interval.
+            attr_reader :interval_count
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+
+          class StartsAt < ::Stripe::StripeObject
+            # The start timestamp.
+            attr_reader :timestamp
+            # The type of `starts_at`.
+            attr_reader :type
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # When the commitment ends. `null` means the commitment has no end.
+          attr_reader :ends_at
+          # Present when `type` is `notice_period`.
+          attr_reader :notice_period
+          # Present when `type` is `recurring_interval`.
+          attr_reader :recurring_interval
+          # When the commitment starts.
+          attr_reader :starts_at
+          # The type of cancellation restriction imposed by this commitment.
+          attr_reader :type
+
+          def self.inner_class_types
+            @inner_class_types = {
+              ends_at: EndsAt,
+              notice_period: NoticePeriod,
+              recurring_interval: RecurringInterval,
+              starts_at: StartsAt,
+            }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         # Unique identifier for the term, for example `ctrm_123`. The ID stays the same when you update the term.
         attr_reader :id
         # Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
@@ -403,6 +486,8 @@ module Stripe
         attr_reader :recurring_price
         # Details of the scheduled fee. Present when `type` is `scheduled_fee`.
         attr_reader :scheduled_fee
+        # Present when `type` is `time_commitment`.
+        attr_reader :time_commitment
         # The kind of term. The attribute with the same name as the type holds the term's details. For example, if `type` is
         # `recurring_price`, then `recurring_price` holds the details of the term.
         attr_reader :type
@@ -412,6 +497,7 @@ module Stripe
             pricing_override: PricingOverride,
             recurring_price: RecurringPrice,
             scheduled_fee: ScheduledFee,
+            time_commitment: TimeCommitment,
           }
         end
 

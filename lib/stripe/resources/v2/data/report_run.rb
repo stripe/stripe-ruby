@@ -186,8 +186,29 @@ module Stripe
             @field_remappings = {}
           end
         end
+
+        class StatusTransitions < ::Stripe::StripeObject
+          # Time at which the run was canceled.
+          attr_reader :canceled_at
+          # Time at which the run failed.
+          attr_reader :failed_at
+          # Time at which the run succeeded.
+          attr_reader :succeeded_at
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         # Time at which the `ReportRun` was created.
         attr_reader :created
+        # Execution duration, rounded to the nearest second, including engine queuing and result streaming.
+        # Excludes time queued before submission to the query engine and subsequent result-file preparation.
+        # Null while running or when execution timing is unavailable.
+        attr_reader :execution_seconds
         # The file format of the result.
         attr_reader :format
         # The unique identifier of the `ReportRun`.
@@ -215,12 +236,15 @@ module Stripe
         attr_reader :status
         # Additional details about the current state of the `ReportRun`.
         attr_reader :status_details
+        # Timestamps of when the `ReportRun` entered each terminal status.
+        attr_reader :status_transitions
 
         def self.inner_class_types
           @inner_class_types = {
             result: Result,
             result_options: ResultOptions,
             status_details: StatusDetails,
+            status_transitions: StatusTransitions,
           }
         end
 

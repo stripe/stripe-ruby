@@ -25,11 +25,6 @@ module Stripe
           sig { params(compression: T.nilable(String)).void }
           def initialize(compression: nil); end
         end
-        # The dataset to query.
-        sig { returns(String) }
-        def dataset; end
-        sig { params(_dataset: String).returns(String) }
-        def dataset=(_dataset); end
         # The file format for the result.
         sig { returns(String) }
         def format; end
@@ -60,15 +55,9 @@ module Stripe
          }
         def result_options=(_result_options); end
         sig {
-          params(dataset: String, format: String, parameters: T.nilable(T::Hash[String, T.untyped]), query: ::Stripe::V2::Data::QueryRunCreateParams::Query, result_options: T.nilable(::Stripe::V2::Data::QueryRunCreateParams::ResultOptions)).void
+          params(format: String, parameters: T.nilable(T::Hash[String, T.untyped]), query: ::Stripe::V2::Data::QueryRunCreateParams::Query, result_options: T.nilable(::Stripe::V2::Data::QueryRunCreateParams::ResultOptions)).void
          }
-        def initialize(
-          dataset: nil,
-          format: nil,
-          parameters: nil,
-          query: nil,
-          result_options: nil
-        ); end
+        def initialize(format: nil, parameters: nil, query: nil, result_options: nil); end
       end
     end
   end

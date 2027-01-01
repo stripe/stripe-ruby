@@ -6,6 +6,20 @@ module Stripe
   module V2
     module Billing
       class ContractCancelParams < ::Stripe::RequestParams
+        class EffectiveAt < ::Stripe::RequestParams
+          # The cancellation timestamp. Required only when `type` is `timestamp`.
+          sig { returns(T.nilable(String)) }
+          def timestamp; end
+          sig { params(_timestamp: T.nilable(String)).returns(T.nilable(String)) }
+          def timestamp=(_timestamp); end
+          # How to determine the cancellation timestamp.
+          sig { returns(String) }
+          def type; end
+          sig { params(_type: String).returns(String) }
+          def type=(_type); end
+          sig { params(timestamp: T.nilable(String), type: String).void }
+          def initialize(timestamp: nil, type: nil); end
+        end
         class Term < ::Stripe::RequestParams
           class Term < ::Stripe::RequestParams
             # The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
@@ -44,6 +58,23 @@ module Stripe
            }
           def initialize(proration_behavior: nil, term: nil); end
         end
+        # Optional cancellation comment.
+        sig { returns(T.nilable(String)) }
+        def comment; end
+        sig { params(_comment: T.nilable(String)).returns(T.nilable(String)) }
+        def comment=(_comment); end
+        # When cancellation takes effect. Requests immediate cancellation if omitted.
+        sig { returns(T.nilable(::Stripe::V2::Billing::ContractCancelParams::EffectiveAt)) }
+        def effective_at; end
+        sig {
+          params(_effective_at: T.nilable(::Stripe::V2::Billing::ContractCancelParams::EffectiveAt)).returns(T.nilable(::Stripe::V2::Billing::ContractCancelParams::EffectiveAt))
+         }
+        def effective_at=(_effective_at); end
+        # Optional cancellation feedback.
+        sig { returns(T.nilable(String)) }
+        def feedback; end
+        sig { params(_feedback: T.nilable(String)).returns(T.nilable(String)) }
+        def feedback=(_feedback); end
         # Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
         # include them. For example, pass `include: ["terms"]` to get the terms.
         sig { returns(T.nilable(T::Array[String])) }
@@ -66,9 +97,16 @@ module Stripe
          }
         def terms=(_terms); end
         sig {
-          params(include: T.nilable(T::Array[String]), proration_behavior: T.nilable(String), terms: T.nilable(T::Array[::Stripe::V2::Billing::ContractCancelParams::Term])).void
+          params(comment: T.nilable(String), effective_at: T.nilable(::Stripe::V2::Billing::ContractCancelParams::EffectiveAt), feedback: T.nilable(String), include: T.nilable(T::Array[String]), proration_behavior: T.nilable(String), terms: T.nilable(T::Array[::Stripe::V2::Billing::ContractCancelParams::Term])).void
          }
-        def initialize(include: nil, proration_behavior: nil, terms: nil); end
+        def initialize(
+          comment: nil,
+          effective_at: nil,
+          feedback: nil,
+          include: nil,
+          proration_behavior: nil,
+          terms: nil
+        ); end
       end
     end
   end

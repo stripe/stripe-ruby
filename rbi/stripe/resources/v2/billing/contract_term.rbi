@@ -369,6 +369,87 @@ module Stripe
             }
           end
         end
+        class TimeCommitment < ::Stripe::StripeObject
+          class EndsAt < ::Stripe::StripeObject
+            # The exclusive end time.
+            sig { returns(String) }
+            def timestamp; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          class NoticePeriod < ::Stripe::StripeObject
+            # The interval type of notice period commitment.
+            sig { returns(String) }
+            def interval; end
+            # The number of intervals in the notice period.
+            sig { returns(Integer) }
+            def interval_count; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          class RecurringInterval < ::Stripe::StripeObject
+            # The interval type of recurring interval commitment.
+            sig { returns(String) }
+            def interval; end
+            # The number of intervals in the recurring interval.
+            sig { returns(Integer) }
+            def interval_count; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          class StartsAt < ::Stripe::StripeObject
+            # The start timestamp.
+            sig { returns(T.nilable(String)) }
+            def timestamp; end
+            # The type of `starts_at`.
+            sig { returns(String) }
+            def type; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # When the commitment ends. `null` means the commitment has no end.
+          sig { returns(T.nilable(EndsAt)) }
+          def ends_at; end
+          # Present when `type` is `notice_period`.
+          sig { returns(T.nilable(NoticePeriod)) }
+          def notice_period; end
+          # Present when `type` is `recurring_interval`.
+          sig { returns(T.nilable(RecurringInterval)) }
+          def recurring_interval; end
+          # When the commitment starts.
+          sig { returns(StartsAt) }
+          def starts_at; end
+          # The type of cancellation restriction imposed by this commitment.
+          sig { returns(String) }
+          def type; end
+          def self.inner_class_types
+            @inner_class_types = {
+              ends_at: EndsAt,
+              notice_period: NoticePeriod,
+              recurring_interval: RecurringInterval,
+              starts_at: StartsAt,
+            }
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         # Unique identifier for the term, for example `ctrm_123`. The ID stays the same when you update the term.
         sig { returns(String) }
         def id; end
@@ -394,6 +475,9 @@ module Stripe
         # Details of the scheduled fee. Present when `type` is `scheduled_fee`.
         sig { returns(T.nilable(ScheduledFee)) }
         def scheduled_fee; end
+        # Present when `type` is `time_commitment`.
+        sig { returns(T.nilable(TimeCommitment)) }
+        def time_commitment; end
         # The kind of term. The attribute with the same name as the type holds the term's details. For example, if `type` is
         # `recurring_price`, then `recurring_price` holds the details of the term.
         sig { returns(String) }

@@ -81,6 +81,51 @@ module Stripe
             @field_remappings = {}
           end
         end
+        class Cancellation < ::Stripe::StripeObject
+          class EffectiveAt < ::Stripe::StripeObject
+            # The effective timestamp.
+            sig { returns(String) }
+            def timestamp; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          class RequestedAt < ::Stripe::StripeObject
+            # The requested timestamp.
+            sig { returns(String) }
+            def timestamp; end
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # Cancellation comment supplied by the user.
+          sig { returns(T.nilable(String)) }
+          def comment; end
+          # When cancellation takes effect.
+          sig { returns(T.nilable(EffectiveAt)) }
+          def effective_at; end
+          # Feedback supplied by the user.
+          sig { returns(T.nilable(String)) }
+          def feedback; end
+          # Why the contract was canceled or scheduled for cancellation.
+          sig { returns(T.nilable(String)) }
+          def reason; end
+          # When cancellation was requested.
+          sig { returns(T.nilable(RequestedAt)) }
+          def requested_at; end
+          def self.inner_class_types
+            @inner_class_types = {effective_at: EffectiveAt, requested_at: RequestedAt}
+          end
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
         class CollectionStatusTransitions < ::Stripe::StripeObject
           # Time at which `collection_status` last changed to `blocked`, meaning that Stripe couldn't finalize an invoice, so
           # payment collection required a manual action.
@@ -121,20 +166,6 @@ module Stripe
             @field_remappings = {}
           end
         end
-        class Terms < ::Stripe::StripeObject
-          # The terms.
-          sig { returns(T::Array[::Stripe::V2::Billing::ContractTerm]) }
-          def data; end
-          # Whether the contract has more terms than this list includes. Use the List contract terms API to get more terms.
-          sig { returns(T::Boolean) }
-          def has_more; end
-          def self.inner_class_types
-            @inner_class_types = {}
-          end
-          def self.field_remappings
-            @field_remappings = {}
-          end
-        end
         # The reference time that sets the billing times of the contract's recurring prices. For example, a monthly price with
         # an anchor on the 15th bills on the 15th of each month. If this is empty, each recurring price term anchors to its
         # own start time.
@@ -143,6 +174,9 @@ module Stripe
         # How Stripe creates and collects the contract's invoices, such as the payment method and the tax settings.
         sig { returns(T.nilable(BillingSettings)) }
         def billing_settings; end
+        # Details around the contract's cancellation, if applicable.
+        sig { returns(Cancellation) }
+        def cancellation; end
         # Whether the customer is up to date with payments for the contract's invoices.
         sig { returns(String) }
         def collection_status; end
@@ -185,7 +219,7 @@ module Stripe
         # The terms of the contract. Each term is one part of the agreement, such as a recurring price or a pricing override.
         # Present only when you include `terms` in the `include` parameter. If the contract has more terms than the response
         # contains, use the List contract terms endpoint to get all terms.
-        sig { returns(T.nilable(Terms)) }
+        sig { returns(T.nilable(::Stripe::V2::ListObject)) }
         def terms; end
         # The test clock this contract's customer is attached to, if any.
         sig { returns(T.nilable(String)) }

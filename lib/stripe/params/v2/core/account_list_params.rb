@@ -9,7 +9,7 @@ module Stripe
         attr_accessor :applied_configurations
         # Filter by whether the account is closed. If omitted, returns only Accounts that are not closed.
         attr_accessor :closed
-        # The maximum number of items returned by the list request.
+        # The maximum number of items per page, from `1` to `20` inclusive. Defaults to `20`.
         attr_accessor :limit
 
         def initialize(applied_configurations: nil, closed: nil, limit: nil)

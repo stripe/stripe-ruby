@@ -127,7 +127,7 @@ module Stripe
         sig { returns(String) }
         def created; end
         # The ID of the FinancialAccount this FinancialAddress corresponds to.
-        sig { returns(String) }
+        sig { returns(T.nilable(String)) }
         def financial_account; end
         # The ID of the FinancialAddress.
         sig { returns(String) }
@@ -138,7 +138,7 @@ module Stripe
         # String representing the object's type. Objects of the same type share the same value of the object field.
         sig { returns(String) }
         def object; end
-        # Attribute for field settlement_currency
+        # Open Enum. The currency the FinancialAddress settles into the FinancialAccount.
         sig { returns(String) }
         def settlement_currency; end
         # Closed Enum. The status of the FinancialAddress.

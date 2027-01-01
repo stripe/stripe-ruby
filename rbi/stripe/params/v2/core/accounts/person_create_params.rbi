@@ -14,9 +14,9 @@ module Stripe
             sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
             def city=(_city); end
             # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-            sig { returns(String) }
+            sig { returns(T.nilable(String)) }
             def country; end
-            sig { params(_country: String).returns(String) }
+            sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
             def country=(_country); end
             # Address line 1 (e.g., street, PO Box, or company name).
             sig { returns(T.nilable(String)) }
@@ -49,7 +49,7 @@ module Stripe
             sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
             def town=(_town); end
             sig {
-              params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), purpose: String, state: T.nilable(String), town: T.nilable(String)).void
+              params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), purpose: String, state: T.nilable(String), town: T.nilable(String)).void
              }
             def initialize(
               city: nil,
@@ -129,9 +129,9 @@ module Stripe
             sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
             def city=(_city); end
             # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-            sig { returns(String) }
+            sig { returns(T.nilable(String)) }
             def country; end
-            sig { params(_country: String).returns(String) }
+            sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
             def country=(_country); end
             # Address line 1 (e.g., street, PO Box, or company name).
             sig { returns(T.nilable(String)) }
@@ -159,7 +159,7 @@ module Stripe
             sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
             def town=(_town); end
             sig {
-              params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+              params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
              }
             def initialize(
               city: nil,
@@ -437,9 +437,9 @@ module Stripe
               sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
               def city=(_city); end
               # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-              sig { returns(String) }
+              sig { returns(T.nilable(String)) }
               def country; end
-              sig { params(_country: String).returns(String) }
+              sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
               def country=(_country); end
               # Address line 1 (e.g., street, PO Box, or company name).
               sig { returns(T.nilable(String)) }
@@ -467,7 +467,7 @@ module Stripe
               sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
               def town=(_town); end
               sig {
-                params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                }
               def initialize(
                 city: nil,
@@ -486,9 +486,9 @@ module Stripe
               sig { params(_city: T.nilable(String)).returns(T.nilable(String)) }
               def city=(_city); end
               # Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-              sig { returns(String) }
+              sig { returns(T.nilable(String)) }
               def country; end
-              sig { params(_country: String).returns(String) }
+              sig { params(_country: T.nilable(String)).returns(T.nilable(String)) }
               def country=(_country); end
               # Address line 1 (e.g., street, PO Box, or company name).
               sig { returns(T.nilable(String)) }
@@ -516,7 +516,7 @@ module Stripe
               sig { params(_town: T.nilable(String)).returns(T.nilable(String)) }
               def town=(_town); end
               sig {
-                params(city: T.nilable(String), country: String, line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
+                params(city: T.nilable(String), country: T.nilable(String), line1: T.nilable(String), line2: T.nilable(String), postal_code: T.nilable(String), state: T.nilable(String), town: T.nilable(String)).void
                }
               def initialize(
                 city: nil,
@@ -552,6 +552,20 @@ module Stripe
             def initialize(kana: nil, kanji: nil); end
           end
           class ScriptNames < ::Stripe::RequestParams
+            class Chinese < ::Stripe::RequestParams
+              # The person's first or given name.
+              sig { returns(T.nilable(String)) }
+              def given_name; end
+              sig { params(_given_name: T.nilable(String)).returns(T.nilable(String)) }
+              def given_name=(_given_name); end
+              # The person's last or family name.
+              sig { returns(T.nilable(String)) }
+              def surname; end
+              sig { params(_surname: T.nilable(String)).returns(T.nilable(String)) }
+              def surname=(_surname); end
+              sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
+              def initialize(given_name: nil, surname: nil); end
+            end
             class Kana < ::Stripe::RequestParams
               # The person's first or given name.
               sig { returns(T.nilable(String)) }
@@ -580,6 +594,15 @@ module Stripe
               sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
               def initialize(given_name: nil, surname: nil); end
             end
+            # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+            sig {
+              returns(T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Chinese))
+             }
+            def chinese; end
+            sig {
+              params(_chinese: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Chinese))
+             }
+            def chinese=(_chinese); end
             # Persons name in kana script.
             sig {
               returns(T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Kana))
@@ -599,9 +622,9 @@ module Stripe
              }
             def kanji=(_kanji); end
             sig {
-              params(kana: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Kanji)).void
+              params(chinese: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::Accounts::PersonCreateParams::ScriptNames::Kanji)).void
              }
-            def initialize(kana: nil, kanji: nil); end
+            def initialize(chinese: nil, kana: nil, kanji: nil); end
           end
           # Additional addresses associated with the person.
           sig {

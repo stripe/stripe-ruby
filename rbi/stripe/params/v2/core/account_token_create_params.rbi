@@ -80,7 +80,7 @@ module Stripe
                 sig { params(shown_and_accepted: T.nilable(T::Boolean)).void }
                 def initialize(shown_and_accepted: nil); end
               end
-              # Details on the Account's acceptance of the [Stripe Services Agreement]; IP, date, and User Agent are expanded by Stripe.
+              # Details on the Account's acceptance of the [Stripe Services Agreement](/connect/updating-service-agreements#tos-acceptance); IP, date, and User Agent are expanded by Stripe.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Attestations::TermsOfService::Account))
                }
@@ -256,7 +256,7 @@ module Stripe
               ); end
             end
             class AnnualRevenue < ::Stripe::RequestParams
-              # A non-negative integer representing the amount in the smallest currency unit.
+              # The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
               sig { returns(T.nilable(::Stripe::V2::Amount)) }
               def amount; end
               sig {
@@ -546,7 +546,7 @@ module Stripe
                 params(_proof_of_address: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::Documents::ProofOfAddress)).returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::Documents::ProofOfAddress))
                }
               def proof_of_address=(_proof_of_address); end
-              # One or more documents that demonstrate proof of ultimate beneficial ownership.
+              # One or more documents showing the company's proof of registration with the national business registry.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::Documents::ProofOfRegistration))
                }
@@ -602,7 +602,7 @@ module Stripe
               def initialize(registrar: nil, type: nil, value: nil); end
             end
             class MonthlyEstimatedRevenue < ::Stripe::RequestParams
-              # A non-negative integer representing the amount in the smallest currency unit.
+              # The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
               sig { returns(T.nilable(::Stripe::V2::Amount)) }
               def amount; end
               sig {
@@ -754,6 +754,15 @@ module Stripe
               def initialize(kana: nil, kanji: nil); end
             end
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # Registered name of the business.
+                sig { returns(T.nilable(String)) }
+                def registered_name; end
+                sig { params(_registered_name: T.nilable(String)).returns(T.nilable(String)) }
+                def registered_name=(_registered_name); end
+                sig { params(registered_name: T.nilable(String)).void }
+                def initialize(registered_name: nil); end
+              end
               class Kana < ::Stripe::RequestParams
                 # Registered name of the business.
                 sig { returns(T.nilable(String)) }
@@ -772,6 +781,15 @@ module Stripe
                 sig { params(registered_name: T.nilable(String)).void }
                 def initialize(registered_name: nil); end
               end
+              # Chinese name. The registered name can't exceed 32 characters.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Chinese))
+               }
+              def chinese; end
+              sig {
+                params(_chinese: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Chinese))
+               }
+              def chinese=(_chinese); end
               # Kana name.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Kana))
@@ -791,9 +809,9 @@ module Stripe
                }
               def kanji=(_kanji); end
               sig {
-                params(kana: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Kanji)).void
+                params(chinese: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::ScriptNames::Kanji)).void
                }
-              def initialize(kana: nil, kanji: nil); end
+              def initialize(chinese: nil, kana: nil, kanji: nil); end
             end
             # Additional addresses associated with the business.
             sig {
@@ -822,7 +840,7 @@ module Stripe
               params(_annual_revenue: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::AnnualRevenue)).returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::AnnualRevenue))
              }
             def annual_revenue=(_annual_revenue); end
-            # A document verifying the business.
+            # Documents that may be submitted to satisfy various informational requests.
             sig {
               returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::BusinessDetails::Documents))
              }
@@ -1411,6 +1429,20 @@ module Stripe
               def initialize(kana: nil, kanji: nil); end
             end
             class ScriptNames < ::Stripe::RequestParams
+              class Chinese < ::Stripe::RequestParams
+                # The person's first or given name.
+                sig { returns(T.nilable(String)) }
+                def given_name; end
+                sig { params(_given_name: T.nilable(String)).returns(T.nilable(String)) }
+                def given_name=(_given_name); end
+                # The person's last or family name.
+                sig { returns(T.nilable(String)) }
+                def surname; end
+                sig { params(_surname: T.nilable(String)).returns(T.nilable(String)) }
+                def surname=(_surname); end
+                sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
+                def initialize(given_name: nil, surname: nil); end
+              end
               class Kana < ::Stripe::RequestParams
                 # The person's first or given name.
                 sig { returns(T.nilable(String)) }
@@ -1439,6 +1471,15 @@ module Stripe
                 sig { params(given_name: T.nilable(String), surname: T.nilable(String)).void }
                 def initialize(given_name: nil, surname: nil); end
               end
+              # Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+              sig {
+                returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Chinese))
+               }
+              def chinese; end
+              sig {
+                params(_chinese: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Chinese)).returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Chinese))
+               }
+              def chinese=(_chinese); end
               # Persons name in kana script.
               sig {
                 returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Kana))
@@ -1458,9 +1499,9 @@ module Stripe
                }
               def kanji=(_kanji); end
               sig {
-                params(kana: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Kanji)).void
+                params(chinese: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Chinese), kana: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Kana), kanji: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::ScriptNames::Kanji)).void
                }
-              def initialize(kana: nil, kanji: nil); end
+              def initialize(chinese: nil, kana: nil, kanji: nil); end
             end
             # Additional addresses associated with the individual.
             sig {
@@ -1507,7 +1548,7 @@ module Stripe
               params(_documents: T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::Documents)).returns(T.nilable(::Stripe::V2::Core::AccountTokenCreateParams::Identity::Individual::Documents))
              }
             def documents=(_documents); end
-            # The individual's email address. You can only set this field when the Account is configured as a `merchant` or `recipient`. Use `contact_email` as the primary contact email for this Account.
+            # The individual's email address. Use `contact_email` as the primary contact email for this Account.
             sig { returns(T.nilable(String)) }
             def email; end
             sig { params(_email: T.nilable(String)).returns(T.nilable(String)) }

@@ -10,7 +10,7 @@ module Stripe
       end
 
       class V2MoneyManagementInboundTransferAvailableEventData < ::Stripe::StripeObject
-        # The transaction ID of the received credit.
+        # The ID of the Transaction that credited the InboundTransfer's funds to the FinancialAccount.
         attr_reader :transaction_id
 
         def self.inner_class_types

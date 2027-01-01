@@ -162,6 +162,19 @@ module Stripe
         end
       end
 
+      class FlexibleCredential < ::Stripe::StripeObject
+        # The funding source of the secondary credential.
+        attr_reader :funding
+
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
+
       class MerchantData < ::Stripe::StripeObject
         # A categorization of the seller's type of business. See our [merchant categories guide](https://docs.stripe.com/issuing/merchant-categories) for a list of possible values.
         attr_reader :category
@@ -726,6 +739,8 @@ module Stripe
       attr_reader :currency
       # If you've disputed the transaction, the ID of the dispute.
       attr_reader :dispute
+      # Details about the credential used on this transaction, if flexed.
+      attr_reader :flexible_credential
       # Unique identifier for the object.
       attr_reader :id
       # If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
@@ -837,6 +852,7 @@ module Stripe
           amount_details: AmountDetails,
           atm_data: AtmData,
           crypto_transactions: CryptoTransaction,
+          flexible_credential: FlexibleCredential,
           merchant_data: MerchantData,
           network_data: NetworkData,
           purchase_details: PurchaseDetails,

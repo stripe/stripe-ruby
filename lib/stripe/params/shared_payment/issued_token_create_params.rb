@@ -88,7 +88,11 @@ module Stripe
       attr_accessor :setup_future_usage
       # Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to the SharedPaymentIssuedToken. The values here are visible by default with the party that you share this SharedPaymentIssuedToken with.
       attr_accessor :shared_metadata
+      # {% if $features.spt_issuer_scoped_creation_lifecycle %}
+      # Limits on how this SharedPaymentToken can be used. Tokens created without usage limits expire after 10 minutes. You can't resolve these tokens.
+      # {% else /%}
       # Limits on how this SharedPaymentToken can be used.
+      # {% /if %}
       attr_accessor :usage_limits
       # Set to true when using Stripe.js, iOS, or Android client-side SDKs to handle next actions.
       attr_accessor :use_stripe_sdk

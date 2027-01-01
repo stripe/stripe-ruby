@@ -129,7 +129,7 @@ module Stripe
     # A value that generates from the beneficiary's bank that allows users to track payouts with their bank. Banks might call this a "reference number" or something similar.
     sig { returns(T.nilable(TraceId)) }
     def trace_id; end
-    # Can be `bank_account` or `card`.
+    # Can be `bank_account`, `card`, or `payout_method`.
     sig { returns(String) }
     def type; end
     # You can cancel a previously created payout if its status is pending. Stripe refunds the funds to your available balance. You can't cancel automatic Stripe payouts.

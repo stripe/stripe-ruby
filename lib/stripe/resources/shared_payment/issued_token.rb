@@ -17,6 +17,48 @@ module Stripe
       end
 
       class NextAction < ::Stripe::StripeObject
+        class ConfirmOtp < ::Stripe::StripeObject
+          # The selected authentication method ID.
+          attr_reader :auth_method_id
+
+          def self.inner_class_types
+            @inner_class_types = {}
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
+        class InitiateOtp < ::Stripe::StripeObject
+          class AuthMethod < ::Stripe::StripeObject
+            # The opaque partner authentication method ID.
+            attr_reader :id
+            # The masked phone number or email address supplied by the issuer.
+            attr_reader :masked_destination
+            # The verification code delivery channel.
+            attr_reader :type
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+          # The available issuer-provided methods for receiving a verification code.
+          attr_reader :auth_methods
+
+          def self.inner_class_types
+            @inner_class_types = { auth_methods: AuthMethod }
+          end
+
+          def self.field_remappings
+            @field_remappings = {}
+          end
+        end
+
         class RedirectToUrl < ::Stripe::StripeObject
           # If the customer does not exit their browser while authenticating, they will be redirected to this specified URL after completion.
           attr_reader :return_url
@@ -44,6 +86,10 @@ module Stripe
             @field_remappings = {}
           end
         end
+        # The selected verification method when `next_action.type` is `confirm_otp`.
+        attr_reader :confirm_otp
+        # Available verification methods when `next_action.type` is `initiate_otp`.
+        attr_reader :initiate_otp
         # Contains details for handling the next action by redirecting the customer. Present when `next_action.type` is `redirect_to_url`.
         attr_reader :redirect_to_url
         # Specifies the type of next action required. Determines which child attribute contains action details.
@@ -52,7 +98,12 @@ module Stripe
         attr_reader :use_stripe_sdk
 
         def self.inner_class_types
-          @inner_class_types = { redirect_to_url: RedirectToUrl, use_stripe_sdk: UseStripeSdk }
+          @inner_class_types = {
+            confirm_otp: ConfirmOtp,
+            initiate_otp: InitiateOtp,
+            redirect_to_url: RedirectToUrl,
+            use_stripe_sdk: UseStripeSdk,
+          }
         end
 
         def self.field_remappings

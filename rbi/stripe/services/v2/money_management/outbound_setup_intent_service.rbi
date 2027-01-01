@@ -33,7 +33,7 @@ module Stripe
          }
         def create_from_financial_connections(params = {}, opts = {}); end
 
-        # Create an OutboundSetupIntent object from a bank account token.
+        # Create an Outbound Setup Intent object from a token.
         #
         # ** raises BlockedByStripeError
         # ** raises InvalidPayoutMethodError

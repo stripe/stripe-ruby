@@ -149,11 +149,15 @@ module Stripe
         params(_shared_metadata: T.nilable(T::Hash[String, String])).returns(T.nilable(T::Hash[String, String]))
        }
       def shared_metadata=(_shared_metadata); end
+      # {% if $features.spt_issuer_scoped_creation_lifecycle %}
+      # Limits on how this SharedPaymentToken can be used. Tokens created without usage limits expire after 10 minutes. You can't resolve these tokens.
+      # {% else /%}
       # Limits on how this SharedPaymentToken can be used.
-      sig { returns(::Stripe::SharedPayment::IssuedTokenCreateParams::UsageLimits) }
+      # {% /if %}
+      sig { returns(T.nilable(::Stripe::SharedPayment::IssuedTokenCreateParams::UsageLimits)) }
       def usage_limits; end
       sig {
-        params(_usage_limits: ::Stripe::SharedPayment::IssuedTokenCreateParams::UsageLimits).returns(::Stripe::SharedPayment::IssuedTokenCreateParams::UsageLimits)
+        params(_usage_limits: T.nilable(::Stripe::SharedPayment::IssuedTokenCreateParams::UsageLimits)).returns(T.nilable(::Stripe::SharedPayment::IssuedTokenCreateParams::UsageLimits))
        }
       def usage_limits=(_usage_limits); end
       # Set to true when using Stripe.js, iOS, or Android client-side SDKs to handle next actions.
@@ -162,7 +166,7 @@ module Stripe
       sig { params(_use_stripe_sdk: T.nilable(T::Boolean)).returns(T.nilable(T::Boolean)) }
       def use_stripe_sdk=(_use_stripe_sdk); end
       sig {
-        params(expand: T.nilable(T::Array[String]), issuing_card: T.nilable(String), payment_method: T.nilable(String), referral_fee_details: T.nilable(::Stripe::SharedPayment::IssuedTokenCreateParams::ReferralFeeDetails), return_url: T.nilable(String), seller_details: T.nilable(::Stripe::SharedPayment::IssuedTokenCreateParams::SellerDetails), setup_future_usage: T.nilable(String), shared_metadata: T.nilable(T::Hash[String, String]), usage_limits: ::Stripe::SharedPayment::IssuedTokenCreateParams::UsageLimits, use_stripe_sdk: T.nilable(T::Boolean)).void
+        params(expand: T.nilable(T::Array[String]), issuing_card: T.nilable(String), payment_method: T.nilable(String), referral_fee_details: T.nilable(::Stripe::SharedPayment::IssuedTokenCreateParams::ReferralFeeDetails), return_url: T.nilable(String), seller_details: T.nilable(::Stripe::SharedPayment::IssuedTokenCreateParams::SellerDetails), setup_future_usage: T.nilable(String), shared_metadata: T.nilable(T::Hash[String, String]), usage_limits: T.nilable(::Stripe::SharedPayment::IssuedTokenCreateParams::UsageLimits), use_stripe_sdk: T.nilable(T::Boolean)).void
        }
       def initialize(
         expand: nil,

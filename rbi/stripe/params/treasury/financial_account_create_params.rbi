@@ -26,7 +26,7 @@ module Stripe
         end
         class FinancialAddresses < ::Stripe::RequestParams
           class Aba < ::Stripe::RequestParams
-            # Requested bank partner
+            # Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
             sig { returns(T.nilable(String)) }
             def bank; end
             sig { params(_bank: T.nilable(String)).returns(T.nilable(String)) }

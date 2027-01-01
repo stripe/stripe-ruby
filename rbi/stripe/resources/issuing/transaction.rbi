@@ -171,6 +171,17 @@ module Stripe
           @field_remappings = {}
         end
       end
+      class FlexibleCredential < ::Stripe::StripeObject
+        # The funding source of the secondary credential.
+        sig { returns(T.nilable(String)) }
+        def funding; end
+        def self.inner_class_types
+          @inner_class_types = {}
+        end
+        def self.field_remappings
+          @field_remappings = {}
+        end
+      end
       class MerchantData < ::Stripe::StripeObject
         # A categorization of the seller's type of business. See our [merchant categories guide](https://docs.stripe.com/issuing/merchant-categories) for a list of possible values.
         sig { returns(String) }
@@ -768,6 +779,9 @@ module Stripe
       # If you've disputed the transaction, the ID of the dispute.
       sig { returns(T.nilable(T.any(String, ::Stripe::Issuing::Dispute))) }
       def dispute; end
+      # Details about the credential used on this transaction, if flexed.
+      sig { returns(T.nilable(FlexibleCredential)) }
+      def flexible_credential; end
       # Unique identifier for the object.
       sig { returns(String) }
       def id; end

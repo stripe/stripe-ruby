@@ -386,7 +386,7 @@ module Stripe
         end
 
         class Retries < ::Stripe::RequestParams
-          # Whether Stripe should retry failed payment attempts.
+          # Whether Stripe retries this payment if an attempt fails. If `true`, Stripe follows the retry settings [configured in your Dashboard](https://dashboard.stripe.com/settings/payment-retries). If `false`, Stripe makes a single attempt and the payment fails if that attempt is unsuccessful.
           attr_accessor :enabled
           # The pre-configured retry policy to use for the payment.
           attr_accessor :retry_policy

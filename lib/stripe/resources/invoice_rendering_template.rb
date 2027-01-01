@@ -32,6 +32,23 @@ module Stripe
     class RenderingSettings < ::Stripe::StripeObject
       class InvoicePdf < ::Stripe::StripeObject
         class Block < ::Stripe::StripeObject
+          class CustomHtmlCel < ::Stripe::StripeObject
+            # The inline CEL expression for this block. Present only when `type` is `code_snippet`.
+            attr_reader :code_snippet
+            # ID of the File that contains the CEL expression for this block. Present only when `type` is `file`.
+            attr_reader :file
+            # Where the CEL expression for this block comes from.
+            attr_reader :type
+
+            def self.inner_class_types
+              @inner_class_types = {}
+            end
+
+            def self.field_remappings
+              @field_remappings = {}
+            end
+          end
+
           class CustomPlainText < ::Stripe::StripeObject
             # Literal text to render, preserving whitespace and newlines.
             attr_reader :plain_text
@@ -57,6 +74,8 @@ module Stripe
               @field_remappings = {}
             end
           end
+          # Attribute for field custom_html_cel
+          attr_reader :custom_html_cel
           # Attribute for field custom_plain_text
           attr_reader :custom_plain_text
           # Attribute for field custom_plain_text_cel
@@ -68,6 +87,7 @@ module Stripe
 
           def self.inner_class_types
             @inner_class_types = {
+              custom_html_cel: CustomHtmlCel,
               custom_plain_text: CustomPlainText,
               custom_plain_text_cel: CustomPlainTextCel,
             }

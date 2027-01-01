@@ -5542,9 +5542,9 @@ module Stripe
           # The cryptogram, also known as the "token authentication verification value" (TAVV).
           # This value is base64-encoded and is retrieved from your Token Service
           # Provider.
-          sig { returns(String) }
+          sig { returns(T.nilable(String)) }
           def cryptogram; end
-          sig { params(_cryptogram: String).returns(String) }
+          sig { params(_cryptogram: T.nilable(String)).returns(T.nilable(String)) }
           def cryptogram=(_cryptogram); end
           # The dynamic CVC (dCVC) for an externally provisioned American Express or
           # Discover network token. This is a 3 to 6 digit one-time value retrieved from
@@ -5565,7 +5565,7 @@ module Stripe
            }
           def electronic_commerce_indicator=(_electronic_commerce_indicator); end
           sig {
-            params(cryptogram: String, dynamic_cvc: T.nilable(String), electronic_commerce_indicator: T.nilable(String)).void
+            params(cryptogram: T.nilable(String), dynamic_cvc: T.nilable(String), electronic_commerce_indicator: T.nilable(String)).void
            }
           def initialize(cryptogram: nil, dynamic_cvc: nil, electronic_commerce_indicator: nil); end
         end

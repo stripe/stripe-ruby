@@ -70,6 +70,8 @@ module Stripe
   autoload :Price, "stripe/resources/price"
   autoload :PricingExperiment, "stripe/resources/pricing_experiment"
   autoload :PricingExperimentAssignment, "stripe/resources/pricing_experiment_assignment"
+  autoload :PricingGroup, "stripe/resources/pricing_group"
+  autoload :PricingGroupMembership, "stripe/resources/pricing_group_membership"
   autoload :Product, "stripe/resources/product"
   autoload :ProductFeature, "stripe/resources/product_feature"
   autoload :Profile, "stripe/resources/profile"
@@ -2727,6 +2729,8 @@ module Stripe
     stripe/resources/price
     stripe/resources/pricing_experiment
     stripe/resources/pricing_experiment_assignment
+    stripe/resources/pricing_group
+    stripe/resources/pricing_group_membership
     stripe/resources/privacy/redaction_job
     stripe/resources/privacy/redaction_job_validation_error
     stripe/resources/product

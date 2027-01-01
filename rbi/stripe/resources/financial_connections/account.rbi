@@ -242,6 +242,9 @@ module Stripe
         # Time at which the next transaction refresh can be initiated. This value will be `null` when `status` is `pending`. Measured in seconds since the Unix epoch.
         sig { returns(T.nilable(Integer)) }
         def next_refresh_available_at; end
+        # The lookback mode configured for the platform when this refresh was requested: `extended` or `standard`. This is not a guarantee of the transaction history range actually retrieved.
+        sig { returns(T.nilable(String)) }
+        def requested_lookback; end
         # The status of the last refresh attempt.
         sig { returns(String) }
         def status; end
